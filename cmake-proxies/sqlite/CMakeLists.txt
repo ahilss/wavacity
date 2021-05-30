@@ -61,6 +61,9 @@ target_include_directories( ${TARGET} PRIVATE ${INCLUDES} )
 
 set_target_properties(${TARGET} PROPERTIES POSITION_INDEPENDENT_CODE On)
 
+if( WASM )
+   install( TARGETS ${TARGET} DESTINATION ${_LIBDIR} )
+else()
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
    set( DIRECTORY_PROPERTY RUNTIME_OUTPUT_DIRECTORY )
 else ()
@@ -75,3 +78,4 @@ if( NOT CMAKE_SYSTEM_NAME MATCHES "Windows|Darwin" )
    install(TARGETS ${TARGET} DESTINATION ${_PKGLIB} )
 endif()
 
+endif()

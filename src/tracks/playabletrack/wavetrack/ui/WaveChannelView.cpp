@@ -1573,6 +1573,9 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(DoGetWaveChannelView) {
    };
 }
 
+void RegisterWaveTrackView() {
+}
+
 std::shared_ptr<ChannelVRulerControls> WaveChannelView::DoGetVRulerControls()
 {
    return {};

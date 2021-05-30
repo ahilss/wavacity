@@ -251,3 +251,5 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(MakeLabelTrackShifter) {
       return std::make_unique<LabelTrackShifter>(track, project);
    };
 }
+
+void RegisterLabelTrackShifter() {}

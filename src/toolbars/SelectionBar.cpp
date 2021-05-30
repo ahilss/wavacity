@@ -654,6 +654,8 @@ static RegisteredToolbarFactory factory{
       return ToolBar::Holder{ safenew SelectionBar{ project } }; }
 };
 
+void RegisterSelectionToolBar() {}
+
 namespace {
 AttachedToolBarMenuItem sAttachment{
    /* i18n-hint: Clicking this menu item shows the toolbar

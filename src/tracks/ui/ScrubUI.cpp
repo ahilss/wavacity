@@ -206,6 +206,8 @@ static const AudacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
    }
 };
 
+void RegisterScrubbingOverlay() {}
+
 ///////////////////////////////////////////////////////////////////////////////
 // class ScrubForwarder intercepts some mouse events of the main window
 

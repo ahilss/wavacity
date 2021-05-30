@@ -41,3 +41,5 @@ const TrackControls &TrackControls::Get( const Track &track )
 DEFINE_ATTACHED_VIRTUAL(DoGetControls) {
    return nullptr;
 }
+
+void RegisterTrackControls() {}

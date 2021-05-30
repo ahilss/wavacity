@@ -941,6 +941,8 @@ static const AudacityProject::AttachedObjects::RegisteredFactory key{
    [](AudacityProject&) {
       return std::make_unique< SelectActions::Handler >(); } };
 
+void RegisterSelectMenu() {}
+
 static CommandHandlerObject &findCommandHandler(AudacityProject &project) {
    return project.AttachedObjects::Get< SelectActions::Handler >( key );
 };

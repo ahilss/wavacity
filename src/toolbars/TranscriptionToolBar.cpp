@@ -1066,6 +1066,8 @@ static RegisteredToolbarFactory factory{
       return ToolBar::Holder{ safenew TranscriptionToolBar{ project } }; }
 };
 
+void RegisterTranscriptionToolBar() {}
+
 namespace {
 AttachedToolBarMenuItem sAttachment{
    /* i18n-hint: Clicking this menu item shows the toolbar

@@ -275,6 +275,8 @@ static Importer::RegisteredImportPlugin registered
    "AUP", std::make_unique<AUPImportPlugin>()
 };
 
+void RegisterAUPImportPlugin() {}
+
 AUPImportFileHandle::AUPImportFileHandle(const FilePath &fileName,
                                          AudacityProject *project)
 :  ImportFileHandleEx(fileName),

@@ -87,7 +87,8 @@ std::pair<wxRect, bool> PlayIndicatorOverlayBase::DoGetRectangle(wxSize size)
    }
 
    // May be excessive height, but little matter
-   wxRect rect( xx, 0, width, size.GetHeight());
+   // TODO(ahilss)
+   wxRect rect( xx - 1, 0, width + 1, size.GetHeight());
    return {
       rect,
       (mLastIndicatorX != mNewIndicatorX
@@ -139,6 +140,8 @@ static const AudacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
      return result;
    }
 };
+
+void RegisterPlayIndicatorOverlay() {}
 
 PlayIndicatorOverlay::PlayIndicatorOverlay(AudacityProject *project)
 : PlayIndicatorOverlayBase(project, true)

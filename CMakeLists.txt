@@ -115,7 +115,7 @@ if( APPLE )
    set( CMAKE_XCODE_ATTRIBUTE_CLANG_LINK_OBJC_RUNTIME OFF )
 
    # Shouldn't cmake do this???
-   string( APPEND CMAKE_CXX_FLAGS " -stdlib=libc++" )
+   #string( APPEND CMAKE_CXX_FLAGS " -stdlib=libc++" )
 endif()
 
 # Add our module path
@@ -493,7 +493,8 @@ list( APPEND CMAKE_REQUIRED_LIBRARIES ${CMAKE_DL_LIBS} )
 set( CMAKE_LINK_INTERFACE_LIBRARIES ${CMAKE_REQUIRED_LIBRARIES} )
 
 # Various common checks whose results are used by the different targets
-test_big_endian( WORDS_BIGENDIAN )
+# test_big_endian( WORDS_BIGENDIAN )
+set( WORDS_BIGENDIAN 0 )
 
 # Check for compiler flags
 set( MMX_FLAG "" CACHE INTERNAL "" )

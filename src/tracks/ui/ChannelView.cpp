@@ -312,3 +312,5 @@ DEFINE_ATTACHED_VIRTUAL(DoGetView) {
 DEFINE_ATTACHED_VIRTUAL(GetDefaultTrackHeight) {
    return nullptr;
 }
+
+void RegisterTrackView() {}

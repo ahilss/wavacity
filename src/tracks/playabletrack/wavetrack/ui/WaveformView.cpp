@@ -63,6 +63,9 @@ static WaveChannelSubView::Type sType{
 
 static WaveChannelSubViewType::RegisteredType reg{ sType };
 
+void RegisterWaveformView() {
+}
+
 WaveformView::~WaveformView() = default;
 
 std::vector<UIHandlePtr> WaveformView::DetailedHitTest(

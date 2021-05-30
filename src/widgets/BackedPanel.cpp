@@ -53,7 +53,8 @@ void BackedPanel::ResizeBacking()
    wxSize sz = GetClientSize();
    mBacking = std::make_unique<wxBitmap>();
    // Bug 2040 - Avoid 0 x 0 bitmap when minimized.
-   mBacking->Create(std::max(sz.x,1), std::max(sz.y,1),24); //, *dc);
+   //mBacking->Create(std::max(sz.x,1), std::max(sz.y,1),24); //, *dc);
+   mBacking->CreateScaled(std::max(sz.x,1), std::max(sz.y,1),24, GetContentScaleFactor()); //, *dc);
    mBackingDC.SelectObject(*mBacking);
 }
 

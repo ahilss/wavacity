@@ -548,6 +548,8 @@ static const AudacityProject::AttachedObjects::RegisteredFactory key{
    [](AudacityProject&) {
       return std::make_unique< NavigationActions::Handler >(); } };
 
+void RegisterNavigationMenu() {}
+
 static CommandHandlerObject &findCommandHandler(AudacityProject &project) {
    return project.AttachedObjects::Get< NavigationActions::Handler >( key );
 };

@@ -227,6 +227,8 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(DoGetTimeTrackControls) {
    };
 }
 
+void RegisterTimeTrackControls() {}
+
 #include "../../ui/ChannelView.h"
 
 using GetDefaultTimeTrackHeight = GetDefaultTrackHeight::Override< TimeTrack >;

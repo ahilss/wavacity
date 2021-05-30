@@ -794,9 +794,9 @@ void LWSlider::DrawToBitmap(wxDC & paintDC)
 #if defined(__WXMAC__)
    mBitmap->UseAlpha();
 #endif
-
    // Set up the memory DC
    // We draw to it, not the paintDC.
+  printf("ASlider\n");
    wxMemoryDC dc;
    dc.SelectObject(*mBitmap);
 

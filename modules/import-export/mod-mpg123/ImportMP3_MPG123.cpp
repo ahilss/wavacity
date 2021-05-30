@@ -530,3 +530,5 @@ off_t MP3ImportFileHandle::SeekCallback(
 }
 
 } // namespace
+
+void RegisterMP3ImportPlugin() {}

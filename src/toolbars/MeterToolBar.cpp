@@ -530,6 +530,8 @@ static RegisteredToolbarFactory factory3{
             XO("Combined Meter"), MeterToolBar::ID() } }; }
 };
 
+void RegisterMeterToolBar() {}
+
 #include "ToolManager.h"
 
 namespace {

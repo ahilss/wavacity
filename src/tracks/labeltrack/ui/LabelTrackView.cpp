@@ -2356,3 +2356,6 @@ using GetLabelTrackSyncLockPolicy =
 DEFINE_ATTACHED_VIRTUAL_OVERRIDE(GetLabelTrackSyncLockPolicy) {
    return [](auto &) { return SyncLockPolicy::EndSeparator; };
 }
+
+void RegisterLabelTrackView() {
+}

@@ -64,6 +64,9 @@ SpectrumView::SpectrumView(WaveChannelView &waveChannelView)
    mOnBrushTool = false;
 }
 
+void RegisterSpectrumView() {
+}
+
 SpectrumView::~SpectrumView() = default;
 
 bool SpectrumView::IsSpectral() const

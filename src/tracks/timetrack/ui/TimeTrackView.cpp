@@ -64,6 +64,9 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(DoGetTimeTrackView) {
    };
 }
 
+void RegisterTimeTrackView() {
+}
+
 std::shared_ptr<ChannelVRulerControls> TimeTrackView::DoGetVRulerControls()
 {
    return

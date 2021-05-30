@@ -278,6 +278,8 @@ static RegisteredToolbarFactory factory{
       return ToolBar::Holder{ safenew ToolsToolBar{ project } }; }
 };
 
+void RegisterToolsToolBar() {}
+
 namespace {
 AttachedToolBarMenuItem sAttachment{
    /* i18n-hint: Clicking this menu item shows a toolbar

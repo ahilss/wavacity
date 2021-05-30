@@ -204,3 +204,6 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(MakeWaveTrackShifter) {
       return std::make_unique<WaveTrackShifter>(track);
    };
 }
+
+void RegisterWaveTrackShifter() {
+}

@@ -353,4 +353,6 @@ auto ViewMenu()
 AttachedItem sAttachment1{ Indirect(ViewMenu()) };
 }
 
+void RegisterViewMenu() {}
+
 #undef FN

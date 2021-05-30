@@ -183,6 +183,8 @@ static const AudacityProject::AttachedObjects::RegisteredFactory key{
      return std::make_shared< Scrubber >( &parent ); }
 };
 
+void RegisterScrubber() {}
+
 Scrubber &Scrubber::Get( AudacityProject &project )
 {
    return project.AttachedObjects::Get< Scrubber >( key );
@@ -258,33 +260,38 @@ namespace {
    using MenuItems = std::vector< MenuItem >;
    const MenuItems &menuItems()
    {
-      static MenuItems theItems{
+      static MenuItems theItems {
       /* i18n-hint: These commands assist the user in finding a sound by ear. ...
          "Scrubbing" is variable-speed playback, ...
          "Seeking" is normal speed playback but with skips, ...
        */
+/*
       { wxT("Scrub"),       XXO("&Scrub"),           XO("Scrubbing"),
          CaptureNotBusyFlag() | HasWaveDataFlag(),
          &Scrubber::OnScrub,       false,      &Scrubber::Scrubs,
       },
 
+*/
       /* i18n-hint: These commands assist the user in finding a sound by ear. ...
          "Scrubbing" is variable-speed playback, ...
          "Seeking" is normal speed playback but with skips, ...
        */
+/*
       { wxT("Seek"),        XXO("See&k"),            XO("Seeking"),
          CaptureNotBusyFlag() | HasWaveDataFlag(),
          &Scrubber::OnSeek,        true,       &Scrubber::Seeks,
       },
-
+*/
       /* i18n-hint: These commands assist the user in finding a sound by ear. ...
          "Scrubbing" is variable-speed playback, ...
          "Seeking" is normal speed playback but with skips, ...
        */
+/*
       { wxT("ToggleScrubRuler"),            XXO("Scrub &Ruler"),   {},
          AlwaysEnabledFlag,
          &Scrubber::OnToggleScrubRuler, false,    &Scrubber::ShowsBar,
-      },
+      }
+*/
       };
       return theItems;
    };

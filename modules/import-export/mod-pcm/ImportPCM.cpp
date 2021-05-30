@@ -178,6 +178,8 @@ static Importer::RegisteredImportPlugin registered{ "PCM",
    std::make_unique< PCMImportPlugin >()
 };
 
+void RegisterPCMImportPlugin() {}
+
 PCMImportFileHandle::PCMImportFileHandle(const FilePath &name,
                                          SFFile &&file, SF_INFO info)
 :  ImportFileHandleEx(name),

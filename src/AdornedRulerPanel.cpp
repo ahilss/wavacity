@@ -629,7 +629,8 @@ AdornedRulerPanel::TrackPanelGuidelineOverlay::DoGetRectangle(wxSize size)
 {
    Update();
 
-   wxRect rect(mOldQPIndicatorPos, 0, 1, size.GetHeight());
+   // TODO(ahilss): fix update region
+   wxRect rect(mOldQPIndicatorPos - 1, 0, 2, size.GetHeight());
    return std::make_pair(
       rect,
       (mOldQPIndicatorPos != mPartner->mNewQPIndicatorPos ||

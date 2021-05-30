@@ -199,5 +199,9 @@ void FileNames::InitializePathList()
    //   wxGetUserId() ) );
 #endif //__WXMAC__
 
+#ifdef __WXWASM__
+   FileNames::AddUniquePathToPathList(wxT("locale"), audacityPathList);
+#endif
+
    FileNames::SetAudacityPathList( std::move( audacityPathList ) );
 }

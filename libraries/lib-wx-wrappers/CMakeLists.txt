@@ -25,9 +25,13 @@ set( SOURCES
       FileDialog/mac/FileDialogPrivate.mm
       FileDialog/mac/FileDialogPrivate.h
    >
-   $<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,CYGWIN>:
+   $<$<AND:$<NOT:$<BOOL:${WASM}>>,$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,CYGWIN>>:
       FileDialog/gtk/FileDialogPrivate.cpp
       FileDialog/gtk/FileDialogPrivate.h
+   >
+   $<$<BOOL:${WASM}>:
+      FileDialog/wasm/FileDialogPrivate.cpp
+      FileDialog/wasm/FileDialogPrivate.h
    >
    WindowAccessible.cpp
    WindowAccessible.h
@@ -53,5 +57,5 @@ set( LIBRARIES
 
 audacity_library( lib-wx-wrappers "${SOURCES}" "${LIBRARIES}"
    ""
-   "$<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>:PkgConfig::GTK>"
+   "$<$<AND:$<NOT:$<BOOL:${WASM}>>,$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>>:PkgConfig::GTK>"
 )

@@ -514,6 +514,8 @@ static RegisteredToolbarFactory factory{
       return ToolBar::Holder{ safenew SpectralSelectionBar{ project } }; }
 };
 
+void RegisterSpectralSelectionToolBar() {}
+
 namespace {
 AttachedToolBarMenuItem sAttachment{
    SpectralSelectionBar::ID(),

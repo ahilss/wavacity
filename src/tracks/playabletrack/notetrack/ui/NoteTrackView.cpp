@@ -68,6 +68,9 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(DoGetNoteTrackView) {
    };
 }
 
+void RegisterNoteTrackView() {
+}
+
 std::shared_ptr<ChannelVRulerControls> NoteTrackView::DoGetVRulerControls()
 {
    return

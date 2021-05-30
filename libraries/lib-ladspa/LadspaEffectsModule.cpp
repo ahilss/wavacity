@@ -338,7 +338,7 @@ FilePaths LadspaEffectsModule::GetSearchPaths(PluginManagerInterface& pluginMana
 
    // No special paths...probably should look in %CommonProgramFiles%\LADSPA
 
-#else
+#elif !defined(__WXWASM__)
 
    pathList.push_back(wxGetHomeDir() + wxFILE_SEP_PATH + wxT(".ladspa"));
 #if defined(__LP64__)

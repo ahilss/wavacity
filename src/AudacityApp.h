@@ -144,4 +144,64 @@ class AudacityApp final
 
 extern AudacityApp & wxGetApp();
 
+void RegisterSelectionState();
+ 
+void RegisterDeviceToolBar();
+void RegisterEditToolBar();
+void RegisterMeterToolBar();
+void RegisterScrubbingToolBar();
+void RegisterSelectionToolBar();
+void RegisterSpectralSelectionToolBar();
+void RegisterTimeToolBar();
+void RegisterToolsToolBar();
+void RegisterTransportToolBar();
+void RegisterTranscriptionToolBar();
+void RegisterToolBars();
+
+void RegisterAUPImportPlugin();
+void RegisterFFmpegImportPlugin();
+void RegisterFLACImportPlugin();
+void RegisterLOFImportPlugin();
+void RegisterMP3ImportPlugin();
+void RegisterOGGImportPlugin();
+void RegisterPCMImportPlugin();
+void RegisterImportPlugins();
+
+void RegisterFFmpegExportPlugin();
+void RegisterFLACExportPlugin();
+void RegisterMP3ExportPlugin();
+void RegisterOGGExportPlugin();
+void RegisterPCMExportPlugin();
+void RegisterExportPlugins();
+
+void RegisterEditMenu();
+void RegisterNavigationMenu();
+void RegisterViewMenu();
+void RegisterSelectMenu();
+void RegisterMenus();
+
+void RegisterLabelTrackControls();
+void RegisterLabelTrackShifter();
+void RegisterLabelTrackView();
+void RegisterTimeTrackControls();
+void RegisterTimeTrackView();
+void RegisterWaveTrackView();
+void RegisterWaveformView();
+void RegisterSpectrumView();
+void RegisterWaveTrackControls();
+void RegisterWaveTrackShifter();
+
+void RegisterBackgroundCell();
+void RegisterEditCursorOverlay();
+void RegisterScrubber();
+void RegisterScrubbingOverlay();
+void RegisterPlayIndicatorOverlay();
+void RegisterTrackControls();
+void RegisterTrackShifter();
+void RegisterTrackView();
+
+void RegisterViews();
+
+void InjectSampleBlockFactoryFactory();
+
 #endif

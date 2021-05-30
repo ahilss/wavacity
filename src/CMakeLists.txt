@@ -12,7 +12,7 @@ message( STATUS "========== Configuring ${TARGET} ==========" )
 # Allow modules to link against the Audacity executable
 set( CMAKE_ENABLE_EXPORTS ON )
 
-add_executable( ${TARGET} )
+add_library( ${TARGET} )
 add_dependencies( ${TARGET} locale )
 add_dependencies( ${TARGET} nyquist )
 add_dependencies( ${TARGET} plug-ins )
@@ -69,7 +69,7 @@ set( SOURCES
       AdornedRulerPanel.h
       AnalyzedWaveClip.cpp
       AnalyzedWaveClip.h
-      AudacityApp.cpp
+      #AudacityApp.cpp
       AudacityApp.h
       $<$<BOOL:${wxIS_MAC}>:AudacityApp.mm>
       AudacityFileConfig.cpp
@@ -993,10 +993,15 @@ endif()
 
 audacity_append_common_compiler_options( OPTIONS "${${_OPT}use_pch}" )
 
+if( WASM )
+   list( APPEND OPTIONS PRIVATE -pthread -fexceptions )
+endif()
+
 set( LDFLAGS
    PRIVATE
       $<$<CXX_COMPILER_ID:MSVC>:/MANIFEST:NO>
       $<$<CXX_COMPILER_ID:GNU>:-Wl,--disable-new-dtags>
+      $<$<CXX_COMPILER_ID:AppleClang,Clang>:-s USE_PTHREADS=1 -fexceptions>
 )
 
 find_package( Threads QUIET )
@@ -1005,7 +1010,7 @@ find_package( Threads QUIET )
 #
 set( LIBRARIES
    PUBLIC
-      ${CMAKE_REQUIRED_LIBRARIES}
+      $<$<NOT:$<BOOL:${WASM}>>:${CMAKE_REQUIRED_LIBRARIES}>
       ZLIB::ZLIB
       $<$<BOOL:${USE_VAMP}>:libvamp>
       $<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>:PkgConfig::GLIB>
@@ -1047,6 +1052,11 @@ if( NOT CMAKE_SYSTEM_NAME MATCHES "Windows|Darwin" )
    if( "${${_OPT}use_lame}" STREQUAL "local" )
       set( DISABLE_DYNAMIC_LOADING_LAME YES )
    endif()
+endif()
+
+if(WASM)
+    set( DISABLE_DYNAMIC_LOADING_LAME YES )
+    set( DISABLE_DYNAMIC_LOADING_FFMPEG YES )
 endif()
 
 if( CMAKE_SYSTEM_NAME MATCHES "Windows" )

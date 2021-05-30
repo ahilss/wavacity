@@ -93,7 +93,7 @@ void LogWindow::Show(bool show)
 #if !defined(__WXMAC__) && !defined(__WXX11__)
 #if defined(__WXMSW__)
       wxIcon ic{wxICON(AudacityLogo)};
-#elif defined(__WXGTK__)
+#elif defined(__WXGTK__) || defined(__WXWASM__)
       wxIcon ic{wxICON(AudacityLogoAlpha)};
 #else
       wxIcon ic{};

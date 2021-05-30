@@ -1310,3 +1310,5 @@ AttachedItem sAttachment2{ Indirect(ExtraEditMenu()),
 };
 
 }
+
+void RegisterEditMenu() {}

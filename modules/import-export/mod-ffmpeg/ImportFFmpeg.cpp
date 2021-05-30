@@ -332,6 +332,7 @@ static Importer::RegisteredImportPlugin registered{ "FFmpeg",
    std::make_unique< FFmpegImportPlugin >()
 };
 
+void RegisterFFmpegImportPlugin() {}
 
 FFmpegImportFileHandle::FFmpegImportFileHandle(const FilePath & name)
    : mName{ name }

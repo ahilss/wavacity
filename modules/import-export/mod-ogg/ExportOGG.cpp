@@ -400,3 +400,5 @@ void OGGExportProcessor::FillComment(AudacityProject *project, vorbis_comment *c
 static ExportPluginRegistry::RegisteredPlugin sRegisteredPlugin{ "OGG",
    []{ return std::make_unique< ExportOGG >(); }
 };
+
+void RegisterOGGExportPlugin() {}

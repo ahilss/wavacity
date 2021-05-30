@@ -28,6 +28,8 @@ It handles initialization and termination by subclassing wxApp.
 #include <wx/evtloop.h>
 #include <wx/bitmap.h>
 #include <wx/docview.h>
+#include <wx/event.h>
+#include <wx/evtloop.h>
 #include <wx/ipc.h>
 #include <wx/window.h>
 #include <wx/menu.h>
@@ -91,6 +93,7 @@ It handles initialization and termination by subclassing wxApp.
 #include "ProjectSettings.h"
 #include "ProjectWindow.h"
 #include "ProjectWindows.h"
+#include "SampleBlock.h"
 #include "Sequence.h"
 #include "SelectFile.h"
 #include "TempDirectory.h"
@@ -1109,6 +1112,15 @@ void AudacityApp::OnMRUFile(wxCommandEvent& event) {
 
 void AudacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
 {
+  AudacityProject *proj = GetActiveProject();
+  try {
+   proj = ProjectManager::OpenProject( proj, "/test_song.mp3" );
+  } catch (MessageBoxException& e) {
+    wxString msg = e.ErrorMessage().Debug();
+    printf("Open failed: %s\n", static_cast<const char*>(msg.mb_str(wxConvUTF8)));
+  }
+  return;
+
    // Filenames are queued when Audacity receives a few of the
    // AppleEvent messages (via wxWidgets).  So, open any that are
    // in the queue and clean the queue.
@@ -1197,6 +1209,7 @@ void AudacityApp::OnFatalException()
 
 bool AudacityApp::OnExceptionInMainLoop()
 {
+   return true;
    // This function is invoked from catch blocks in the wxWidgets framework,
    // and throw; without argument re-throws the exception being handled,
    // letting us dispatch according to its type.
@@ -1279,6 +1292,7 @@ AudacityApp::~AudacityApp()
 }
 
 void AudacityApp::ShowSplashScreen() {
+#ifndef __EMSCRIPTEN__
    // Bug 718: Position splash screen on same screen
    // as where Audacity project will appear.
    wxRect wndRect;
@@ -1328,10 +1342,12 @@ void AudacityApp::ShowSplashScreen() {
    mSplashScreen->SetTitle(_("Audacity is starting up..."));
    SetTopWindow(mSplashScreen.get());
    mSplashScreen->Raise();
+#endif
 }
 
 void AudacityApp::HideSplashScreen(bool fadeOut)
 {
+#ifndef __EMSCRIPTEN__
    const int fadeDurationMs = 120;
    const int fadeStepMs = 16;
 
@@ -1368,6 +1384,7 @@ void AudacityApp::HideSplashScreen(bool fadeOut)
          mSplashScreen->SetTransparent(currentAlpha);
       }
    });
+#endif
 }
 
 // Some of the many initialization steps
@@ -1506,6 +1523,7 @@ bool AudacityApp::OnInit()
       FinishPreferences();
       return false;
    }
+  RegisterMenus();
 
    ThemeResources::Load();
 
@@ -1536,6 +1554,14 @@ bool AudacityApp::OnInit()
 
 bool AudacityApp::InitPart2()
 {
+   printf("InitPart2\n");
+
+  InjectSampleBlockFactoryFactory();
+  RegisterSelectionState();
+  RegisterToolBars();
+  RegisterImportPlugins();
+  RegisterExportPlugins();
+  RegisterViews();
 #if defined(__WXMAC__)
    SetExitOnFrameDelete(false);
 #endif
@@ -1761,7 +1787,7 @@ bool AudacityApp::InitPart2()
    ModuleManager::Get().Dispatch(AppInitialized);
 
    mTimer.SetOwner(this, kAudacityAppTimerID);
-   mTimer.Start(200);
+   mTimer.Start(200, wxTIMER_ONE_SHOT);
 
 #ifdef EXPERIMENTAL_EASY_CHANGE_KEY_BINDINGS
    static CommandManager::GlobalMenuHook::Scope scope{
@@ -1952,6 +1978,10 @@ bool AudacityApp::InitTempDir()
    }
    #endif
 
+   #ifdef __EMSCRIPTEN__
+       temp = "/tmp";
+   #endif
+
    if (temp.empty()) {
       // Failed
       if( !TempDirectory::IsTempDirectoryNameOK( tempFromPrefs ) ) {
@@ -2111,7 +2141,22 @@ bool AudacityApp::CreateSingleInstanceChecker(const wxString &dir)
 }
 #endif
 
-#if defined(__UNIX__)
+#if defined(__EMSCRIPTEN__)
+
+bool AudacityApp::CreateSingleInstanceChecker(const wxString & /* dir */)
+{
+    return true;
+}
+
+void AudacityApp::OnServerEvent(wxSocketEvent & /* evt */)
+{
+}
+
+void AudacityApp::OnSocketEvent(wxSocketEvent & /* evt */)
+{
+}
+
+#elif defined(__UNIX__)
 
 #include <sys/ipc.h>
 #include <sys/sem.h>
@@ -2839,3 +2884,63 @@ static audacity::ApplicationSettings::Scope applicationSettingsScope {
       return std::make_unique<SettingsWX>(gConfig);
    }
 };
+
+void RegisterToolBars() {
+  RegisterDeviceToolBar();
+  RegisterEditToolBar();
+  RegisterMeterToolBar();
+  RegisterScrubbingToolBar();
+  RegisterSelectionToolBar();
+  RegisterSpectralSelectionToolBar();
+  RegisterTimeToolBar();
+  RegisterToolsToolBar();
+  RegisterTransportToolBar();
+  RegisterTranscriptionToolBar();
+}
+
+void RegisterImportPlugins() {
+  RegisterAUPImportPlugin();
+  RegisterFFmpegImportPlugin();
+  RegisterFLACImportPlugin();
+  RegisterLOFImportPlugin();
+  RegisterMP3ImportPlugin();
+  RegisterOGGImportPlugin();
+  RegisterPCMImportPlugin();
+}
+
+void RegisterExportPlugins() {
+  RegisterFFmpegExportPlugin();
+  RegisterFLACExportPlugin();
+  RegisterMP3ExportPlugin();
+  RegisterOGGExportPlugin();
+  RegisterPCMExportPlugin();
+}
+
+void RegisterMenus() {
+  RegisterEditMenu();
+  RegisterNavigationMenu();
+  RegisterViewMenu();
+  RegisterSelectMenu();
+}
+
+void RegisterViews() {
+  RegisterLabelTrackControls();
+  RegisterLabelTrackShifter();
+  RegisterLabelTrackView();
+  RegisterTimeTrackControls();
+  RegisterTimeTrackView();
+  RegisterWaveTrackView();
+  RegisterWaveformView();
+  RegisterSpectrumView();
+  RegisterWaveTrackControls();
+  RegisterWaveTrackShifter();
+
+  RegisterBackgroundCell();
+  RegisterEditCursorOverlay();
+  RegisterPlayIndicatorOverlay();
+  RegisterScrubber();
+  RegisterScrubbingOverlay();
+  RegisterTrackControls();
+  RegisterTrackShifter();
+  RegisterTrackView();
+}

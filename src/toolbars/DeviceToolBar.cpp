@@ -776,6 +776,8 @@ static RegisteredToolbarFactory factory{
       return ToolBar::Holder{ safenew DeviceToolBar{ project } }; }
 };
 
+void RegisterDeviceToolBar() {}
+
 namespace {
 AttachedToolBarMenuItem sAttachment{
    /* i18n-hint: Clicking this menu item shows the toolbar

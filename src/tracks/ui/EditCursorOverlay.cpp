@@ -39,6 +39,8 @@ static const AudacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
    }
 };
 
+void RegisterEditCursorOverlay() {}
+
 EditCursorOverlay::EditCursorOverlay(AudacityProject *project, bool isMaster)
    : mProject(project)
    , mIsMaster(isMaster)

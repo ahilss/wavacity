@@ -400,6 +400,8 @@ static RegisteredToolbarFactory factory{
    }
 };
 
+void RegisterTimeToolBar() {}
+
 namespace {
 AttachedToolBarMenuItem sAttachment
 {

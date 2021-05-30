@@ -1472,7 +1472,26 @@ FileNames::FileTypes MP3Exporter::GetLibraryTypes()
    };
 }
 
-#else //!__OpenBSD__
+#elif defined(__WXWASM__)
+
+wxString MP3Exporter::GetLibraryPath()
+{
+   return wxEmptyString;
+}
+
+wxString MP3Exporter::GetLibraryName()
+{
+   return wxEmptyString;
+}
+
+FileNames::FileTypes MP3Exporter::GetLibraryTypes()
+{
+   return {
+      FileNames::AllFiles
+   };
+}
+
+#else //!__WXMAC__
 /* Values for Linux / Unix systems */
 
 wxString MP3Exporter::GetLibraryPath()
@@ -2226,6 +2245,8 @@ void MP3ExportProcessor::AddFrame(struct id3_tag *tp, const wxString & n, const 
 static ExportPluginRegistry::RegisteredPlugin sRegisteredPlugin{ "MP3",
    []{ return std::make_unique< ExportMP3 >(); }
 };
+
+void RegisterMP3ExportPlugin() {}
 
 //----------------------------------------------------------------------------
 // Return library version

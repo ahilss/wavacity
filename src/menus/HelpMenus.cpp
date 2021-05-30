@@ -441,8 +441,9 @@ auto HelpMenu()
                OnAudioDeviceInfo,
                AudioIONotBusyFlag() ),
             Command( wxT("Log"), XXO("Show &Log..."), OnShowLog,
-               AlwaysEnabledFlag ),
+               AlwaysEnabledFlag )
       #if defined(HAS_CRASH_REPORT)
+            ,
             Command( wxT("CrashReport"), XXO("&Generate Support Data..."),
                OnCrashReport, AlwaysEnabledFlag )
       #endif

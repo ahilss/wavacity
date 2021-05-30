@@ -271,6 +271,8 @@ DEFINE_ATTACHED_VIRTUAL(MakeTrackShifter) {
    };
 }
 
+void RegisterTrackShifter() {}
+
 void ClipMoveState::Init(
    AudacityProject &project,
    Track &capturedTrack,

@@ -1174,6 +1174,9 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(DoGetWaveTrackControls) {
    };
 }
 
+void RegisterWaveTrackControls() {
+}
+
 using GetDefaultWaveTrackHeight = GetDefaultTrackHeight::Override<WaveChannel>;
 DEFINE_ATTACHED_VIRTUAL_OVERRIDE(GetDefaultWaveTrackHeight) {
    return [](WaveChannel &) {

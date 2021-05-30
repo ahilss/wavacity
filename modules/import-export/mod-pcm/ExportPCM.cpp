@@ -1092,3 +1092,5 @@ bool PCMExportProcessor::AddID3Chunk(
 static ExportPluginRegistry::RegisteredPlugin sRegisteredPlugin{ "PCM",
    []{ return std::make_unique< ExportPCM >(); }
 };
+
+void RegisterPCMExportPlugin() {}

@@ -335,6 +335,7 @@ static Importer::RegisteredImportPlugin registered{ "LOF",
    std::make_unique< LOFImportPlugin >()
 };
 
+void RegisterLOFImportPlugin() {}
 /** @brief Processes a single line from a LOF text file, doing whatever is
  * indicated on the line.
  *

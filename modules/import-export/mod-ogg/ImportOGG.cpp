@@ -191,6 +191,8 @@ static Importer::RegisteredImportPlugin registered{ "OGG",
    std::make_unique< OggImportPlugin >()
 };
 
+void RegisterOGGImportPlugin() {}
+
 TranslatableString OggImportFileHandle::GetFileDescription()
 {
    return DESC;

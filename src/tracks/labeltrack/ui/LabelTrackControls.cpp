@@ -179,6 +179,8 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(DoGetLabelTrackControls) {
    };
 }
 
+void RegisterLabelTrackControls() {}
+
 using GetDefaultLabelTrackHeight = GetDefaultTrackHeight::Override< LabelTrack >;
 DEFINE_ATTACHED_VIRTUAL_OVERRIDE(GetDefaultLabelTrackHeight) {
    return [](LabelTrack &) {

@@ -28,6 +28,8 @@ Paul Licameli split from AudioIO.cpp
 #include "portmixer.h"
 #endif
 
+#include "portaudio.h"
+
 std::map<int, std::vector<long>> AudioIOBase::mCachedPlaybackRates;
 std::map<int, std::vector<long>> AudioIOBase::mCachedCaptureRates;
 std::map<std::pair<int, int>, std::vector<long>> AudioIOBase::mCachedSampleRates;

@@ -48,6 +48,9 @@ void wxWidgetsBasicUI::DoShowErrorDialog(
    const ManualPageID &helpPage,
    const BasicUI::ErrorDialogOptions &options)
 {
+#ifdef __WXWASM__
+   wxLogDebug(wxT("Error: %s"), message.Debug());
+#endif
    using namespace BasicUI;
    bool modal = true;
    auto parent = wxWidgetsWindowPlacement::GetParent(placement);

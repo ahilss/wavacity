@@ -525,3 +525,5 @@ FLAC__StreamMetadataHandle FLACExportProcessor::MakeMetadata(AudacityProject *pr
 static ExportPluginRegistry::RegisteredPlugin sRegisteredPlugin{ "FLAC",
    []{ return std::make_unique< ExportFLAC >(); }
 };
+
+void RegisterFLACExportPlugin() {}

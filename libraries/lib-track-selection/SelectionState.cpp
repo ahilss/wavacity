@@ -19,6 +19,8 @@ static const AudacityProject::AttachedObjects::RegisteredFactory key{
   [](AudacityProject &){ return std::make_shared< SelectionState >(); }
 };
 
+void RegisterSelectionState() {}
+
 SelectionState &SelectionState::Get( AudacityProject &project )
 {
    return project.AttachedObjects::Get< SelectionState >( key );

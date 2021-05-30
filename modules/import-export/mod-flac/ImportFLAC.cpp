@@ -331,6 +331,8 @@ static Importer::RegisteredImportPlugin registered{ "FLAC",
    std::make_unique< FLACImportPlugin >()
 };
 
+void RegisterFLACImportPlugin() {}
+
 FLACImportFileHandle::FLACImportFileHandle(const FilePath & name)
 :  ImportFileHandleEx(name),
    mSamplesDone(0),

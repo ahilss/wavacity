@@ -144,7 +144,7 @@ void DCUnchanger::operator () (wxDC *pDC) const
    if (pDC) {
       pDC->SetPen(pen);
       pDC->SetBrush(brush);
-      pDC->SetLogicalFunction(wxRasterOperationMode(logicalOperation));
+      //pDC->SetLogicalFunction(wxRasterOperationMode(logicalOperation));
    }
 }
 

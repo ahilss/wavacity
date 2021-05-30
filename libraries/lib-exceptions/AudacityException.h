@@ -66,6 +66,8 @@ class EXCEPTIONS_API MessageBoxException /* not final */
    //! Do not allow subclasses to change behavior, except by overriding ErrorMessage().
    void DelayedHandlerAction() final;
 
+public:
+   virtual TranslatableString ErrorMessage() const = 0;
 protected:
    //! If default-constructed with empty caption, it makes no message box.
    explicit MessageBoxException(
@@ -77,7 +79,6 @@ protected:
    MessageBoxException( const MessageBoxException& );
 
    //! %Format the error message for this exception.
-   virtual TranslatableString ErrorMessage() const = 0;
    virtual wxString ErrorHelpUrl() const { return helpUrl; };
 
 private:

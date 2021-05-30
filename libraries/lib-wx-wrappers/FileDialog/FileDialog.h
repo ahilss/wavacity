@@ -47,6 +47,8 @@ protected:
 #include "mac/FileDialogPrivate.h"
 #elif defined(__WXMSW__)
 #include "win/FileDialogPrivate.h"
+#elif defined(__WXWASM__)
+#include "wasm/FileDialogPrivate.h"
 #else
 #error Unknown implementation
 #endif

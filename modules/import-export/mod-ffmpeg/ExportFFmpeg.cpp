@@ -1834,3 +1834,5 @@ static ExportPluginRegistry::RegisteredPlugin sRegisteredPlugin{ "FFmpeg",
    []{ return std::make_unique< ExportFFmpeg >(); }
 };
 
+
+void RegisterFFmpegExportPlugin() {}

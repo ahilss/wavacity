@@ -49,7 +49,7 @@ Paul Licameli split from AudacityProject.cpp
 #include <wx/sizer.h>
 #include <wx/splitter.h>
 
-#ifdef __WXGTK__
+#if defined(__WXGTK__) || defined(__WXWASM__)
 #include "../images/AudacityLogoAlpha.xpm"
 #endif
 
@@ -285,7 +285,7 @@ void InitProjectWindow( ProjectWindow &window )
    {
 #if defined(__WXMSW__)
       wxIcon ic{ wxICON(AudacityLogo) };
-#elif defined(__WXGTK__)
+#elif defined(__WXGTK__) || defined(__WXWASM__)
       wxIcon ic{wxICON(AudacityLogoAlpha)};
 #else
       wxIcon ic{};

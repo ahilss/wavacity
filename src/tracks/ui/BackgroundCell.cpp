@@ -96,6 +96,8 @@ static const AudacityProject::AttachedObjects::RegisteredFactory key{
    }
 };
 
+void RegisterBackgroundCell() {}
+
 BackgroundCell &BackgroundCell::Get( AudacityProject &project )
 {
    return project.AttachedObjects::Get< BackgroundCell >( key );

@@ -246,6 +246,8 @@ static RegisteredToolbarFactory factory{
       return ToolBar::Holder{ safenew EditToolBar{ project } }; }
 };
 
+void RegisterEditToolBar() {}
+
 #include "ToolManager.h"
 
 namespace {
