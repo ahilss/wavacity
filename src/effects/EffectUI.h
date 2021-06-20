@@ -60,7 +60,7 @@ public:
    bool TransferDataToWindow() override;
    bool TransferDataFromWindow() override;
 
-   int ShowModal() override;
+   void ShowModal(std::function<void (int)> callback) override;
 
    bool Initialize();
    EffectEditor *GetEditor() const { return mpEditor.get(); }

@@ -84,8 +84,14 @@ void wxWidgetsBasicUI::DoShowErrorDialog(
       dlogTitle, message, helpPage, options.log,
       options.modalHelp, modal } );
    pDlog->CentreOnParent();
-   if (modal)
+   if (modal) {
+#ifdef __WXWASM__
+      auto *dialog = pDlog.release();
+      dialog->ShowModal([dialog](int) { dialog->Destroy(); });
+#else
       pDlog->ShowModal();
+#endif
+   }
    else {
       pDlog->Show();
       pDlog.release(); // not a memory leak, because it has a parent

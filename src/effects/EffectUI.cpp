@@ -326,7 +326,7 @@ bool EffectUIHost::TransferDataFromWindow()
 // wxDialog implementation
 // ============================================================================
 
-int EffectUIHost::ShowModal()
+void EffectUIHost::ShowModal(std::function<void (int)> callback)
 {
    if (mEffectUIHost.GetDefinition().GetType() == EffectTypeGenerate)
    {
@@ -334,8 +334,8 @@ int EffectUIHost::ShowModal()
    }
 
    Layout();
-
-   return wxDialogWrapper::ShowModal();
+   
+   return wxDialogWrapper::ShowModal(callback);
 }
 
 // ============================================================================
