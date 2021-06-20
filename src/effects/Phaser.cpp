@@ -459,3 +459,5 @@ void EffectPhaser::Editor::OnGainText(wxCommandEvent & WXUNUSED(evt))
    ValidateUI();
    Publish(EffectSettingChanged{});
 }
+
+void RegisterPhaserEffect() {}

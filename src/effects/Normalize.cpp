@@ -136,3 +136,5 @@ void EffectNormalize::UpdateUI()
    // Disallow OK/Preview if doing nothing
    EffectEditor::EnableApply(mUIParent, mGain || mDC);
 }
+
+void RegisterNormalizeEffect() {}

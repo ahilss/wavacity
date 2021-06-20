@@ -560,5 +560,7 @@ void EffectChangePitch::Update_Slider_PercentChange()
    m_pSlider_PercentChange->SetValue((int)(unwarped + 0.5));
 }
 
+void RegisterChangePitchEffect() {}
+
 #endif // USE_SOUNDTOUCH
 

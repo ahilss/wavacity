@@ -251,3 +251,5 @@ void EffectDtmf::Editor::OnDutyCycle(wxCommandEvent & evt)
    });
    DoUpdateUI();
 }
+
+void RegisterDtmfEffect() {}

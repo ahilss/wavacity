@@ -800,3 +800,5 @@ AttachedItem sAttachment2{
 };
 
 }
+
+void RegisterLabelMenu() {}

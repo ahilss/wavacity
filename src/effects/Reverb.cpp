@@ -243,3 +243,5 @@ void EffectReverb::Editor::OnCheckbox(wxCommandEvent &evt)
 }
 
 #undef SpinSliderHandlers
+
+void RegisterReverbEffect() {}

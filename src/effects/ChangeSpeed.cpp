@@ -472,3 +472,5 @@ void EffectChangeSpeed::UpdateUI()
    EffectEditor::EnableApply(mUIParent,
       m_PercentChange >= Percentage.min && m_PercentChange <= Percentage.max);
 }
+
+void RegisterChangeSpeedEffect() {}

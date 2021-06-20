@@ -912,3 +912,5 @@ AttachedItem sAttachment4{ Indirect(ExtraSelectionItems()),
 };
 
 }
+
+void RegisterTransportMenu() {}

@@ -90,3 +90,5 @@ bool Reverse::Process(EffectInstance&, EffectSettings&)
 
    return bGoodResult;
 }
+
+void RegisterReverseEffect() {}

@@ -78,3 +78,5 @@ void EffectPaulstretch::OnText(wxCommandEvent & WXUNUSED(evt))
    EffectEditor::EnableApply(
       mUIParent, mUIParent->TransferDataFromWindow());
 }
+
+void RegisterPaulstretchEffect() {}

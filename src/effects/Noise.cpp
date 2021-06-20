@@ -84,3 +84,5 @@ bool EffectNoise::TransferDataFromWindow(EffectSettings &settings)
    settings.extra.SetDuration(mNoiseDurationT->GetValue());
    return true;
 }
+
+void RegisterNoiseEffect() {}

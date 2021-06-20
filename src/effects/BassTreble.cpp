@@ -359,3 +359,5 @@ bool EffectBassTreble::Editor::ValidateUI()
    return true;
 }
 
+
+void RegisterBassTrebleEffect() {}

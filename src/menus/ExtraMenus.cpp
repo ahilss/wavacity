@@ -79,3 +79,5 @@ AttachedItem sAttachment2{ Indirect(ExtraMiscItems()),
 };
 
 }
+
+void RegisterExtraMenu() {}

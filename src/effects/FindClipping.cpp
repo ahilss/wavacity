@@ -72,3 +72,5 @@ bool EffectFindClipping::TransferDataFromWindow(EffectSettings &)
 
    return true;
 }
+
+void RegisterFindClippingEffect() {}

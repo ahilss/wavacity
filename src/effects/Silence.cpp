@@ -65,3 +65,5 @@ bool EffectSilence::TransferDataFromWindow(EffectSettings &settings)
 
    return true;
 }
+
+void RegisterSilenceEffect() {}

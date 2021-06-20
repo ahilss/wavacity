@@ -230,3 +230,5 @@ void EffectToneGen::OnControlUpdate(wxCommandEvent & WXUNUSED(evt))
       return;
    }
 }
+
+void RegisterToneGenEffect() {}

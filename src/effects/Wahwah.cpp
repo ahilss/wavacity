@@ -391,3 +391,5 @@ void EffectWahwah::Editor::OnGainText(wxCommandEvent& WXUNUSED(evt))
    ValidateUI();
    Publish(EffectSettingChanged{});
 }
+
+void RegisterWahwahEffect() {}

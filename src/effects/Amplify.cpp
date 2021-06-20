@@ -282,3 +282,5 @@ void EffectAmplify::OnClipCheckBox(wxCommandEvent & WXUNUSED(evt))
 {
    CheckClip();
 }
+
+void RegisterAmplifyEffect() {}

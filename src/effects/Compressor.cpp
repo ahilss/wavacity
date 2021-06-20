@@ -119,3 +119,5 @@ std::unique_ptr<EffectEditor> EffectCompressor::MakeEditor(
    return DynamicRangeProcessorEffectUtils::MakeCompressorEditor(
       S, instance, access, *this, pOutputs, GetSettings(access.Get()));
 }
+
+void RegisterCompressorEffect() {}

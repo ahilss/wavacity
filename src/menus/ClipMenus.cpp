@@ -805,3 +805,5 @@ AttachedItem sAttachment3{ Indirect(ExtraTimeShiftItems()),
 };
 
 }
+
+void RegisterClipMenu() {}

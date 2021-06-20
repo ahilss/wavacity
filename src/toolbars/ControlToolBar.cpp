@@ -504,7 +504,6 @@ void ControlToolBar::EnableDisableButtons()
       !(playing && !paused)
    );
    mStop->SetEnabled(canStop && (playing || recording));
-   //mStop->SetEnabled(true);
    mRewind->SetEnabled(paused || (!playing && !recording));
    mFF->SetEnabled(tracks && (paused || (!playing && !recording)));
 

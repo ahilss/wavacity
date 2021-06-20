@@ -460,12 +460,12 @@ auto FileMenu()
    Menu( wxT("File"), XXO("&File"),
       Section( "Basic",
          /*i18n-hint: "New" is an action (verb) to create a NEW project*/
-         Command( wxT("New"), XXO("&New"), OnNew,
-            AudioIONotBusyFlag(), wxT("Ctrl+N") ),
+         /*Command( wxT("New"), XXO("&New"), OnNew,
+            AudioIONotBusyFlag(), wxT("Ctrl+N") ),*/
 
          /*i18n-hint: (verb)*/
          Command( wxT("Open"), XXO("&Open..."), OnOpen,
-            AudioIONotBusyFlag(), wxT("Ctrl+O") ),
+            AudioIONotBusyFlag(), wxT("Ctrl+O") )/*,
 
    #ifdef EXPERIMENTAL_RESET
          // Empty the current project and forget its name and path.  DANGEROUS
@@ -477,13 +477,10 @@ auto FileMenu()
    #endif
 
    /////////////////////////////////////////////////////////////////////////////
-
          Menu( wxT("Recent"),
    #ifdef __WXMAC__
-            /* i18n-hint: This is the name of the menu item on Mac OS X only */
             XXO("Open Recent")
    #else
-            /* i18n-hint: This is the name of the menu item on Windows and Linux */
             XXO("Recent &Files")
    #endif
             ,
@@ -507,9 +504,8 @@ auto FileMenu()
                      recentFilesMenu->GetParent()->SetHelpString( 0, "" );
                } );
             } )
-         )
+         )*/
       ),
-
       Section( "Save",
          Menu( wxT("Save"), XXO("&Save Project"),
             Command( wxT("Save"), XXO("&Save Project"), OnSave,
@@ -547,6 +543,7 @@ auto FileMenu()
             Command( wxT("ImportRaw"), XXO("&Raw Data..."), OnImportRaw,
                AudioIONotBusyFlag() )
          )
+      )/*
       ),
 
       Section( "Close", Command( wxT("Close"), XXO("&Close Project"), OnClose,
@@ -557,10 +554,11 @@ auto FileMenu()
          // On the Mac, the Exit item doesn't actually go here...wxMac will
          // pull it out
          // and put it in the Audacity menu for us based on its ID.
-         /* i18n-hint: (verb) It's item on a menu. */
+         // i18n-hint: (verb) It's item on a menu.
          Command( wxT("Exit"), XXO("&Quit Audacity"), OnExit,
             AlwaysEnabledFlag, wxT("Ctrl+Q") )
       )
+*/
    ) };
    return menu;
 }
@@ -593,3 +591,5 @@ AttachedItem sAttachment3{
 };
 
 }
+
+void RegisterFileMenu() {}

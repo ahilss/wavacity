@@ -114,3 +114,4 @@ bool EffectEcho::Editor::UpdateUI()
    return true;
 }
 
+void RegisterEchoEffect() {}

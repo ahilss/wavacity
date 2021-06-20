@@ -85,3 +85,5 @@ bool EffectEqualization::TransferDataToWindow(const EffectSettings &settings)
 {
    return mUI.TransferDataToWindow(settings);
 }
+
+void RegisterEqualizationEffect() {}

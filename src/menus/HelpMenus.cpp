@@ -491,3 +491,5 @@ auto HelpMenu()
 AttachedItem sAttachment1{ Indirect(HelpMenu()) };
 
 }
+
+void RegisterHelpMenu() {}

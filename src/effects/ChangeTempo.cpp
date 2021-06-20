@@ -317,4 +317,6 @@ void EffectChangeTempo::Update_Text_ToLength()
    m_pTextCtrl_ToLength->GetValidator()->TransferToWindow();
 }
 
+void RegisterChangeTempoEffect() {}
+
 #endif // USE_SOUNDTOUCH

@@ -499,3 +499,5 @@ void EffectAutoDuck::Panel::OnMotion(wxMouseEvent & evt)
       }
    }
 }
+
+void RegisterAutoDuckEffect() {}

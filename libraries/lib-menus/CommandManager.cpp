@@ -353,7 +353,7 @@ void CommandManager::Populator::AddItem(const CommandID &name,
                              CommandFlag flags,
                              const MenuRegistry::Options &options)
 {
-   wxLogDebug(wxT("command: %s"), label_in.Debug());
+   //wxLogDebug(wxT("command: %s"), label_in.Debug());
    if (options.global) {
       //wxASSERT( flags == AlwaysEnabledFlag );
       AddGlobalCommand(

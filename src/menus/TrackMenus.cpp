@@ -1323,3 +1323,5 @@ AttachedItem sAttachment2{ Indirect(ExtraTrackMenu()),
 };
 
 }
+
+void RegisterTrackMenu() {}

@@ -1177,3 +1177,5 @@ AttachedItem sAttachment{
 };
 
 }
+
+void RegisterPlotSpectrumEffect() {}

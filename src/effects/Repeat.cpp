@@ -122,3 +122,5 @@ void EffectRepeat::OnRepeatTextChange(wxCommandEvent & WXUNUSED(evt))
 {
    DisplayNewTime();
 }
+
+void RegisterRepeatEffect() {}

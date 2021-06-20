@@ -180,3 +180,5 @@ void EffectLoudness::UpdateUI()
    mWarning->SetLabel(wxT(""));
    EffectEditor::EnableApply(mUIParent, true);
 }
+
+void RegisterLoudnessEffect() {}

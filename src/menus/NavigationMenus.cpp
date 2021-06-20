@@ -608,7 +608,7 @@ auto ExtraFocusMenu()
       Command( wxT("Toggle"), XXO("&Toggle Focused Track"), FN(OnToggle),
          FocusedTracksFlags, wxT("Return") ),
       Command( wxT("ToggleAlt"), XXO("Toggle Focuse&d Track"), FN(OnToggle),
-         FocusedTracksFlags, wxT("NUMPAD_ENTER") )
+         FocusedTracksFlags, wxT("KP_Enter") )
    ) ) };
    return menu;
 }

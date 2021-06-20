@@ -193,3 +193,5 @@ void EffectTruncSilence::OnControlChange(wxCommandEvent & WXUNUSED(evt))
       return;
    }
 }
+
+void RegisterTruncSilenceEffect() {}

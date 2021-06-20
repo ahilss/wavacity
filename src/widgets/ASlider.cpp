@@ -132,7 +132,7 @@ public:
 };
 
 #endif // wxUSE_ACCESSIBILITY
-#if defined __WXMSW__
+#if defined __WXMSW__ || defined __WXWASM__
 const int sliderFontSize = 10;
 #else
 const int sliderFontSize = 12;
@@ -194,7 +194,7 @@ TipWindow::TipWindow(wxWindow *parent, const TranslatableStrings & labels)
    mWidth += 8;
    mHeight += 8;
 
-#if defined(__WXMAC__)
+#if defined(__WXMAC__) || defined(__WXWASM__)
    // Use a bitmap region to set the shape since just adding an unfilled path
    // will make the window transparent
    wxBitmap shape(mWidth, mHeight);
@@ -796,7 +796,6 @@ void LWSlider::DrawToBitmap(wxDC & paintDC)
 #endif
    // Set up the memory DC
    // We draw to it, not the paintDC.
-  printf("ASlider\n");
    wxMemoryDC dc;
    dc.SelectObject(*mBitmap);
 

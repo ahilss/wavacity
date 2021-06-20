@@ -791,3 +791,5 @@ void EffectDistortion::Editor::UpdateControlText(wxTextCtrl* textCtrl, wxString&
       textCtrl->SetValue(wxT(""));
    }
 }
+
+void RegisterDistortionEffect() {}

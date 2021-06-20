@@ -28,3 +28,9 @@ BuiltinEffectsModule::Registration<StereoToMono> stereoToMono;
 BuiltinEffectsModule::Registration<Repair> repair;
 BuiltinEffectsModule::Registration<Invert> invert;
 } // namespace
+
+void RegisterFadeEffect() {}
+
+void RegisterInvertEffect() {}
+
+void RegisterRepairEffect() {}

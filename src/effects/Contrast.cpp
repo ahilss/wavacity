@@ -603,3 +603,5 @@ AttachedItem sAttachment{
 };
 
 }
+
+void RegisterContrastEffect() {}

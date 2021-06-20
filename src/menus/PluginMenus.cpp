@@ -556,3 +556,5 @@ auto ToolsMenu()
 AttachedItem sAttachment4{ Indirect(ToolsMenu()) };
 
 }
+
+void RegisterPluginMenu() {}

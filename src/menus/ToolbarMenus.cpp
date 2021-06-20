@@ -29,3 +29,5 @@ AttachedItem sAttachment1{ Indirect(ToolbarsMenu()),
    Placement{ wxT("View/Other"), { OrderingHint::Begin } }
 };
 }
+
+void RegisterToolbarMenu() {}

@@ -601,3 +601,5 @@ void EffectScienFilterPanel::OnPaint(wxPaintEvent & WXUNUSED(evt))
 
    memDC.SelectObject(wxNullBitmap);
 }
+
+void RegisterClassicFiltersEffect() {}

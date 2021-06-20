@@ -719,3 +719,5 @@ void EffectNoiseReduction::Dialog::OnSlider(wxCommandEvent &event)
    field = info.Value(slider->GetValue());
    text->SetValue(info.Text(field));
 }
+
+void RegisterNoiseReductionEffect() {}

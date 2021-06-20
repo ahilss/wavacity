@@ -838,7 +838,6 @@ int AudioIO::StartStream(const TransportSequences &sequences,
    const auto &pStartTime = options.pStartTime;
    t1 = std::min(t1, mixerLimit);
 
-  printf("StartStream\n");
    mLostSamples = 0;
    mLostCaptureIntervals.clear();
    mDetectDropouts =
@@ -1429,7 +1428,6 @@ void AudioIO::SetMeters()
 
 void AudioIO::StopStream()
 {
-  printf("StopStream\n");
    auto cleanup = finally ( [this] {
       ClearRecordingException();
       mRecordingSchedule.mCrossfadeData.clear(); // free arrays

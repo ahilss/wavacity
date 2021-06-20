@@ -144,8 +144,26 @@ class AudacityApp final
 
 extern AudacityApp & wxGetApp();
 
+void RegisterAll();
+
 void RegisterSelectionState();
- 
+
+void RegisterClipMenu();
+void RegisterEditMenu();
+void RegisterExtraMenu();
+void RegisterFileMenu();
+void RegisterHelpMenu();
+void RegisterLabelMenu();
+void RegisterNavigationMenu();
+void RegisterPluginMenu();
+void RegisterSelectMenu();
+void RegisterToolbarMenu();
+void RegisterTrackMenu();
+void RegisterTransportMenu();
+void RegisterViewMenu();
+void RegisterMenus();
+
+void RegisterLabelTrackControls();
 void RegisterDeviceToolBar();
 void RegisterEditToolBar();
 void RegisterMeterToolBar();
@@ -174,13 +192,40 @@ void RegisterOGGExportPlugin();
 void RegisterPCMExportPlugin();
 void RegisterExportPlugins();
 
-void RegisterEditMenu();
-void RegisterNavigationMenu();
-void RegisterViewMenu();
-void RegisterSelectMenu();
-void RegisterMenus();
+void RegisterAmplifyEffect();
+void RegisterAutoDuckEffect();
+void RegisterBassTrebleEffect();
+void RegisterClassicFiltersEffect();
+void RegisterChangePitchEffect();
+void RegisterChangeSpeedEffect();
+void RegisterChangeTempoEffect();
+void RegisterClickRemovalEffect();
+void RegisterCompressorEffect();
+void RegisterContrastEffect();
+void RegisterDistortionEffect();
+void RegisterDtmfEffect();
+void RegisterEchoEffect();
+void RegisterEqualizationEffect();
+void RegisterFadeEffect();
+void RegisterFindClippingEffect();
+void RegisterInvertEffect();
+void RegisterLoudnessEffect();
+void RegisterNoiseEffect();
+void RegisterNoiseReductionEffect();
+void RegisterNormalizeEffect();
+void RegisterPaulstretchEffect();
+void RegisterPhaserEffect();
+void RegisterPlotSpectrumEffect();
+void RegisterRepairEffect();
+void RegisterRepeatEffect();
+void RegisterReverbEffect();
+void RegisterReverseEffect();
+void RegisterSilenceEffect();
+void RegisterToneGenEffect();
+void RegisterTruncSilenceEffect();
+void RegisterWahwahEffect();
+void RegisterEffects();
 
-void RegisterLabelTrackControls();
 void RegisterLabelTrackShifter();
 void RegisterLabelTrackView();
 void RegisterTimeTrackControls();
@@ -199,7 +244,6 @@ void RegisterPlayIndicatorOverlay();
 void RegisterTrackControls();
 void RegisterTrackShifter();
 void RegisterTrackView();
-
 void RegisterViews();
 
 void InjectSampleBlockFactoryFactory();

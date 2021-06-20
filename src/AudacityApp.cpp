@@ -25,7 +25,6 @@ It handles initialization and termination by subclassing wxApp.
 #include <wx/setup.h> // for wxUSE_* macros
 #include <wx/wxcrtvararg.h>
 #include <wx/defs.h>
-#include <wx/evtloop.h>
 #include <wx/bitmap.h>
 #include <wx/docview.h>
 #include <wx/event.h>
@@ -1116,8 +1115,7 @@ void AudacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
   try {
    proj = ProjectManager::OpenProject( proj, "/test_song.mp3" );
   } catch (MessageBoxException& e) {
-    wxString msg = e.ErrorMessage().Debug();
-    printf("Open failed: %s\n", static_cast<const char*>(msg.mb_str(wxConvUTF8)));
+    printf("Open failed\n");
   }
   return;
 
@@ -1390,6 +1388,7 @@ void AudacityApp::HideSplashScreen(bool fadeOut)
 // Some of the many initialization steps
 void AudacityApp::OnInit0()
 {
+   RegisterAll();
    // Inject basic GUI services behind the facades
    {
       static wxWidgetsBasicUI uiServices;
@@ -1523,7 +1522,6 @@ bool AudacityApp::OnInit()
       FinishPreferences();
       return false;
    }
-  RegisterMenus();
 
    ThemeResources::Load();
 
@@ -1556,12 +1554,6 @@ bool AudacityApp::InitPart2()
 {
    printf("InitPart2\n");
 
-  InjectSampleBlockFactoryFactory();
-  RegisterSelectionState();
-  RegisterToolBars();
-  RegisterImportPlugins();
-  RegisterExportPlugins();
-  RegisterViews();
 #if defined(__WXMAC__)
    SetExitOnFrameDelete(false);
 #endif
@@ -2885,6 +2877,33 @@ static audacity::ApplicationSettings::Scope applicationSettingsScope {
    }
 };
 
+void RegisterAll() {
+  InjectSampleBlockFactoryFactory();
+  RegisterSelectionState();
+  RegisterMenus();
+  RegisterToolBars();
+  RegisterImportPlugins();
+  RegisterExportPlugins();
+  RegisterEffects();
+  RegisterViews();
+}
+
+void RegisterMenus() {
+  RegisterClipMenu();
+  RegisterEditMenu();
+  RegisterExtraMenu();
+  RegisterFileMenu();
+  RegisterHelpMenu();
+  RegisterLabelMenu();
+  RegisterNavigationMenu();
+  RegisterPluginMenu();
+  RegisterSelectMenu();
+  RegisterToolbarMenu();
+  RegisterTrackMenu();
+  RegisterTransportMenu();
+  RegisterViewMenu();
+}
+
 void RegisterToolBars() {
   RegisterDeviceToolBar();
   RegisterEditToolBar();
@@ -2916,11 +2935,39 @@ void RegisterExportPlugins() {
   RegisterPCMExportPlugin();
 }
 
-void RegisterMenus() {
-  RegisterEditMenu();
-  RegisterNavigationMenu();
-  RegisterViewMenu();
-  RegisterSelectMenu();
+void RegisterEffects() {
+  RegisterAmplifyEffect();
+  RegisterAutoDuckEffect();
+  RegisterBassTrebleEffect();
+  RegisterClassicFiltersEffect();
+  RegisterChangePitchEffect();
+  RegisterChangeSpeedEffect();
+  RegisterChangeTempoEffect();
+  RegisterClickRemovalEffect();
+  RegisterCompressorEffect();
+  RegisterContrastEffect();
+  RegisterDistortionEffect();
+  RegisterDtmfEffect();
+  RegisterEchoEffect();
+  RegisterEqualizationEffect();
+  RegisterFadeEffect();
+  RegisterFindClippingEffect();
+  RegisterInvertEffect();
+  RegisterLoudnessEffect();
+  RegisterNoiseEffect();
+  RegisterNoiseReductionEffect();
+  RegisterNormalizeEffect();
+  RegisterPaulstretchEffect();
+  RegisterPhaserEffect();
+  RegisterPlotSpectrumEffect();
+  RegisterRepairEffect();
+  RegisterRepeatEffect();
+  RegisterReverbEffect();
+  RegisterReverseEffect();
+  RegisterSilenceEffect();
+  RegisterToneGenEffect();
+  RegisterTruncSilenceEffect();
+  RegisterWahwahEffect();
 }
 
 void RegisterViews() {

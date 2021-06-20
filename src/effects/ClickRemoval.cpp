@@ -123,3 +123,5 @@ void EffectClickRemoval::OnThreshSlider(wxCommandEvent & WXUNUSED(evt))
    mThreshS->GetValidator()->TransferFromWindow();
    mThreshT->GetValidator()->TransferToWindow();
 }
+
+void RegisterClickRemovalEffect() {}
