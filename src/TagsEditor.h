@@ -31,6 +31,12 @@ class TagsEditorDialog final : public wxDialogWrapper
 
    virtual ~TagsEditorDialog();
 
+   static void ShowEditDialogAsync(
+      Tags &tags,
+      wxWindow *parent,
+      const TranslatableString &title,
+      std::function<void(bool)> done);
+
    AUDACITY_DLL_API static bool ShowEditDialog( Tags &tags,
       wxWindow *parent, const TranslatableString &title );
 

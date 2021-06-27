@@ -37,18 +37,22 @@
 // private helper classes and functions
 namespace {
 
-bool ShowManager(wxWindow *parent, int effectsCategory)
-{
-   PluginRegistrationDialog dlg(parent, effectsCategory);
-   return dlg.ShowModal() == wxID_OK;
-}
-
 void DoManagePluginsMenu(AudacityProject &project, int effectsCategory)
 {
-   auto &window = GetProjectFrame( project );
-   auto &pm = PluginManager::Get();
-   if (ShowManager(&window, effectsCategory))
+   auto &window = GetProjectFrame( project);
+
+#ifdef __WXWASM__
+   auto *dialog = safenew PluginRegistrationDialog(&window, effectsCategory);
+   dialog->ShowModal([dialog](int result) {
+      if (result == wxID_OK)
+         MenuCreator::RebuildAllMenuBars();
+      dialog->Destroy();
+   });
+#else
+   PluginRegistrationDialog dialog(&window, effectsCategory);
+   if (dialog.ShowModal() == wxID_OK)
       MenuCreator::RebuildAllMenuBars();
+#endif
 }
 
 void DoManageRealtimeEffectsSidePanel(AudacityProject &project)
@@ -553,7 +557,9 @@ auto ToolsMenu()
    return menu;
 }
 
+#ifndef __WXWASM__
 AttachedItem sAttachment4{ Indirect(ToolsMenu()) };
+#endif
 
 }
 

@@ -406,8 +406,10 @@ void OnSoundActivated(const CommandContext &context)
 {
    AudacityProject &project = context.project;
 
-   SoundActivatedRecordDialog dialog( &GetProjectFrame( project ) /* parent */ );
-   dialog.ShowModal();
+   SoundActivatedRecordDialog *dialog = safenew SoundActivatedRecordDialog( &GetProjectFrame( project ) /* parent */ );
+   dialog->ShowModal([dialog](int retCode) {
+      dialog->Destroy();
+   });
 }
 
 void OnToggleSoundActivated(const CommandContext &WXUNUSED(context) )

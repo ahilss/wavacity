@@ -248,7 +248,7 @@ void OnSetRegion(AudacityProject &project,
       }
    };
 
-   const auto setValue = [&](double value){
+   const auto setValue = [left, selection, &selectedRegion, &playRegion](double value){
       if (selection) {
          if (left)
             selectedRegion.setT0(value, false);
@@ -275,6 +275,20 @@ void OnSetRegion(AudacityProject &project,
    {
       auto fmt = formats.GetSelectionFormat();
 
+#ifdef __WXWASM__
+      auto dlg = safenew TimeDialog(&window, dialogTitle,
+         fmt, rate, getValue(), XO("Position"));
+      auto weakProject = project.weak_from_this();
+      dlg->ShowModal([dlg, weakProject, setValue](int code) {
+         auto project = weakProject.lock();
+
+         if (project && code == wxID_OK) {
+            setValue(std::max(0.0, dlg->GetTimeValue()));
+            ProjectHistory::Get(*project).ModifyState(false);
+         }
+         dlg->Destroy();
+      });
+#else
       TimeDialog dlg(&window, dialogTitle,
          fmt, project, getValue(), XO("Position"));
 
@@ -284,6 +298,7 @@ void OnSetRegion(AudacityProject &project,
          setValue( std::max(0.0, dlg.GetTimeValue()) );
          bSelChanged = true;
       }
+#endif
    }
 
    if (bSelChanged)

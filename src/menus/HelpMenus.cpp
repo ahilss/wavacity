@@ -395,8 +395,10 @@ void OnAbout(const CommandContext &context)
    auto &window = GetProjectFrame( project );
 
    // Windows and Linux still modal.
-   AboutDialog dlog( &window );
-   dlog.ShowModal();
+   AboutDialog *dlog = safenew AboutDialog( &window );
+   dlog->ShowModal([dlog](int retCode) {
+      dlog->Destroy();
+   });
 #endif
 }
 
@@ -428,8 +430,8 @@ auto HelpMenu()
             AlwaysEnabledFlag ),
          Command( wxT("AudacitySupport"), XXO("Audacity &Support"), OnAudacitySupport,
             AlwaysEnabledFlag )
+   #if 0
       ),
-
    #ifdef __WXMAC__
       Items
    #else
@@ -473,13 +475,16 @@ auto HelpMenu()
                  AlwaysEnabledFlag)
       #endif
          )
+   #endif
       ),
 
       Section( "Extra",
    #if defined(HAVE_UPDATES_CHECK)
+      #if 0
          Command( wxT("Updates"), XXO("&Check for Updates..."),
             OnCheckForUpdates,
             AlwaysEnabledFlag ),
+      #endif
    #endif
          Command( wxT("About"), XXO("&About Audacity"), OnAbout,
             AlwaysEnabledFlag )

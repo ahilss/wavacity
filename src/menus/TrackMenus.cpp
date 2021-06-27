@@ -572,35 +572,30 @@ void OnResample(const CommandContext &context)
 {
    auto &project = context.project;
    auto projectRate = ProjectRate::Get(project).GetRate();
-   auto &tracks = TrackList::Get(project);
-   auto &undoManager = UndoManager::Get(project);
-   auto &viewport = Viewport::Get(project);
    auto &window = GetProjectFrame(project);
 
-   int newRate;
+   //while (true)
+   {
+      wxDialogWrapper *dlg = safenew wxDialogWrapper(&window, wxID_ANY, XO("Resample"));
+      ShuttleGui S(dlg, eIsCreating);
+      wxChoice *cb;
 
-   while (true) {
-      wxDialogWrapper dlg(&window, wxID_ANY, XO("Resample"));
-      ShuttleGui S(&dlg, eIsCreating);
-      wxString rate;
-      wxComboBox *cb;
+      const TranslatableString& rate = XO("%ld").Format(lrint(projectRate));
 
-      rate.Printf(wxT("%ld"), lrint(projectRate));
-
-      wxArrayStringEx rates{
-         wxT("8000") ,
-         wxT("11025") ,
-         wxT("16000") ,
-         wxT("22050") ,
-         wxT("32000") ,
-         wxT("44100") ,
-         wxT("48000") ,
-         wxT("88200") ,
-         wxT("96000") ,
-         wxT("176400") ,
-         wxT("192000") ,
-         wxT("352800") ,
-         wxT("384000") ,
+      TranslatableStrings rates{
+         XO("8000") ,
+         XO("11025") ,
+         XO("16000") ,
+         XO("22050") ,
+         XO("32000") ,
+         XO("44100") ,
+         XO("48000") ,
+         XO("88200") ,
+         XO("96000") ,
+         XO("176400") ,
+         XO("192000") ,
+         XO("352800") ,
+         XO("384000") ,
       };
 
       S.StartVerticalLay(true);
@@ -609,9 +604,9 @@ void OnResample(const CommandContext &context)
 
          S.StartHorizontalLay(wxCENTER, false);
          {
-            cb = S.AddCombo(XXO("New sample rate (Hz):"),
-                            rate,
-                            rates);
+            cb = S.AddChoice(XXO("New sample rate (Hz):"),
+                             rates,
+                             rate);
          }
          S.EndHorizontalLay();
 
@@ -621,54 +616,55 @@ void OnResample(const CommandContext &context)
       }
       S.EndVerticalLay();
 
-      dlg.Layout();
-      dlg.Fit();
-      dlg.Center();
+      dlg->Layout();
+      dlg->Fit();
+      dlg->Center();
 
-      if (dlg.ShowModal() != wxID_OK)
-         return;  // user cancelled dialog
+      dlg->ShowModal([&project, dlg, cb](int retCode) {
 
-      long lrate;
-      if (cb->GetValue().ToLong(&lrate) && lrate >= 1 && lrate <= 1000000) {
-         newRate = (int)lrate;
-         break;
-      }
+         if (retCode == wxID_OK)
+         {
+            long lrate;
+            if (cb->GetValue().ToLong(&lrate) && lrate >= 1 && lrate <= 1000000)
+            {
+                auto &undoManager = UndoManager::Get( project );
+                auto &tracks = TrackList::Get( project );
+                auto &viewport = Viewport::Get(project);
 
-      AudacityMessageBox(
-         XO("The entered value is invalid"),
-         XO("Error"),
-         wxICON_ERROR,
-         &window);
+                int newRate = (int)lrate;
+                int ndx = 0;
+                auto flags = UndoPush::NONE;
+                for (auto wt : tracks.Selected<WaveTrack>())
+                {
+                   auto msg = XO("Resampling track %d").Format( ++ndx );
+
+                   auto progress = BasicUI::MakeProgress(XO("Resample"), msg);
+
+                   // The resampling of a track may be stopped by the user.  This might
+                   // leave a track with multiple clips in a partially resampled state.
+                   // But the thrown exception will cause rollback in the application
+                   // level handler.
+
+                    wt->Resample(newRate, progress.get());
+
+                   // Each time a track is successfully, completely resampled,
+                   // commit that to the undo stack.  The second and later times,
+                   // consolidate.
+
+                   ProjectHistory::Get( project ).PushState(
+                      XO("Resampled audio track(s)"), XO("Resample Track"), flags);
+                   flags = flags | UndoPush::CONSOLIDATE;
+                }
+
+                undoManager.StopConsolidating();
+
+                // Need to reset
+                viewport.DoScroll();
+            }
+         }
+         dlg->Destroy();
+      });
    }
-
-   int ndx = 0;
-   auto flags = UndoPush::NONE;
-   for (auto wt : tracks.Selected<WaveTrack>()) {
-      auto msg = XO("Resampling track %d").Format(++ndx);
-
-      using namespace BasicUI;
-      auto progress = MakeProgress(XO("Resample"), msg);
-
-      // The resampling of a track may be stopped by the user.  This might
-      // leave a track with multiple clips in a partially resampled state.
-      // But the thrown exception will cause rollback in the application
-      // level handler.
-
-       wt->Resample(newRate, progress.get());
-
-      // Each time a track is successfully, completely resampled,
-      // commit that to the undo stack.  The second and later times,
-      // consolidate.
-
-      ProjectHistory::Get(project).PushState(
-         XO("Resampled audio track(s)"), XO("Resample Track"), flags);
-      flags = flags | UndoPush::CONSOLIDATE;
-   }
-
-   undoManager.StopConsolidating();
-
-   // Need to reset
-   viewport.DoScroll();
 }
 
 void OnRemoveTracks(const CommandContext &context)

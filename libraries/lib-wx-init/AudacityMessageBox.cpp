@@ -23,8 +23,14 @@ int AudacityMessageBox(const TranslatableString& message,
    // most journal recording relies on fails us here.  So if replaying, don't
    // really make the modal dialog, but just return the expected value.
    return Journal::IfNotPlaying( L"MessageBox", [&]{
-      return ::wxMessageBox(
+#ifndef __WXWASM__
+      return
+#endif
+      ::wxMessageBox(
          message.Translation(), caption.Translation(),
          style, parent, x, y);
+#ifdef __WXWASM__
+      return wxID_CANCEL;
+#endif
    } );
 }

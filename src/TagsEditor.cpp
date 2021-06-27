@@ -33,6 +33,19 @@ bool TagsEditorDialog::ShowEditDialog(Tags &tags, wxWindow *parent, const Transl
    return dlg.ShowModal() == wxID_OK;
 }
 
+void TagsEditorDialog::ShowEditDialogAsync(
+   Tags &tags,
+   wxWindow *parent,
+   const TranslatableString &title,
+   std::function<void(bool)> done)
+{
+   auto dialog = safenew TagsEditorDialog(parent, title, { &tags }, {}, true, true);
+   dialog->ShowModal([dialog, done](int result) {
+      done(result == wxID_OK);
+      dialog->Destroy();
+   });
+}
+
 //
 // ComboEditor - Wrapper to prevent unwanted background erasure
 //
@@ -1013,6 +1026,17 @@ bool TagsEditorDialog::EditProjectMetadata(AudacityProject &project,
    // BEFORE doing any editing of it!
    auto newTags = tags.Duplicate();
 
+#ifdef __WXWASM__
+   TagsEditorDialog::ShowEditDialogAsync(*newTags, &GetProjectFrame( project ), title, [&project, title, shortUndoDescription, newTags](bool retval) {
+      auto &tags = Tags::Get( project );
+
+      if (retval && tags != *newTags) {
+         // Commit the change to project state only now.
+         Tags::Set( project, newTags );
+         ProjectHistory::Get( project ).PushState( title, shortUndoDescription);
+      }
+   });
+#else
    if (ShowEditDialog(*newTags, &GetProjectFrame( project ), title)) {
       if (tags != *newTags) {
          // Commit the change to project state only now.
@@ -1022,6 +1046,7 @@ bool TagsEditorDialog::EditProjectMetadata(AudacityProject &project,
       return true;
    }
 
+#endif
    return false;
 }
 
