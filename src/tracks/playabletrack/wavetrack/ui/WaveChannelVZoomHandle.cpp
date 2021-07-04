@@ -104,14 +104,14 @@ UIHandle::Result WaveChannelVZoomHandle::DoRelease(
        rightUp &&
        !(event.ShiftDown() || event.CmdDown()))
    {
-      WaveChannelVRulerMenuTable::InitMenuData data {
+      auto data = std::shared_ptr<WaveChannelVRulerMenuTable::InitMenuData>(new WaveChannelVRulerMenuTable::InitMenuData{
          *pProject,
-         wc, rect, RefreshCode::RefreshNone, event.m_y, doZoom };
+         wc, rect, RefreshCode::RefreshNone, event.m_y, doZoom });
 
-      auto pMenu = PopupMenuTable::BuildMenu( &table, &data );
-      pMenu->Popup( *pParent, { event.m_x, event.m_y } );
+      auto pMenu = PopupMenuTable::BuildMenu( &table, data.get() );
+      PopupMenu::Show(std::move(pMenu), data, *pParent, { event.m_x, event.m_y } );
 
-      return data.result;
+      return data->result;
    }
    else {
       // Ignore Capture Lost event 

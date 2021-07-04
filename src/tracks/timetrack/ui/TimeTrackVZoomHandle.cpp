@@ -91,13 +91,13 @@ UIHandle::Result TimeTrackVZoomHandle::Release
        rightUp &&
        !(event.ShiftDown() || event.CmdDown()))
    {
-      CommonTrackControls::InitMenuData data {
+      auto data = std::shared_ptr<CommonTrackControls::InitMenuData>(new CommonTrackControls::InitMenuData{
          *pProject, *pTrack, pParent, RefreshNone
-      };
+      });
 
       auto pMenu = PopupMenuTable::BuildMenu(
-         &TimeTrackMenuTable::Instance(), &data);
-      pMenu->Popup( *pParent, { event.m_x, event.m_y } );
+         &TimeTrackMenuTable::Instance(), data.get());
+      PopupMenu::Show(std::move(pMenu), data, *pParent, { event.m_x, event.m_y } );
    }
 
    return UpdateVRuler | RefreshAll;

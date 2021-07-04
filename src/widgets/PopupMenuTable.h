@@ -115,6 +115,11 @@ class AUDACITY_DLL_API PopupMenu
 {
 public:
    virtual ~PopupMenu();
+   static void Show(
+      std::unique_ptr<PopupMenu> menu,
+      std::shared_ptr<void> data,
+      wxWindow &window,
+      const wxPoint &position);
    virtual void Popup( wxWindow &window, const wxPoint &pos ) = 0;
 };
 

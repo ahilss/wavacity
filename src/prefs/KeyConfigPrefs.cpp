@@ -593,11 +593,12 @@ void KeyConfigPrefs::OnExport(wxCommandEvent & WXUNUSED(event))
 // so we just do what it needs.
 void KeyConfigPrefs::OnDefaults(wxCommandEvent & WXUNUSED(event))
 {
-   wxMenu Menu;
-   Menu.Append( 1, _("Standard") );
-   Menu.Append( 2, _("Full") );
-   Menu.Bind( wxEVT_COMMAND_MENU_SELECTED, &KeyConfigPrefs::OnImportDefaults, this );
-   BasicMenu::Handle( &Menu ).Popup( wxWidgetsWindowPlacement{ this } );
+   wxMenu *Menu = safenew wxMenu();
+   Menu->Append( 1, _("Standard") );
+   Menu->Append( 2, _("Full") );
+   Menu->Bind( wxEVT_COMMAND_MENU_SELECTED, &KeyConfigPrefs::OnImportDefaults, this );
+   // Pop it up where the mouse is.
+   PopupMenu(Menu);//, wxPoint(0, 0));
 }
 
 void KeyConfigPrefs::FilterKeys( std::vector<NormalizedKeyString> & arr )

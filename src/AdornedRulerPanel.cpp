@@ -2218,55 +2218,52 @@ void AdornedRulerPanel::ShowMenu(const wxPoint & pos)
 {
    const auto &viewInfo = ViewInfo::Get( *GetProject() );
    const auto &playRegion = viewInfo.playRegion;
-   wxMenu rulerMenu;
+   wxMenu *rulerMenu = safenew wxMenu();
 
    {
-      auto item = rulerMenu.AppendRadioItem(OnMinutesAndSecondsID,
+      auto item = rulerMenu->AppendRadioItem(OnMinutesAndSecondsID,
          _("Minutes and Seconds"));
       item->Check(mTimeDisplayMode == TimeDisplayMode::MinutesAndSeconds);
    }
 
    {
-      auto item = rulerMenu.AppendRadioItem(OnBeatsAndMeasuresID,
+      auto item = rulerMenu->AppendRadioItem(OnBeatsAndMeasuresID,
          _("Beats and Measures"));
       item->Check(mTimeDisplayMode == TimeDisplayMode::BeatsAndMeasures);
    }
 
-   rulerMenu.AppendSeparator();
+   rulerMenu->AppendSeparator();
 
-   auto pDrag = rulerMenu.AppendCheckItem(OnSyncQuickPlaySelID, _("Setting a loop region also makes an audio selection"));
+   auto pDrag = rulerMenu->AppendCheckItem(OnSyncQuickPlaySelID, _("Setting a loop region also makes an audio selection"));
    pDrag->Check(mPlayRegionDragsSelection && playRegion.Active());
    pDrag->Enable(playRegion.Active());
 
    {
-      auto item = rulerMenu.AppendCheckItem(OnTogglePlayRegionID,
+      auto item = rulerMenu->AppendCheckItem(OnTogglePlayRegionID,
          LoopToggleText.Stripped().Translation());
       item->Check(playRegion.Active());
    }
 
    {
-      auto item = rulerMenu.Append(OnClearPlayRegionID,
+      auto item = rulerMenu->Append(OnClearPlayRegionID,
          /* i18n-hint Clear is a verb */
          _("Clear Loop"));
    }
 
    {
-      auto item = rulerMenu.Append(OnSetPlayRegionToSelectionID,
+      auto item = rulerMenu->Append(OnSetPlayRegionToSelectionID,
          _("Set Loop To Selection"));
    }
 
-   rulerMenu.AppendSeparator();
+   rulerMenu->AppendSeparator();
 
-   rulerMenu.AppendCheckItem(OnAutoScrollID, _("Scroll view to playhead"))->
+   rulerMenu->AppendCheckItem(OnAutoScrollID, _("Scroll view to playhead"))->
       Check(mViewInfo->bUpdateTrackIndicator);
 
-   rulerMenu.AppendCheckItem(OnTogglePinnedStateID, _("Continuous scrolling"))->
+   rulerMenu->AppendCheckItem(OnTogglePinnedStateID, _("Continuous scrolling"))->
       Check(TracksPrefs::GetPinnedHeadPreference());
 
-   BasicMenu::Handle{ &rulerMenu }.Popup(
-      wxWidgetsWindowPlacement{ this },
-      { pos.x, pos.y }
-   );
+   PopupMenu(rulerMenu, pos);
 }
 
 void AdornedRulerPanel::ShowScrubMenu(const wxPoint & pos)
@@ -2275,12 +2272,9 @@ void AdornedRulerPanel::ShowScrubMenu(const wxPoint & pos)
    PushEventHandler(&scrubber);
    auto cleanup = finally([this]{ PopEventHandler(); });
 
-   wxMenu rulerMenu;
-   scrubber.PopulatePopupMenu(rulerMenu);
-   BasicMenu::Handle{ &rulerMenu }.Popup(
-      wxWidgetsWindowPlacement{ this },
-      { pos.x, pos.y }
-   );
+   wxMenu *rulerMenu = safenew wxMenu();
+   scrubber.PopulatePopupMenu(*rulerMenu);
+   PopupMenu(rulerMenu, pos);
 }
 
 void AdornedRulerPanel::DragSelection(AudacityProject &project)

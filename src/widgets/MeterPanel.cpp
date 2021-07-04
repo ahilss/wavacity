@@ -1890,20 +1890,20 @@ void MeterPanel::RestoreState(const State &state)
 
 void MeterPanel::ShowMenu(const wxPoint & pos)
 {
-   wxMenu menu;
+   wxMenu *menu = safenew wxMenu();
    // Note: these should be kept in the same order as the enum
    if (mIsInput) {
       wxMenuItem *mi;
       if (mMonitoring)
-         mi = menu.Append(OnMonitorID, _("Disable Silent Monitoring"));
+         mi = menu->Append(OnMonitorID, _("Disable Silent Monitoring"));
       else
-         mi = menu.Append(OnMonitorID, _("Enable Silent Monitoring"));
+         mi = menu->Append(OnMonitorID, _("Enable Silent Monitoring"));
       mi->Enable(!mActive || mMonitoring);
    }
 
-   menu.Append(OnPreferencesID, _("Options..."));
+   menu->Append(OnPreferencesID, _("Options..."));
 
-   BasicMenu::Handle{ &menu }.Popup(
+   BasicMenu::Handle{ menu }.Popup(
       wxWidgetsWindowPlacement{ this },
       { pos.x, pos.y }
    );

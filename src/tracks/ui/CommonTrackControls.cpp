@@ -273,19 +273,19 @@ unsigned CommonTrackControls::DoContextMenu(
    if (!track)
       return RefreshNone;
 
-   InitMenuData data{ *pProject, *track, pParent, RefreshNone };
+   auto data = std::shared_ptr<InitMenuData>(new InitMenuData{ *pProject, *track, pParent, RefreshNone });
 
    const auto pTable = &TrackMenuTable::Instance();
-   auto pMenu = PopupMenuTable::BuildMenu(pTable, &data);
+   auto pMenu = PopupMenuTable::BuildMenu(pTable, data.get());
 
    PopupMenuTable *const pExtension = GetMenuExtension(track.get());
    if (pExtension)
       PopupMenuTable::ExtendMenu( *pMenu, *pExtension );
 
-   pMenu->Popup( *pParent,
+   PopupMenu::Show(std::move(pMenu), data, *pParent,
       { buttonRect.x + 1, buttonRect.y + buttonRect.height + 1 } );
 
-   return data.result;
+   return data->result;
 }
 
 // Some old cut-and-paste legacy from TrackPanel.cpp here:

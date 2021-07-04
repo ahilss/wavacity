@@ -1951,10 +1951,12 @@ void LabelTrackView::ShowContextMenu( AudacityProject &project )
       // So, workaround it by editing the label AFTER the popup menu is
       // closed. It's really ugly, but it works.  :-(
       mEditIndex = -1;
+#ifndef __WXWASM__
       BasicMenu::Handle{ &menu }.Popup(
          wxWidgetsWindowPlacement{ parent },
          { x, ls->y + (mIconHeight / 2) - 1 }
       );
+#endif
       if (mEditIndex >= 0)
       {
          DoEditLabels( project, FindLabelTrack().get(), mEditIndex );

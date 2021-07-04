@@ -10,6 +10,7 @@ Paul Licameli split from TrackPanel.cpp
 
 
 #include "PopupMenuTable.h"
+#include <wx/app.h>
 #include "widgets/BasicMenu.h"
 #include "wxWidgetsWindowPlacement.h"
 
@@ -132,6 +133,24 @@ void PopupMenuImpl::Popup( wxWindow &window, const wxPoint &pos )
       wxWidgetsWindowPlacement{ &window }, { pos.x, pos.y }
    );
 }
+}
+
+void PopupMenu::Show(
+   std::unique_ptr<PopupMenu> menu,
+   std::shared_ptr<void> data,
+   wxWindow &window,
+   const wxPoint &position)
+{
+#ifdef __WXWASM__
+   auto owner = std::shared_ptr<PopupMenu>(std::move(menu));
+   auto &popup = dynamic_cast<PopupMenuImpl &>(*owner);
+   window.PopupMenu(&popup, position, [owner, data](bool) {
+      // wx dispatches the command after dismissing the popup.
+      wxTheApp->CallAfter([owner, data] {});
+   });
+#else
+   menu->Popup(window, position);
+#endif
 }
 
 void PopupMenuTable::ExtendMenu( PopupMenu &menu, PopupMenuTable &table )

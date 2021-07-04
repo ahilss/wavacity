@@ -650,14 +650,15 @@ wxString GetVersionForDisplay(const EffectDefinitionInterface &definition)
 
 void EffectUIHost::OnMenu(wxCommandEvent & WXUNUSED(evt))
 {
-   wxMenu menu;
-   menu.Bind(wxEVT_MENU, [](auto&){}, kUserPresetsDummyID);
-   menu.Bind(wxEVT_MENU, [](auto&){}, kDeletePresetDummyID);
+   wxMenu *menu = new wxMenu();
+   menu->Bind(wxEVT_MENU, [](auto&){}, kUserPresetsDummyID);
+   menu->Bind(wxEVT_MENU, [](auto&){}, kDeletePresetDummyID);
+   
    LoadUserPresets();
 
    if (mUserPresets.size() == 0)
    {
-      menu.Append(kUserPresetsDummyID, _("User Presets"))->Enable(false);
+      menu->Append(kUserPresetsDummyID, _("User Presets"))->Enable(false);
    }
    else
    {
@@ -666,14 +667,14 @@ void EffectUIHost::OnMenu(wxCommandEvent & WXUNUSED(evt))
       {
          sub->Append(kUserPresetsID + i, mUserPresets[i]);
       }
-      menu.Append(0, _("User Presets"), sub.release());
+      menu->Append(0, _("User Presets"), sub.release());
    }
 
-   menu.Append(kSaveAsID, _("Save Preset..."));
+   menu->Append(kSaveAsID, _("Save Preset..."));
 
    if (mUserPresets.size() == 0)
    {
-      menu.Append(kDeletePresetDummyID, _("Delete Preset"))->Enable(false);
+      menu->Append(kDeletePresetDummyID, _("Delete Preset"))->Enable(false);
    }
    else
    {
@@ -682,10 +683,10 @@ void EffectUIHost::OnMenu(wxCommandEvent & WXUNUSED(evt))
       {
          sub->Append(kDeletePresetID + i, mUserPresets[i]);
       }
-      menu.Append(0, _("Delete Preset"), sub.release());
+      menu->Append(0, _("Delete Preset"), sub.release());
    }
 
-   menu.AppendSeparator();
+   menu->AppendSeparator();
 
    auto factory = mEffectUIHost.GetDefinition().GetFactoryPresets();
 
@@ -706,18 +707,18 @@ void EffectUIHost::OnMenu(wxCommandEvent & WXUNUSED(evt))
             sub->Append(kFactoryPresetsID + i, label);
          }
       }
-      menu.Append(0, _("Factory Presets"), sub.release());
+      menu->Append(0, _("Factory Presets"), sub.release());
    }
 
-   menu.AppendSeparator();
-   menu.Append(kImportID, _("Import..."))
+   menu->AppendSeparator();
+   menu->Append(kImportID, _("Import..."))
       ->Enable(mEffectUIHost.CanExportPresets());
-   menu.Append(kExportID, _("Export..."))
+   menu->Append(kExportID, _("Export..."))
       ->Enable(mEffectUIHost.CanExportPresets());
-   menu.AppendSeparator();
-   menu.Append(kOptionsID, _("Options..."))
+   menu->AppendSeparator();
+   menu->Append(kOptionsID, _("Options..."))
       ->Enable(mEffectUIHost.HasOptions());
-   menu.AppendSeparator();
+   menu->AppendSeparator();
 
    {
       auto sub = std::make_unique<wxMenu>();
@@ -732,15 +733,12 @@ void EffectUIHost::OnMenu(wxCommandEvent & WXUNUSED(evt))
       sub->Append(kDummyID, wxString::Format(_("Description: %s"), definition.GetDescription().Translation()));
       sub->Bind(wxEVT_MENU, [](auto&){}, kDummyID);
 
-      menu.Append(0, _("About"), sub.release());
+      menu->Append(0, _("About"), sub.release());
    }
 
    wxWindow *btn = FindWindow(kMenuID);
    wxRect r = btn->GetRect();
-   BasicMenu::Handle{ &menu }.Popup(
-      wxWidgetsWindowPlacement{ btn },
-      { r.GetLeft(), r.GetBottom() }
-   );
+   btn->PopupMenu(menu, r.GetLeft(), r.GetBottom());
 }
 
 void EffectUIHost::OnEnable(wxCommandEvent & WXUNUSED(evt))

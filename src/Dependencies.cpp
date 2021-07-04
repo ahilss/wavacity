@@ -536,7 +536,7 @@ void DependencyDialog::OnRightClick( wxListEvent& event)
    static_cast<void>(event);
    wxMenu menu;
    menu.Append(CopyNamesToClipboardID, _("&Copy Names to Clipboard"));
-   PopupMenu(&menu);
+   //PopupMenu(&menu);
 }
 
 void DependencyDialog::OnCopyToClipboard( wxCommandEvent& )

@@ -299,17 +299,17 @@ UIHandle::Result NoteTrackVZoomHandle::Release
        rightUp &&
        !(event.ShiftDown() || event.CmdDown()))
    {
-      InitMenuData data {
+      auto data = std::shared_ptr<InitMenuData>(new InitMenuData{
          *pProject, pTrack.get(), mRect, RefreshNone, event.m_y
-      };
+      });
 
       PopupMenuTable *const pTable =
           (PopupMenuTable *) &NoteTrackVRulerMenuTable::Instance();
-      auto pMenu = PopupMenuTable::BuildMenu(pTable, &data);
+      auto pMenu = PopupMenuTable::BuildMenu(pTable, data.get());
 
-      pMenu->Popup( *pParent, { event.m_x, event.m_y } );
+      PopupMenu::Show(std::move(pMenu), data, *pParent, { event.m_x, event.m_y } );
 
-      return data.result;
+      return data->result;
    }
 
    if( event.GetId() == kCaptureLostEventId )

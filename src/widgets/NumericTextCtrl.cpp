@@ -11,6 +11,11 @@
 
 
 
+#ifdef __WXWASM__
+#include <wx/app.h>
+class wxMenu;
+extern wxMenu *wxCurrentPopupMenu;
+#endif
 #include "NumericTextCtrl.h"
 
 #include "SampleCount.h"
@@ -573,40 +578,9 @@ void NumericTextCtrl::OnContext(wxContextMenuEvent &event)
       return;
    }
 
-   wxMenu menu;
-
+   auto owner = std::make_shared<wxMenu>();
+   auto& menu = *owner;
    SetFocus();
-
-   std::vector<NumericFormatID> symbols;
-
-   NumericConverterRegistry::Visit(
-      mContext,
-      mType,
-      [&menu, &symbols, this, i = ID_MENU](auto& item) mutable
-      {
-         const auto ID = item.symbol.Internal();
-         symbols.push_back(ID);
-         menu.AppendRadioItem(i, item.symbol.Translation());
-
-         if (mFormatID == ID)
-            menu.Check(i, true);
-
-         ++i;
-      });
-
-   menu.Bind(wxEVT_MENU, [](auto&){});
-   BasicMenu::Handle{ &menu }.Popup(
-      wxWidgetsWindowPlacement{ this },
-      { 0, 0 }
-   );
-
-   // This used to be in an EVT_MENU() event handler, but GTK
-   // is sensitive to what is done within the handler if the
-   // user happens to check the first menuitem and then is
-   // moving down the menu when the ...CTRL_UPDATED event
-   // handler kicks in.
-   auto menuIndex = ID_MENU;
-
    int eventType = 0;
 
    if (mType == NumericConverterType_TIME())
@@ -621,19 +595,39 @@ void NumericTextCtrl::OnContext(wxContextMenuEvent &event)
       return;
    }
 
-   for (const auto& symbol : symbols)
-   {
-      if (!menu.IsChecked(menuIndex++) || mFormatID == symbol)
-         continue;
-         
+   auto apply = [this, eventType](const NumericFormatID& symbol) {
+      if (mFormatID == symbol)
+         return;
+
       SetFormatName(symbol);
 
       wxCommandEvent e(eventType, GetId());
       e.SetString(symbol.GET());
       GetParent()->GetEventHandler()->AddPendingEvent(e);
+   };
 
-      break;
-   }
+   NumericConverterRegistry::Visit(mContext, mType,
+      [&menu, this, apply, id = ID_MENU](auto& item) mutable {
+         menu.AppendRadioItem(id, item.symbol.Translation());
+
+         if (mFormatID == item.symbol.Internal())
+            menu.Check(id, true);
+
+         menu.Bind(wxEVT_MENU, [apply, symbol = item.symbol.Internal()](auto&) {
+            apply(symbol);
+         }, id++);
+      });
+
+#ifdef __WXWASM__
+   PopupMenu(owner.get(), wxPoint(0, 0), [owner](bool) {
+      wxTheApp->CallAfter([owner] {
+         if (wxCurrentPopupMenu == owner.get())
+            wxCurrentPopupMenu = nullptr;
+      });
+   });
+#else
+   BasicMenu::Handle{ &menu }.Popup(wxWidgetsWindowPlacement{ this }, { 0, 0 });
+#endif
 }
 
 void NumericTextCtrl::OnMouse(wxMouseEvent &event)
