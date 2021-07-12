@@ -2277,18 +2277,21 @@ void LabelTrackView::DoEditLabels
    auto &viewInfo = ViewInfo::Get( project );
    auto &window = GetProjectFrame(project);
 
-   LabelDialog dlg(&window, project, &tracks,
+   LabelDialog *dlg = safenew LabelDialog(&window, project, &tracks,
                    lt, index,
                    viewInfo,
                    format, freqFormat);
 #ifdef __WXGTK__
-   dlg.Raise();
+   dlg->Raise();
 #endif
 
-   if (dlg.ShowModal() == wxID_OK) {
-      ProjectHistory::Get( project )
-         .PushState(XO("Edited labels"), XO("Label"));
-   }
+   dlg->ShowModal([&project, dlg](int retCode) {
+      if (retCode == wxID_OK) {
+         ProjectHistory::Get( project )
+            .PushState(XO("Edited labels"), XO("Label"));
+      }
+      dlg->Destroy();
+   });
 }
 
 int LabelTrackView::DialogForLabelName(

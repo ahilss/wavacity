@@ -523,8 +523,12 @@ void EffectUIHost::OnErase(wxEraseEvent & WXUNUSED(evt))
 void EffectUIHost::OnPaint(wxPaintEvent & WXUNUSED(evt))
 {
    wxPaintDC dc(this);
-
-   dc.Clear();
+   
+   // TODO(ahilss)
+   dc.SetPen(*wxTRANSPARENT_PEN);
+   dc.SetBrush(GetBackgroundColour());
+   dc.DrawRectangle(GetClientRect());
+   //dc.Clear();
 }
 
 void EffectUIHost::OnClose(wxCloseEvent & WXUNUSED(evt))

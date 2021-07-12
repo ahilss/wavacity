@@ -144,7 +144,10 @@ void DeviceToolBar::Populate()
    mInput = safenew wxChoice(this,
                              wxID_ANY,
                              wxDefaultPosition,
-                             wxDefaultSize);
+                             wxDefaultSize,
+                             0,
+                             NULL,
+                             wxBORDER_NONE);
 #if wxUSE_ACCESSIBILITY
    // so that name can be set on a standard control
    mInput->SetAccessible(safenew WindowAccessible(mInput));

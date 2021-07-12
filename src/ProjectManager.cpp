@@ -629,6 +629,9 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
 // static method, can be called outside of a project
 void ProjectManager::OpenFiles(AudacityProject *proj)
 {
+   ShowErrorDialog(&GetProjectFrame( *proj ), XO("Error"),
+                   XO("Open is not yet supported on the web version"), wxT("File_Menu"));
+   return;
    auto selectedFiles =
       ProjectFileManager::ShowOpenDialog(FileNames::Operation::Open);
    if (selectedFiles.size() == 0) {

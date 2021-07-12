@@ -156,7 +156,7 @@ NumericTextCtrl::NumericTextCtrl(
                            const Options &options,
                            const wxPoint &pos,
                            const wxSize &size):
-   wxControl(parent, id, pos, size, wxWANTS_CHARS),
+   wxControl(parent, id, pos, size, wxBORDER_NONE | wxWANTS_CHARS),
    NumericConverter(context, type, formatName, timeValue),
    mBackgroundBitmap{},
    mDigitFont{},

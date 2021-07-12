@@ -73,6 +73,7 @@
 #include "../widgets/LinearUpdater.h"
 #include "../widgets/LinearDBFormat.h"
 #include "../widgets/RealFormat.h"
+#include "ErrorDialog.h"
 
 #include "AllThemeResources.h"
 #include "../widgets/valnum.h"
@@ -1800,6 +1801,9 @@ bool MeterPanel::IsMeterDisabled() const
 
 void MeterPanel::StartMonitoring()
 {
+   ShowErrorDialog(&GetProjectFrame( *mProject ), XO("Error"),
+                   XO("Monitoring is not yet supported on the web version"), wxT("File_Menu"));
+   return;
    bool start = !mMonitoring;
 
    auto gAudioIO = AudioIO::Get();
@@ -1939,9 +1943,9 @@ void MeterPanel::OnPreferences(wxCommandEvent & WXUNUSED(event))
    // Dialog is a child of the project, rather than of the toolbar.
    // This determines where it pops up.
 
-   wxDialogWrapper dlg( FindProjectFrame( mProject ), wxID_ANY, title);
-   dlg.SetName();
-   ShuttleGui S(&dlg, eIsCreating);
+   wxDialogWrapper *dlg = new wxDialogWrapper( FindProjectFrame( mProject ), wxID_ANY, title);
+   dlg->SetName();
+   ShuttleGui S(dlg, eIsCreating);
    S.StartVerticalLay();
    {
       S.StartStatic(XO("Refresh Rate"), 0);
@@ -2005,36 +2009,39 @@ void MeterPanel::OnPreferences(wxCommandEvent & WXUNUSED(event))
       S.AddStandardButtons();
    }
    S.EndVerticalLay();
-   dlg.Layout();
-   dlg.Fit();
+   dlg->Layout();
+   dlg->Fit();
 
-   dlg.CenterOnParent();
+   dlg->CenterOnParent();
 
-   if (dlg.ShowModal() == wxID_OK)
-   {
-      wxArrayStringEx style{
-         wxT("AutomaticStereo") ,
-         wxT("HorizontalStereo") ,
-         wxT("VerticalStereo") ,
-      };
+   dlg->ShowModal([this, rate, gradient, db, automatic, horizontal, vertical, dlg](int retCode) {
+      if (retCode == wxID_OK)
+      {
+         wxArrayStringEx style{
+            wxT("AutomaticStereo") ,
+            wxT("HorizontalStereo") ,
+            wxT("VerticalStereo") ,
+         };
 
-      int s = 0;
-      s = automatic->GetValue() ? 0 : s;
-      s = horizontal->GetValue() ? 1 : s;
-      s = vertical->GetValue() ? 2 : s;
+         int s = 0;
+         s = automatic->GetValue() ? 0 : s;
+         s = horizontal->GetValue() ? 1 : s;
+         s = vertical->GetValue() ? 2 : s;
 
-      gPrefs->Write(Key(wxT("Style")), style[s]);
-      gPrefs->Write(Key(wxT("Bars")), gradient->GetValue() ? wxT("Gradient") : wxT("RMS"));
-      gPrefs->Write(Key(wxT("Type")), db->GetValue() ? wxT("dB") : wxT("Linear"));
-      gPrefs->Write(Key(wxT("RefreshRate")), rate->GetValue());
+         gPrefs->Write(Key(wxT("Style")), style[s]);
+         gPrefs->Write(Key(wxT("Bars")), gradient->GetValue() ? wxT("Gradient") : wxT("RMS"));
+         gPrefs->Write(Key(wxT("Type")), db->GetValue() ? wxT("dB") : wxT("Linear"));
+         gPrefs->Write(Key(wxT("RefreshRate")), rate->GetValue());
 
-      gPrefs->Flush();
+         gPrefs->Flush();
 
-      // Currently, there are 2 playback meters and 2 record meters and any number of
-      // mixerboard meters, so we have to send out an preferences updated message to
-      // ensure they all update themselves.
-      PrefsListener::Broadcast(MeterPrefsID());
-   }
+         // Currently, there are 2 playback meters and 2 record meters and any number of 
+         // mixerboard meters, so we have to send out an preferences updated message to
+         // ensure they all update themselves.
+         PrefsListener::Broadcast(MeterPrefsID());
+      }
+      dlg->Destroy();
+   });
 }
 
 wxString MeterPanel::Key(const wxString & key) const

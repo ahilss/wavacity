@@ -23,6 +23,7 @@
 #include "Import.h"
 #include "../import/ImportRaw.h"
 #include "AudacityMessageBox.h"
+#include "ErrorDialog.h"
 #include "../widgets/FileHistory.h"
 #include "../widgets/MissingPluginsErrorDialog.h"
 #include "wxPanelWrapper.h"
