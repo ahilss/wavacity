@@ -92,6 +92,7 @@ std::pair<size_t, size_t>
                         float       *outBuffer,
                         size_t       outBufferLen)
 {
+   //printf("in: %zd, out: %zd\n", inBufferLen, outBufferLen);
    size_t idone, odone;
    if (mbWantConstRateResampling)
    {

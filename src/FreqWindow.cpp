@@ -586,7 +586,8 @@ void FrequencyPlotDialog::DrawBackground(wxMemoryDC & dc)
 
    mPlotRect = mFreqPlot->GetClientRect();
 
-   mBitmap = std::make_unique<wxBitmap>(mPlotRect.width, mPlotRect.height,24);
+   mBitmap = std::make_unique<wxBitmap>();
+   mBitmap->CreateScaled(mPlotRect.width, mPlotRect.height, 24, GetContentScaleFactor());
 
    dc.SelectObject(*mBitmap);
 

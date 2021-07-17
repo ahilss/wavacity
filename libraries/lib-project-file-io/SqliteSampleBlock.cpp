@@ -1141,4 +1141,4 @@ static SampleBlockFactory::Factory::Scope scope{ []( AudacityProject &project )
    return std::make_shared<SqliteSampleBlockFactory>( project );
 } };
 
-void InjectSampleBlockFactoryFactory() {}
+void RegisterSampleBlock() {}

@@ -63,6 +63,7 @@ std::unique_ptr<wxImage> ChangeImageColour(wxImage * srcImage,
    auto dstImage = std::make_unique<wxImage>(width, height);
    unsigned char *dst = dstImage->GetData();
 
+
    //Get the source color
    int srcVal[3], srcOpp[3];
    srcVal[0] = srcColour.Red();

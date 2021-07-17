@@ -146,6 +146,7 @@ extern AudacityApp & wxGetApp();
 
 void RegisterAll();
 
+void RegisterSampleBlock();
 void RegisterSelectionState();
 
 void RegisterClipMenu();

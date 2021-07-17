@@ -1552,8 +1552,6 @@ bool AudacityApp::OnInit()
 
 bool AudacityApp::InitPart2()
 {
-   printf("InitPart2\n");
-
 #if defined(__WXMAC__)
    SetExitOnFrameDelete(false);
 #endif
@@ -2878,7 +2876,7 @@ static audacity::ApplicationSettings::Scope applicationSettingsScope {
 };
 
 void RegisterAll() {
-  InjectSampleBlockFactoryFactory();
+  RegisterSampleBlock();
   RegisterSelectionState();
   RegisterMenus();
   RegisterToolBars();

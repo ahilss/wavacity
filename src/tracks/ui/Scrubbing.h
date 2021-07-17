@@ -29,7 +29,7 @@ class TranslatableString;
 // Conditionally compile either a separate thead, or else use a timer in the main
 // thread, to poll the mouse and update scrubbing speed and direction.  The advantage of
 // a thread may be immunity to choppy scrubbing in case redrawing takes too much time.
-#ifdef __WXGTK__
+#if defined(__WXGTK__) || defined(__WXWASM__)
 // Unfortunately some things the thread needs to do are not thread safe
 #else
 #define USE_SCRUB_THREAD
