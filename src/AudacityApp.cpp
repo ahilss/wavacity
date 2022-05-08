@@ -812,6 +812,8 @@ GnomeShutdown GnomeShutdownInstance;
 // the timer routine gets around to picking them up.
 static wxArrayString ofqueue;
 
+#if !defined(__WXWASM__)
+
 //
 // DDE support for opening multiple files with one instance
 // of Audacity.
@@ -866,6 +868,8 @@ public:
       return safenew IPCConn();
    };
 };
+
+#endif
 
 #if defined(__WXMAC__)
 
@@ -1021,7 +1025,7 @@ BEGIN_EVENT_TABLE(AudacityApp, wxApp)
    // event
    EVT_MENU(wxID_EXIT, AudacityApp::OnMenuExit)
 
-#ifndef __WXMSW__
+#if  !defined(__WXMSW__) && !defined(__WXWASM__)
    EVT_SOCKET(ID_IPC_SERVER, AudacityApp::OnServerEvent)
    EVT_SOCKET(ID_IPC_SOCKET, AudacityApp::OnSocketEvent)
 #endif

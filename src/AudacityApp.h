@@ -134,7 +134,7 @@ class AudacityApp final
 
 #if defined(__WXMSW__)
    std::unique_ptr<IPCServ> mIPCServ;
-#else
+#elif !defined(__WXWASM__)
    std::unique_ptr<wxSocketServer> mIPCServ;
 #endif
 
