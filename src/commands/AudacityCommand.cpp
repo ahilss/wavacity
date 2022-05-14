@@ -73,7 +73,7 @@ bool AudacityCommand::Init(){
    return VisitSettings( DefaultSettingShuttle );
 }
 
-bool AudacityCommand::ShowInterface(wxWindow *parent, bool WXUNUSED(forceModal))
+bool AudacityCommand::ShowInterface(wxWindow *parent, bool WXUNUSED(forceModal), std::function<void (bool)> callback)
 {
    if (mUIDialog)
    {
@@ -93,8 +93,12 @@ bool AudacityCommand::ShowInterface(wxWindow *parent, bool WXUNUSED(forceModal))
    mUIDialog->Fit();
    mUIDialog->SetMinSize(mUIDialog->GetSize());
 
-   bool res = mUIDialog->ShowModal() != 0;
-   return res;
+   mUIDialog->ShowModal([callback](int retCode) {
+      if (callback) {
+        callback(retCode != 0);
+      }
+   });
+   return true;
 }
 
 wxDialog *AudacityCommand::CreateUI(wxWindow *parent, AudacityCommand * WXUNUSED(client))
@@ -192,9 +196,9 @@ bool AudacityCommand::DoAudacityCommand(
 }
 
 // This is used from Macros.
-bool AudacityCommand::PromptUser(AudacityProject& project)
+bool AudacityCommand::PromptUser(AudacityProject& project, std::function<void (bool)> callback)
 {
-   return ShowInterface(&GetProjectFrame(project), IsBatchProcessing());
+   return ShowInterface(&GetProjectFrame(project), IsBatchProcessing(), callback);
 }
 
 bool AudacityCommand::TransferDataToWindow()

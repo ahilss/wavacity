@@ -98,6 +98,7 @@ int ShowWarningDialog(wxWindow *parent,
       return wxID_OK;
    }
 
+#ifndef __WXWASM__
    WarningDialog dlog(parent, message, footer, showCancelButton);
 
    int retCode = dlog.ShowModal();
@@ -106,5 +107,6 @@ int ShowWarningDialog(wxWindow *parent,
 
    gPrefs->Write(key, (retCode == wxID_YES));
    gPrefs->Flush();
+#endif
    return wxID_OK;
 }

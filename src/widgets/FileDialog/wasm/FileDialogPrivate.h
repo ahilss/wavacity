@@ -47,6 +47,7 @@ public:
     virtual void SetFilterIndex(int filterIndex);
 
     virtual int ShowModal();
+    virtual void ShowModal(std::function<void (int)> callback);
 
     virtual bool SupportsExtraControl() const { return true; }
 

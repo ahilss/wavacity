@@ -65,7 +65,7 @@ class AUDACITY_DLL_API AudacityCommand /* not final */ :
 
    virtual bool Apply(const CommandContext & WXUNUSED(context) ) { return false; }
 
-   bool ShowInterface(wxWindow *parent, bool forceModal = false);
+   bool ShowInterface(wxWindow *parent, bool forceModal = false, std::function<void (bool)> callback = nullptr);
 
    wxDialog *CreateUI(wxWindow *parent, AudacityCommand *client);
 
@@ -100,7 +100,7 @@ class AUDACITY_DLL_API AudacityCommand /* not final */ :
    // This method will not always be called (for example if a user
    // repeats a command using 'repeat last command') but if it is called,
    // it will be called after Init.
-   virtual bool PromptUser(AudacityProject&);
+   virtual bool PromptUser(AudacityProject& project, std::function<void (bool)> callback = nullptr);
 
    // Check whether command should be skipped
    // Typically this is only useful in macros, for example

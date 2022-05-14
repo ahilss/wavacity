@@ -55,6 +55,10 @@ int FileDialog::ShowModal()
     return wxDialog::ShowModal();
 }
 
+void FileDialog::ShowModal(std::function<void (int)> callback) {
+    wxDialog::ShowModal(callback);
+}
+
 // Change the currently displayed extension
 void FileDialog::SetFileExtension(const wxString& extension)
 {

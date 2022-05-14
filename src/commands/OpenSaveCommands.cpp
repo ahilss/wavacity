@@ -214,7 +214,7 @@ bool ClearLogCommand::VisitSettings( SettingsVisitor & S )
 bool ClearLogCommand::VisitSettings( ConstSettingsVisitor & S )
    { return VisitSettings<true>(S); }
 
-bool ClearLogCommand::PromptUser(AudacityProject& project)
+bool ClearLogCommand::PromptUser(AudacityProject& project, std::function<void (bool)> callback)
 {
    return true;
 }

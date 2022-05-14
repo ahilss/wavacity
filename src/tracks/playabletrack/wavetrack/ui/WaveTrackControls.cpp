@@ -355,7 +355,9 @@ BEGIN_POPUP_MENU(RateMenuTable)
    AppendCheckItem( "192000", OnRate192ID, XXO("192000 Hz"), POPUP_MENU_FN( OnRateChange ), fn );
    AppendCheckItem( "352800", OnRate352ID, XXO("352800 Hz"), POPUP_MENU_FN( OnRateChange ), fn );
    AppendCheckItem( "384000", OnRate384ID, XXO("384000 Hz"), POPUP_MENU_FN( OnRateChange ), fn );
+#ifndef __WXWASM__
    AppendCheckItem( "Other", OnRateOtherID, XXO("&Other..."), POPUP_MENU_FN( OnRateOther ), fn );
+#endif
 
 END_POPUP_MENU()
 
@@ -416,15 +418,13 @@ void RateMenuTable::OnRateOther(wxCommandEvent &)
 {
    auto &track = static_cast<WaveTrack&>(mpData->track);
 
-   int newRate;
-
    /// \todo Remove artificial constants!!
    /// \todo Make a real dialog box out of this!!
-   while (true)
+   //while (true)
    {
-      wxDialogWrapper dlg(mpData->pParent, wxID_ANY, XO("Set Rate"));
-      dlg.SetName();
-      ShuttleGui S(&dlg, eIsCreating);
+      wxDialogWrapper *dlg = safenew wxDialogWrapper(mpData->pParent, wxID_ANY, XO("Set Rate"));
+      dlg->SetName();
+      ShuttleGui *S = safenew ShuttleGui(dlg, eIsCreating);
       wxString rate;
       wxComboBox *cb;
 
@@ -445,12 +445,12 @@ void RateMenuTable::OnRateOther(wxCommandEvent &)
          wxT("384000") ,
       };
 
-      S.StartVerticalLay(true);
+      S->StartVerticalLay(true);
       {
-         S.SetBorder(10);
-         S.StartHorizontalLay(wxEXPAND, false);
+         S->SetBorder(10);
+         S->StartHorizontalLay(wxEXPAND, false);
          {
-            cb = S.AddCombo(XXO("New sample rate (Hz):"),
+            cb = S->AddCombo(XXO("New sample rate (Hz):"),
                rate,
                rates);
 #if defined(__WXMAC__)
@@ -459,37 +459,40 @@ void RateMenuTable::OnRateOther(wxCommandEvent &)
             cb->SetValue(rate);
 #endif
          }
-         S.EndHorizontalLay();
-         S.AddStandardButtons();
+         S->EndHorizontalLay();
+         S->AddStandardButtons();
       }
-      S.EndVerticalLay();
+      S->EndVerticalLay();
 
-      dlg.SetClientSize(dlg.GetSizer()->CalcMin());
-      dlg.Center();
+      dlg->SetClientSize(dlg->GetSizer()->CalcMin());
+      dlg->Center();
 
-      if (dlg.ShowModal() != wxID_OK)
-      {
-         return;  // user cancelled dialog
-      }
+      dlg->ShowModal([this, pTrack, dlg, S, cb](int retCode) {
+         if (pTrack == mpData->pTrack && retCode == wxID_OK)
+         {
+            long lrate;
+            if (cb->GetValue().ToLong(&lrate) && lrate >= 1 && lrate <= 1000000)
+            {
+               int newRate = (int)lrate;
+               SetRate(pTrack, newRate);
 
-      long lrate;
-      if (cb->GetValue().ToLong(&lrate) && lrate >= 1 && lrate <= 1000000)
-      {
-         newRate = (int)lrate;
-         break;
-      }
-
-      AudacityMessageBox(
-         XO("The entered value is invalid"),
-         XO("Error"),
-         wxICON_ERROR,
-         mpData->pParent);
+               using namespace RefreshCode;
+               mpData->result = RefreshAll | FixScrollbars;
+            }
+            else
+            {
+              AudacityMessageBox(
+                 XO("The entered value is invalid"),
+                 XO("Error"),
+                 wxICON_ERROR,
+                 mpData->pParent);
+            }
+        }
+        delete S;
+        delete dlg;
+     });
    }
 
-   SetRate(track, newRate);
-
-   using namespace RefreshCode;
-   mpData->result = RefreshAll | FixScrollbars;
 }
 
 static const auto MenuPathStart = wxT("WaveTrackMenu");

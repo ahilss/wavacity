@@ -122,7 +122,7 @@ public:
    template<bool Const> bool VisitSettings( SettingsVisitorBase<Const> &S );
    bool VisitSettings( SettingsVisitor & S ) override;
    bool VisitSettings( ConstSettingsVisitor & S ) override;
-   bool PromptUser(AudacityProject& project) override;
+   bool PromptUser(AudacityProject& project, std::function<void (bool)> callback = nullptr) override;
    bool Apply(const CommandContext & context) override;
 
    // AudacityCommand overrides

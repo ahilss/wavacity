@@ -998,19 +998,22 @@ void SpectrogramSettingsHandler::OnSpectrogramSettings(wxCommandEvent &)
       0;
 
    auto title = XO("%s:").Format(wc.GetTrack().GetName());
-   ViewSettingsDialog dialog(
+   ViewSettingsDialog *dialog = safenew ViewSettingsDialog(
       mpData->pParent, mpData->project, title, factories, page);
 
-   if (0 != dialog.ShowModal()) {
-      // Redraw
-      AudacityProject *const project = &mpData->project;
-      ProjectHistory::Get( *project ).ModifyState(true);
-      //Bug 1725 Toolbar was left greyed out.
-      //This solution is overkill, but does fix the problem and is what the
-      //prefs dialog normally does.
-      MenuCreator::RebuildAllMenuBars();
-      mpData->result = RefreshCode::RefreshAll;
-   }
+   dialog->ShowModal([this, dialog](int retCode) {
+      if (retCode != 0) {
+         // Redraw
+         AudacityProject *const project = &mpData->project;
+         ProjectHistory::Get( *project ).ModifyState(true);
+         //Bug 1725 Toolbar was left greyed out.
+         //This solution is overkill, but does fix the problem and is what the
+         //prefs dialog normally does.
+         MenuCreator::RebuildAllMenuBars();
+         mpData->result = RefreshCode::RefreshAll;
+      }
+      delete dialog;
+   });
 }
 
 PopupMenuTable::AttachedItem sAttachment{

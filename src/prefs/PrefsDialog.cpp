@@ -600,7 +600,7 @@ PrefsDialog::~PrefsDialog()
 {
 }
 
-int PrefsDialog::ShowModal()
+void PrefsDialog::PrepareModal()
 {
    if (mCategories) {
       /* long is signed, size_t is unsigned. On some platforms they are different
@@ -619,8 +619,17 @@ int PrefsDialog::ShowModal()
       SetTitle(Temp);
       SetName(Temp);
    }
+}
 
+int PrefsDialog::ShowModal()
+{
+   PrepareModal();
    return wxDialogWrapper::ShowModal();
+}
+
+void PrefsDialog::ShowModal(std::function<void (int)> callback) {
+   PrepareModal();
+   wxDialogWrapper::ShowModal(callback);
 }
 
 void PrefsDialog::OnCancel(wxCommandEvent & WXUNUSED(event))

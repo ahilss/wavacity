@@ -37,6 +37,7 @@ class AUDACITY_DLL_API PrefsDialog /* not final */ : public wxDialogWrapper
 
    // Defined this so a protected virtual can be invoked after the constructor
    int ShowModal() override;
+   void ShowModal(std::function<void (int)> callback) override;
    void ShuttleAll( ShuttleGui & S);
 
    void OnCategoryChange(wxCommandEvent & e);
@@ -58,6 +59,8 @@ class AUDACITY_DLL_API PrefsDialog /* not final */ : public wxDialogWrapper
 
     // Called after OK is clicked and all pages validate
     virtual void SavePreferredPage() = 0;
+
+    void PrepareModal();
 
 private:
    void RecordExpansionState();

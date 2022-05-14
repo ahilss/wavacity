@@ -1973,7 +1973,7 @@ bool AudacityApp::InitTempDir()
    #endif
 
    #ifdef __EMSCRIPTEN__
-       temp = "/tmp";
+   temp = "/tmp";
    #endif
 
    if (temp.empty()) {
@@ -2869,7 +2869,11 @@ static audacity::ApplicationSettings::Scope applicationSettingsScope {
       static std::once_flag configSetupFlag;
       std::call_once(configSetupFlag, [&]{
          const auto configFileName = wxFileName { FileNames::Configuration() };
+#ifdef __WXWASM__
+         gConfig = std::make_shared<wxConfig>(
+#else
          gConfig = AudacityFileConfig::Create(
+#endif
             wxTheApp->GetAppName(), wxEmptyString,
             configFileName.GetFullPath(),
             wxEmptyString, wxCONFIG_USE_LOCAL_FILE);
@@ -2882,12 +2886,20 @@ static audacity::ApplicationSettings::Scope applicationSettingsScope {
 void RegisterAll() {
   RegisterSampleBlock();
   RegisterSelectionState();
+  RegisterPrefs();
   RegisterMenus();
   RegisterToolBars();
   RegisterImportPlugins();
   RegisterExportPlugins();
   RegisterEffects();
   RegisterViews();
+}
+
+void RegisterPrefs() {
+  RegisterMousePrefs();
+  RegisterDevicePrefs();
+  RegisterRecorderPrefs();
+  RegisterWarningPrefs();
 }
 
 void RegisterMenus() {

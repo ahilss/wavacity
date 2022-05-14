@@ -657,3 +657,5 @@ namespace{
       DevicePrefsFactory
    };
 }
+
+void RegisterDevicePrefs() {}

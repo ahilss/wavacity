@@ -303,3 +303,5 @@ PrefsPanel::Registration sAttachment{ "Recording",
    }
 };
 }
+
+void RegisterRecorderPrefs() {}

@@ -247,6 +247,12 @@ void RegisterTrackShifter();
 void RegisterTrackView();
 void RegisterViews();
 
+void RegisterDevicePrefs();
+void RegisterMousePrefs();
+void RegisterRecorderPrefs();
+void RegisterWarningPrefs();
+void RegisterPrefs();
+
 void InjectSampleBlockFactoryFactory();
 
 #endif

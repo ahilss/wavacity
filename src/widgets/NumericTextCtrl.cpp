@@ -462,7 +462,8 @@ bool NumericTextCtrl::Layout()
    wxPen Pen;
    wxBrush Brush;
 
-   mBackgroundBitmap = std::make_unique<wxBitmap>(mWidth + mButtonWidth, mHeight,24);
+   mBackgroundBitmap = std::make_unique<wxBitmap>();
+   mBackgroundBitmap->CreateScaled(mWidth + mButtonWidth, mHeight, 24, GetContentScaleFactor());
    memDC.SelectObject(*mBackgroundBitmap);
 
    theTheme.SetBrushColour( Brush, clrTimeHours );

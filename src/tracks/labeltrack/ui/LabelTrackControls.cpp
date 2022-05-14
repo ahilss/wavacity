@@ -66,9 +66,11 @@ enum
 };
 
 BEGIN_POPUP_MENU(LabelTrackMenuTable)
+#ifndef __WXWASM__
    BeginSection( "Basic" );
       AppendItem( "Font", OnSetFontID, XXO("&Font..."), POPUP_MENU_FN( OnSetFont ) );
    EndSection();
+#endif
 END_POPUP_MENU()
 
 void LabelTrackMenuTable::OnSetFont(wxCommandEvent &)
