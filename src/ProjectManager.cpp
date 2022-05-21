@@ -629,31 +629,39 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
 // static method, can be called outside of a project
 void ProjectManager::OpenFiles(AudacityProject *proj)
 {
+/*
    ShowErrorDialog(&GetProjectFrame( *proj ), XO("Error"),
                    XO("Open is not yet supported on the web version"), wxT("File_Menu"));
    return;
-   auto selectedFiles =
-      ProjectFileManager::ShowOpenDialog(FileNames::Operation::Open);
-   if (selectedFiles.size() == 0) {
-      Importer::SetLastOpenType({});
-      return;
-   }
+*/
+   const FileNames::FileType extraType = {};
 
-   //first sort selectedFiles.
-   selectedFiles.Sort(FileNames::CompareNoCase);
+   ProjectFileManager::ShowOpenDialog(FileNames::Operation::Open,
+      extraType,
+      [proj](const wxArrayString& files) mutable {
+         wxArrayString selectedFiles = files;
 
-   auto cleanup = finally( [] {
-      Importer::SetLastOpenType({});
-   } );
+         if (selectedFiles.size() == 0)  {
+            Importer::SetLastOpenType({});
+            return;
+         }
 
-   for (const auto &fileName : selectedFiles) {
-      // Make sure it isn't already open.
-      if (ProjectFileManager::IsAlreadyOpen(fileName))
-         continue; // Skip ones that are already open.
+         //first sort selectedFiles.
+         selectedFiles.Sort(FileNames::CompareNoCase);
 
-      proj = OpenProject( proj, fileName,
-         true /* addtohistory */, false /* reuseNonemptyProject */ );
-   }
+         auto cleanup = finally( [] {
+            Importer::SetLastOpenType({});
+         } );
+
+         for (const auto &fileName : selectedFiles) {
+            // Make sure it isn't already open.
+            if (ProjectFileManager::IsAlreadyOpen(fileName))
+               continue; // Skip ones that are already open.
+
+            proj = OpenProject( proj, fileName,
+               true /* addtohistory */, false /* reuseNonemptyProject */ );
+         }
+      });
 }
 
 bool ProjectManager::SafeToOpenProjectInto(AudacityProject &proj)

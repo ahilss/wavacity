@@ -77,8 +77,9 @@ public:
     * @return Array of file paths which the user selected to open (multiple
     * selections allowed).
     */
-   static wxArrayString ShowOpenDialog(FileNames::Operation op,
-      const FileNames::FileType &extraType = {});
+   static void ShowOpenDialog(FileNames::Operation op,
+      const FileNames::FileType &extraType = {},
+      std::function<void (const wxArrayString&)> callback = nullptr);
 
    static bool IsAlreadyOpen(const FilePath &projPathName);
 

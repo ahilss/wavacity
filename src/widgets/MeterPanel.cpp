@@ -397,7 +397,7 @@ void MeterPanel::UpdateSelectedPrefs(int id)
 {
    if (id == MeterPrefsID())
    {
-#if USE_PORTMIXER
+#if USE_PORTMIXER || defined(__WXWASM__)
       if (mIsInput && mSlider)
       {
          // Show or hide the input slider based on whether it works
@@ -411,7 +411,7 @@ void MeterPanel::UpdateSelectedPrefs(int id)
 
 void MeterPanel::UpdateSliderControl()
 {
-#if USE_PORTMIXER
+#if USE_PORTMIXER || defined(__WXWASM__)
    float inputVolume;
    float playbackVolume;
    int inputSource;
@@ -769,7 +769,7 @@ void MeterPanel::SetStyle(Style newStyle)
 
 void MeterPanel::SetMixer(wxCommandEvent & WXUNUSED(event))
 {
-#if USE_PORTMIXER
+#if USE_PORTMIXER || defined(__WXWASM__)
    if (mSlider)
    {
       float inputVolume;

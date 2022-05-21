@@ -53,6 +53,9 @@ public:
 
     virtual void SetFileExtension(const wxString& extension);
 
+    void OnOpenFile(const wxString& filename);
+    void OnOpenFileFailed(const wxString& filename);
+
 protected:
     // override this from wxTLW since the native
     // form doesn't have any m_wxwindow
@@ -64,7 +67,9 @@ protected:
 private:
     void OnSize(wxSizeEvent&);
 
-    wxGenericFileCtrl    m_fc;
+    wxArrayString m_filterNames;
+    int m_filterIndex;
+    std::function<void (int)> m_callback;
 
     DECLARE_DYNAMIC_CLASS(FileDialog)
     DECLARE_EVENT_TABLE()

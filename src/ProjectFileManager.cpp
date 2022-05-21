@@ -857,8 +857,9 @@ void ProjectFileManager::CloseProject()
 }
 
 // static method, can be called outside of a project
-wxArrayString ProjectFileManager::ShowOpenDialog(FileNames::Operation op,
-   const FileNames::FileType &extraType )
+void ProjectFileManager::ShowOpenDialog(FileNames::Operation op,
+   const FileNames::FileType &extraType,
+   std::function<void (const wxArrayString&)> callback)
 {
    // Construct the filter
    const auto fileTypes = Importer::Get().GetFileTypes( extraType );
@@ -866,36 +867,39 @@ wxArrayString ProjectFileManager::ShowOpenDialog(FileNames::Operation op,
    // Retrieve saved path
    auto path = FileNames::FindDefaultPath(op);
 
-   // Construct and display the file dialog
-   wxArrayString selected;
-
-   FileDialogWrapper dlog(nullptr,
+   FileDialogWrapper *dlog = safenew FileDialogWrapper(nullptr,
       XO("Select one or more files"),
       path,
       wxT(""),
       fileTypes,
       wxFD_OPEN | wxFD_MULTIPLE | wxRESIZE_BORDER);
 
-   dlog.SetFilterIndex( Importer::SelectDefaultOpenType( fileTypes ) );
+   dlog->SetFilterIndex( Importer::SelectDefaultOpenType( fileTypes ) );
 
-   int dialogResult = dlog.ShowModal();
+   dlog->ShowModal([op, callback, fileTypes, dlog](int dialogResult) {
+      // Construct and display the file dialog
+      wxArrayString selected;
 
-   // Convert the filter index to type and save
-   auto index = dlog.GetFilterIndex();
-   const auto &saveType = fileTypes[ index ];
+     // Convert the filter index to type and save
+     auto index = dlog->GetFilterIndex();
+     const auto &saveType = fileTypes[ index ];
 
-   Importer::SetDefaultOpenType( saveType );
-   Importer::SetLastOpenType( saveType );
+     Importer::SetDefaultOpenType( saveType );
+     Importer::SetLastOpenType( saveType );
 
-   if (dialogResult == wxID_OK) {
-      // Return the selected files
-      dlog.GetPaths(selected);
+     if (dialogResult == wxID_OK) {
+        // Return the selected files
+        dlog->GetPaths(selected);
 
-      // Remember the directory
-      FileNames::UpdateDefaultPath(op, ::wxPathOnly(dlog.GetPath()));
-   }
+        // Remember the directory
+        FileNames::UpdateDefaultPath(op, ::wxPathOnly(dlog->GetPath()));
+     }
 
-   return selected;
+     if (callback) {
+        callback(selected);
+     }
+     delete dlog;
+   });
 }
 
 // static method, can be called outside of a project

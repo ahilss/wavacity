@@ -139,51 +139,56 @@ void DoExport(
 void DoImport(const CommandContext &context, bool isRaw)
 {
    auto &project = context.project;
-   auto &trackFactory = WaveTrackFactory::Get( project );
-   auto &viewport = Viewport::Get(project);
-   auto &window = GetProjectFrame(project);
+   FileNames::FileType extraType = {};
 
-   auto selectedFiles = ProjectFileManager::ShowOpenDialog(FileNames::Operation::Import);
-   if (selectedFiles.size() == 0) {
-      Importer::SetLastOpenType({});
-      return;
-   }
+   ProjectFileManager::ShowOpenDialog(FileNames::Operation::Import,
+      extraType,
+      [isRaw, &project](const wxArrayString& files) {
+         auto &trackFactory = WaveTrackFactory::Get( project );
+         auto &window = ProjectWindow::Get( project );
 
-   // PRL:  This affects FFmpegImportPlugin::Open which resets the preference
-   // to false.  Should it also be set to true on other paths that reach
-   // AudacityProject::Import ?
-   NewImportingSession.Write(false);
-
-   selectedFiles.Sort(FileNames::CompareNoCase);
-
-   auto cleanup = finally( [&] {
-
-      Importer::SetLastOpenType({});
-      viewport.ZoomFitHorizontallyAndShowTrack(nullptr);
-      viewport.HandleResize(); // Adjust scrollers for NEW track sizes.
-   } );
-
-   wxArrayString filesToImport;
-   for (size_t ff = 0; ff < selectedFiles.size(); ff++) {
-      wxString fileName = selectedFiles[ff];
-
-      FileNames::UpdateDefaultPath(FileNames::Operation::Import, ::wxPathOnly(fileName));
-
-      if (isRaw) {
-         TrackHolders newTracks;
-
-         ::ImportRaw(project, &window, fileName, &trackFactory, newTracks);
-
-         if (newTracks.size() > 0) {
-            ProjectFileManager::Get( project )
-               .AddImportedTracks(fileName, std::move(newTracks));
+         auto selectedFiles = files;
+         if (selectedFiles.size() == 0) {
+            Importer::SetLastOpenType({});
+            return;
          }
-      }
-      else
-         filesToImport.Add(fileName);
-   }
-   if (!isRaw)
-      ProjectFileManager::Get(project).Import(filesToImport);
+
+         // PRL:  This affects FFmpegImportPlugin::Open which resets the preference
+         // to false.  Should it also be set to true on other paths that reach
+         // AudacityProject::Import ?
+         NewImportingSession.Write(false);
+
+         selectedFiles.Sort(FileNames::CompareNoCase);
+
+         auto cleanup = finally( [&] {
+
+            Importer::SetLastOpenType({});
+            Viewport::Get(project).ZoomFitHorizontallyAndShowTrack(nullptr);
+            Viewport::Get(project).HandleResize(); // Adjust scrollers for NEW track sizes.
+         } );
+
+         wxArrayString filesToImport;
+         for (size_t ff = 0; ff < selectedFiles.size(); ff++) {
+            wxString fileName = selectedFiles[ff];
+
+            FileNames::UpdateDefaultPath(FileNames::Operation::Import, ::wxPathOnly(fileName));
+
+            if (isRaw) {
+               TrackHolders newTracks;
+
+               ::ImportRaw(project, &window, fileName, &trackFactory, newTracks);
+
+               if (newTracks.size() > 0) {
+                  ProjectFileManager::Get( project )
+                     .AddImportedTracks(fileName, std::move(newTracks));
+               }
+            }
+            else
+               filesToImport.Add(fileName);
+         }
+         if (!isRaw)
+            ProjectFileManager::Get(project).Import(filesToImport);
+      });
 }
 
 // Menu handler functions
@@ -196,6 +201,9 @@ void OnNew(const CommandContext & )
 void OnOpen(const CommandContext &context )
 {
    auto &project = context.project;
+#ifdef __WXWASM__
+   ProjectManager::Get( project ).ResetProjectToEmpty();
+#endif
    ProjectManager::OpenFiles(&project);
 
    int unavailablePlugins = 0;
