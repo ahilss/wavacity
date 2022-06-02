@@ -330,7 +330,7 @@ void OnExportLabels(const CommandContext &context)
    }
    else
       fName = (*trackRange.rbegin())->GetName();
-
+#ifndef __WXWASM__
    fName = SelectFile(FileNames::Operation::Export,
       XO("Export Labels As:"),
       wxEmptyString,
@@ -339,6 +339,7 @@ void OnExportLabels(const CommandContext &context)
       { FileNames::TextFiles, LabelTrack::SubripFiles, LabelTrack::WebVTTFiles, LabelTrack::PodcastChaptersFiles },
       wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxRESIZE_BORDER,
       &window);
+#endif
 
    if (fName.empty())
       return;
@@ -375,6 +376,10 @@ void OnExportLabels(const CommandContext &context)
 
    f.Write();
    f.Close();
+
+#ifdef __WXWASM__
+   FileNames::DownloadExport(fName);
+#endif
 }
 
 void OnImport(const CommandContext &context)
@@ -385,48 +390,50 @@ void OnImport(const CommandContext &context)
 void OnImportLabels(const CommandContext &context)
 {
    auto &project = context.project;
-   auto &tracks = TrackList::Get( project );
-   auto &viewport = Viewport::Get(project);
    auto &window = GetProjectFrame(project);
 
-   wxString fileName =
-       SelectFile(FileNames::Operation::Open,
+   SelectFile(FileNames::Operation::Open,
          XO("Select a text file containing labels"),
          wxEmptyString,     // Path
          wxT(""),       // Name
          wxT(""),       // Extension
          { LabelTrack::AllSupportedFiles, FileNames::TextFiles, LabelTrack::SubripFiles, FileNames::AllFiles },
          wxRESIZE_BORDER,        // Flags
-         &window);    // Parent
+         &window,    // Parent
+         [&project](const FilePath &fileName) {
+     auto &trackFactory = WaveTrackFactory::Get( project );
+     auto &tracks = TrackList::Get( project );
+     auto &window = ProjectWindow::Get( project );
 
-   if (!fileName.empty()) {
-      LabelFormat format = LabelTrack::FormatForFileName(fileName);
-      wxTextFile f;
+     if (!fileName.empty()) {
+        LabelFormat format = LabelTrack::FormatForFileName(fileName);
+        wxTextFile f;
 
-      f.Open(fileName);
-      if (!f.IsOpened()) {
-         AudacityMessageBox(
-            XO("Could not open file: %s").Format( fileName ) );
-         return;
-      }
+        f.Open(fileName);
+        if (!f.IsOpened()) {
+           AudacityMessageBox(
+              XO("Could not open file: %s").Format( fileName ) );
+           return;
+        }
 
-      auto newTrack = std::make_shared<LabelTrack>();
-      wxString sTrackName;
-      wxFileName::SplitPath(fileName, NULL, NULL, &sTrackName, NULL);
-      newTrack->SetName(sTrackName);
+        auto newTrack = std::make_shared<LabelTrack>();
+        wxString sTrackName;
+        wxFileName::SplitPath(fileName, NULL, NULL, &sTrackName, NULL);
+        newTrack->SetName(sTrackName);
 
-      newTrack->Import(f, format);
+        newTrack->Import(f, format);
 
-      SelectUtilities::SelectNone( project );
-      newTrack->SetSelected(true);
-      tracks.Add( newTrack );
+        SelectUtilities::SelectNone( project );
+        newTrack->SetSelected(true);
+        tracks.Add( newTrack );
 
-      ProjectHistory::Get( project ).PushState(
-         XO("Imported labels from '%s'").Format( fileName ),
-            XO("Import Labels"));
+        ProjectHistory::Get( project ).PushState(
+           XO("Imported labels from '%s'").Format( fileName ),
+              XO("Import Labels"));
 
-      viewport.ZoomFitHorizontallyAndShowTrack(nullptr);
-   }
+        Viewport::Get(project).ZoomFitHorizontallyAndShowTrack(nullptr);
+     }
+   });
 }
 
 void OnImportRaw(const CommandContext &context)
@@ -515,6 +522,7 @@ auto FileMenu()
             } )
          )*/
       ),
+#ifndef __WXWASM__
       Section( "Save",
          Menu( wxT("Save"), XXO("&Save Project"),
             Command( wxT("Save"), XXO("&Save Project"), OnSave,
@@ -533,6 +541,7 @@ auto FileMenu()
          //Command( wxT("Compact"), XXO("Co&mpact Project"), OnCompact,
          //   AudioIONotBusyFlag(), wxT("Shift+A") )
       ),
+#endif
 
       Section( "Import-Export",
          Command( wxT("Export"), XXO("&Export Audio..."), OnExportAudio,

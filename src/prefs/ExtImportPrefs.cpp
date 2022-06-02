@@ -862,3 +862,5 @@ PrefsPanel::Registration sAttachment{ "ExtImport",
    { "ImportExport" }
 };
 }
+
+void RegisterExtImportPrefs() {}

@@ -25,6 +25,11 @@ public:
       const EffectDialogFactory &factory,
       std::shared_ptr<EffectInstance> &pInstance, EffectSettingsAccess &access,
       bool forceModal = false) override;
+   void ShowInterfaceAsync( wxWindow &parent,
+      const EffectDialogFactory &factory,
+      EffectSettingsAccess &access,
+      bool forceModal = false,
+      std::function<void (bool)> callback = nullptr) override;
 
    class Dialog;
 private:

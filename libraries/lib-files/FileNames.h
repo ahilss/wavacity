@@ -64,6 +64,10 @@ namespace FileNames
       bool appendExtensions = false;
    };
 
+#ifdef __WXWASM__
+   FILES_API bool DownloadExport(const FilePath &path);
+#endif
+
    // Frequently used types
    extern FILES_API const FileType
         AllFiles // *

@@ -26,6 +26,32 @@ used throughout Audacity into this one place.
 
 #include <memory>
 
+#ifdef __WXWASM__
+#include <emscripten.h>
+#include <wx/file.h>
+#include <vector>
+
+bool FileNames::DownloadExport(const FilePath &path)
+{
+   wxFile file(path);
+   bool success = false;
+
+   if (file.IsOpened() && file.Length() >= 0) {
+      std::vector<char> bytes(file.Length());
+
+      if (file.Read(bytes.data(), bytes.size()) == file.Length()) {
+         const auto name = wxFileName(path).GetFullName().utf8_str();
+         EM_ASM({
+            downloadFile(UTF8ToString($0), $1, $2);
+         }, name.data(), bytes.size(), bytes.data());
+         file.Close();
+         success = wxRemoveFile(path);
+      }
+   }
+   return success;
+}
+#endif
+
 #include <wx/defs.h>
 #include <wx/filename.h>
 #include <wx/stdpaths.h>

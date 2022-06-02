@@ -27,11 +27,39 @@ SelectFile(FileNames::Operation op,
       wxString filter;
       if ( !default_extension.empty() )
          filter = wxT("*.") + default_extension;
-      return FileSelector(
+      FileSelector(
             message.Translation(), path, default_filename, filter,
             FormatWildcard( fileTypes ),
             flags, parent, wxDefaultCoord, wxDefaultCoord);
+      return wxEmptyString;
    });
+}
+
+void SelectFile(FileNames::Operation op,
+   const TranslatableString& message,
+   const FilePath& default_path,
+   const FilePath& default_filename,
+   const FileExtension& default_extension,
+   const FileTypes& fileTypes,
+   int flags,
+   wxWindow *parent,
+   std::function<void (const FilePath&)> callback)
+{
+    wxString filter;
+    if ( !default_extension.empty() )
+       filter = wxT("*.") + default_extension;
+    auto path = gPrefs->Read(PreferenceKey(op, FileNames::PathType::User), default_path);
+    if (path.empty())
+       path = FileNames::FindDefaultPath(op);
+
+    FileSelector(
+          message.Translation(), path, default_filename, filter,
+          FileNames::FormatWildcard( fileTypes ),
+          flags, parent, wxDefaultCoord, wxDefaultCoord,
+          [op, callback](const FilePath& result) {
+            FileNames::UpdateDefaultPath(op, ::wxPathOnly(result));
+            callback(result);
+          });
 }
 
 #if defined(__WXMSW__)

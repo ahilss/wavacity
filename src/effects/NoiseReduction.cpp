@@ -135,7 +135,44 @@ int PromptUser(
       return 0;
    return returnCode;
 }
+#ifdef __WXWASM__
+void PromptUserAsync(
+   EffectNoiseReduction::Settings& settings,
+   EffectNoiseReduction* effect,
+   EffectSettingsAccess& access,
+   wxWindow& parent,
+   bool hasProfile,
+   bool batch,
+   std::function<void(bool)> callback)
+{
+   auto *dialog = safenew EffectNoiseReduction::Dialog(
+      effect, access, &settings, &parent, hasProfile, batch);
+   dialog->CentreOnParent();
+   dialog->ShowModal([&settings, dialog, callback](int result) {
+      bool accepted = false;
+
+      if (result != 0) {
+         settings = dialog->GetTempSettings();
+         settings.mDoProfile = result == 1;
+         accepted = settings.PrefsIO(false);
+      }
+      dialog->Destroy();
+      callback(accepted);
+   });
+}
+#endif
 } // namespace
+
+void EffectNoiseReduction::ShowInterfaceAsync(
+   wxWindow &parent,
+   const EffectDialogFactory &,
+   EffectSettingsAccess &access,
+   bool forceModal,
+   std::function<void(bool)> callback)
+{
+   PromptUserAsync(*mSettings, this, access, parent, bool(mStatistics),
+      forceModal, callback);
+}
 
 //! An override still here for historical reasons, ignoring the factory
 //! and the access

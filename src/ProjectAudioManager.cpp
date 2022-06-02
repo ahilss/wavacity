@@ -47,6 +47,9 @@ Paul Licameli split from ProjectManager.cpp
 #include "widgets/MeterPanelBase.h"
 #include "AudacityMessageBox.h"
 
+#ifdef __WXWASM__
+#include "emscripten.h"
+#endif
 
 static AudacityProject::AttachedObjects::RegisteredFactory
 sProjectAudioManagerKey {
@@ -479,6 +482,17 @@ void ProjectAudioManager::PlayCurrentRegion(bool newDefault /* = false */,
       return;
 
    AudacityProject *p = &mProject;
+
+#ifdef __WXWASM__
+   if (EM_ASM_INT({return isAudioPlaybackSupported();}) == 0) {
+      auto &window = GetProjectFrame( mProject );
+         ShowErrorDialog(&window, XO("Error"),
+                         XO("Audio playback not supported on Safari.\nTry opening in desktop Chrome or Firefox."),
+                         wxT("Error_opening_sound_device"));
+      return;
+   }
+
+#endif
 
    {
 

@@ -251,6 +251,7 @@ void RegisterDevicePrefs();
 void RegisterMousePrefs();
 void RegisterRecorderPrefs();
 void RegisterWarningPrefs();
+void RegisterExtImportPrefs();
 void RegisterPrefs();
 
 void InjectSampleBlockFactoryFactory();

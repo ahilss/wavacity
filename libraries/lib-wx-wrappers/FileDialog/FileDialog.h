@@ -70,7 +70,7 @@ protected:
 // FileDialog convenience functions
 //----------------------------------------------------------------------------
 
-WX_WRAPPERS_API wxString
+WX_WRAPPERS_API void
 FileSelector(const wxString& message = wxFileSelectorPromptStr,
              const wxString& default_path = wxEmptyString,
              const wxString& default_filename = wxEmptyString,
@@ -78,7 +78,8 @@ FileSelector(const wxString& message = wxFileSelectorPromptStr,
              const wxString& wildcard = wxFileSelectorDefaultWildcardStr,
              int flags = 0,
              wxWindow *parent = NULL,
-             int x = wxDefaultCoord, int y = wxDefaultCoord);
+             int x = wxDefaultCoord, int y = wxDefaultCoord,
+             std::function<void (const wxString&)> callback = nullptr);
 
 // An extended version of FileSelector
 WX_WRAPPERS_API wxString

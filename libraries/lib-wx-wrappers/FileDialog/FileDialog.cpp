@@ -58,14 +58,15 @@ void FileDialogBase::CreateUserPane(wxWindow *parent)
 // FileDialog convenience functions
 //----------------------------------------------------------------------------
 
-wxString FileSelector(const wxString& title,
+void FileSelector(const wxString& title,
                       const wxString& defaultDir,
                       const wxString& defaultFileName,
                       const wxString& defaultExtension,
                       const wxString& filter,
                       int flags,
                       wxWindow *parent,
-                      int x, int y)
+                      int x, int y,
+                      std::function<void (const wxString&)> callback)
 {
     // The defaultExtension, if non-empty, is
     // appended to the filename if the user fails to type an extension. The new
@@ -84,7 +85,7 @@ wxString FileSelector(const wxString& title,
     else if ( !filter.empty() )
         filter2 = filter;
 
-    FileDialog fileDialog(parent, title, defaultDir,
+    FileDialog *fileDialog = safenew FileDialog(parent, title, defaultDir,
                             defaultFileName, filter2,
                             flags, wxPoint(x, y));
 
@@ -106,16 +107,20 @@ wxString FileSelector(const wxString& title,
         }
 
         if (filterIndex > 0)
-            fileDialog.SetFilterIndex(filterIndex);
+            fileDialog->SetFilterIndex(filterIndex);
     }
 
-    wxString filename;
-    if ( fileDialog.ShowModal() == wxID_OK )
-    {
-        filename = fileDialog.GetPath();
-    }
-
-    return filename;
+    fileDialog->ShowModal([callback, fileDialog] (int retCode) {
+       wxString filename;
+       if (retCode == wxID_OK)
+       {
+          filename = fileDialog->GetPath();
+       }
+       if (callback) {
+          callback(filename);
+       }
+       delete fileDialog;
+    });
 }
 
 //----------------------------------------------------------------------------
@@ -145,7 +150,6 @@ wxString FileSelectorEx(const wxString& title,
     {
         if ( defaultFilterIndex )
             *defaultFilterIndex = fileDialog.GetFilterIndex();
-
         filename = fileDialog.GetPath();
     }
 

@@ -12,6 +12,7 @@
 #define __AUDACITY_SELECT_FILE__
 
 #include "Identifier.h" // for FilePath
+#include <functional>
 #include <vector>
 class wxWindow;
 
@@ -31,6 +32,17 @@ SelectFile(FileNames::Operation op,   // op matters only when default_path is em
    const FileTypes& fileTypes,
    int flags,
    wxWindow *parent);
+
+void
+SelectFile(FileNames::Operation op,   // op matters only when default_path is empty
+   const TranslatableString& message,
+   const FilePath& default_path,
+   const FilePath& default_filename,
+   const FileExtension& default_extension,
+   const FileTypes& fileTypes,
+   int flags,
+   wxWindow *parent,
+   std::function<void (const FilePath&)> callback);
 
 /** \brief Protect against Unicode to multi-byte conversion failures
  * on Windows */

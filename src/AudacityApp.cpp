@@ -1117,7 +1117,7 @@ void AudacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
 {
   AudacityProject *proj = GetActiveProject();
   try {
-   proj = ProjectManager::OpenProject( proj, "/test_song.mp3" );
+   proj = ProjectManager::OpenProject( proj, "/test_song.ogg" );
   } catch (MessageBoxException& e) {
     printf("Open failed\n");
   }
@@ -2900,6 +2900,7 @@ void RegisterPrefs() {
   RegisterDevicePrefs();
   RegisterRecorderPrefs();
   RegisterWarningPrefs();
+  //RegisterExtImportPrefs();
 }
 
 void RegisterMenus() {
