@@ -650,9 +650,6 @@ WritableSampleTrackArray ProjectAudioManager::ChooseExistingRecordingTracks(
 /*! @excsafety{Strong} -- For state of current project's tracks */
 void ProjectAudioManager::OnRecord(bool altAppearance)
 {
-   ShowErrorDialog(&GetProjectFrame( mProject ), XO("Error"),
-                   XO("Recording is not yet supported on the web version"), wxT("Error_opening_sound_device"));
-   return;
    bool bPreferNewTrack;
    gPrefs->Read("/GUI/PreferNewTrackRecord", &bPreferNewTrack, false);
    const bool appendRecord = (altAppearance == bPreferNewTrack);

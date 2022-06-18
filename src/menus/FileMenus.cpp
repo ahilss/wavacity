@@ -201,9 +201,6 @@ void OnNew(const CommandContext & )
 void OnOpen(const CommandContext &context )
 {
    auto &project = context.project;
-#ifdef __WXWASM__
-   ProjectManager::Get( project ).ResetProjectToEmpty();
-#endif
    ProjectManager::OpenFiles(&project);
 
    int unavailablePlugins = 0;
@@ -249,10 +246,14 @@ void OnProjectReset(const CommandContext &context)
 
 void OnClose(const CommandContext &context )
 {
+#ifndef __WXWASM__
    auto &project = context.project;
    auto &window = GetProjectFrame(project);
    ProjectFileManager::Get( project ).SetMenuClose(true);
    window.Close();
+#else
+   OnProjectReset(context);
+#endif
 }
 
 void OnCompact(const CommandContext &context)
@@ -481,7 +482,7 @@ auto FileMenu()
 
          /*i18n-hint: (verb)*/
          Command( wxT("Open"), XXO("&Open..."), OnOpen,
-            AudioIONotBusyFlag(), wxT("Ctrl+O") )/*,
+            AudioIONotBusyFlag(), wxT("Ctrl+O") ), /*
 
    #ifdef EXPERIMENTAL_RESET
          // Empty the current project and forget its name and path.  DANGEROUS

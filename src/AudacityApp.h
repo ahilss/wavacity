@@ -162,6 +162,7 @@ void RegisterToolbarMenu();
 void RegisterTrackMenu();
 void RegisterTransportMenu();
 void RegisterViewMenu();
+void RegisterHistoryMenuItem();
 void RegisterMenus();
 
 void RegisterLabelTrackControls();
@@ -225,10 +226,14 @@ void RegisterSilenceEffect();
 void RegisterToneGenEffect();
 void RegisterTruncSilenceEffect();
 void RegisterWahwahEffect();
+void RegisterNyquistEffects();
 void RegisterEffects();
 
 void RegisterLabelTrackShifter();
 void RegisterLabelTrackView();
+void RegisterNoteTrackControls();
+void RegisterNoteTrackView();
+void RegisterNoteTrackShifter();
 void RegisterTimeTrackControls();
 void RegisterTimeTrackView();
 void RegisterWaveTrackView();

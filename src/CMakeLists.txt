@@ -673,24 +673,24 @@ set( SOURCES
       tracks/labeltrack/ui/LabelTrackVRulerControls.h
       tracks/labeltrack/ui/LabelTrackView.cpp
       tracks/labeltrack/ui/LabelTrackView.h
-      tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.h
-      tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.h
-      tracks/playabletrack/notetrack/ui/NoteTrackControls.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackControls.h
-      tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.h
-      tracks/playabletrack/notetrack/ui/NoteTrackMenuItems.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackShifter.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.h
-      tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.h
-      tracks/playabletrack/notetrack/ui/NoteTrackVZoomHandle.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackVZoomHandle.h
-      tracks/playabletrack/notetrack/ui/NoteTrackView.cpp
-      tracks/playabletrack/notetrack/ui/NoteTrackView.h
+      #tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.h
+      #tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.h
+      #tracks/playabletrack/notetrack/ui/NoteTrackControls.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackControls.h
+      #tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.h
+      #tracks/playabletrack/notetrack/ui/NoteTrackMenuItems.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackShifter.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.h
+      #tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.h
+      #tracks/playabletrack/notetrack/ui/NoteTrackVZoomHandle.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackVZoomHandle.h
+      #tracks/playabletrack/notetrack/ui/NoteTrackView.cpp
+      #tracks/playabletrack/notetrack/ui/NoteTrackView.h
       tracks/playabletrack/notetrack/ui/StretchHandle.cpp
       tracks/playabletrack/notetrack/ui/StretchHandle.h
       tracks/playabletrack/ui/PlayableTrackButtonHandles.cpp

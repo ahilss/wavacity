@@ -1801,9 +1801,6 @@ bool MeterPanel::IsMeterDisabled() const
 
 void MeterPanel::StartMonitoring()
 {
-   ShowErrorDialog(&GetProjectFrame( *mProject ), XO("Error"),
-                   XO("Monitoring is not yet supported on the web version"), wxT("File_Menu"));
-   return;
    bool start = !mMonitoring;
 
    auto gAudioIO = AudioIO::Get();

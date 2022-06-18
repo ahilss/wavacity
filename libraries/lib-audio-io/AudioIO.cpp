@@ -473,6 +473,7 @@ static PaSampleFormat AudacityToPortAudioSampleFormat(sampleFormat format)
 bool AudioIO::StartPortAudioStream(const AudioIOStartStreamOptions &options,
    unsigned int numPlaybackChannels, unsigned int numCaptureChannels)
 {
+   printf("StartPortAudioStream: %u %u\n", numPlaybackChannels, numCaptureChannels);
    auto sampleRate = options.rate;
    mNumPauseFrames = 0;
    SetOwningProject( options.pProject );

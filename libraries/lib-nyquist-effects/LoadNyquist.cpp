@@ -273,3 +273,5 @@ bool NyquistEffectsModule::CheckPluginExist(const PluginPath& path) const
 // ============================================================================
 // NyquistEffectsModule implementation
 // ============================================================================
+
+void RegisterNyquistEffects() {}

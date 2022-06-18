@@ -646,6 +646,10 @@ void ProjectManager::OpenFiles(AudacityProject *proj)
             return;
          }
 
+#ifdef __WXWASM__
+         Get(*proj).ResetProjectToEmpty();
+#endif
+
          //first sort selectedFiles.
          selectedFiles.Sort(FileNames::CompareNoCase);
 

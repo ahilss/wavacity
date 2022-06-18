@@ -522,6 +522,7 @@ DirectoriesPrefsFactory()
    };
 }
 
+#ifndef __WXWASM__
 namespace
 {
    PrefsPanel::Registration sAttachment
@@ -530,4 +531,5 @@ namespace
       DirectoriesPrefsFactory()
    };
 };
+#endif
 

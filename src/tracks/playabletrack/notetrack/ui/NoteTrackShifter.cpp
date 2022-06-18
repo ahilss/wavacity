@@ -59,3 +59,5 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(MakeNoteTrackShifter) {
       return std::make_unique<NoteTrackShifter>(track);
    };
 }
+
+void RegisterNoteTrackShifter() {}

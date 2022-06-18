@@ -561,3 +561,5 @@ AttachedItem sAttachment{
 };
 
 }
+
+void RegisterHistoryMenuItem() {}

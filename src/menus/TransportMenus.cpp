@@ -803,8 +803,10 @@ auto TransportMenu()
             )
          ),
 
+#ifndef __WXWASM__
          Command( wxT("RescanDevices"), XXO("R&escan Audio Devices"),
             OnRescanDevices, AudioIONotBusyFlag() | CanStopAudioStreamFlag() ),
+#endif
 
          Menu( wxT("Options"), XXO("Transport &Options"),
             Section( "Part1",

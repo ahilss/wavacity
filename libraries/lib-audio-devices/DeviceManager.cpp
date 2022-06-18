@@ -431,7 +431,9 @@ void DeviceManager::Rescan()
       }
 
       if (info->maxInputChannels > 0) {
+#ifndef __WXWASM__
          AddSources(i, info->defaultSampleRate, &mInputDeviceSourceMaps, 1);
+#endif
       }
    }
 

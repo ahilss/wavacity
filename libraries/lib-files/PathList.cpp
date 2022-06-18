@@ -201,6 +201,7 @@ void FileNames::InitializePathList()
 
 #ifdef __WXWASM__
    FileNames::AddUniquePathToPathList(wxT("locale"), audacityPathList);
+   FileNames::AddUniquePathToPathList(wxT("share/audacity"), audacityPathList);
 #endif
 
    FileNames::SetAudacityPathList( std::move( audacityPathList ) );

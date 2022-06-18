@@ -867,7 +867,7 @@ wxListCtrl * ShuttleGuiBase::AddListControlReportMode(
    wxListCtrl * pListCtrl;
    SetProportions( 1 );
    mpWind = pListCtrl = safenew wxListCtrl(GetParent(), miId,
-      wxDefaultPosition, wxSize(230,120),//wxDefaultSize,
+      wxDefaultPosition, wxDefaultSize,
       GetStyle( wxLC_REPORT | wxLC_HRULES | wxLC_VRULES ));
 //   pListCtrl->SetMinSize( wxSize( 120,150 ));
    UpdateSizers();

@@ -409,3 +409,5 @@ DEFINE_ATTACHED_VIRTUAL_OVERRIDE(GetDefaultNoteTrackHeight) {
 }
 
 #endif
+
+void RegisterNoteTrackControls() {}

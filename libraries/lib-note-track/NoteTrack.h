@@ -17,7 +17,7 @@
 #include "Prefs.h"
 #include "PlayableTrack.h"
 
-//#if defined(USE_MIDI)
+#if defined(USE_MIDI)
 
 // define this switch to play MIDI during redisplay to sonify run times
 // Note that if SONIFY is defined, the default MIDI device will be opened
@@ -221,10 +221,17 @@ extern NOTE_TRACK_API StringSetting MIDIPlaybackDevice;
 extern NOTE_TRACK_API StringSetting MIDIRecordingDevice;
 extern NOTE_TRACK_API IntSetting MIDISynthLatency_ms;
 
-#if defined(USE_MIDI)
 ENUMERATE_TRACK_TYPE(NoteTrack);
-#endif
-//#endif // USE_MIDI
+
+#else
+class AUDACITY_DLL_API NoteTrack final
+{
+public:
+   NoteTrack() {}
+   virtual ~NoteTrack() {}
+};
+
+#endif // USE_MIDI
 
 #ifndef SONIFY
 // no-ops:

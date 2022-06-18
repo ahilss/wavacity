@@ -1561,6 +1561,7 @@ bool AudacityApp::InitPart2()
 #endif
 
    // Make sure the temp dir isn't locked by another process.
+#ifndef __WXWASM__
    {
       auto key =
          PreferenceKey(FileNames::Operation::Temp, FileNames::PathType::_None);
@@ -1570,6 +1571,7 @@ bool AudacityApp::InitPart2()
          return false;
       }
    }
+#endif
 
    //<<<< Try to avoid dialogs before this point.
    // The reason is that InitTempDir starts the single instance checker.
@@ -1974,7 +1976,7 @@ bool AudacityApp::InitTempDir()
 
    #ifdef __EMSCRIPTEN__
    temp = "/tmp";
-   #endif
+   #else
 
    if (temp.empty()) {
       // Failed
@@ -1996,6 +1998,7 @@ bool AudacityApp::InitTempDir()
 "Audacity is now going to exit. Please launch Audacity again to use the new temporary directory."));
       return false;
    }
+   #endif
 
    // The permissions don't always seem to be set on
    // some platforms.  Hopefully this fixes it...
@@ -2917,6 +2920,7 @@ void RegisterMenus() {
   RegisterTrackMenu();
   RegisterTransportMenu();
   RegisterViewMenu();
+  RegisterHistoryMenuItem();
 }
 
 void RegisterToolBars() {
@@ -2983,12 +2987,16 @@ void RegisterEffects() {
   RegisterToneGenEffect();
   RegisterTruncSilenceEffect();
   RegisterWahwahEffect();
+  RegisterNyquistEffects();
 }
 
 void RegisterViews() {
   RegisterLabelTrackControls();
   RegisterLabelTrackShifter();
   RegisterLabelTrackView();
+  //RegisterNoteTrackControls();
+  //RegisterNoteTrackView();
+  //RegisterNoteTrackShifter();
   RegisterTimeTrackControls();
   RegisterTimeTrackView();
   RegisterWaveTrackView();
