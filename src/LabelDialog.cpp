@@ -913,10 +913,13 @@ void LabelDialog::ReadSize(){
 }
 
 void LabelDialog::WriteSize(){
+// TODO(ahilss): enable when dialog resizing supported on wasm
+#ifndef __WXWASM__
    wxSize sz = GetSize();
    gPrefs->Write(wxT("/LabelEditor/Width"), sz.x);
    gPrefs->Write(wxT("/LabelEditor/Height"), sz.y);
    gPrefs->Flush();
+#endif
 }
 
 void LabelDialog::OnOK(wxCommandEvent & WXUNUSED(event))

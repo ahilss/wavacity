@@ -324,8 +324,11 @@ void OnCut(const CommandContext &context)
       },
 #endif
       [&](auto &&fallthrough){ return [&](WaveTrack &wt) {
-         if (gPrefs->Read(wxT("/GUI/EnableCutLines"), (long)0))
-            wt.ClearAndAddCutLine(selectedRegion.t0(), selectedRegion.t1());
+         if (gPrefs->ReadBool(wxT("/GUI/EnableCutLines"), false)) {
+            wt.ClearAndAddCutLine(
+               selectedRegion.t0(),
+               selectedRegion.t1());
+         }
          else
             fallthrough();
       }; },

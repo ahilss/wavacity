@@ -1325,7 +1325,7 @@ AdornedRulerPanel::AdornedRulerPanel(AudacityProject* project,
 
    mIsRecording = false;
 
-   mPlayRegionDragsSelection = (gPrefs->Read(wxT("/QuickPlay/DragSelection"), 0L) == 1)? true : false;
+   mPlayRegionDragsSelection = gPrefs->ReadBool(wxT("/QuickPlay/DragSelection"), false);
 
 #if wxUSE_TOOLTIPS
    wxToolTip::Enable(true);

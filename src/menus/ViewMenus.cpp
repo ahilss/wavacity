@@ -255,7 +255,7 @@ void OnShowExtraMenus(const CommandContext &context)
    auto &project = context.project;
    auto &commandManager = CommandManager::Get( project );
 
-   bool checked = !gPrefs->Read(wxT("/GUI/ShowExtraMenus"), 0L);
+   bool checked = !gPrefs->ReadBool(wxT("/GUI/ShowExtraMenus"), false);
    gPrefs->Write(wxT("/GUI/ShowExtraMenus"), checked);
    gPrefs->Flush();
    commandManager.Check(wxT("ShowExtraMenus"), checked);

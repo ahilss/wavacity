@@ -842,7 +842,7 @@ int AudioIO::StartStream(const TransportSequences &sequences,
    mLostSamples = 0;
    mLostCaptureIntervals.clear();
    mDetectDropouts =
-      gPrefs->Read( WarningDialogKey(wxT("DropoutDetected")), true ) != 0;
+      gPrefs->ReadBool( WarningDialogKey(wxT("DropoutDetected")), true ) != 0;
    auto cleanup = finally ( [this] { ClearRecordingException(); } );
 
    if( IsBusy() )

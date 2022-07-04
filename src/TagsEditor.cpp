@@ -886,11 +886,13 @@ void TagsEditorDialog::OnOk(wxCommandEvent & WXUNUSED(event))
    for(unsigned i = 0; i < mEditTags.size(); ++i)
       *mTags[i] = *mEditTags[i];
 
+#ifndef __WXWASM__
    wxRect r = GetRect();
    gPrefs->Write(wxT("/TagsEditorDialog/x"), r.x);
    gPrefs->Write(wxT("/TagsEditorDialog/y"), r.y);
    gPrefs->Write(wxT("/TagsEditorDialog/width"), r.width);
    gPrefs->Write(wxT("/TagsEditorDialog/height"), r.height);
+#endif
    gPrefs->Flush();
 
    EndModal(wxID_OK);

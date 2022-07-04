@@ -645,11 +645,14 @@ void PrefsDialog::OnCancel(wxCommandEvent & WXUNUSED(event))
       mUniquePage->Cancel();
 
    // Remember modified dialog size, even if cancelling.
+// TODO(ahilss): enable when dialog resizing supported on wasm
+#ifndef __WXWASM__
    if( !mUniquePage ){
       wxSize sz = GetSize();
       gPrefs->Write(wxT("/Prefs/Width"), sz.x);
       gPrefs->Write(wxT("/Prefs/Height"), sz.y);
    }
+#endif
    gPrefs->Flush();
 
    EndModal(false);
@@ -742,11 +745,14 @@ void PrefsDialog::OnOK(wxCommandEvent & WXUNUSED(event))
       mUniquePage->Commit();
    }
 
+// TODO(ahilss): enable when dialog resizing supported on wasm
+#ifndef __WXWASM__
    if( !mUniquePage ){
       wxSize sz = GetSize();
       gPrefs->Write(wxT("/Prefs/Width"), sz.x);
       gPrefs->Write(wxT("/Prefs/Height"), sz.y);
    }
+#endif
    gPrefs->Flush();
 
    SavePreferredPage();

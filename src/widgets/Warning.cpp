@@ -94,7 +94,7 @@ int ShowWarningDialog(wxWindow *parent,
                       const TranslatableString &footer)
 {
    auto key = WarningDialogKey(internalDialogName);
-   if (!gPrefs->Read(key, (long) true)) {
+   if (!gPrefs->ReadBool(key, true)) {
       return wxID_OK;
    }
 

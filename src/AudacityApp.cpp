@@ -108,6 +108,8 @@ It handles initialization and termination by subclassing wxApp.
 #include "prefs/DirectoriesPrefs.h"
 #include "prefs/GUISettings.h"
 #include "tracks/ui/Scrubbing.h"
+#include "ErrorDialog.h"
+#include <wx/config.h>
 #include "widgets/FileHistory.h"
 #include "wxWidgetsBasicUI.h"
 #include "LogWindow.h"
@@ -3014,3 +3016,21 @@ void RegisterViews() {
   RegisterTrackShifter();
   RegisterTrackView();
 }
+
+#ifdef __WXWASM__
+
+#include <emscripten.h>
+
+extern "C" {
+
+void EMSCRIPTEN_KEEPALIVE ShowJavascriptError(const char* message) {
+   ShowErrorDialog(&GetProjectFrame(*::GetActiveProject()),
+                   XO("Error"),
+                   TranslatableString(wxString::FromUTF8(message), {}),
+                   wxEmptyString,
+                   wxEmptyString);
+}
+
+}
+
+#endif

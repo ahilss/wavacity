@@ -94,9 +94,9 @@ void TrackPanelResizerCell::Draw(
             dc->SetBrush(*wxTRANSPARENT_BRUSH);
             dc->SetPen(*wxBLACK_PEN);
             const auto left = rec.GetLeft();
-            const auto right = rec.GetRight();
+            const auto right = left + rec.GetWidth();
             const auto top = rec.GetTop();
-            const auto bottom = rec.GetBottom();
+            const auto bottom = top + rec.GetHeight();
             AColor::Line( *dc, left, top,    right, top    );
             AColor::Line( *dc, left, bottom, right, bottom );
          }

@@ -256,6 +256,7 @@ static void AddSources(int deviceIndex, int rate, std::vector<DeviceSourceMap> *
    // Vista/Win7 separate these into two devices with the same names (but different
    // portaudio indices)
    // Also, for mapper devices we don't want to keep any sources, so check for it here
+#ifdef USE_PORTMIXER
    // Also, ASIO devices must not be opened during a scan
    if (isInput && !DeviceManager::IsAsioDevice(deviceIndex) &&
        !IsInputDeviceAMapperDevice(info)) {
@@ -271,6 +272,7 @@ static void AddSources(int deviceIndex, int rate, std::vector<DeviceSourceMap> *
                             paClipOff | paDitherOff,
                             DummyPaStreamCallback, NULL);
    }
+#endif
 
    if (stream && !error) {
       AddSourcesFromStream(deviceIndex, info, maps, stream);
@@ -431,9 +433,7 @@ void DeviceManager::Rescan()
       }
 
       if (info->maxInputChannels > 0) {
-#ifndef __WXWASM__
          AddSources(i, info->defaultSampleRate, &mInputDeviceSourceMaps, 1);
-#endif
       }
    }
 

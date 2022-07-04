@@ -1072,7 +1072,7 @@ void PluginManager::Iterator::Advance(bool incrementing)
          if (!all && (plugType & PluginTypeEffect)) {
             // This preference may be written by EffectsPrefs
             auto setting = mPm.GetPluginEnabledSetting( plug );
-            if (!(setting.empty() || gPrefs->Read( setting, true )))
+            if (!(setting.empty() || gPrefs->ReadBool( setting, true )))
                continue;
          }
          // Pause iteration at this match
