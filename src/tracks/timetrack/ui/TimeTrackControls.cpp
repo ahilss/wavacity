@@ -59,6 +59,55 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
    long lower = (long)(track.GetRangeLower() * 100.0 + 0.5);
    long upper = (long)(track.GetRangeUpper() * 100.0 + 0.5);
 
+#ifdef __WXWASM__
+      // MB: these lower/upper limits match the maximum allowed range of the time track
+      // envelope, but this is not strictly required
+      wxNumberEntryDialog *lowerDlg = safenew wxNumberEntryDialog(
+         NULL,
+         _("Change lower speed limit (%) to:"),
+         _("Lower speed limit"),
+         _("Lower speed limit"),
+         lower,
+         1,
+         TimeTrackControls::kRangeMax,
+         wxDefaultPosition);
+
+      lowerDlg->ShowModal([this, pTrack, lower, upper, lowerDlg](int retCode) {
+         if (retCode == wxID_OK) {
+            long newLower = lowerDlg->GetValue();
+
+            wxNumberEntryDialog *upperDlg = safenew wxNumberEntryDialog(
+               NULL,
+               _("Change upper speed limit (%) to:"),
+               _("Upper speed limit"),
+               _("Upper speed limit"),
+               upper,
+               1,
+               TimeTrackControls::kRangeMax,
+               wxDefaultPosition);
+
+            upperDlg->ShowModal([this, pTrack, newLower, upperDlg](int retCode) {
+               if (retCode == wxID_OK) {
+                  int newUpper = upperDlg->GetValue();
+                  if (newLower >= TimeTrackControls::kRangeMin &&
+                      newUpper <= TimeTrackControls::kRangeMax &&
+                      newLower < newUpper) {
+                     AudacityProject *const project = &mpData->project;
+                     pTrack->SetRangeLower((double)newLower / 100.0);
+                     pTrack->SetRangeUpper((double)newUpper / 100.0);
+                     ProjectHistory::Get( *project )
+                        .PushState(XO("Set range to '%ld' - '%ld'").Format( newLower, newUpper ),
+                           /* i18n-hint: (verb)*/
+                           XO("Set Range"));
+                     mpData->result = RefreshCode::RefreshAll;
+                  }
+               }
+               delete upperDlg;
+            });
+         }
+         delete lowerDlg;
+      });
+#else
    // MB: these lower/upper limits match the maximum allowed range of the time track
    // envelope, but this is not strictly required
 
@@ -140,6 +189,7 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
             XO("Set Range"));
       mpData->result = RefreshCode::RefreshAll;
    }
+#endif
 }
 
 void TimeTrackMenuTable::OnTimeTrackLin(wxCommandEvent & /*event*/)

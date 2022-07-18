@@ -621,12 +621,6 @@ void PrefsDialog::PrepareModal()
    }
 }
 
-int PrefsDialog::ShowModal()
-{
-   PrepareModal();
-   return wxDialogWrapper::ShowModal();
-}
-
 void PrefsDialog::ShowModal(std::function<void (int)> callback) {
    PrepareModal();
    wxDialogWrapper::ShowModal(callback);

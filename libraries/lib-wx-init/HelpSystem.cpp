@@ -86,13 +86,13 @@ void HelpSystem::ShowInfoDialog( wxWindow *parent,
                      const wxString &message,
                      const int xSize, const int ySize)
 {
-   wxDialogWrapper dlog(parent, wxID_ANY,
+   wxDialogWrapper *dlog = safenew wxDialogWrapper(parent, wxID_ANY,
                 dlogTitle,
                 wxDefaultPosition, wxDefaultSize,
                 wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER | wxMAXIMIZE_BOX /*| wxDEFAULT_FRAME_STYLE */);
 
-   dlog.SetName();
-   ShuttleGui S(&dlog, eIsCreating);
+   dlog->SetName();
+   ShuttleGui S(dlog, eIsCreating);
 
    S.StartVerticalLay(1);
    {
@@ -112,10 +112,12 @@ void HelpSystem::ShowInfoDialog( wxWindow *parent,
    S.EndVerticalLay();
 
    // Smallest size is half default size.  Seems reasonable.
-   dlog.SetMinSize( wxSize(xSize/2, ySize/2) );
-   dlog.SetSize( wxSize(xSize, ySize) );
-   dlog.Center();
-   dlog.ShowModal();
+   dlog->SetMinSize( wxSize(xSize/2, ySize/2) );
+   dlog->SetSize( wxSize(xSize, ySize) );
+   dlog->Center();
+   dlog->ShowModal([dlog] (int retCode) {
+      delete dlog;
+   });
 }
 
 void HelpSystem::ShowHtmlText(wxWindow *pParent,

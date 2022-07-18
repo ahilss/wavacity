@@ -1116,22 +1116,21 @@ TranslatableStrings LWSlider::GetWidestTips() const
    return results;
 }
 
-bool LWSlider::ShowDialog()
+void LWSlider::ShowDialog(std::function<void (bool)> callback)
 {
-   return DoShowDialog( mParent->ClientToScreen(wxPoint( mLeft, mTop ) ) );
+   DoShowDialog( mParent->ClientToScreen(wxPoint( mLeft, mTop ) ), callback );
 }
 
-bool LWSlider::ShowDialog(wxPoint pos)
+void LWSlider::ShowDialog(wxPoint pos, std::function<void (bool)> callback)
 {
-   return DoShowDialog( pos );
+   DoShowDialog( pos, callback );
 }
 
-bool LWSlider::DoShowDialog(wxPoint pos)
+void LWSlider::DoShowDialog(wxPoint pos, std::function<void (bool)> callback)
 {
-   float value = mCurrentValue;
-   bool changed = false;
+   float oldValue = mCurrentValue;
 
-   SliderDialog dlg( NULL,
+   SliderDialog *dlg = safenew SliderDialog( NULL,
                      wxID_ANY,
                      mName,
                      pos,
@@ -1144,42 +1143,50 @@ bool LWSlider::DoShowDialog(wxPoint pos)
                      mScrollPage,
                      this);
    if (pos == wxPoint(-1, -1)) {
-      dlg.CenterOnParent();
-      pos = dlg.GetPosition();
+      dlg->CenterOnParent();
+      pos = dlg->GetPosition();
    }
-   wxRect screenRect = wxDisplay(wxDisplay::GetFromPoint(pos)).GetClientArea();
-   int screenOffset = 8;
-   int dlgWidth = dlg.GetSize().GetWidth();
-   int dlgHeight = dlg.GetSize().GetHeight();
+   {
+      const int display = wxDisplay::GetFromPoint(pos);
+      const auto screenRect = wxDisplay(std::max(0, display)).GetClientArea();
+      int screenOffset = 8;
+      int dlgWidth = dlg->GetSize().GetWidth();
+      int dlgHeight = dlg->GetSize().GetHeight();
 
-   if (pos.x + dlgWidth > screenRect.GetRight()) {
-      pos.x = screenRect.GetRight() - dlgWidth - screenOffset;
+      if (pos.x + dlgWidth > screenRect.GetRight()) {
+         pos.x = screenRect.GetRight() - dlgWidth - screenOffset;
+      }
+      if (pos.x < screenRect.GetLeft()) {
+         pos.x = screenRect.GetLeft() + screenOffset;
+      }
+      if (pos.y + dlgHeight > screenRect.GetBottom()) {
+         pos.y = screenRect.GetBottom() - dlgHeight - screenOffset;
+      }
+      if (pos.y < screenRect.GetTop()) {
+         pos.y = screenRect.GetTop() + screenOffset;
+      }
+      dlg->SetPosition(pos);
    }
-   if (pos.x < screenRect.GetLeft()) {
-      pos.x = screenRect.GetLeft() + screenOffset;
-   }
-   if (pos.y + dlgHeight > screenRect.GetBottom()) {
-      pos.y = screenRect.GetBottom() - dlgHeight - screenOffset;
-   }
-   if (pos.y < screenRect.GetTop()) {
-      pos.y = screenRect.GetTop() + screenOffset;
-   }
-   dlg.SetPosition(pos);
+   dlg->ShowModal([this, dlg, oldValue, callback] (int retCode) {
+      bool changed = (retCode == wxID_OK);
+      float value = oldValue;
 
-   changed = (dlg.ShowModal() == wxID_OK);
-   if( changed )
-      value = dlg.Get();
+      if( changed )
+         value = dlg->Get();
 
-   // We now expect the pop up dialog to be
-   // sending updates as we go.
-   // So this code is needed to possibly restore the old
-   // value, on a cancel.
-   if (mCurrentValue != value) {
-      mCurrentValue = value;
-      SendUpdate(value);
-   }
+      // We now expect the pop up dialog to be 
+      // sending updates as we go.
+      // So this code is needed to possibly restore the old
+      // value, on a cancel.
+      if (mCurrentValue != value) {
+          mCurrentValue = value;
+          SendUpdate(value);
+      }
+      delete dlg;
 
-   return changed;
+      if (callback)
+         callback(changed);
+   });
 }
 
 void LWSlider::OnMouseEvent(wxMouseEvent & event)
@@ -1876,9 +1883,9 @@ void ASlider::Decrease(float steps)
    mLWSlider->Decrease(steps);
 }
 
-bool ASlider::ShowDialog(wxPoint pos)
+void ASlider::ShowDialog(wxPoint pos, std::function<void (bool)> callback)
 {
-   return mLWSlider->ShowDialog(pos);
+   mLWSlider->ShowDialog(pos, callback);
 }
 
 void ASlider::SetSpeed(float speed)

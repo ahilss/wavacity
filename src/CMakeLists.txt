@@ -12,8 +12,13 @@ message( STATUS "========== Configuring ${TARGET} ==========" )
 # Allow modules to link against the Audacity executable
 set( CMAKE_ENABLE_EXPORTS ON )
 
+if( WASM )
 add_library( ${TARGET} )
-#add_dependencies( ${TARGET} locale )
+else()
+add_executable( ${TARGET} )
+add_dependencies( ${TARGET} locale )
+endif()
+
 add_dependencies( ${TARGET} nyquist )
 add_dependencies( ${TARGET} plug-ins )
 
@@ -69,7 +74,7 @@ set( SOURCES
       AdornedRulerPanel.h
       AnalyzedWaveClip.cpp
       AnalyzedWaveClip.h
-      #AudacityApp.cpp
+      $<$<NOT:$<BOOL:${wxIS_WASM}>>:AudacityApp.cpp>
       AudacityApp.h
       $<$<BOOL:${wxIS_MAC}>:AudacityApp.mm>
       AudacityFileConfig.cpp
@@ -673,24 +678,28 @@ set( SOURCES
       tracks/labeltrack/ui/LabelTrackVRulerControls.h
       tracks/labeltrack/ui/LabelTrackView.cpp
       tracks/labeltrack/ui/LabelTrackView.h
-      #tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.h
-      #tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.h
-      #tracks/playabletrack/notetrack/ui/NoteTrackControls.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackControls.h
-      #tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.h
-      #tracks/playabletrack/notetrack/ui/NoteTrackMenuItems.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackShifter.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.h
-      #tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.h
-      #tracks/playabletrack/notetrack/ui/NoteTrackVZoomHandle.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackVZoomHandle.h
-      #tracks/playabletrack/notetrack/ui/NoteTrackView.cpp
-      #tracks/playabletrack/notetrack/ui/NoteTrackView.h
+
+      $<$<BOOL:${USE_MIDI}>:
+        tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.h
+        tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.h
+        tracks/playabletrack/notetrack/ui/NoteTrackControls.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackControls.h
+        tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackDisplayData.h
+        tracks/playabletrack/notetrack/ui/NoteTrackMenuItems.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackShifter.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.h
+        tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackVRulerControls.h
+        tracks/playabletrack/notetrack/ui/NoteTrackVZoomHandle.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackVZoomHandle.h
+        tracks/playabletrack/notetrack/ui/NoteTrackView.cpp
+        tracks/playabletrack/notetrack/ui/NoteTrackView.h
+      >
+
       tracks/playabletrack/notetrack/ui/StretchHandle.cpp
       tracks/playabletrack/notetrack/ui/StretchHandle.h
       tracks/playabletrack/ui/PlayableTrackButtonHandles.cpp
@@ -1010,7 +1019,7 @@ find_package( Threads QUIET )
 #
 set( LIBRARIES
    PUBLIC
-      $<$<NOT:$<BOOL:${WASM}>>:${CMAKE_REQUIRED_LIBRARIES}>
+      ${CMAKE_REQUIRED_LIBRARIES}
       ZLIB::ZLIB
       $<$<BOOL:${USE_VAMP}>:libvamp>
       $<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>:PkgConfig::GLIB>
@@ -1054,7 +1063,7 @@ if( NOT CMAKE_SYSTEM_NAME MATCHES "Windows|Darwin" )
    endif()
 endif()
 
-if(WASM)
+if( WASM )
     set( DISABLE_DYNAMIC_LOADING_LAME YES )
     set( DISABLE_DYNAMIC_LOADING_FFMPEG YES )
 endif()

@@ -931,8 +931,18 @@ void OnTrackPan(const CommandContext &context)
    const auto track = TrackFocus::Get( project ).Get();
    if (track) track->TypeSwitch( [&](WaveTrack &wt) {
       LWSlider *slider = WaveTrackControls::PanSlider( trackPanel, wt );
-      if (slider->ShowDialog())
-         SetTrackPan(project, &wt, slider);
+      auto weakProject = project.weak_from_this();
+      std::weak_ptr<WaveTrack> weakTrack = wt.SharedPointer<WaveTrack>();
+      slider->ShowDialog([weakProject, weakTrack, slider](bool accepted) {
+         auto project = weakProject.lock();
+
+         if (accepted && project) {
+            auto track = TrackList::Get(*project).Lock(weakTrack);
+
+            if (track)
+               SetTrackPan(*project, track.get(), slider);
+         }
+      });
    });
 }
 
@@ -971,8 +981,18 @@ void OnTrackGain(const CommandContext &context)
    const auto track = TrackFocus::Get( project ).Get();
    if (track) track->TypeSwitch( [&](WaveTrack &wt) {
       LWSlider *slider = WaveTrackControls::VolumeSlider( trackPanel, wt );
-      if (slider->ShowDialog())
-         SetTrackGain(project, &wt, slider);
+      auto weakProject = project.weak_from_this();
+      std::weak_ptr<WaveTrack> weakTrack = wt.SharedPointer<WaveTrack>();
+      slider->ShowDialog([weakProject, weakTrack, slider](bool accepted) {
+         auto project = weakProject.lock();
+
+         if (accepted && project) {
+            auto track = TrackList::Get(*project).Lock(weakTrack);
+
+            if (track)
+               SetTrackGain(*project, track.get(), slider);
+         }
+      });
    });
 }
 

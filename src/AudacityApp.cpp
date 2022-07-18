@@ -1296,7 +1296,7 @@ AudacityApp::~AudacityApp()
 }
 
 void AudacityApp::ShowSplashScreen() {
-#ifndef __EMSCRIPTEN__
+#ifndef __WXWASM__
    // Bug 718: Position splash screen on same screen
    // as where Audacity project will appear.
    wxRect wndRect;
@@ -1351,7 +1351,7 @@ void AudacityApp::ShowSplashScreen() {
 
 void AudacityApp::HideSplashScreen(bool fadeOut)
 {
-#ifndef __EMSCRIPTEN__
+#ifndef __WXWASM__
    const int fadeDurationMs = 120;
    const int fadeStepMs = 16;
 
@@ -1785,21 +1785,30 @@ bool AudacityApp::InitPart2()
    ModuleManager::Get().Dispatch(AppInitialized);
 
    mTimer.SetOwner(this, kAudacityAppTimerID);
-   mTimer.Start(200, wxTIMER_ONE_SHOT);
+   mTimer.Start(10, wxTIMER_ONE_SHOT);
 
 #ifdef EXPERIMENTAL_EASY_CHANGE_KEY_BINDINGS
    static CommandManager::GlobalMenuHook::Scope scope{
    [](const CommandID &id){
       if (::wxGetMouseState().ShiftDown()) {
          // Only want one page of the preferences
-         PrefsPanel::Factories factories;
-         factories.push_back(KeyConfigPrefsFactory( id ));
+         auto factories = std::make_shared<PrefsPanel::Factories>();
+         factories->push_back(KeyConfigPrefsFactory(id));
          const auto pProject = GetActiveProject().lock();
          auto pWindow = FindProjectFrame( pProject.get() );
          // pProject may be null
-         GlobalPrefsDialog dialog( pWindow, pProject.get(), factories );
+#ifdef __WXWASM__
+         auto dialog = safenew GlobalPrefsDialog(pWindow, pProject.get(),
+            *factories);
+         dialog->ShowModal([dialog, factories](int) {
+            dialog->Destroy();
+            MenuCreator::RebuildAllMenuBars();
+         });
+#else
+         GlobalPrefsDialog dialog(pWindow, pProject.get(), *factories);
          dialog.ShowModal();
          MenuCreator::RebuildAllMenuBars();
+#endif
          return true;
       }
       else
@@ -1976,7 +1985,7 @@ bool AudacityApp::InitTempDir()
    }
    #endif
 
-   #ifdef __EMSCRIPTEN__
+   #ifdef __WXWASM__
    temp = "/tmp";
    #else
 
@@ -2140,7 +2149,7 @@ bool AudacityApp::CreateSingleInstanceChecker(const wxString &dir)
 }
 #endif
 
-#if defined(__EMSCRIPTEN__)
+#if defined(__WXWASM__)
 
 bool AudacityApp::CreateSingleInstanceChecker(const wxString & /* dir */)
 {
@@ -2674,7 +2683,7 @@ void AudacityApp::OnMenuPreferences(wxCommandEvent & event)
 
    if(AllProjects{}.empty()) {
       GlobalPrefsDialog dialog(nullptr /* parent */, nullptr );
-      dialog.ShowModal();
+      dialog.ShowModal(nullptr);
    }
    else
       event.Skip();
@@ -2904,7 +2913,7 @@ void RegisterPrefs() {
   RegisterMousePrefs();
   RegisterDevicePrefs();
   RegisterRecorderPrefs();
-  RegisterWarningPrefs();
+  //RegisterWarningPrefs();
   //RegisterExtImportPrefs();
 }
 

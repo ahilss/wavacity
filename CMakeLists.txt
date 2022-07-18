@@ -83,7 +83,7 @@ cmake_policy( SET CMP0072 NEW )
 cmake_policy( SET CMP0075 NEW )
 
 # Definitions that must happen before the project() command
-if( APPLE )
+if( APPLE AND NOT WASM )
    # CMAKE_HOST_SYSTEM_PROCESSOR is empty before the project() command
    execute_process(
       COMMAND uname -m
@@ -115,7 +115,7 @@ if( APPLE )
    set( CMAKE_XCODE_ATTRIBUTE_CLANG_LINK_OBJC_RUNTIME OFF )
 
    # Shouldn't cmake do this???
-   #string( APPEND CMAKE_CXX_FLAGS " -stdlib=libc++" )
+   string( APPEND CMAKE_CXX_FLAGS " -stdlib=libc++" )
 endif()
 
 # Add our module path
@@ -493,8 +493,11 @@ list( APPEND CMAKE_REQUIRED_LIBRARIES ${CMAKE_DL_LIBS} )
 set( CMAKE_LINK_INTERFACE_LIBRARIES ${CMAKE_REQUIRED_LIBRARIES} )
 
 # Various common checks whose results are used by the different targets
-# test_big_endian( WORDS_BIGENDIAN )
+if( WASM )
 set( WORDS_BIGENDIAN 0 )
+else()
+test_big_endian( WORDS_BIGENDIAN )
+endif()
 
 # Check for compiler flags
 set( MMX_FLAG "" CACHE INTERNAL "" )

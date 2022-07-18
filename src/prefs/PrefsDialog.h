@@ -36,7 +36,6 @@ class AUDACITY_DLL_API PrefsDialog /* not final */ : public wxDialogWrapper
    virtual ~PrefsDialog();
 
    // Defined this so a protected virtual can be invoked after the constructor
-   int ShowModal() override;
    void ShowModal(std::function<void (int)> callback) override;
    void ShuttleAll( ShuttleGui & S);
 

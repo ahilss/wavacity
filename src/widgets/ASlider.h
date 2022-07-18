@@ -154,8 +154,8 @@ class AUDACITY_DLL_API LWSlider
    void Refresh();
    void Redraw();
 
-   bool ShowDialog();
-   bool ShowDialog(wxPoint pos);
+   void ShowDialog(std::function<void (bool)> callback = nullptr);
+   void ShowDialog(wxPoint pos, std::function<void (bool)> callback = nullptr);
 
    void SetEnabled(bool enabled);
    bool GetEnabled() const;
@@ -179,7 +179,7 @@ class AUDACITY_DLL_API LWSlider
    void CreatePopWin();
    void DrawToBitmap(wxDC & dc);
 
-   bool DoShowDialog(wxPoint pos);
+   void DoShowDialog(wxPoint pos, std::function<void (bool)> callback = nullptr);
 
 
    int ValueToPosition(float val);
@@ -317,7 +317,8 @@ class AUDACITY_DLL_API ASlider /* not final */ : public wxPanel
 
    void Increase(float steps);
    void Decrease(float steps);
-   bool ShowDialog(wxPoint pos = wxPoint(-1, -1));
+   void ShowDialog(wxPoint pos = wxPoint(-1, -1),
+                   std::function<void (bool)> callback = nullptr);
 
    void SetSpeed(float speed);
 

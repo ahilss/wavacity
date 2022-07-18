@@ -370,6 +370,7 @@ void TagsEditorDialog::PopulateOrExchange(ShuttleGui & S)
       }
       S.EndMultiColumn();
 
+#ifndef __WXWASM__
       S.StartHorizontalLay(wxALIGN_CENTRE, 0);
       {
          S.StartStatic(XO("Genres"));
