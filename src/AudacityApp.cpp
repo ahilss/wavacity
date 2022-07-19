@@ -2932,6 +2932,8 @@ void RegisterMenus() {
   RegisterTransportMenu();
   RegisterViewMenu();
   RegisterHistoryMenuItem();
+  RegisterLyricsMenuItem();
+  RegisterMixerBoardMenuItem();
 }
 
 void RegisterToolBars() {

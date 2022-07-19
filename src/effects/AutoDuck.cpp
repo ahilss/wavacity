@@ -210,7 +210,8 @@ void EffectAutoDuck::Panel::OnPaint(wxPaintEvent & WXUNUSED(evt))
    if (!mBackgroundBitmap || mBackgroundBitmap->GetWidth() != clientWidth ||
        mBackgroundBitmap->GetHeight() != clientHeight)
    {
-      mBackgroundBitmap = std::make_unique<wxBitmap>(clientWidth, clientHeight,24);
+      mBackgroundBitmap = std::make_unique<wxBitmap>();
+      mBackgroundBitmap->CreateScaled(clientWidth, clientHeight, 24, GetContentScaleFactor());
    }
 
    wxMemoryDC dc;

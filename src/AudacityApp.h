@@ -163,6 +163,8 @@ void RegisterTrackMenu();
 void RegisterTransportMenu();
 void RegisterViewMenu();
 void RegisterHistoryMenuItem();
+void RegisterLyricsMenuItem();
+void RegisterMixerBoardMenuItem();
 void RegisterMenus();
 
 void RegisterLabelTrackControls();

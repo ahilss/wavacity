@@ -60,11 +60,15 @@ enum
    ID_StopbandRipple
 };
 
+#ifdef __WXWASM__
+namespace{ BuiltinEffectsModule::Registration< EffectScienFilter > reg; }
+#else
 // true argument means don't automatically enable this effect
 namespace
 {
 BuiltinEffectsModule::Registration<EffectScienFilter> reg(false);
 }
+#endif
 
 BEGIN_EVENT_TABLE(EffectScienFilter, wxEvtHandler)
    EVT_SIZE(EffectScienFilter::OnSize)
@@ -511,7 +515,8 @@ void EffectScienFilterPanel::OnPaint(wxPaintEvent & WXUNUSED(evt))
    {
       mWidth = width;
       mHeight = height;
-      mBitmap = std::make_unique<wxBitmap>(mWidth, mHeight,24);
+      mBitmap = std::make_unique<wxBitmap>();
+      mBitmap->CreateScaled(mWidth, mHeight, 24, GetContentScaleFactor());
    }
 
    wxBrush bkgndBrush(wxSystemSettings::GetColour(wxSYS_COLOUR_3DFACE));

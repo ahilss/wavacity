@@ -977,8 +977,9 @@ wxBitmap EffectUIHost::CreateBitmap(const char * const xpm[], bool up, bool push
 {
    wxMemoryDC dc;
    wxBitmap pic(xpm);
-
-   wxBitmap mod(pic.GetWidth() + 6, pic.GetHeight() + 6, 24);
+   
+   wxBitmap mod;
+   mod.CreateScaled(pic.GetWidth() + 6, pic.GetHeight() + 6, 24, GetContentScaleFactor());
    dc.SelectObject(mod);
 
 #if defined(__WXGTK__)

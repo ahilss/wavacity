@@ -118,7 +118,8 @@ void EqualizationPanel::OnPaint(wxPaintEvent &  WXUNUSED(event))
    {
       mWidth = width;
       mHeight = height;
-      mBitmap = std::make_unique<wxBitmap>(mWidth, mHeight,24);
+      mBitmap = std::make_unique<wxBitmap>();
+      mBitmap->CreateScaled(mWidth, mHeight, 24, GetContentScaleFactor());
    }
 
    wxBrush bkgndBrush(wxSystemSettings::GetColour(wxSYS_COLOUR_3DFACE));

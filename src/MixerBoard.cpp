@@ -1182,7 +1182,6 @@ void MixerBoard::UpdateWidth()
 
 void MixerBoard::MakeButtonBitmap( wxMemoryDC & dc, wxBitmap & bitmap, wxRect & bev, const TranslatableString & str, bool up )
 {
-
    const auto translation = str.Translation();
    int textWidth, textHeight;
 
@@ -1537,3 +1536,4 @@ AttachedItem sAttachment{
 
 }
 
+void RegisterMixerBoardMenuItem() {}
