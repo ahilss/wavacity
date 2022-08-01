@@ -2270,11 +2270,12 @@ void AdornedRulerPanel::ShowScrubMenu(const wxPoint & pos)
 {
    auto &scrubber = Scrubber::Get( *mProject );
    PushEventHandler(&scrubber);
-   auto cleanup = finally([this]{ PopEventHandler(); });
 
    wxMenu *rulerMenu = safenew wxMenu();
    scrubber.PopulatePopupMenu(*rulerMenu);
-   PopupMenu(rulerMenu, pos);
+   PopupMenu(rulerMenu, pos, [this, rulerMenu] (bool retCode) {
+      PopEventHandler();
+   });
 }
 
 void AdornedRulerPanel::DragSelection(AudacityProject &project)

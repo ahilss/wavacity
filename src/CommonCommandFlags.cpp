@@ -81,7 +81,15 @@ static CommandFlagOptions result{
       // i18n-hint: %s will be replaced by the name of an action, such as Normalize, Cut, Fade.
       format = XO("Select the audio for %s to use (for example, Cmd + A to Select All) then try again."
       );
-
+#elif __WXWASM__
+      if (wxGetOsVersion(NULL, NULL, NULL) == wxOS_MAC_OSX_DARWIN)
+      {
+         format = XO("Select the audio for %s to use (for example, Cmd + A to Select All) then try again.");
+      }
+      else
+      {
+         format = XO("Select the audio for %s to use (for example, Ctrl + A to Select All) then try again.");
+      }
 #else
       // i18n-hint: %s will be replaced by the name of an action, such as Normalize, Cut, Fade.
       format = XO("Select the audio for %s to use (for example, Ctrl + A to Select All) then try again."

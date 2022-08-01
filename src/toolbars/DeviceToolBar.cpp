@@ -787,6 +787,7 @@ AttachedToolBarMenuItem sAttachment{
 }
 
 
+#ifndef __WXWASM__
 // Define some related menu items
 #include "CommandContext.h"
 #include "../CommonCommandFlags.h"
@@ -848,3 +849,4 @@ AttachedItem sAttachment2{ Indirect(ExtraDeviceMenu()),
 };
 
 }
+#endif

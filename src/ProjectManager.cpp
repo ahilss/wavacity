@@ -390,6 +390,11 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
    auto &window = ProjectWindow::Get( project );
    auto gAudioIO = AudioIO::Get();
 
+#ifdef __WXWASM__
+   event.Veto();
+   return;
+#endif
+
    // We are called for the wxEVT_CLOSE_WINDOW, wxEVT_END_SESSION, and
    // wxEVT_QUERY_END_SESSION, so we have to protect against multiple
    // entries.  This is a hack until the whole application termination

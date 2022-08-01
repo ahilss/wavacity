@@ -376,7 +376,11 @@ ToolManager::ToolManager( AudacityProject *parent )
    pt[ 2 ].y = 0;
 
    // Create the shaped region
+#ifdef __WXWASM__
+   mDown = std::make_unique<wxRegion>( 0, 0, 18, 9 );
+#else
    mDown = std::make_unique<wxRegion>( 3, &pt[0] );
+#endif
 
    // Create the down arrow
    pt[ 0 ].x = 9;
@@ -387,7 +391,11 @@ ToolManager::ToolManager( AudacityProject *parent )
    pt[ 2 ].y = 18;
 
    // Create the shaped region
+#ifdef __WXWASM__
+   mLeft = std::make_unique<wxRegion>( 0, 0, 9, 18 );
+#else
    mLeft = std::make_unique<wxRegion>( 3, &pt[0] );
+#endif
 
    // Create the indicator frame
    // parent is null but FramePtr ensures destruction

@@ -44,7 +44,9 @@ const static wxChar *kShippedEffects[] =
    wxT("pluck.ny"),
    wxT("rhythmtrack.ny"),
    wxT("rissetdrum.ny"),
+#ifdef __WXWASM__
    wxT("rms.ny"),
+#endif
    wxT("sample-data-export.ny"),
    wxT("sample-data-import.ny"),
    wxT("ShelfFilter.ny"),

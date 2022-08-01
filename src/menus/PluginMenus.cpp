@@ -559,8 +559,8 @@ auto ToolsMenu()
 
 #ifndef __WXWASM__
 AttachedItem sAttachment4{ Indirect(ToolsMenu()) };
-#endif
 
+#endif // __WXWASM__
 }
 
 void RegisterPluginMenu() {}
