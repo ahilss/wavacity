@@ -384,17 +384,19 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       << wxString(AUDACITY_VERSION_STRING)
       << wxT("</center></h3>")
       /* i18n-hint: The program's name substitutes for %s */
-      << XO("%s the free, open source, cross-platform software for recording and editing sounds.")
+      << XO("%s the free, open source, web-based software for recording and editing sounds.")
             .Format(ProgramName)
 
       << wxT("<h3>")
       << XO("Credits")
       << wxT("</h3>")
 
+#ifndef __WXWASM__
       << wxT("<p><b>")
       /* i18n-hint: The program's name substitutes for %s */
       << XO("%s Team Members").Format( ProgramName )
       << wxT("</b><br>")
+      << wxT("James Crook, art, coding &amp; design<br>")
       << GetCreditsByRole(roleTeamMember)
 
       << wxT("<p><b> ")
@@ -422,6 +424,7 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       << XO("Translators")
       << wxT("</b><br>")
       << translatorCredits
+#endif
    ;
 
    informationStr
@@ -433,22 +436,27 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       << wxT("<br><br>")
       << GetCreditsByRole(roleLibrary)
 
+#ifndef __WXWASM__
       << wxT("<p><b>")
       << XO("Special thanks:")
       << wxT("</b><br>")
       << GetCreditsByRole(roleThanks)
+#endif
 
       << wxT("<p><br>")
       /* i18n-hint: The program's name substitutes for %s */
       << XO("%s website: ").Format( ProgramName )
-      << wxT("[[https://www.audacityteam.org/|https://www.audacityteam.org/]]")
+      << wxT("[[https://wavvy.app/|https://wavvy.app/]]")
 
       << wxT("<p><br>&nbsp; &nbsp; ")
       /* i18n-hint Audacity's name substitutes for first and third %s,
        and a "copyright" symbol for the second */
       << XO("%s software is copyright %s 1999-2026 %s Team.")
+         .Format(Verbatim("<b>Audacity</b>"), wxT("&copy;"), wxT("Audacity"))
+      << wxT("<br>")
+      << XO("%s software is copyright %s 2022 Apollo Vibes, LLC.")
          .Format(
-            Verbatim("<b>%s<sup>&reg;</sup></b>").Format( ProgramName ),
+            Verbatim("<b>%s</b>").Format( ProgramName ),
             wxT("&copy;"),
             ProgramName )
       << wxT("<br>")
@@ -456,7 +464,7 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       << wxT("&nbsp; &nbsp; ")
       /* i18n-hint Audacity's name substitutes for %s */
       << XO("The name %s is a registered trademark.")
-         .Format( Verbatim("<b>%s</b>").Format( ProgramName ) )
+         .Format( Verbatim("<b>Audacity</b>") )
       << wxT("<br><br>")
       << wxT("</center>")
    ;
@@ -488,7 +496,7 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
          wxDefaultPosition,
          wxSize((int)(LOGOWITHNAME_WIDTH*fScale), (int)(LOGOWITHNAME_HEIGHT*fScale)));
    }
-   S.Prop(0).AddWindow( icon );
+   //S.Prop(0).AddWindow( icon );
 
    HtmlWindow *html = safenew LinkingHtmlWindow(S.GetParent(), -1,
                                          wxDefaultPosition,

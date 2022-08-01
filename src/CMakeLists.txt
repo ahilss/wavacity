@@ -16,8 +16,9 @@ if( WASM )
 add_library( ${TARGET} )
 else()
 add_executable( ${TARGET} )
-add_dependencies( ${TARGET} locale )
 endif()
+
+add_dependencies( ${TARGET} locale )
 
 add_dependencies( ${TARGET} nyquist )
 add_dependencies( ${TARGET} plug-ins )
