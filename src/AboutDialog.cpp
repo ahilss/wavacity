@@ -379,12 +379,12 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
    informationStr
       << wxT("<center>")
       << XO("<h3>")
-      << ProgramName
+      << wxT("Wavvy Audio Editor")
       << wxT(" ")
       << wxString(AUDACITY_VERSION_STRING)
       << wxT("</center></h3>")
       /* i18n-hint: The program's name substitutes for %s */
-      << XO("%s the free, open source, web-based software for recording and editing sounds.")
+      << XO("A free open source audio editor for the web.")
             .Format(ProgramName)
 
       << wxT("<h3>")
@@ -460,11 +460,6 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
             wxT("&copy;"),
             ProgramName )
       << wxT("<br>")
-
-      << wxT("&nbsp; &nbsp; ")
-      /* i18n-hint Audacity's name substitutes for %s */
-      << XO("The name %s is a registered trademark.")
-         .Format( Verbatim("<b>Audacity</b>") )
       << wxT("<br><br>")
       << wxT("</center>")
    ;

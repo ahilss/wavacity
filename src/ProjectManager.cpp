@@ -391,6 +391,7 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
    auto gAudioIO = AudioIO::Get();
 
 #ifdef __WXWASM__
+  // Displays prompt before exiting the page
    event.Veto();
    return;
 #endif
@@ -634,11 +635,6 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
 // static method, can be called outside of a project
 void ProjectManager::OpenFiles(AudacityProject *proj)
 {
-/*
-   ShowErrorDialog(&GetProjectFrame( *proj ), XO("Error"),
-                   XO("Open is not yet supported on the web version"), wxT("File_Menu"));
-   return;
-*/
    const FileNames::FileType extraType = {};
 
    ProjectFileManager::ShowOpenDialog(FileNames::Operation::Open,
