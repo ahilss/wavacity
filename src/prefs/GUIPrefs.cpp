@@ -123,9 +123,11 @@ void GUIPrefs::PopulateOrExchange(ShuttleGui & S)
    S.StartStatic(XO("Options"));
    {
       // Start wording of options with a verb, if possible.
+#ifndef __WXWASM__
       S.TieCheckBox(XXO("Show 'How to Get &Help' at launch"),
                     {wxT("/GUI/ShowSplashScreen"),
                      true});
+#endif
       S.TieCheckBox(XXO("Show e&xtra menus"),
                     {wxT("/GUI/ShowExtraMenus"),
                      false});
@@ -136,9 +138,11 @@ void GUIPrefs::PopulateOrExchange(ShuttleGui & S)
                     {wxT("/GUI/ShowMac"),
                      false});
 #endif
+#ifndef __WXWASM__
       S.TieCheckBox(XXO("&Beep on completion of longer activities"),
                     {wxT("/GUI/BeepOnCompletion"),
                      false});
+#endif
       S.TieCheckBox(XXO("Re&tain labels if selection snaps to a label"),
                     {wxT("/GUI/RetainLabels"),
                      false});

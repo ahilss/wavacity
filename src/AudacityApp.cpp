@@ -286,6 +286,7 @@ void PopulatePreferences()
    // In the future we may want to integrate that better.
    // these are done on a case-by-case basis for now so they must be backwards compatible
    // (meaning the changes won't mess audacity up if the user goes back to an earlier version)
+#ifndef __WXWASM__
    int vMajor = gPrefs->Read(wxT("/Version/Major"), (long) 0);
    int vMinor = gPrefs->Read(wxT("/Version/Minor"), (long) 0);
    int vMicro = gPrefs->Read(wxT("/Version/Micro"), (long) 0);
@@ -1717,6 +1718,7 @@ bool AudacityApp::InitPart2()
    UpdateManager::Start(playingJournal);
 #endif
 
+#ifndef __WXWASM__
    if (!playingJournal && ProjectSettings::Get(*project).GetShowSplashScreen())
    {
       // This may do a check-for-updates at every start up.
@@ -1727,6 +1729,7 @@ bool AudacityApp::InitPart2()
       WhatsNewDialog::Show(*project);
 #endif
    }
+#endif
 
    Importer::Get().Initialize();
    ExportPluginRegistry::Get().Initialize();
