@@ -43,9 +43,16 @@
 
 #include "BasicUI.h"
 
+#ifdef __WXWASM__
+const wxString HelpSystem::HelpHostname = wxT("www.apollovibes.com");
+const wxString HelpSystem::HelpServerHomeDir = wxT("/wavvy/manual.html");
+const wxString HelpSystem::HelpServerManDir = wxT("/wavvy/manual.html");
+#else
 const wxString HelpSystem::HelpHostname = wxT("manual.audacityteam.org");
 const wxString HelpSystem::HelpServerHomeDir = wxT("/");
 const wxString HelpSystem::HelpServerManDir = wxT("/man/");
+
+#endif
 
 const wxString HelpSystem::AudacitySupportHostname = wxT("support.audacityteam.org");
 
@@ -239,10 +246,14 @@ void HelpSystem::ShowHelp(wxWindow *parent,
                     bool alwaysDefaultBrowser)
 {
    wxASSERT(parent); // to justify safenew
-   wxString HelpMode = wxT("Local"); //this probably always gets overwritten to FromInternet 
-                                     //TODO: remove code which handles local manual
+#ifdef __WXWASM__
+   wxString HelpMode = wxT("FromInternet");
+#else
+   wxString HelpMode = wxT("Local");
 
    gPrefs->Read(wxT("/GUI/Help"), &HelpMode, {"FromInternet"} );
+
+#endif
 
    {
       // these next lines are for legacy cfg files (pre 2.0) where we had different modes
@@ -324,7 +335,7 @@ void HelpSystem::ShowHelp(wxWindow *parent,
    if (PageNameStr.Find('#', true) != wxNOT_FOUND)
    {	// need to split anchor off into separate variable
       releasePageName = PageNameStr.BeforeLast('#');
-      anchor = wxT("#") + PageNameStr.AfterLast('#');
+      anchor = PageNameStr.AfterLast('#');
    }
    else
    {
@@ -401,8 +412,12 @@ void HelpSystem::ShowHelp(wxWindow *parent,
       webHelpPath = L"https://" + HelpSystem::HelpHostname + HelpSystem::HelpServerManDir;
    }
 
+#ifdef __WXWASM__
+   webHelpPage = webHelpPath + "?category=help&page=" + releasePageName + "&anchor=" + anchor;
+#else
    webHelpPage = webHelpPath + releasePageName;
 
+#endif
 
    wxLogMessage(wxT("Help button pressed: PageName %s, releasePageName %s"),
               PageName.GET(), releasePageName);

@@ -71,6 +71,8 @@ hold information about one contributor to Audacity.
 #define HAS_PRIVACY_POLICY
 #endif
 
+#define ORIGINAL_NAME wxString("AuDaCiTy").Capitalize()
+
 // To substitute into many other translatable strings
 static const auto ProgramName =
    //XO("Audacity");
@@ -384,12 +386,23 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       << wxString(AUDACITY_VERSION_STRING)
       << wxT("</center></h3>")
       /* i18n-hint: The program's name substitutes for %s */
-      << XO("A free open source audio editor for the web.")
+      << XO("A free, open source audio editor for the web.")
             .Format(ProgramName)
 
       << wxT("<h3>")
       << XO("Credits")
       << wxT("</h3>")
+      << wxT("<p>")
+      << wxT("<p><b>")
+      << XO("Authors")
+      << wxT("</b><br>")
+      << XO("%s is derived from the open source %s&reg project and modified to run in the web browser by Adam Hilss.  You can download the original %s software from [[https://www.audacityteam.org/download|The Audacity Team]].").Format(ProgramName, ORIGINAL_NAME, ORIGINAL_NAME)
+      << wxT("<p><br>")
+      << XO("%s is neither affiliated with nor endorsed by %s.").Format(ProgramName, ORIGINAL_NAME)
+      << wxT("<p><br>")
+      << XO("%s is a registered trademark.").Format(ORIGINAL_NAME)
+      << wxT("<br>")
+
 
 #ifndef __WXWASM__
       << wxT("<p><b>")
@@ -443,18 +456,13 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       << GetCreditsByRole(roleThanks)
 #endif
 
-      << wxT("<p><br>")
-      /* i18n-hint: The program's name substitutes for %s */
-      << XO("%s website: ").Format( ProgramName )
-      << wxT("[[https://wavvy.app/|https://wavvy.app/]]")
-
       << wxT("<p><br>&nbsp; &nbsp; ")
       /* i18n-hint Audacity's name substitutes for first and third %s,
        and a "copyright" symbol for the second */
       << XO("%s software is copyright %s 1999-2026 %s Team.")
          .Format(Verbatim("<b>Audacity</b>"), wxT("&copy;"), wxT("Audacity"))
       << wxT("<br>")
-      << XO("%s software is copyright %s 2022 Apollo Vibes, LLC.")
+      << XO("%s software is copyright %s 2022 [[https://www.apollovibes.com/|Apollo Vibes, LLC]].")
          .Format(
             Verbatim("<b>%s</b>").Format( ProgramName ),
             wxT("&copy;"),
