@@ -447,7 +447,13 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       /* i18n-hint: The program's name substitutes for %s */
       << XO("%s includes code from the following projects:").Format( ProgramName )
       << wxT("<br><br>")
-      << GetCreditsByRole(roleLibrary)
+      << GetCreditsByRole(roleLibrary);
+
+   informationStr
+      << wxT("<p><b>")
+      << XO("Sample Audio")
+      << wxT("</b><br>")
+      << XO("[[https://freemusicarchive.org/music/Drake_Stafford/Turtle_Warnings/Russian_Snow_Camo|Russian Snow Camo]] by [[https://freemusicarchive.org/music/Drake_Stafford/|Drake Stafford]] used under [[https://creativecommons.org/licenses/by/4.0/legalcode|CC BY 4.0]], clipped from original")
 
 #ifndef __WXWASM__
       << wxT("<p><b>")
@@ -456,7 +462,7 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       << GetCreditsByRole(roleThanks)
 #endif
 
-      << wxT("<p><br>&nbsp; &nbsp; ")
+      << wxT("<p><br>")
       /* i18n-hint Audacity's name substitutes for first and third %s,
        and a "copyright" symbol for the second */
       << XO("%s software is copyright %s 1999-2026 %s Team.")

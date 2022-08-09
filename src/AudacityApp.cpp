@@ -1120,7 +1120,7 @@ void AudacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
 {
   AudacityProject *proj = GetActiveProject();
   try {
-     proj = ProjectManager::OpenProject( proj, "/test_song.ogg" );
+     proj = ProjectManager::OpenProject( proj, "/Drake_Stafford.ogg" );
   } catch (MessageBoxException& e) {
      printf("Open failed\n");
   }
