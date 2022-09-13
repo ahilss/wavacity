@@ -44,9 +44,9 @@
 #include "BasicUI.h"
 
 #ifdef __WXWASM__
-const wxString HelpSystem::HelpHostname = wxT("www.apollovibes.com");
-const wxString HelpSystem::HelpServerHomeDir = wxT("/wavvy/manual.html");
-const wxString HelpSystem::HelpServerManDir = wxT("/wavvy/manual.html");
+const wxString HelpSystem::HelpHostname = wxT("wavacity.com");
+const wxString HelpSystem::HelpServerHomeDir = wxT("/manual.html");
+const wxString HelpSystem::HelpServerManDir = wxT("/manual.html");
 #else
 const wxString HelpSystem::HelpHostname = wxT("manual.audacityteam.org");
 const wxString HelpSystem::HelpServerHomeDir = wxT("/");
@@ -413,7 +413,7 @@ void HelpSystem::ShowHelp(wxWindow *parent,
    }
 
 #ifdef __WXWASM__
-   webHelpPage = webHelpPath + "?category=help&page=" + releasePageName + "&anchor=" + anchor;
+   webHelpPage = webHelpPath + "?category=help&page=" + releasePageName + "&anchor=" + anchor + "&app_version=" + AUDACITY_VERSION_STRING;
 #else
    webHelpPage = webHelpPath + releasePageName;
 

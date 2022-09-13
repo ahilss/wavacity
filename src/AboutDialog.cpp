@@ -62,7 +62,7 @@ hold information about one contributor to Audacity.
 #endif
 
 #ifdef REV_LONG
-#define REV_IDENT wxString( "[[https://github.com/ahilss/wavvy/commit/" )+ REV_LONG + "|" + wxString( REV_LONG ).Left(6) + "]] of " +  REV_TIME 
+#define REV_IDENT wxString( "[[https://github.com/ahilss/wavacity/commit/" )+ REV_LONG + "|" + wxString( REV_LONG ).Left(6) + "]] of " +  REV_TIME
 #else
 #define REV_IDENT (XO("No revision identifier was provided").Translation())
 #endif
@@ -381,7 +381,7 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
    informationStr
       << wxT("<center>")
       << XO("<h3>")
-      << wxT("Wavvy Audio Editor")
+      << wxT("Wavacity Audio Editor")
       << wxT(" ")
       << wxString(AUDACITY_VERSION_STRING)
       << wxT("</center></h3>")

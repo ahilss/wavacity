@@ -37,7 +37,7 @@ set( AUDACITY_MODLEVEL 0 )
 if( WASM )
    set( AUDACITY_VERSION 0 )
    set( AUDACITY_RELEASE 1 )
-   set( AUDACITY_REVISION 31 )
+   set( AUDACITY_REVISION 34 )
 endif()
 
 string( TIMESTAMP __TDATE__ "%Y%m%d" )
