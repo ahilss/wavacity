@@ -45,8 +45,8 @@
 
 #ifdef __WXWASM__
 const wxString HelpSystem::HelpHostname = wxT("wavacity.com");
-const wxString HelpSystem::HelpServerHomeDir = wxT("/manual.html");
-const wxString HelpSystem::HelpServerManDir = wxT("/manual.html");
+const wxString HelpSystem::HelpServerHomeDir = wxT("/support.html");
+const wxString HelpSystem::HelpServerManDir = wxT("/support.html");
 #else
 const wxString HelpSystem::HelpHostname = wxT("manual.audacityteam.org");
 const wxString HelpSystem::HelpServerHomeDir = wxT("/");
