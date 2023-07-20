@@ -536,20 +536,15 @@ static struct DefaultConfigEntry {
    Identifier below;   // preceding sibling
 } DefaultConfigTable [] = {
    // Top dock row, may wrap
-   { wxT("Control"),           {},                     {}                },
-   { wxT("Tools"),             wxT("Control"),         {}                },
-   { wxT("Edit"),              wxT("Tools"),           {}                },
-   { wxT("CutCopyPaste"),      wxT("Edit"),            {}                },
-   { wxT("Audio Setup"),       wxT("CutCopyPaste"),    {}                },
+   { wxT("Control"),          {},                   {}             },
+   { wxT("Tools"),            wxT("Control"),       {}             },
+   { wxT("RecordMeter"),      wxT("Tools"),         {}             },
+   { wxT("PlayMeter"),        wxT("RecordMeter"),   {}             },
+   { wxT("Edit"),             {},                   wxT("Control") },
+   { wxT("CutCopyPaste"),     wxT("Edit"),          {}             },
+   { wxT("Audio Setup"),      wxT("CutCopyPaste"),  {}             },
 #ifdef HAS_AUDIOCOM_UPLOAD
-   { wxT("Share Audio"),       wxT("Audio Setup"),     {}                },
-   { wxT("RecordMeter"),       wxT("Share Audio"),     {}                },
-   { wxT("PlayMeter"),         wxT("Share Audio"),     wxT("RecordMeter"),
-   },
-#else
-   { wxT("RecordMeter"),       wxT("Audio Setup"),     {}                },
-   { wxT("PlayMeter"),         wxT("Audio Setup"),     wxT("RecordMeter"),
-   },
+   { wxT("Share Audio"),      wxT("Audio Setup"),   {}             },
 #endif
 
    // start another top dock row
