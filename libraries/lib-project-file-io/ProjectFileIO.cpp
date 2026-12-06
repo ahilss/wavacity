@@ -1690,7 +1690,6 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
 
    wxString fileVersion;
    wxString audacityVersion;
-   int requiredTags = 0;
 
    // loop through attrs, which is a null-terminated list of
    // attribute-value pairs
@@ -1706,17 +1705,16 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
       else if (attr == "version")
       {
          fileVersion = value.ToWString();
-         requiredTags++;
       }
 
-      else if (attr == "audacityversion")
+      // Shipped Wavacity projects use the branded application-version field.
+      else if (attr == "audacityversion" || attr == "wavacityversion")
       {
          audacityVersion = value.ToWString();
-         requiredTags++;
       }
    } // while
 
-   if (requiredTags < 2)
+   if (fileVersion.empty() || audacityVersion.empty())
    {
       return false;
    }
