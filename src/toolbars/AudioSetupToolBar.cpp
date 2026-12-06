@@ -16,6 +16,7 @@
 
 #include <thread>
 
+#include <wx/app.h>
 #include <wx/log.h>
 #include <wx/sizer.h>
 #include <wx/tooltip.h>
@@ -35,6 +36,10 @@
 #include "../widgets/AButton.h"
 #include "../widgets/BasicMenu.h"
 #include "wxWidgetsWindowPlacement.h"
+
+#ifdef __WXWASM__
+extern wxMenu *wxCurrentPopupMenu;
+#endif
 
 namespace {
    class ViewDeviceSettingsDialog final : public PrefsDialog
@@ -195,7 +200,12 @@ void AudioSetupToolBar::OnFocus(wxFocusEvent &event)
 
 void AudioSetupToolBar::OnAudioSetup(wxCommandEvent& WXUNUSED(evt))
 {
+#ifdef __WXWASM__
+   auto owner = std::make_shared<wxMenu>();
+   auto& menu = *owner;
+#else
    wxMenu menu;
+#endif
 
    //i18n-hint: Audio setup menu
    mHost.AppendSubMenu(*this, menu, &AudioSetupToolBar::OnHost, _("&Host"));
@@ -224,10 +234,19 @@ void AudioSetupToolBar::OnAudioSetup(wxCommandEvent& WXUNUSED(evt))
 
    wxWindow* btn = FindWindow(ID_AUDIO_SETUP_BUTTON);
    wxRect r = btn->GetRect();
+#ifdef __WXWASM__
+   btn->PopupMenu(owner.get(), { r.GetLeft(), r.GetBottom() }, [owner](bool) {
+      wxTheApp->CallAfter([owner] {
+         if (wxCurrentPopupMenu == owner.get())
+            wxCurrentPopupMenu = nullptr;
+      });
+   });
+#else
    BasicMenu::Handle{ &menu }.Popup(
       wxWidgetsWindowPlacement{ btn },
       { r.GetLeft(), r.GetBottom() }
    );
+#endif
 }
 
 void AudioSetupToolBar::UpdatePrefs()
@@ -746,17 +765,25 @@ void AudioSetupToolBar::CommonMenuItemSteps(bool audioSettingsChosen)
       }
 
       if (audioSettingsChosen) {
-         PrefsPanel::Factories factories;
-         factories.push_back(PrefsPanel::PrefsNode(DevicePrefsFactory));
+         static PrefsPanel::Factories factories{
+            PrefsPanel::PrefsNode(DevicePrefsFactory) };
+         auto dialog = std::make_unique<ViewDeviceSettingsDialog>(
+            &GetProjectFrame(mProject), mProject, TranslatableString{},
+            factories, 0);
+         dialog->SetSize(600, 420);
+         dialog->Center();
+#ifdef __WXWASM__
+         auto window = dialog.release();
+         window->ShowModal([window](int result) {
+            window->Destroy();
 
-         ViewDeviceSettingsDialog dialog(
-            &GetProjectFrame(mProject), mProject, {}, factories, 0);
-         dialog.SetSize(600, 420);
-         dialog.Center();
-
-         if (0 != dialog.ShowModal()) {
+            if (result == wxID_OK)
+               PrefsListener::Broadcast(DeviceToolbarPrefsID());
+         });
+#else
+         if (0 != dialog->ShowModal())
             PrefsListener::Broadcast(DeviceToolbarPrefsID());
-         }
+#endif
       }
       else {
          gAudioIO->HandleDeviceChange();
@@ -778,3 +805,5 @@ AttachedToolBarMenuItem sAttachment{
    AudioSetupToolBar::ID(), wxT("ShowAudioSetupTB"), XXO("&Audio Setup Toolbar")
 };
 }
+
+void RegisterAudioSetupToolBar() {}

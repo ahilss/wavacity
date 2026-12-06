@@ -173,6 +173,7 @@ void RegisterMixerBoardMenuItem();
 void RegisterMenus();
 
 void RegisterLabelTrackControls();
+void RegisterAudioSetupToolBar();
 void RegisterDeviceToolBar();
 void RegisterEditToolBar();
 void RegisterMeterToolBar();
