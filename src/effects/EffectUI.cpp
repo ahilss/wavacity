@@ -335,7 +335,16 @@ void EffectUIHost::ShowModal(std::function<void (int)> callback)
 
    Layout();
    
-   return wxDialogWrapper::ShowModal(callback);
+   wxDialogWrapper::ShowModal(callback);
+#ifdef __WXWASM__
+   // The menu can restore focus to the editor after opening this dialog.
+   CallAfter([this] {
+      auto focus = FindFocus();
+
+      if (IsShown() && (!focus || !IsDescendant(focus)))
+         mApplyBtn->SetFocus();
+   });
+#endif
 }
 
 // ============================================================================
@@ -952,6 +961,23 @@ void EffectUIHost::OnIdle(wxIdleEvent &evt)
 
 void EffectUIHost::OnCharHook(wxKeyEvent& evt)
 {
+#ifdef __WXWASM__
+   const auto key = evt.GetKeyCode();
+
+   if (IsModal() && !evt.HasAnyModifiers() &&
+       (key == WXK_RETURN || key == WXK_NUMPAD_ENTER)) {
+      auto focus = FindFocus();
+      auto text = dynamic_cast<wxTextCtrl*>(focus);
+      auto button = dynamic_cast<wxButton*>(focus);
+
+      if ((!button || button == mApplyBtn) && !(text && text->IsMultiLine()) &&
+          mApplyBtn->IsEnabled()) {
+         wxCommandEvent apply(wxEVT_BUTTON, wxID_APPLY);
+         OnApply(apply);
+         return;
+      }
+   }
+#endif
    if (!IsEscapeKey(evt))
    {
       evt.Skip();
