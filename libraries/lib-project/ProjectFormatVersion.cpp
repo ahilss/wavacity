@@ -50,7 +50,7 @@ bool ProjectFormatVersion::IsValid() const noexcept
 }
 
 const ProjectFormatVersion SupportedProjectFormatVersion = {
-   AUDACITY_VERSION, AUDACITY_RELEASE, AUDACITY_REVISION, AUDACITY_MODLEVEL
+   AUDACITY_PROJECT_FORMAT_VERSION
 };
 
 const ProjectFormatVersion BaseProjectFormatVersion = { AUDACITY_VERSION, AUDACITY_RELEASE, 0, 0 };

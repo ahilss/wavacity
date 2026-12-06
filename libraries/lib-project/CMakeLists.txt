@@ -17,6 +17,8 @@ set( SOURCES
    ProjectStatus.cpp
    ProjectStatus.h
 )
+set_property( SOURCE ProjectFormatVersion.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+   "AUDACITY_PROJECT_FORMAT_VERSION=${AUDACITY_PROJECT_FORMAT_VERSION}" )
 set( LIBRARIES
    lib-registries-interface
    lib-xml-interface
