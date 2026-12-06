@@ -85,6 +85,12 @@ endif()
 
 if( WASM )
    list( REMOVE_ITEM LIBRARIES lib-ipc )
+   if( NOT ${_OPT}use_lv2 )
+      list( REMOVE_ITEM LIBRARIES lib-lv2 )
+   endif()
+   if( NOT ${_OPT}use_vst )
+      list( REMOVE_ITEM LIBRARIES lib-vst )
+   endif()
 endif()
 
 if ( ${_OPT}has_networking )
