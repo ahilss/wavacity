@@ -90,7 +90,8 @@ for recipe in sorted(recipes.glob("*/pkg_info")):
     info = recipe.read_text()
     url = re.search(r"^URL=(.+)$", info, re.M)
     if url:
-        archive = out / "cache" / url[1].rsplit("/", 1)[1]
+        filename = re.search(r"^URL_FILENAME=(.+)$", info, re.M)
+        archive = out / "cache" / (filename[1] if filename else url[1].rsplit("/", 1)[1])
         if not archive.exists():
             subprocess.run([str(tools / "bin/webports"), "download",
                             recipe.parent.name], check=True)
