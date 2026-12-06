@@ -1074,3 +1074,5 @@ AttachedItem sAttachment{
    wxT("Edit/Other")
 };
 }
+
+void RegisterMetadataMenuItem() {}

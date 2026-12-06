@@ -168,6 +168,8 @@ void RegisterNoteTrackMenu();
 void RegisterTransportMenu();
 void RegisterViewMenu();
 void RegisterHistoryMenuItem();
+void RegisterMetadataMenuItem();
+void RegisterTimerRecordMenuItem();
 void RegisterLyricsMenuItem();
 void RegisterMixerBoardMenuItem();
 void RegisterMenus();

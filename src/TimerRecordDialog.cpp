@@ -1259,10 +1259,9 @@ void OnTimerRecord(const CommandContext &context)
    //because they both give the user a chance to click cancel
    //and therefore remove the newly inserted track.
 
-#ifdef __WXWASM__
    TimerRecordDialog *dialog = safenew TimerRecordDialog(
       &window, project, bProjectSaved); /* parent, project, project saved? */
-   dialog->ShowModal([&project, dialog](int modalResult) {
+   auto finish = [&project, dialog](int modalResult) {
      if (modalResult == wxID_CANCEL)
      {
         // Cancelled before recording - don't need to do anything.
@@ -1324,71 +1323,11 @@ void OnTimerRecord(const CommandContext &context)
         }
      }
      delete dialog;
-   });
+   };
+#ifdef __WXWASM__
+   dialog->ShowModal(finish);
 #else
-   TimerRecordDialog dialog(
-      &window, project, bProjectSaved); /* parent, project, project saved? */
-   int modalResult = dialog.ShowModal();
-   if (modalResult == wxID_CANCEL)
-   {
-      // Cancelled before recording - don't need to do anything.
-   }
-   else
-   {
-      // Bug #2382
-      // Allow recording to start at current cursor position.
-      #if 0
-      // Timer Record should not record into a selection.
-      bool bPreferNewTrack;
-      gPrefs->Read("/GUI/PreferNewTrackRecord",&bPreferNewTrack, false);
-      if (bPreferNewTrack) {
-         window.Rewind(false);
-      } else {
-         window.SkipEnd(false);
-      }
-      #endif
-
-      int iTimerRecordingOutcome = dialog.RunWaitDialog();
-      switch (iTimerRecordingOutcome) {
-      case POST_TIMER_RECORD_CANCEL_WAIT:
-         // Canceled on the wait dialog
-         ProjectHistory::Get( project ).RollbackState();
-         break;
-      case POST_TIMER_RECORD_CANCEL:
-         // RunWaitDialog() shows the "wait for start" as well as "recording"
-         // dialog if it returned POST_TIMER_RECORD_CANCEL it means the user
-         // cancelled while the recording, so throw out the fresh track.
-         // However, we can't undo it here because the PushState() is called in TrackPanel::OnTimer(),
-         // which is blocked by this function.
-         // so instead we mark a flag to undo it there.
-         ProjectAudioManager::Get( project ).SetTimerRecordCancelled();
-         break;
-      case POST_TIMER_RECORD_NOTHING:
-         // No action required
-         break;
-      case POST_TIMER_RECORD_CLOSE:
-         wxTheApp->CallAfter( []{
-            // Simulate the application Exit menu item
-            wxCommandEvent evt{ wxEVT_MENU, wxID_EXIT };
-            wxTheApp->AddPendingEvent( evt );
-         } );
-         ProjectManager::Get(project).SetSkipSavePrompt(true);
-         break;
-
-#ifdef __WINDOWS__
-      case POST_TIMER_RECORD_RESTART:
-         // Restart System
-         ProjectManager::Get(project).SetSkipSavePrompt(true);
-         system("shutdown /r /f /t 30");
-         break;
-      case POST_TIMER_RECORD_SHUTDOWN:
-         // Shutdown System
-         ProjectManager::Get(project).SetSkipSavePrompt(true);
-         system("shutdown /s /f /t 30");
-         break;
-#endif
-      }
-   }
+   finish(dialog->ShowModal());
 #endif
 }
 
@@ -1403,3 +1342,5 @@ AttachedItem sAttachment{
 };
 
 }
+
+void RegisterTimerRecordMenuItem() {}
