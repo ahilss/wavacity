@@ -810,6 +810,11 @@ try
          // copy shared_ptr for safety, as in HandleClick
          auto handle = state.mUIHandle;
          unsigned moreFlags = state.mMouseOverUpdateFlags;
+#ifdef __WXWASM__
+         // A popup restores the previous capture when it closes.
+         if (event.RightUp() && HasCapture())
+            ReleaseMouse();
+#endif
          UIHandle::Result refreshResult =
             handle->Release( tpmEvent, GetProject(), this );
          ProcessUIHandleResult
