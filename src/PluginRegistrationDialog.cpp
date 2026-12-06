@@ -309,10 +309,14 @@ void PluginRegistrationDialog::OnRescan(wxCommandEvent& WXUNUSED(evt))
       auto newPlugins = PluginManager::Get().CheckPluginUpdates();
       if (!newPlugins.empty())
       {
+#ifdef __WXWASM__
+         pm.RegisterBundledPlugins(newPlugins);
+#else
          PluginStartupRegistration reg(newPlugins);
          reg.Run();
 
          failedPlugins = reg.GetFailedPluginsPaths();
+#endif
       }
 
       // Disable all plugins which were previously disabled
