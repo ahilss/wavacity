@@ -62,7 +62,9 @@ LIBS=$(WAVACITY_LIBS)
 LDFLAGS=$(PTHREAD_FLAGS) -s INITIAL_MEMORY=384MB $(WX_LDFLAGS) -s EXPORTED_FUNCTIONS=$(EXPORTS) -Wl,--no-check-features -fexceptions --profiling
 
 EFFECT_MENU_GROUPS=$(WAVACITY_ROOT)/resources/EffectsMenuDefaults.xml
+SHELF_FILTER=$(WAVACITY_ROOT)/plug-ins/ShelfFilter.ny
 LDFLAGS += --preload-file $(EFFECT_MENU_GROUPS)@res/EffectsMenuDefaults.xml
+LDFLAGS += --preload-file $(SHELF_FILTER)@share/audacity/plug-ins/ShelfFilter.ny
 
 JS_SOURCES=wx.js js/audio.js js/crash.js js/version.js
 
@@ -115,7 +117,6 @@ share/audacity/plug-ins/rhythmtrack.ny \
 share/audacity/plug-ins/rms.ny \
 share/audacity/plug-ins/rissetdrum.ny \
 share/audacity/plug-ins/highpass.ny \
-share/audacity/plug-ins/ShelfFilter.ny \
 share/audacity/plug-ins/equalabel.ny \
 share/audacity/plug-ins/label-sounds.ny \
 share/audacity/plug-ins/eq-xml-to-txt-converter.ny \
@@ -181,7 +182,7 @@ share/audacity/nyquist/dspprims.lsp
 $(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
 $(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
-$(OUTDIR)/$(TARGET).js: $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) \
+$(OUTDIR)/$(TARGET).js: $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(SHELF_FILTER) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)
 
 $(eval $(call AUDIO_WORKLET_RULE,js/audioprocessor.js,wavacity.js))
