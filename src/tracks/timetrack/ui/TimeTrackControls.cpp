@@ -14,9 +14,11 @@ Paul Licameli split from TrackPanel.cpp
 #include "../../../HitTestResult.h"
 #include "Project.h"
 #include "ProjectHistory.h"
+#include "../../../ProjectWindows.h"
 #include "../../../RefreshCode.h"
 #include "TimeTrack.h"
 #include "../../../widgets/PopupMenuTable.h"
+#include <wx/frame.h>
 #include <wx/numdlg.h>
 #include "ShuttleGui.h"
 #include "wxPanelWrapper.h"
@@ -62,8 +64,10 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
 #ifdef __WXWASM__
       // MB: these lower/upper limits match the maximum allowed range of the time track
       // envelope, but this is not strictly required
+      auto weakProject = mpData->project.weak_from_this();
+      std::weak_ptr<TimeTrack> weakTrack = pTrack->SharedPointer<TimeTrack>();
       wxNumberEntryDialog *lowerDlg = safenew wxNumberEntryDialog(
-         NULL,
+         &GetProjectFrame(mpData->project),
          _("Change lower speed limit (%) to:"),
          _("Lower speed limit"),
          _("Lower speed limit"),
@@ -72,12 +76,15 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
          TimeTrackControls::kRangeMax,
          wxDefaultPosition);
 
-      lowerDlg->ShowModal([this, pTrack, lower, upper, lowerDlg](int retCode) {
-         if (retCode == wxID_OK) {
+      lowerDlg->ShowModal([weakProject, weakTrack, upper, lowerDlg]
+                          (int retCode) {
+         auto project = weakProject.lock();
+
+         if (retCode == wxID_OK && project) {
             long newLower = lowerDlg->GetValue();
 
             wxNumberEntryDialog *upperDlg = safenew wxNumberEntryDialog(
-               NULL,
+               &GetProjectFrame(*project),
                _("Change upper speed limit (%) to:"),
                _("Upper speed limit"),
                _("Upper speed limit"),
@@ -86,26 +93,30 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
                TimeTrackControls::kRangeMax,
                wxDefaultPosition);
 
-            upperDlg->ShowModal([this, pTrack, newLower, upperDlg](int retCode) {
-               if (retCode == wxID_OK) {
-                  int newUpper = upperDlg->GetValue();
-                  if (newLower >= TimeTrackControls::kRangeMin &&
-                      newUpper <= TimeTrackControls::kRangeMax &&
-                      newLower < newUpper) {
-                     AudacityProject *const project = &mpData->project;
-                     pTrack->SetRangeLower((double)newLower / 100.0);
-                     pTrack->SetRangeUpper((double)newUpper / 100.0);
-                     ProjectHistory::Get( *project )
-                        .PushState(XO("Set range to '%ld' - '%ld'").Format( newLower, newUpper ),
-                           /* i18n-hint: (verb)*/
-                           XO("Set Range"));
-                     mpData->result = RefreshCode::RefreshAll;
-                  }
+            upperDlg->ShowModal([weakProject, weakTrack, newLower, upperDlg]
+                                (int retCode) {
+               auto project = weakProject.lock();
+               auto track = weakTrack.lock();
+               long newUpper = upperDlg->GetValue();
+
+               if (retCode == wxID_OK && project && track &&
+                   track->HasOwner() &&
+                   newLower >= TimeTrackControls::kRangeMin &&
+                   newUpper <= TimeTrackControls::kRangeMax &&
+                   newLower < newUpper) {
+                  track->SetRangeLower(newLower / 100.0);
+                  track->SetRangeUpper(newUpper / 100.0);
+                  ProjectHistory::Get(*project).PushState(
+                     XO("Set range to '%ld' - '%ld'")
+                        .Format(newLower, newUpper),
+                     /* i18n-hint: (verb)*/
+                     XO("Set Range"));
+                  GetProjectPanel(*project).Refresh();
                }
-               delete upperDlg;
+               upperDlg->Destroy();
             });
          }
-         delete lowerDlg;
+         lowerDlg->Destroy();
       });
 #else
    // MB: these lower/upper limits match the maximum allowed range of the time track
