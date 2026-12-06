@@ -259,7 +259,12 @@ void OnShowExtraMenus(const CommandContext &context)
    gPrefs->Write(wxT("/GUI/ShowExtraMenus"), checked);
    gPrefs->Flush();
    commandManager.Check(wxT("ShowExtraMenus"), checked);
+#ifdef __WXWASM__
+   // The open popup still uses its menu while dispatching this command.
+   wxTheApp->CallAfter([] { MenuCreator::RebuildAllMenuBars(); });
+#else
    MenuCreator::RebuildAllMenuBars();
+#endif
 }
 
 void OnShowClipping(const CommandContext &context)
