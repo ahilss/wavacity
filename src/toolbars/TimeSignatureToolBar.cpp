@@ -106,7 +106,11 @@ void TimeSignatureToolBar::Create(wxWindow* parent)
 void TimeSignatureToolBar::Populate()
 {
 #ifndef __WXGTK__
+#ifdef __WXWASM__
+   const auto tempoSigSize = wxSize(80, -1);
+#else
    const auto tempoSigSize = wxSize(60, -1);
+#endif
    auto timeSigSize = wxSize(50, -1);
 #else
    const auto tempoSigSize = wxSize(60, -1);

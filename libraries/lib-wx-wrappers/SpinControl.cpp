@@ -208,6 +208,10 @@ void SpinControl::CreateUI()
 #ifndef __WXGTK__
       auto spinWidth = mSpinButton->GetSize().x;
       const auto editorWidth = std::max(10, width - spinWidth);
+#ifdef __WXWASM__
+      mTextControl->SetMinSize({ editorWidth, editorHeight });
+      mSpinButton->SetMinSize({ spinWidth, editorHeight });
+#endif
       mTextControl->SetMaxSize({ editorWidth, editorHeight });
 #else
       const auto editorWidth = std::max(10, width - editorHeight / 2);
