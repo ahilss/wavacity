@@ -438,6 +438,17 @@ public:
 //! constant types), for which the value is false; or std::true_type
 template<typename Predicate, typename TypeList> struct Every
    : Apply_t<std::conjunction, Map_t<Predicate, TypeList>> {};
+
+#ifdef __EMSCRIPTEN__
+// The pinned libc++ conjunction discards the first failing predicate's type.
+template<typename Predicate, typename T>
+struct Every<Predicate, List<T>> : Is_t<Predicate, T> {};
+
+template<typename Predicate, typename T, typename U, typename... Rest>
+struct Every<Predicate, List<T, U, Rest...>>
+   : std::conditional_t<Is_v<Predicate, T>,
+        Every<Predicate, List<U, Rest...>>, Is_t<Predicate, T>> {};
+#endif
 //! The constant value in the corresponding type
 template<typename Predicate, typename TypeList> constexpr auto Every_v =
    Every<Predicate, TypeList>::value;
