@@ -71,6 +71,8 @@
 
 /* Define if wavpack support is implemented with the wavpack library */
 #cmakedefine USE_WAVPACK 1
+#cmakedefine USE_LIBOPUS 1
+#cmakedefine USE_OPUSFILE 1
 
 /* Define if libtwolame (MP2 export) support should be enabled */
 #cmakedefine USE_LIBTWOLAME 1
