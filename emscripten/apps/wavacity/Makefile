@@ -61,7 +61,7 @@ LIBS=$(WAVACITY_LIBS)
 LDFLAGS=$(PTHREAD_FLAGS) -s INITIAL_MEMORY=384MB $(WX_LDFLAGS) -s EXPORTED_FUNCTIONS=$(EXPORTS) -Wl,--no-check-features -fexceptions --profiling
 
 EFFECT_MENU_GROUPS=$(WAVACITY_ROOT)/resources/EffectsMenuDefaults.xml
-LDFLAGS += --preload-file $(EFFECT_MENU_GROUPS)@/res/EffectsMenuDefaults.xml
+LDFLAGS += --preload-file $(EFFECT_MENU_GROUPS)@res/EffectsMenuDefaults.xml
 
 JS_SOURCES=wx.js js/audio.js js/crash.js js/version.js
 
