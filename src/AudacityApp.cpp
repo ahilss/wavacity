@@ -141,7 +141,9 @@ It handles initialization and termination by subclassing wxApp.
 //#include "Profiler.h"
 
 #include "ModuleManager.h"
+#ifndef __WXWASM__
 #include "PluginHost.h"
+#endif
 
 #include "Import.h"
 
@@ -1270,10 +1272,12 @@ AudacityApp::AudacityApp()
 
 bool AudacityApp::Initialize(int& argc, wxChar** argv)
 {
+#ifndef __WXWASM__
    if(!PluginHost::IsHostProcess())
    {
       InitCrashreports();
    }
+#endif
    return wxApp::Initialize(argc, argv);
 }
 
