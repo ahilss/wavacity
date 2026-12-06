@@ -1,5 +1,5 @@
 NAME=wxwidgets-wasm
-VERSION=3.1.5
+VERSION=3.1.5-1
 ARCHIVE_ROOT=wxWidgets-3.1.5
 URL=https://github.com/wxWidgets/wxWidgets/releases/download/v3.1.5/wxWidgets-3.1.5.tar.bz2
 DEPENDS=(libpng zlib)

@@ -10904,23 +10904,7 @@ index 4dcce95..055df5c 100644
      // don't delete the window because we may be reattached later, just hide it
      if ( m_frameLast )
      {
-@@ -1980,6 +2266,7 @@ wxRect wxMenuBar::GetItemRect(size_t pos) const
- wxSize wxMenuBar::DoGetBestClientSize() const
- {
-     wxSize size;
-+#if 0
-     if ( GetMenuCount() > 0 )
-     {
-         wxClientDC dc(wxConstCast(this, wxMenuBar));
-@@ -1990,6 +2277,7 @@ wxSize wxMenuBar::DoGetBestClientSize() const
-         size = GetRenderer()->GetMenuBarItemSize(size);
-     }
-     else // empty menubar
-+#endif
-     {
-         size.x =
-         size.y = 0;
-@@ -2102,9 +2390,9 @@ void wxMenuBar::OnKillFocus(wxFocusEvent& event)
+@@ -2102,9 +2388,9 @@ void wxMenuBar::OnKillFocus(wxFocusEvent& event)
  
  void wxMenuBar::OnLeftDown(wxMouseEvent& event)
  {
@@ -10932,7 +10916,7 @@ index 4dcce95..055df5c 100644
  
          event.Skip();
      }
-@@ -2544,6 +2832,7 @@ wxEventLoop *wxWindow::ms_evtLoopPopup = NULL;
+@@ -2544,6 +2830,7 @@ wxEventLoop *wxWindow::ms_evtLoopPopup = NULL;
  
  bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
  {
@@ -10940,7 +10924,7 @@ index 4dcce95..055df5c 100644
      wxCHECK_MSG( !ms_evtLoopPopup, false,
                   wxT("can't show more than one popup menu at a time") );
  
-@@ -2570,8 +2859,11 @@ bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
+@@ -2570,8 +2857,11 @@ bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
      Update();
  #endif // 0
  
@@ -10952,7 +10936,7 @@ index 4dcce95..055df5c 100644
      // this is not very useful if the menu was popped up because of the mouse
      // click but I think it is nice to do when it appears because of a key
      // press (i.e. Windows menu key)
-@@ -2595,14 +2887,29 @@ bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
+@@ -2595,14 +2885,29 @@ bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
      SetCursor(cursorOld);
  #endif // __WXMSW__
  
