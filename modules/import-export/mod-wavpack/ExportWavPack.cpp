@@ -644,3 +644,5 @@ int WavPackExportProcessor::WriteBlock(void *id, void *data, int32_t length)
 static ExportPluginRegistry::RegisteredPlugin sRegisteredPlugin{ "WavPack",
    []{ return std::make_unique< ExportWavPack >(); }
 };
+
+void RegisterWavPackExportPlugin() {}

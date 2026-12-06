@@ -1,0 +1,5 @@
+NAME=wavpack
+VERSION=5.4.0
+URL=https://github.com/dbry/WavPack/releases/download/5.4.0/wavpack-5.4.0.tar.xz
+LICENSE=BSD:COPYING
+SHA1=2cee45389af573aaac0bc79b02e974cb6c411f90

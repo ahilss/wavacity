@@ -336,3 +336,5 @@ WavPackImportFileHandle::~WavPackImportFileHandle()
 {
    WavpackCloseFile(mWavPackContext);
 }
+
+void RegisterWavPackImportPlugin() {}

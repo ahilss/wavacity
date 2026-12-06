@@ -55,6 +55,7 @@ vorbis \
 vorbisenc \
 vorbisfile \
 uuid \
+wavpack \
 Audacity
 
 LIBS=$(WAVACITY_LIBS)

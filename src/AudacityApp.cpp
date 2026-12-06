@@ -2989,6 +2989,9 @@ void RegisterImportPlugins() {
   RegisterLOFImportPlugin();
   RegisterMP3ImportPlugin();
   RegisterOGGImportPlugin();
+#ifdef USE_WAVPACK
+  RegisterWavPackImportPlugin();
+#endif
   RegisterPCMImportPlugin();
 }
 
@@ -2997,6 +3000,9 @@ void RegisterExportPlugins() {
   RegisterFLACExportPlugin();
   RegisterMP3ExportPlugin();
   RegisterOGGExportPlugin();
+#ifdef USE_WAVPACK
+  RegisterWavPackExportPlugin();
+#endif
   RegisterPCMExportPlugin();
 }
 

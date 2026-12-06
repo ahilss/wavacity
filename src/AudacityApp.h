@@ -192,6 +192,7 @@ void RegisterFLACImportPlugin();
 void RegisterLOFImportPlugin();
 void RegisterMP3ImportPlugin();
 void RegisterOGGImportPlugin();
+void RegisterWavPackImportPlugin();
 void RegisterPCMImportPlugin();
 void RegisterImportPlugins();
 
@@ -199,6 +200,7 @@ void RegisterFFmpegExportPlugin();
 void RegisterFLACExportPlugin();
 void RegisterMP3ExportPlugin();
 void RegisterOGGExportPlugin();
+void RegisterWavPackExportPlugin();
 void RegisterPCMExportPlugin();
 void RegisterExportPlugins();
 
