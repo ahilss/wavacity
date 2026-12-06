@@ -1,0 +1,6 @@
+NAME=wavacity
+VERSION=1.0
+ARCHIVE_ROOT=wavacity
+LICENSE=GPL:LICENSE.txt
+DEPENDS=(expat libid3tag flac lame libmad libogg libsndfile libvorbis ffmpeg soundtouch soxr portaudio wxwidgets-wasm)
+SHA1=45298260fac58174c2452d14c877a77409e9d84a

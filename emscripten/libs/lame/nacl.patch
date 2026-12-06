@@ -1,0 +1,132 @@
+diff --git a/Makefile.in b/Makefile.in
+index 8ea13dc..580e692 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -130,6 +130,11 @@ am__can_run_installinfo = \
+     n|no|NO) false;; \
+     *) (install-info --version) >/dev/null 2>&1;; \
+   esac
++am__base_list = \
++  sed '$$!N;$$!N;$$!N;$$!N;$$!N;$$!N;$$!N;s/\n/ /g' | \
++  sed '$$!N;$$!N;$$!N;$$!N;s/\n/ /g'
++am__installdirs = "$(DESTDIR)$(pkgconfigdir)"
++DATA = $(pkgconfig_DATA)
+ RECURSIVE_CLEAN_TARGETS = mostlyclean-recursive clean-recursive	\
+   distclean-recursive maintainer-clean-recursive
+ am__recursive_targets = \
+@@ -357,6 +362,8 @@ SUBDIRS = mpglib libmp3lame frontend Dll doc include misc dshow ACM \
+ 	mac macosx vc_solution
+ 
+ CLEANFILES = testcase.new.mp3
++pkgconfigdir = $(libdir)/pkgconfig
++pkgconfig_DATA = lame.pc
+ EXTRA_DIST = \
+ 	API \
+ 	DEFINES \
+@@ -442,6 +449,22 @@ clean-libtool:
+ distclean-libtool:
+ 	-rm -f libtool config.lt
+ 
++install-pkgconfigDATA: $(pkgconfig_DATA)
++	@$(NORMAL_INSTALL)
++	@list='$(pkgconfig_DATA)'; test -n "$(pkgconfigdir)" || list=; \
++	if test -n "$$list"; then \
++	  echo " $(MKDIR_P) '$(DESTDIR)$(pkgconfigdir)'"; \
++	  $(MKDIR_P) "$(DESTDIR)$(pkgconfigdir)" || exit 1; \
++	fi; \
++	for p in $$list; do \
++	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
++	  echo "$$d$$p"; \
++	done | $(am__base_list) | \
++	while read files; do \
++	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(pkgconfigdir)'"; \
++	  $(INSTALL_DATA) $$files "$(DESTDIR)$(pkgconfigdir)" || exit $$?; \
++	done
++
+ # This directory's subdirectories are mostly independent; you can cd
+ # into them and run 'make' without going through this Makefile.
+ # To change the values of 'make' variables: instead of editing Makefiles,
+@@ -794,7 +817,7 @@ info: info-recursive
+ 
+ info-am:
+ 
+-install-data-am:
++install-data-am: install-pkgconfigDATA
+ 
+ install-dvi: install-dvi-recursive
+ 
+@@ -859,7 +882,7 @@ uninstall-am:
+ 	installdirs installdirs-am maintainer-clean \
+ 	maintainer-clean-generic mostlyclean mostlyclean-generic \
+ 	mostlyclean-libtool pdf pdf-am ps ps-am tags tags-am uninstall \
+-	uninstall-am
++	uninstall-am install-pkgconfigDATA
+ 
+ .PRECIOUS: Makefile
+ 
+diff --git a/configure b/configure
+index 52dbf02..c8f6052 100755
+--- a/configure
++++ b/configure
+@@ -17852,7 +17865,7 @@ FRONTEND_LDADD="${FRONTEND_LDADD} ${LTLIBICONV} ${CONFIG_MATH_LIB}"
+ 
+ 
+ 
+-ac_config_files="$ac_config_files Makefile libmp3lame/Makefile libmp3lame/i386/Makefile libmp3lame/vector/Makefile frontend/Makefile mpglib/Makefile doc/Makefile doc/html/Makefile doc/man/Makefile include/Makefile Dll/Makefile misc/Makefile dshow/Makefile ACM/Makefile ACM/ADbg/Makefile ACM/ddk/Makefile ACM/tinyxml/Makefile lame.spec mac/Makefile macosx/Makefile macosx/English.lproj/Makefile macosx/LAME.xcodeproj/Makefile vc_solution/Makefile"
++ac_config_files="$ac_config_files Makefile libmp3lame/Makefile libmp3lame/i386/Makefile libmp3lame/vector/Makefile frontend/Makefile mpglib/Makefile doc/Makefile doc/html/Makefile doc/man/Makefile include/Makefile Dll/Makefile misc/Makefile dshow/Makefile ACM/Makefile ACM/ADbg/Makefile ACM/ddk/Makefile ACM/tinyxml/Makefile lame.spec mac/Makefile macosx/Makefile macosx/English.lproj/Makefile macosx/LAME.xcodeproj/Makefile vc_solution/Makefile lame.pc"
+ 
+ 
+ cat >confcache <<\_ACEOF
+@@ -18914,6 +18927,7 @@ do
+     "macosx/English.lproj/Makefile") CONFIG_FILES="$CONFIG_FILES macosx/English.lproj/Makefile" ;;
+     "macosx/LAME.xcodeproj/Makefile") CONFIG_FILES="$CONFIG_FILES macosx/LAME.xcodeproj/Makefile" ;;
+     "vc_solution/Makefile") CONFIG_FILES="$CONFIG_FILES vc_solution/Makefile" ;;
++    "lame.pc") CONFIG_FILES="$CONFIG_FILES lame.pc" ;;
+ 
+   *) as_fn_error $? "invalid argument: \`$ac_config_target'" "$LINENO" 5;;
+   esac
+diff --git a/frontend/parse.c b/frontend/parse.c
+index 752613f..4eb81ba 100644
+--- a/frontend/parse.c
++++ b/frontend/parse.c
+@@ -1963,7 +1963,7 @@ parse_args_(lame_global_flags * gfp, int argc, char **argv,
+                 return -2;
+ 
+                 T_ELIF("?")
+-#ifdef __unix__
++#if defined(__unix__) && !defined(__EMSCRIPTEN__)
+                     FILE   *fp = popen("less -Mqc", "w");
+                     long_help(gfp, fp, ProgramName, 0 /* lessmode=NO */ );
+                     pclose(fp);
+diff --git a/lame.pc.in b/lame.pc.in
+new file mode 100644
+index 0000000..009ac5c
+--- /dev/null
++++ b/lame.pc.in
+@@ -0,0 +1,14 @@
++# ogg pkg-config file
++
++prefix=@prefix@
++exec_prefix=@exec_prefix@
++libdir=@libdir@
++includedir=@includedir@
++
++Name: lame
++Description: LAME Ain't an MP3 Encoder... but it's the best.
++Version: @VERSION@
++Requires:
++Conflicts:
++Libs: -L${libdir} -lmp3lame
++Cflags: -I${includedir}
+diff --git a/lame.spec.in b/lame.spec.in
+index 5a21562..29be7f0 100644
+--- a/lame.spec.in
++++ b/lame.spec.in
+@@ -103,6 +103,7 @@ find doc/html -name "Makefile*" | xargs rm -f
+ %{_libdir}/libmp3lame.a
+ %{_libdir}/libmp3lame.la
+ %{_libdir}/libmp3lame.so
++%{_libdir}/pkgconfig/lame.pc
+ %{_includedir}/*
+ 
+ %changelog

@@ -1,0 +1,5 @@
+NAME=lame
+VERSION=3.100
+URL=https://sourceforge.net/projects/lame/files/lame/3.100/lame-3.100.tar.gz
+LICENSE=LGPL
+SHA1=64c53b1a4d493237cef5e74944912cd9f98e618d

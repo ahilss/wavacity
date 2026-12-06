@@ -1,0 +1,6 @@
+NAME=libvorbis
+VERSION=1.3.7
+URL=http://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.gz
+LICENSE=CUSTOM:COPYING
+DEPENDS=(libogg)
+SHA1=2b415495f89b103138a23da5017a2a00837c6c94

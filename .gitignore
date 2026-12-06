@@ -184,3 +184,5 @@ build.release/
 build.debug/
 build.install/
 build.artifacts/
+
+!emscripten/apps/wavacity/Makefile

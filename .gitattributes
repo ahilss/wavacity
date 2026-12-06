@@ -11,3 +11,7 @@
 *.ttl text=auto
 *.aps text=auto
 *.trig text=auto
+
+emscripten/** text=auto
+emscripten/libs/*/*.patch -text
+emscripten/tools/NOTICE -text

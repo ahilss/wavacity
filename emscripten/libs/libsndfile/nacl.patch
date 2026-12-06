@@ -1,0 +1,35 @@
+diff --git a/cmake/SndFileChecks.cmake b/cmake/SndFileChecks.cmake
+index 9b52d15..b21192b 100644
+--- a/cmake/SndFileChecks.cmake
++++ b/cmake/SndFileChecks.cmake
+@@ -112,6 +112,8 @@ if (ENABLE_TESTING)
+ 	check_type_size (void*			SIZEOF_VOIDP)
+ endif()
+ 
++set(SIZEOF_OFF_T 8)
++
+ if ((SIZEOF_OFF_T EQUAL 8) OR (SIZEOF_LOFF_T EQUAL 8) OR (SIZEOF_OFF64_T EQUAL 8))
+ 	set (TYPEOF_SF_COUNT_T "int64_t")
+ 	set (SF_COUNT_MAX "0x7FFFFFFFFFFFFFFFLL")
+@@ -188,7 +190,8 @@ endif ()
+ 
+ check_symbol_exists (S_IRGRP sys/stat.h HAVE_DECL_S_IRGRP)
+ 
+-test_big_endian (WORDS_BIGENDIAN)
++#test_big_endian (WORDS_BIGENDIAN)
++set(WORDS_BIGENDIAN 0)
+ if (WORDS_BIGENDIAN)
+ 	set (CPU_IS_BIG_ENDIAN 1)
+ else ()
+diff --git a/cmake/TestLargeFiles.cmake b/cmake/TestLargeFiles.cmake
+index 075407b..4990b36 100644
+--- a/cmake/TestLargeFiles.cmake
++++ b/cmake/TestLargeFiles.cmake
+@@ -26,6 +26,7 @@ if (NOT DEFINED ${VARIABLE})
+ 
+ 		message (STATUS "Checking size of off_t without any definitions:")
+ 		check_type_size (off_t SIZEOF_OFF_T)
++    set(SIZEOF_OFF_T 8)
+ 		message (STATUS "Checking of off_t without any definitions: ${SIZEOF_OFF_T}")
+ 		if (SIZEOF_OFF_T EQUAL 8)
+ 			set (LARGE_FILES_DEFINITIONS "" CACHE INTERNAL "64-bit off_t required definitions")

@@ -1,0 +1,15 @@
+diff --git a/xmlwf/readfilemap.c b/xmlwf/readfilemap.c
+index bd32b93..7168adb 100755
+--- a/xmlwf/readfilemap.c
++++ b/xmlwf/readfilemap.c
+@@ -20,6 +20,10 @@
+ #include <unistd.h>
+ #endif
+ 
++#ifdef __EMSCRIPTEN__
++#include <unistd.h>
++#endif
++
+ #ifndef S_ISREG
+ #ifndef S_IFREG
+ #define S_IFREG _S_IFREG

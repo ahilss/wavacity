@@ -1,0 +1,5 @@
+NAME=libmad
+VERSION=0.15.1b
+URL=https://sourceforge.net/projects/mad/files/libmad/0.15.1b/libmad-0.15.1b.tar.gz
+LICENSE=GPL
+SHA1=cac19cd00e1a907f3150cc040ccc077783496d76

@@ -1,0 +1,5 @@
+NAME=portaudio
+VERSION=19.7.0
+URL=https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
+LICENSE=LICENSE.txt
+SHA1=90676f9b7856bf100b396d8f14cc95bbfb91fa40

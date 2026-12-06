@@ -1,0 +1,15 @@
+diff --git a/configure b/configure
+index a20daef..87eabe7 100755
+--- a/configure
++++ b/configure
+@@ -11755,8 +11755,8 @@ else
+ 		;;
+         *)
+                 DEBUG="-g -Wall -fsigned-char"
+-                CFLAGS="-O20 -fsigned-char"
+-                PROFILE="-O20 -g -pg -fsigned-char"
++                CFLAGS="-O2 -fsigned-char"
++                PROFILE="-O2 -g -pg -fsigned-char"
+ 		;;
+         esac
+ fi
