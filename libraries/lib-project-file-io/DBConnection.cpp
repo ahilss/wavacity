@@ -39,7 +39,12 @@ static const char* SafeConfig =
    "PRAGMA <schema>.locking_mode = SHARED;"
    "PRAGMA <schema>.synchronous = NORMAL;"
    "PRAGMA <schema>.journal_mode = WAL;"
+#ifdef __WXWASM__
+   // The browser checkpoints on the writing connection before it can close.
+   "PRAGMA <schema>.wal_autocheckpoint = 1000;";
+#else
    "PRAGMA <schema>.wal_autocheckpoint = 0;";
+#endif
 
 // Configuration to provide "Fast" connections
 static const char *FastConfig =
@@ -202,6 +207,7 @@ int DBConnection::OpenStepByStep(const FilePath fileName)
       return rc;
    }
 
+#ifndef __WXWASM__
    rc = sqlite3_open(name, &mCheckpointDB);
    if (rc != SQLITE_OK)
    {
@@ -227,6 +233,7 @@ int DBConnection::OpenStepByStep(const FilePath fileName)
 
    // Install our checkpoint hook
    sqlite3_wal_hook(mDB, CheckpointHook, this);
+#endif
    return rc;
 }
 
@@ -241,12 +248,11 @@ bool DBConnection::Close()
       return true;
    }
 
+#ifndef __WXWASM__
    // Uninstall our checkpoint hook so that no additional checkpoints
    // are sent our way.  (Though this shouldn't really happen.)
    sqlite3_wal_hook(mDB, nullptr, nullptr);
 
-// Sleep will block the browser main thread
-#ifndef __WXWASM__
    // Display a progress dialog if there's active or pending checkpoints
    if (mCheckpointPending || mCheckpointActive)
    {
@@ -273,7 +279,6 @@ bool DBConnection::Close()
          pd->Pulse();
       }
    }
-#endif
 
    // Tell the checkpoint thread to shutdown
    {
@@ -282,15 +287,11 @@ bool DBConnection::Close()
       mCheckpointCondition.notify_one();
    }
 
-// Join will block the browser main thread
-#ifndef __WXWASM__
    // And wait for it to do so
    if (mCheckpointThread.joinable())
    {
       mCheckpointThread.join();
    }
-#else
-   mCheckpointThread.detach();
 #endif
 
    // Force checkpointing on close (moves data from wal to main project file)
@@ -326,6 +327,7 @@ bool DBConnection::Close()
 
    // Not much we can do if the closes fail, so just report the error
 
+#ifndef __WXWASM__
    // Close the checkpoint connection
    rc = sqlite3_close(mCheckpointDB);
    if (rc != SQLITE_OK)
@@ -339,6 +341,7 @@ bool DBConnection::Close()
                    sqlite3_errmsg(mCheckpointDB));
    }
    mCheckpointDB = nullptr;
+#endif
 
    // Close the primary connection
    rc = sqlite3_close(mDB);
