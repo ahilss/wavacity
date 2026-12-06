@@ -60,3 +60,5 @@ AttachedItem sAttachment{
 };
 
 }
+
+void RegisterTimeTrackMenu() {}

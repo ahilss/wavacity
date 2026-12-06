@@ -41,3 +41,5 @@ AttachedItem sAttachment{
       { OrderingHint::After, wxT("DeviceInfo") } }
 };
 }
+
+void RegisterNoteTrackMenu() {}

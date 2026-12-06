@@ -82,3 +82,5 @@ AttachedItem sAttachment{
 };
 
 }
+
+void RegisterWaveTrackMenu() {}

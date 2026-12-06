@@ -2933,6 +2933,11 @@ void RegisterMenus() {
   RegisterSelectMenu();
   RegisterToolbarMenu();
   RegisterTrackMenu();
+  RegisterTimeTrackMenu();
+  RegisterWaveTrackMenu();
+#ifdef USE_MIDI
+  RegisterNoteTrackMenu();
+#endif
   RegisterTransportMenu();
   RegisterViewMenu();
   RegisterHistoryMenuItem();
