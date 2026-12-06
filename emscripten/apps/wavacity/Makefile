@@ -15,10 +15,10 @@ TARGET=wavacity
 ENGINE_OBJECT_DIR=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir
 APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o
 # Each theme registers itself during static initialization.
-THEME_OBJECT_DIR=$(WAVACITY_BUILD)/libraries/lib-theme/CMakeFiles/lib-theme.dir
+THEME_OBJECT_DIR=$(WAVACITY_BUILD)/libraries/lib-theme-resources/CMakeFiles/lib-theme-resources.dir
 THEME_OBJECTS=$(addprefix $(THEME_OBJECT_DIR)/, \
   ClassicThemeAsCeeCode.cpp.o DarkThemeAsCeeCode.cpp.o \
-  HiContrastThemeAsCeeCode.cpp.o LightThemeAsCeeCode.cpp.o)
+  HighContrastThemeAsCeeCode.cpp.o LightThemeAsCeeCode.cpp.o)
 
 EXPORTS='[ \
 "_main", \

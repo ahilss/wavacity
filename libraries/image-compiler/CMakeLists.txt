@@ -6,6 +6,12 @@ source code tree but not deployed with the program.
 
 if( NOT IMAGE_COMPILER_EXECUTABLE )
    add_executable( image-compiler imageCompilerMain.cpp )
+   if( WASM )
+      target_link_options( image-compiler PRIVATE
+         -sNODERAWFS=1 -sEXIT_RUNTIME=1 -sWASM_ASYNC_COMPILATION=0 )
+      set_property( TARGET image-compiler PROPERTY CROSSCOMPILING_EMULATOR
+         "$ENV{NODE_JS};--experimental-wasm-threads;--experimental-wasm-bulk-memory" )
+   endif()
    set( OPTIONS )
    audacity_append_common_compiler_options( OPTIONS yes )
    target_compile_options( image-compiler PRIVATE "${OPTIONS}" )
