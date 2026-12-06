@@ -14,6 +14,8 @@ TARGET=wavacity
 
 ENGINE_OBJECT_DIR=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir
 APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o
+FORMAT_OBJECT_DIR=$(WAVACITY_BUILD)/libraries/lib-numeric-formats/CMakeFiles/lib-numeric-formats.dir
+BEATS_FORMAT_OBJECT=$(FORMAT_OBJECT_DIR)/formatters/BeatsNumericConverterFormatter.cpp.o
 # Each theme registers itself during static initialization.
 THEME_OBJECT_DIR=$(WAVACITY_BUILD)/libraries/lib-theme-resources/CMakeFiles/lib-theme-resources.dir
 THEME_OBJECTS=$(addprefix $(THEME_OBJECT_DIR)/, \
@@ -180,7 +182,7 @@ share/audacity/nyquist/misc.lsp \
 share/audacity/nyquist/dspprims.lsp
 
 $(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
-$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
+$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(BEATS_FORMAT_OBJECT) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
 $(OUTDIR)/$(TARGET).js: $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(SHELF_FILTER) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)
