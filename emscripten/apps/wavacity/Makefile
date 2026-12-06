@@ -14,7 +14,8 @@ include $(TOOLS_ROOT)/wxwasm.mk
 TARGET=wavacity
 
 ENGINE_OBJECT_DIR=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir
-APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o
+APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o \
+  $(ENGINE_OBJECT_DIR)/ProjectTempoListener.cpp.o
 FORMAT_OBJECT_DIR=$(WAVACITY_BUILD)/libraries/lib-numeric-formats/CMakeFiles/lib-numeric-formats.dir
 # Beat format registration reads the converter types during initialization.
 FORMAT_OBJECTS=$(addprefix $(FORMAT_OBJECT_DIR)/, NumericConverterType.cpp.o \
