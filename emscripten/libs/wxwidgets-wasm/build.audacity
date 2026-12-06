@@ -106,7 +106,7 @@ export EXTRA_CONFIGURE_ARGS="
   --enable-notebook \
   --enable-comboctrl \
   --disable-richtooltip \
-  --disable-splitter \
+  --enable-splitter \
   --enable-miniframe \
   --enable-tooltips \
   --disable-busyinfo \
