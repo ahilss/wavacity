@@ -61,7 +61,8 @@ bool EffectBase::DoEffect(EffectSettings &settings,
    WaveTrackFactory *factory,
    NotifyingSelectedRegion &selectedRegion,
    unsigned flags,
-   const EffectSettingsAccessPtr &pAccess)
+   const EffectSettingsAccessPtr &pAccess,
+   const AsyncInstanceFinder &asyncFinder)
 {
    auto cleanup0 = valueRestorer(mUIFlags, flags);
    wxASSERT(selectedRegion.duration() >= 0.0);
@@ -153,20 +154,69 @@ bool EffectBase::DoEffect(EffectSettings &settings,
 
    CountWaveTracks();
 
-   // Allow the dialog factory to fill this in, but it might not
-   std::shared_ptr<EffectInstance> pInstance;
+   auto apply = [this, &selectedRegion, flags](
+      EffectInstanceEx &instance, EffectSettings &current) {
+      auto &project = *const_cast<AudacityProject *>(FindProject());
+      TransactionScope transaction(project, "Effect");
+      auto restoreFlags = valueRestorer(mUIFlags, flags);
+      bool applied = true;
+
+      if (!CheckWhetherSkipEffect(current)) {
+         using namespace BasicUI;
+         auto name = GetName();
+         auto progress = MakeProgress(
+            name, XO("Applying %s...").Format(name), ProgressShowCancel);
+         auto restoreProgress = valueRestorer(mProgress, progress.get());
+         applied = instance.Process(current);
+      }
+
+      if (applied) {
+         if (mT1 >= mT0)
+            selectedRegion.setTimes(mT0, mT1);
+         transaction.Commit();
+      }
+
+      return applied;
+   };
+
+   if (IsInteractive() && asyncFinder) {
+      deferred = true;
+      asyncFinder([pAccess, apply, finish, newTrack](InstancePointer instance) {
+         pAccess->ModifySettings([&](EffectSettings &current) {
+            bool applied = false;
+            auto cleanup = finally([&] { finish(applied, newTrack, current); });
+
+            if (instance)
+               applied = apply(*instance, current);
+
+            return nullptr;
+         });
+      });
+      return true;
+   }
+
+   InstancePointer instance;
 
    if (IsInteractive()) {
       if (!finder)
          return false;
-      else if (auto result = finder(settings))
-         pInstance = *result;
-      else
+
+      auto result = finder(settings);
+
+      if (!result)
+         return false;
+
+      instance = *result;
+   }
+
+   if (!instance) {
+      instance = std::dynamic_pointer_cast<EffectInstanceEx>(MakeInstance());
+
+      if (!instance || !instance->Init())
          return false;
    }
 
-   auto instance = std::dynamic_pointer_cast<EffectInstanceEx>(MakeInstance());
-   success = instance && instance->Init() && apply(*instance, settings);
+   success = apply(*instance, settings);
    return success;
 }
 

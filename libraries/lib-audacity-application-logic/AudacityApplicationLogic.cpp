@@ -32,7 +32,8 @@
 bool AudacityApplicationLogic::DoEffect(
    const PluginID& ID, AudacityProject& project, unsigned flags,
    ShowEffectHostInterfaceCb showEffectHostInterfaceCb,
-   StopPlaybackCb stopPlaybackCb, SelectAllIfNoneCb selectAllIfNoneCb)
+   StopPlaybackCb stopPlaybackCb, SelectAllIfNoneCb selectAllIfNoneCb,
+   ShowEffectHostInterfaceAsyncCb showAsync)
 {
    auto& tracks = TrackList::Get(project);
    auto& trackFactory = WaveTrackFactory::Get(project);
@@ -123,10 +124,19 @@ bool AudacityApplicationLogic::DoEffect(
             }
             return { pInstanceEx };
          };
+         EffectPlugin::AsyncInstanceFinder asyncFinder;
+
+         if (showAsync && !(flags & EffectManager::kConfigured)) {
+            asyncFinder = [showAsync = std::move(showAsync), effect, pAccess](
+               EffectPlugin::InstanceCallback done) {
+               showAsync(*effect, *pAccess, std::move(done));
+            };
+         }
+
          pAccess->ModifySettings([&](EffectSettings& settings) {
             success = effect->DoEffect(
                settings, finder, rate, &tracks, &trackFactory, selectedRegion,
-               flags, pAccess);
+               flags, pAccess, asyncFinder);
             return nullptr;
          });
       }

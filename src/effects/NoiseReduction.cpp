@@ -163,22 +163,24 @@ void PromptUserAsync(
 #endif
 } // namespace
 
+#ifdef __WXWASM__
 void EffectNoiseReduction::ShowInterfaceAsync(
+   EffectBase &,
    wxWindow &parent,
    const EffectDialogFactory &,
    EffectSettingsAccess &access,
-   bool forceModal,
-   EffectDialogCallback callback)
+   EffectPlugin::InstanceCallback callback)
 {
    auto instance = std::dynamic_pointer_cast<EffectInstanceEx>(MakeInstance());
 
    if (instance && instance->Init()) {
-      PromptUserAsync(*mSettings, this, access, parent, bool(mStatistics), forceModal,
+      PromptUserAsync(*mSettings, this, access, parent, bool(mStatistics), IsBatchProcessing(),
          [callback, instance](bool ok) { callback(ok ? instance : nullptr); });
    }
    else
       callback(nullptr);
 }
+#endif
 
 //! An override still here for historical reasons, ignoring the factory
 //! and the access

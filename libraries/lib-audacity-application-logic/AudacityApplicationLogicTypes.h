@@ -10,6 +10,7 @@
 **********************************************************************/
 #pragma once
 
+#include "EffectPlugin.h"
 #include "TranslatableString.h"
 #include <functional>
 #include <memory>
@@ -22,6 +23,9 @@ namespace AudacityApplicationLogic
 {
 using ShowEffectHostInterfaceCb = std::function<bool(
    Effect&, std::shared_ptr<EffectInstance>&, SimpleEffectSettingsAccess&)>;
+
+using ShowEffectHostInterfaceAsyncCb = std::function<void(
+   Effect&, SimpleEffectSettingsAccess&, EffectPlugin::InstanceCallback)>;
 
 using StopPlaybackCb = std::function<void()>;
 

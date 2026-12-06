@@ -35,15 +35,6 @@ class EFFECTS_API EffectPlugin
    : public EffectInstanceFactory
 {
 public:
-   using EffectDialogCallback =
-      std::function<void(std::shared_ptr<EffectInstance>)>;
-
-   virtual void ShowInterfaceAsync( wxWindow &parent,
-      const EffectDialogFactory &factory,
-      EffectSettingsAccess &access,
-      bool forceModal,
-      EffectDialogCallback callback) = 0;
-
    using EffectSettingsAccessPtr = std::shared_ptr<EffectSettingsAccess>;
 
    const static wxString kUserPresetIdent;
@@ -73,6 +64,8 @@ public:
    virtual void UnsetBatchProcessing() = 0;
 
    using InstancePointer = std::shared_ptr<EffectInstanceEx>;
+   using InstanceCallback = std::function<void(InstancePointer)>;
+   using AsyncInstanceFinder = std::function<void(InstanceCallback)>;
    //! nullopt for failure is distinct from successful null return
    //! If a non-null pointer is returned, assume Init() also succeeded on it
    //! If a null pointer, then DoEffect will use MakeInstance()
@@ -93,8 +86,8 @@ public:
       double projectRate, TrackList *list,
       WaveTrackFactory *factory, NotifyingSelectedRegion &selectedRegion,
       unsigned flags,
-      const EffectSettingsAccessPtr &pAccess = nullptr
-         //!< Sometimes given; only for UI
+      const EffectSettingsAccessPtr &pAccess = nullptr,
+      const AsyncInstanceFinder &asyncFinder = {}
    ) = 0;
 };
 

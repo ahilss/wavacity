@@ -54,7 +54,8 @@ public:
       double projectRate, TrackList *list,
       WaveTrackFactory *factory, NotifyingSelectedRegion &selectedRegion,
       unsigned flags,
-      const EffectSettingsAccessPtr &pAccess //!< Sometimes given; only for UI
+      const EffectSettingsAccessPtr &pAccess,
+      const AsyncInstanceFinder &asyncFinder = {}
    ) override;
 
    static std::optional<InstancePointer> FindInstance(EffectPlugin &plugin);

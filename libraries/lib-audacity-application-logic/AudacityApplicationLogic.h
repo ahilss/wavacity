@@ -24,5 +24,6 @@ namespace AudacityApplicationLogic
 // Audacity's standard UI.
 AUDACITY_APPLICATION_LOGIC_API bool DoEffect(
    const PluginID& ID, AudacityProject& project, unsigned flags,
-   ShowEffectHostInterfaceCb, StopPlaybackCb, SelectAllIfNoneCb);
+   ShowEffectHostInterfaceCb, StopPlaybackCb, SelectAllIfNoneCb,
+   ShowEffectHostInterfaceAsyncCb showAsync = {});
 } // namespace AudacityApplicationLogic

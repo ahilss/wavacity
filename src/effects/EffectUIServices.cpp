@@ -10,6 +10,10 @@
 #include "EffectUIServices.h"
 #include "EffectBase.h"
 #include "AudacityMessageBox.h"
+#ifdef __WXWASM__
+#include "widgets/VetoDialogHook.h"
+#include <wx/dialog.h>
+#endif
 
 EffectUIServices::~EffectUIServices() = default;
 
@@ -40,6 +44,43 @@ int EffectUIServices::ShowHostInterface(EffectBase &plugin,
 
    return result;
 }
+
+#ifdef __WXWASM__
+void EffectUIServices::ShowInterfaceAsync(
+   EffectBase &plugin,
+   wxWindow &parent,
+   const EffectDialogFactory &factory,
+   EffectSettingsAccess &access,
+   EffectPlugin::InstanceCallback callback)
+{
+   const auto result = factory(parent, plugin, *this, access);
+   auto dialog = result.pDialog;
+   auto instance = std::dynamic_pointer_cast<EffectInstanceEx>(result.pInstance);
+
+   if (dialog && instance) {
+      dialog->Layout();
+      dialog->Fit();
+      dialog->SetMinSize(dialog->GetSize());
+   }
+
+   if (!dialog || !instance || VetoDialogHook::Call(dialog)) {
+      if (dialog)
+         dialog->Destroy();
+      callback(nullptr);
+   }
+   else {
+      auto settings = access.shared_from_this();
+      dialog->ShowModal(
+         [callback, settings, instance, before = access.Get()](int code) mutable {
+            if (!code) {
+               settings->Set(std::move(before));
+               settings->Flush();
+            }
+            callback(code ? instance : nullptr);
+         });
+   }
+}
+#endif
 
 int EffectUIServices::DoMessageBox(const EffectPlugin &plugin,
    const TranslatableString& message,

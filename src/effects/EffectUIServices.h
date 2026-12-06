@@ -10,7 +10,7 @@
 #ifndef __AUDACITY_EFFECT_UI_SERVICES__
 #define __AUDACITY_EFFECT_UI_SERVICES__
 
-#include "EffectInterface.h"
+#include "EffectPlugin.h"
 #include <memory>
 #include <optional>
 
@@ -72,6 +72,15 @@ public:
     @return 0 if destructive effect processing should not proceed (and there
     may be a non-modal dialog still opened); otherwise, modal dialog return code
     */
+#ifdef __WXWASM__
+   virtual void ShowInterfaceAsync(
+      EffectBase &plugin,
+      wxWindow &parent,
+      const EffectDialogFactory &factory,
+      EffectSettingsAccess &access,
+      EffectPlugin::InstanceCallback callback);
+#endif
+
    virtual int ShowHostInterface(EffectBase &plugin,
       wxWindow &parent, const EffectDialogFactory &factory,
       std::shared_ptr<EffectInstance> &pInstance, EffectSettingsAccess &access,

@@ -1023,8 +1023,8 @@ set( LIBRARIES
       ${CMAKE_REQUIRED_LIBRARIES}
       ZLIB::ZLIB
       $<$<BOOL:${USE_VAMP}>:libvamp>
-      $<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>:PkgConfig::GLIB>
-      $<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>:PkgConfig::GTK>
+      $<$<AND:$<NOT:$<BOOL:${WASM}>>,$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>>:PkgConfig::GLIB>
+      $<$<AND:$<NOT:$<BOOL:${WASM}>>,$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>>:PkgConfig::GTK>
       $<$<TARGET_EXISTS:Threads::Threads>:Threads::Threads>
 )
 

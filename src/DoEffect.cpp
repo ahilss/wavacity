@@ -39,10 +39,23 @@ bool EffectUI::DoEffect(
                                 effect, *window, EffectUI::DialogFactory,
                                 pInstance, access, true);
       };
+   AudacityApplicationLogic::ShowEffectHostInterfaceAsyncCb showAsync;
+#ifdef __WXWASM__
+   showAsync = [window = &GetProjectFrame(project)](
+      Effect& effect,
+      SimpleEffectSettingsAccess& access,
+      EffectPlugin::InstanceCallback done) {
+      if (auto services = dynamic_cast<EffectUIServices*>(&effect))
+         services->ShowInterfaceAsync(
+            effect, *window, EffectUI::DialogFactory, access, std::move(done));
+      else
+         done(nullptr);
+   };
+#endif
    auto selectAllIfNoneCb = [&]() {
       SelectUtilities::SelectAllIfNone(project);
    };
    return AudacityApplicationLogic::DoEffect(
       ID, project, flags, std::move(getShowEffectHostInterfaceCb),
-      StopPlaybackCb(project), std::move(selectAllIfNoneCb));
+      StopPlaybackCb(project), std::move(selectAllIfNoneCb), std::move(showAsync));
 }
