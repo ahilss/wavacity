@@ -135,6 +135,12 @@ if (${_OPT}use_ffmpeg)
 
    set( DEFINITIONS PUBLIC USE_FFMPEG )
 
+   if( ${_OPT}use_ffmpeg STREQUAL "linked" )
+      list(FILTER SOURCES EXCLUDE REGEX "impl/.*(Loader|DynamicLibraryHelpers|Impl|Lookup)[.]cpp$")
+      list(APPEND SOURCES LinkedFFmpeg.cpp)
+      list(APPEND DEFINITIONS PRIVATE AUDACITY_LINKED_FFMPEG)
+   endif()
+
    if(APPLE)
       # Required for RTLD_DEFAULT
       list(APPEND DEFINITIONS PRIVATE _DARWIN_C_SOURCE )

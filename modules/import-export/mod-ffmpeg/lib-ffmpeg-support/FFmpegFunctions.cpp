@@ -36,6 +36,10 @@
 #include "impl/FFmpegAPIResolver.h"
 #include "impl/FFmpegLog.h"
 
+#ifdef AUDACITY_LINKED_FFMPEG
+void BindLinkedFFmpeg(
+   FFmpegFunctions &, AVFormatFactories &, AVCodecFactories &, AVUtilFactories &);
+#else
 void* GetSymbolFromProcess(const char* name)
 {
 #if defined(__WXMSW__)
@@ -139,11 +143,15 @@ std::vector<wxString> BuildAVFormatPaths(int version)
 };
 }
 
+#endif
+
 struct FFmpegFunctions::Private final
 {
+#ifndef AUDACITY_LINKED_FFMPEG
    std::shared_ptr<wxDynamicLibrary> AVFormatLibrary;
    std::shared_ptr<wxDynamicLibrary> AVCodecLibrary;
    std::shared_ptr<wxDynamicLibrary> AVUtilLibrary;
+#endif
 
    std::unique_ptr<FFmpegLog> FFmpegLogCallbackSetter;
 
@@ -151,6 +159,7 @@ struct FFmpegFunctions::Private final
    AVCodecFactories  CodecFactories;
    AVUtilFactories   UtilFactories;
 
+#ifndef AUDACITY_LINKED_FFMPEG
    std::shared_ptr<wxDynamicLibrary> LibraryWithSymbol(const char* symbol, bool fromUserPathOnly) const
    {
       if (AVFormatLibrary->HasSymbol(symbol))
@@ -169,8 +178,12 @@ struct FFmpegFunctions::Private final
       return LoadLibrary(wxFileNameFromPath(path), fromUserPathOnly);
    }
 
+#endif
    bool Load(FFmpegFunctions& functions, const wxString& path, bool fromUserPathOnly)
    {
+#ifdef AUDACITY_LINKED_FFMPEG
+      BindLinkedFFmpeg(functions, FormatFactories, CodecFactories, UtilFactories);
+#else
       // We start by loading AVFormat
       AVFormatLibrary = LoadLibrary(path, fromUserPathOnly);
 
@@ -213,6 +226,7 @@ struct FFmpegFunctions::Private final
       wxLogInfo("FFmpeg libraries loaded successfully from: %s",
          FileNames::PathFromAddr(AVFormatLibrary->GetSymbol("avformat_version")));
 
+#endif
       if (functions.avcodec_register_all)
          functions.avcodec_register_all();
 
@@ -225,6 +239,7 @@ struct FFmpegFunctions::Private final
       return true;
    }
 
+#ifndef AUDACITY_LINKED_FFMPEG
    std::shared_ptr<wxDynamicLibrary> LoadLibrary(const wxString& libraryName, bool fromUserPathOnly) const
    {
 #if defined(__WXMAC__)
@@ -250,6 +265,7 @@ struct FFmpegFunctions::Private final
 
       return {};
    }
+#endif
 };
 
 FFmpegFunctions::FFmpegFunctions()
@@ -273,6 +289,11 @@ std::shared_ptr<FFmpegFunctions> FFmpegFunctions::Load(bool fromUserPathOnly)
    std::shared_ptr<FFmpegFunctions> ffmpeg =
       std::make_shared<FFmpegFunctions>();
 
+#ifdef AUDACITY_LINKED_FFMPEG
+   ffmpeg->mPrivate->Load(*ffmpeg, {});
+   weakFunctions = ffmpeg;
+   return ffmpeg;
+#else
    const auto supportedVersions =
       FFmpegAPIResolver::Get().GetSuportedAVFormatVersions();
 
@@ -293,6 +314,7 @@ std::shared_ptr<FFmpegFunctions> FFmpegFunctions::Load(bool fromUserPathOnly)
    }
 
    return {};
+#endif
 }
 
 StringSetting AVFormatPath { L"/FFmpeg/FFmpegLibPath", L"" };

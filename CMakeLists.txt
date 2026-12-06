@@ -617,10 +617,13 @@ include( AudacityTesting )
 # Do this before consistency checks for added third-party libraries
 include( "src/Experimental.cmake" )
 
+if( WASM )
+   set( ffmpeg_linked_option linked )
+endif()
 cmd_option( ${_OPT}use_ffmpeg
    "Use ffmpeg library [loaded, off]"
    "loaded"
-   STRINGS "loaded" "off"
+   STRINGS "loaded" "off" ${ffmpeg_linked_option}
 )
 
 if( ${_OPT}use_ffmpeg )
