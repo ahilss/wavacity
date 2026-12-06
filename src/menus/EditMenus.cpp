@@ -1028,7 +1028,7 @@ void OnPreferences(const CommandContext &context)
 
    GlobalPrefsDialog *dialog = safenew GlobalPrefsDialog(&GetProjectFrame( project ) /* parent */, &project );
 
-   dialog->ShowModal([this, dialog](int retCode) {
+   dialog->ShowModal([dialog](int retCode) {
       dialog->Destroy();
       if (retCode != wxID_CANCEL)
       {
