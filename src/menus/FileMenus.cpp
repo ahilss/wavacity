@@ -88,7 +88,7 @@ void DoExport(
             builder.SetFileName(file).SetPlugin(plugin, index)
                .SetParameters(std::move(parameters))
                .SetSampleRate(ProjectRate::Get(project).GetRate())
-               .SetNumChannels(tracks.Leaders().max(&Track::NChannels))
+               .SetNumChannels(tracks.Any().max(&Track::NChannels))
                .SetRange(0.0, tracks.GetEndTime());
             ExportProgressUI::ExceptionWrappedCall([&] {
                ExportProgressUI::Show(builder.Build(project), file);
