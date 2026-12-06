@@ -788,4 +788,6 @@ endif()
    print_properties( TARGET "wxWidgets" )
 #]]
 
-include( Package ) # do this last
+if( NOT WASM )
+   include( Package ) # do this last
+endif()
