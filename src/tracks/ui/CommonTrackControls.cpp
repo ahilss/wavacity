@@ -215,26 +215,28 @@ void SetTrackNameCommand::PopulateOrExchange(ShuttleGui & S)
 
 void TrackMenuTable::OnSetName(wxCommandEvent &)
 {
-   auto &track = mpData->track;
-   AudacityProject *const proj = &mpData->project;
-   const wxString oldName = track.GetName();
+   auto &project = mpData->project;
+   const auto weakProject = project.weak_from_this();
+   const auto weakTrack = mpData->track.weak_from_this();
+   const auto oldName = mpData->track.GetName();
+   auto command = std::make_shared<SetTrackNameCommand>();
+   command->mName = oldName;
+   command->PromptUser(
+      project,
+      [weakProject, weakTrack, oldName, command](bool accepted) {
+         auto project = weakProject.lock();
 
-   SetTrackNameCommand Command;
-   Command.mName = oldName;
-   // Bug 1837 : We need an OK/Cancel result if we are to enter a blank string.
-   bool bResult = Command.PromptUser(*proj);
-   if (bResult)
-   {
-      wxString newName = Command.mName;
-      track.SetName(newName);
+         if (accepted && project) {
+            auto track = TrackList::Get(*project).Lock(weakTrack);
 
-      ProjectHistory::Get( *proj )
-         .PushState(
-            XO("Renamed '%s' to '%s'").Format( oldName, newName ),
-            XO("Name Change"));
-
-      mpData->result = RefreshCode::RefreshAll;
-   }
+            if (track) {
+               track->SetName(command->mName);
+               ProjectHistory::Get(*project).PushState(
+                  XO("Renamed '%s' to '%s'").Format(oldName, command->mName),
+                  XO("Name Change"));
+            }
+         }
+      });
 }
 
 void TrackMenuTable::OnMoveTrack(wxCommandEvent &event)
