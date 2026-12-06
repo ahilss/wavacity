@@ -4,6 +4,6 @@ namespace WavacityUpstream {
 constexpr char Version[] = "3.2.0";
 constexpr char Checkpoint[] = "";
 constexpr const char *Commits[] = {
-   "589d9563736736e1de63f1b66ff6a78c9cc4e5d2",
+   "6a56459d5c30f1f1a969858fdb5babfa96676a56",
 };
 }
