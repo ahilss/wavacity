@@ -21,6 +21,7 @@
 #include <wx/textctrl.h>
 #ifdef __WXWASM__
 #include <wx/app.h>
+#include <wx/button.h>
 extern wxMenu *wxCurrentPopupMenu;
 #endif
 
@@ -52,6 +53,54 @@ TranslatableString GetSnapToLabel(Identifier snapTo)
    auto item = SnapFunctionsRegistry::Find(snapTo);
    return item != nullptr ? item->label : XO("Unknown");
 }
+
+struct PopupMenuBuilder {
+   wxMenu menu;
+
+   template<typename Choose>
+   explicit PopupMenuBuilder(Choose choose)
+   {
+      std::vector<wxMenu*> menuStack{ &menu };
+
+      const auto visitor = std::tuple{
+         [&](const SnapRegistryGroup& item, auto &) {
+            if (item.Inlined())
+               return;
+
+            auto menu = safenew wxMenu;
+            
+            menuStack.back()->AppendSubMenu(menu, item.Label().Translation());
+            menuStack.push_back(menu);
+         },
+         [&](const SnapRegistryItem& item, auto &) {
+            auto menuItem = menuStack.back()->AppendCheckItem(wxID_ANY, item.label.Translation());
+
+            if (ReadSnapTo() == item.name)
+               menuItem->Check();
+
+            menuStack.back()->Bind(
+               wxEVT_MENU,
+               [choose, id = item.name](wxCommandEvent&) {
+                  choose(id);
+               },
+               menuItem->GetId()
+            );
+         },
+         [&](const SnapRegistryGroup& item, auto &) {
+            assert(!menuStack.empty());
+            
+            if (item.Inlined())
+            {
+               menuStack.back()->AppendSeparator();
+               return;
+            }
+
+            menuStack.pop_back();
+         }
+      };
+      SnapFunctionsRegistry::Visit(visitor);
+   }
+};
 
 /*
  * This class provides a hack to use popup menu instead of the dropdown list.
@@ -111,71 +160,16 @@ public:
 
    void OnPopup() override
    {
-      // Build a popup menu based on snap functions registry
-#ifdef __WXWASM__
-      auto owner = std::make_shared<wxMenu>();
-      auto& menu = *owner;
-#else
-      wxMenu menu;
-#endif
-      std::vector<wxMenu*> menuStack{ &menu };
+      PopupMenuBuilder menuBuilder { [this](const auto& id) {
+         ProjectSnap::Get(mProject).SetSnapTo(id);
+      } };
 
-      const auto visitor = std::tuple{
-         [&](const SnapRegistryGroup& item, auto &) {
-            if (item.Inlined())
-               return;
-
-            auto menu = safenew wxMenu;
-            
-            menuStack.back()->AppendSubMenu(menu, item.Label().Translation());
-            menuStack.push_back(menu);
-         },
-         [&, this](const SnapRegistryItem& item, auto &) {
-            auto menuItem = menuStack.back()->AppendCheckItem(wxID_ANY, item.label.Translation());
-
-            if (ReadSnapTo() == item.name)
-               menuItem->Check();
-
-            menuStack.back()->Bind(
-               wxEVT_MENU,
-               [this, id = item.name](wxCommandEvent&) {
-                  ProjectSnap::Get(mProject).SetSnapTo(id);
-               },
-               menuItem->GetId()
-            );
-         },
-         [&](const SnapRegistryGroup& item, auto &) {
-            assert(!menuStack.empty());
-            
-            if (item.Inlined())
-            {
-               menuStack.back()->AppendSeparator();
-               return;
-            }
-
-            menuStack.pop_back();
-         }
-      };
-      SnapFunctionsRegistry::Visit(visitor);
-
-#ifdef __WXWASM__
-      wxWeakRef<wxComboCtrl> combo(GetComboCtrl());
-      combo->PopupMenu(owner.get(), { 0, combo->GetSize().y },
-         [owner, combo](bool) {
-            wxTheApp->CallAfter([owner, combo] {
-               if (wxCurrentPopupMenu == owner.get())
-                  wxCurrentPopupMenu = nullptr;
-
-               if (combo)
-                  combo->HidePopup();
-            });
-         });
-#else
-      BasicMenu::Handle { &menu }.Popup(
+      BasicMenu::Handle { &menuBuilder.menu }.Popup(
          wxWidgetsWindowPlacement { GetComboCtrl() },
          { 0, GetComboCtrl()->GetSize().y });
+
+      // Hide the combobox list after the menu was closed
       BasicUI::CallAfter([this] { Dismiss(); });
-#endif
    }
 
    void SetStringValue(const wxString& value) override
@@ -271,8 +265,12 @@ SnappingToolBar::SnappingToolBar(AudacityProject& project)
                mSnapModeCheckBox->SetValue(
                   settings.newSnapMode != SnapMode::SNAP_OFF);
 
-            if (mSnapToCombo)
+            if (mSnapToCombo) {
+#ifdef __WXWASM__
+               mSnapToCombo->SetLabel(GetSnapToLabel(settings.newSnapTo).Translation());
+#endif
                mSnapToCombo->Enable(settings.newSnapMode != SnapMode::SNAP_OFF);
+            }
          }))
 {
 #ifdef __WXGTK__
@@ -344,6 +342,22 @@ void SnappingToolBar::Populate()
    mSnapModeCheckBox->SetValue(snapEnabled);
 
 
+#ifdef __WXWASM__
+   mSnapToCombo = safenew wxButton(
+      this, wxID_ANY, GetSnapToLabel(ReadSnapTo()).Translation());
+   mSnapToCombo->SetName(XO("Snap to").Translation());
+   mSnapToCombo->Bind(wxEVT_BUTTON, [this](auto&) {
+      auto menu = std::make_shared<PopupMenuBuilder>([this](const auto& id) {
+         ProjectSnap::Get(mProject).SetSnapTo(id);
+      });
+      mSnapToCombo->PopupMenu(&menu->menu, { 0, 0 }, [menu](bool) {
+         wxTheApp->CallAfter([menu] {
+            if (wxCurrentPopupMenu == &menu->menu)
+               wxCurrentPopupMenu = nullptr;
+         });
+      });
+   });
+#else
    mSnapToCombo = safenew wxComboCtrl(
       this, wxID_ANY, {}, wxDefaultPosition, wxDefaultSize /*, wxCB_READONLY*/);
 #if wxUSE_ACCESSIBILITY
@@ -359,6 +373,7 @@ void SnappingToolBar::Populate()
    /* Narrator screen reader by default reads the accessibility name of the
    containing window, which by default is combobox, so set it to an empty string. */
    mSnapToCombo->SetLabel(wxT(""));
+#endif
    mSnapToCombo->Enable(snapEnabled);
    mSnapToCombo->SetMinSize(wxSize(150, -1));
 
@@ -392,10 +407,12 @@ void SnappingToolBar::Populate()
       wxEVT_KILL_FOCUS,
       [snapLabelCtrl](auto&) { snapLabelCtrl->SetSelected(false); });
 
+#ifndef __WXWASM__
    // When the focus is lost, clear out any text selection.
    // See https://github.com/audacity/audacity/issues/4427
    mSnapToCombo->Bind(
       wxEVT_KILL_FOCUS, [this](auto&) { mSnapToCombo->SelectNone(); });
+#endif
 
    snapLabelCtrl->Bind(
       wxEVT_LEFT_UP,
@@ -440,11 +457,13 @@ void SnappingToolBar::OnSnapModeChanged()
 
    mSnapToCombo->Enable(snapEnabled);
 
-
+   
+#ifndef __WXWASM__
    // wxEVT_KILL_FOCUS is not always sent by wxWidgets.
    // Remove any selection from the combo box if we've disabled it.
    if (!snapEnabled)
       mSnapToCombo->SelectNone();
+#endif
 }
 
 void RegisterSnappingToolBar() {}

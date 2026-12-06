@@ -21,6 +21,7 @@
 
 #include "Observer.h"
 
+class wxButton;
 class wxCheckBox;
 class wxComboCtrl;
 class wxSizeEvent;
@@ -55,7 +56,11 @@ class SnappingToolBar final : public ToolBar {
    void OnSnapModeChanged();
 
    wxWeakRef<wxCheckBox> mSnapModeCheckBox;
+#ifdef __WXWASM__
+   wxWeakRef<wxButton> mSnapToCombo;
+#else
    wxWeakRef<wxComboCtrl> mSnapToCombo;
+#endif
    
    Observer::Subscription mSnappingModeChangedSubscription;
 

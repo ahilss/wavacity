@@ -20,6 +20,10 @@
 
 
 #include "AdornedRulerPanel.h"
+#ifdef __WXWASM__
+#include <wx/app.h>
+extern wxMenu *wxCurrentPopupMenu;
+#endif
 
 #include <wx/app.h>
 #include <wx/setup.h> // for wxUSE_* macros
@@ -2218,7 +2222,7 @@ void AdornedRulerPanel::ShowMenu(const wxPoint & pos)
 {
    const auto &viewInfo = ViewInfo::Get( *GetProject() );
    const auto &playRegion = viewInfo.playRegion;
-   wxMenu *rulerMenu = safenew wxMenu();
+   auto rulerMenu = std::make_shared<wxMenu>();
 
    {
       auto item = rulerMenu->AppendRadioItem(OnMinutesAndSecondsID,
@@ -2263,7 +2267,16 @@ void AdornedRulerPanel::ShowMenu(const wxPoint & pos)
    rulerMenu->AppendCheckItem(OnTogglePinnedStateID, _("Continuous scrolling"))->
       Check(TracksPrefs::GetPinnedHeadPreference());
 
-   PopupMenu(rulerMenu, pos);
+#ifdef __WXWASM__
+   PopupMenu(rulerMenu.get(), pos, [rulerMenu](bool) {
+      wxTheApp->CallAfter([rulerMenu] {
+         if (wxCurrentPopupMenu == rulerMenu.get())
+            wxCurrentPopupMenu = nullptr;
+      });
+   });
+#else
+   PopupMenu(rulerMenu.get(), pos);
+#endif
 }
 
 void AdornedRulerPanel::ShowScrubMenu(const wxPoint & pos)
