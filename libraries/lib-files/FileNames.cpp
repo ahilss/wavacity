@@ -31,25 +31,6 @@ used throughout Audacity into this one place.
 #include <wx/file.h>
 #include <vector>
 
-bool FileNames::DownloadExport(const FilePath &path)
-{
-   wxFile file(path);
-   bool success = false;
-
-   if (file.IsOpened() && file.Length() >= 0) {
-      std::vector<char> bytes(file.Length());
-
-      if (file.Read(bytes.data(), bytes.size()) == file.Length()) {
-         const auto name = wxFileName(path).GetFullName().utf8_str();
-         EM_ASM({
-            downloadFile(UTF8ToString($0), $1, $2);
-         }, name.data(), bytes.size(), bytes.data());
-         file.Close();
-         success = wxRemoveFile(path);
-      }
-   }
-   return success;
-}
 #endif
 
 #include <wx/defs.h>
@@ -69,6 +50,28 @@ bool FileNames::DownloadExport(const FilePath &path)
 
 #if defined(__WXMSW__)
 #include <windows.h>
+#endif
+
+#ifdef __WXWASM__
+bool FileNames::DownloadExport(const FilePath &path)
+{
+   wxFile file(path);
+   bool success = false;
+
+   if (file.IsOpened() && file.Length() >= 0) {
+      std::vector<char> bytes(file.Length());
+
+      if (file.Read(bytes.data(), bytes.size()) == file.Length()) {
+         const auto name = wxFileName(path).GetFullName().utf8_str();
+         EM_ASM({
+            downloadFile(UTF8ToString($0), $1, $2);
+         }, name.data(), bytes.size(), bytes.data());
+         file.Close();
+         success = wxRemoveFile(path);
+      }
+   }
+   return success;
+}
 #endif
 
 const FileNames::FileType

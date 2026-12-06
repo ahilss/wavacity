@@ -26,7 +26,7 @@ ConfigureStep() {
     -Daudacity_use_sqlite=local \
     -Daudacity_use_ffmpeg=linked \
     -Daudacity_use_id3tag=system \
-    -Daudacity_use_mad=system \
+    -Daudacity_use_mpg123=system \
     -Daudacity_use_nyquist=ON \
     -Daudacity_use_vamp=off \
     -Daudacity_use_ogg=system \

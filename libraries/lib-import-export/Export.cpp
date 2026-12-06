@@ -20,6 +20,7 @@
 #include "BasicUI.h"
 #include "ExportPluginRegistry.h"
 #include "Mix.h"
+#include "FileNames.h"
 #include "Project.h"
 #include "WaveTrack.h"
 #include "wxFileNameWrapper.h"

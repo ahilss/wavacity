@@ -21,6 +21,19 @@ foreach( FOLDER ${FOLDERS} )
    add_subdirectory("${FOLDER}")
 endforeach()
 
+if( WASM )
+   get_directory_property( MODULES DIRECTORY import-export DEFINITION MODULES )
+   set( wasm_modules )
+   foreach( module IN LISTS MODULES )
+      list( APPEND wasm_modules "$<TARGET_FILE:${module}>" )
+   endforeach()
+   if( TARGET lib-ffmpeg-support )
+      list( APPEND wasm_modules "$<TARGET_FILE:lib-ffmpeg-support>" )
+   endif()
+   file( GENERATE OUTPUT "${CMAKE_BINARY_DIR}/wasm-modules.mk"
+      CONTENT "FORMAT_ARCHIVES := $<JOIN:${wasm_modules}, >\n" )
+endif()
+
 #propagate collected edges and subgraphs up to root CMakeLists.txt
 set( GRAPH_EDGES "${GRAPH_EDGES}" PARENT_SCOPE )
 set( GRAPH_SUBGRAPHS "${GRAPH_SUBGRAPHS}" PARENT_SCOPE )

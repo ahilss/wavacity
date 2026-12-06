@@ -9,6 +9,7 @@ OUTBASE ?= $(WAVACITY_ROOT)/build/emscripten/out/browser
 include $(TOOLS_ROOT)/common.mk
 include $(TOOLS_ROOT)/wxwasm.mk
 -include $(WAVACITY_BUILD)/wasm-libraries.mk
+-include $(WAVACITY_BUILD)/wasm-modules.mk
 
 TARGET=wavacity
 
@@ -50,7 +51,7 @@ flac \
 flac++ \
 id3tag \
 libnyquist \
-mad \
+mpg123 \
 mp3lame \
 ogg \
 portaudio \
@@ -187,7 +188,7 @@ share/audacity/nyquist/misc.lsp \
 share/audacity/nyquist/dspprims.lsp
 
 $(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
-$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(FORMAT_OBJECTS) $(SNAP_OBJECTS) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
+$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(FORMAT_OBJECTS) $(SNAP_OBJECTS) $(FORMAT_ARCHIVES) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
 $(OUTDIR)/$(TARGET).js: Makefile $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(SHELF_FILTER) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)
