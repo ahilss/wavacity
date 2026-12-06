@@ -27,6 +27,7 @@ public:
       bool forceModal = false) override;
    void ShowInterfaceAsync( wxWindow &parent,
       const EffectDialogFactory &factory,
+      EffectInstance &instance,
       EffectSettingsAccess &access,
       bool forceModal = false,
       std::function<void (bool)> callback = nullptr) override;

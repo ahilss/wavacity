@@ -73,10 +73,6 @@ bool EffectBase::DoEffect(EffectSettings &settings,
    // Don't hold a dangling pointer when done
    Finally Do([&]{ SetTracks(nullptr); });
 
-   // This is for performance purposes only, no additional recovery implied
-   auto &pProject = *const_cast<AudacityProject*>(FindProject()); // how to remove this const_cast?
-   TransactionScope trans(pProject, "Effect");
-
    // Update track/group counts
    CountWaveTracks();
 
@@ -92,19 +88,22 @@ bool EffectBase::DoEffect(EffectSettings &settings,
    bool success = false;
    auto oldDuration = duration;
 
-   auto cleanup = finally( [&] {
-      if (!success) {
-         if (newTrack) {
-            mTracks->Remove(*newTrack);
+   auto finish = [this, oldDuration](
+      bool applied, WaveTrack *created, EffectSettings &current) {
+      if (!applied) {
+         if (created) {
+            mTracks->Remove(*created);
          }
-         // On failure, restore the old duration setting
-         settings.extra.SetDuration(oldDuration);
+         current.extra.SetDuration(oldDuration);
       }
-      else
-         trans.Commit();
 
       mPresetNames.clear();
-   } );
+   };
+   bool deferred = false;
+   auto cleanup = finally([&] {
+      if (!deferred)
+         finish(success, newTrack, settings);
+   });
 
    // We don't yet know the effect type for code in the Nyquist Prompt, so
    // assume it requires a track and handle errors when the effect runs.
@@ -166,45 +165,8 @@ bool EffectBase::DoEffect(EffectSettings &settings,
          return false;
    }
 
-   auto pInstanceEx = std::dynamic_pointer_cast<EffectInstanceEx>(pInstance);
-   if (!pInstanceEx) {
-      // Path that skipped the dialog factory -- effect may be non-interactive
-      // or this is batch mode processing or repeat of last effect with stored
-      // settings.
-      pInstanceEx = std::dynamic_pointer_cast<EffectInstanceEx>(MakeInstance());
-      // Note: Init may read parameters from preferences
-      if (!pInstanceEx || !pInstanceEx->Init())
-         return false;
-   }
-
-
-   // If the dialog was shown, then it has been closed without errors or
-   // cancellation, and any change of duration has been saved in the config file
-
-   bool returnVal = true;
-   bool skipFlag = CheckWhetherSkipEffect(settings);
-   if (skipFlag == false)
-   {
-      using namespace BasicUI;
-      auto name = GetName();
-      auto progress = MakeProgress(
-         name,
-         XO("Applying %s...").Format( name ),
-         ProgressShowCancel
-      );
-      auto vr = valueRestorer( mProgress, progress.get() );
-
-      assert(pInstanceEx); // null check above
-      returnVal = pInstanceEx->Process(settings);
-   }
-
-   if (returnVal && (mT1 >= mT0 ))
-   {
-      selectedRegion.setTimes(mT0, mT1);
-   }
-
-   success = returnVal;
-   return returnVal;
+   success = apply(settings);
+   return success;
 }
 
 void EffectBase::SetLinearEffectFlag(bool linearEffectFlag)

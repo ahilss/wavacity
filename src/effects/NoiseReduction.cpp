@@ -166,12 +166,19 @@ void PromptUserAsync(
 void EffectNoiseReduction::ShowInterfaceAsync(
    wxWindow &parent,
    const EffectDialogFactory &,
+   EffectInstance &,
    EffectSettingsAccess &access,
    bool forceModal,
-   std::function<void(bool)> callback)
+   std::function<void (bool)> callback)
 {
-   PromptUserAsync(*mSettings, this, access, parent, bool(mStatistics),
-      forceModal, callback);
+   // to do: use forceModal correctly
+
+   // Doesn't use the factory but substitutes its own dialog
+
+   // We may want to twiddle the levels if we are setting
+   // from an automation dialog
+   PromptUserAsync(*mSettings, this, access, parent,
+      bool(mStatistics), forceModal, callback);
 }
 
 //! An override still here for historical reasons, ignoring the factory
