@@ -8,6 +8,7 @@ OUTBASE ?= $(WAVACITY_ROOT)/build/emscripten/out/browser
 
 include $(TOOLS_ROOT)/common.mk
 include $(TOOLS_ROOT)/wxwasm.mk
+-include $(WAVACITY_BUILD)/wasm-libraries.mk
 
 TARGET=wavacity
 
@@ -166,7 +167,7 @@ share/audacity/nyquist/misc.lsp \
 share/audacity/nyquist/dspprims.lsp
 
 $(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
-$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
+$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
 $(OUTDIR)/$(TARGET).js: $(JS_SOURCES) $(FILES) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)

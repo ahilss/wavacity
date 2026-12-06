@@ -605,7 +605,11 @@ endif()
 set( AUDACITY_DIST_VERSION ${AUDACITY_VERSION}.${AUDACITY_RELEASE}.${AUDACITY_REVISION} )
 set( AUDACITY_INFO_VERSION ${AUDACITY_VERSION}.${AUDACITY_RELEASE}.${AUDACITY_REVISION}.${AUDACITY_MODLEVEL} )
 
-include( AudacityDependencies )
+if( WASM )
+   include( "${CMAKE_SOURCE_DIR}/emscripten/libs/wavacity/WasmDependencies.cmake" )
+else()
+   include( AudacityDependencies )
+endif()
 include( AudacityTesting )
 # define EXPERIMENTAL flags
 # Do this before consistency checks for added third-party libraries
@@ -622,6 +626,9 @@ if( ${_OPT}use_ffmpeg )
 endif()
 
 # Add our children
+if( WASM )
+   add_compile_options( -pthread $<$<COMPILE_LANGUAGE:CXX>:-fexceptions> )
+endif()
 add_subdirectory( "cmake-proxies" )
 
 # This libraries have 3d party dependencies.
@@ -676,9 +683,19 @@ endif()
 
 add_subdirectory( "images" )
 add_subdirectory( "libraries" )
+if( WASM )
+   set( wasm_archives )
+   foreach( lib IN LISTS AUDACITY_LIBRARIES )
+      list( APPEND wasm_archives "$<TARGET_FILE:${lib}>" )
+   endforeach()
+   file( GENERATE OUTPUT "${CMAKE_BINARY_DIR}/wasm-libraries.mk"
+      CONTENT "ENGINE_ARCHIVES := $<JOIN:${wasm_archives}, >\n" )
+endif()
 add_subdirectory( "locale" )
 add_subdirectory( "src" )
-add_subdirectory( "modules" )
+if( NOT WASM )
+   add_subdirectory( "modules" )
+endif()
 add_subdirectory( "nyquist" )
 add_subdirectory( "plug-ins" )
 

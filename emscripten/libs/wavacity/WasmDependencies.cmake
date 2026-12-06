@@ -1,0 +1,30 @@
+function( wasm_package target prefix requirement )
+   pkg_check_modules( ${prefix} REQUIRED IMPORTED_TARGET GLOBAL "${requirement}" )
+   add_library( ${target} ALIAS PkgConfig::${prefix} )
+endfunction()
+
+wasm_package( ZLIB::ZLIB wasm_zlib "zlib>=1.2.11" )
+wasm_package( expat::expat wasm_expat "expat>=2.1.0" )
+wasm_package( libmp3lame::libmp3lame wasm_lame "lame>=3.100" )
+wasm_package( libid3tag::libid3tag wasm_id3tag "id3tag>=0.15.1b" )
+wasm_package( libmad::libmad wasm_mad "mad>=0.15.1b" )
+set( USE_LIBMAD ON CACHE INTERNAL "" FORCE )
+set( USE_LIBID3TAG ON CACHE INTERNAL "" FORCE )
+
+execute_process(
+   COMMAND "${wxWidgets_CONFIG_EXECUTABLE}" --cxxflags
+   OUTPUT_VARIABLE wx_cxxflags OUTPUT_STRIP_TRAILING_WHITESPACE
+   COMMAND_ERROR_IS_FATAL ANY
+)
+execute_process(
+   COMMAND "${wxWidgets_CONFIG_EXECUTABLE}" --libs adv,base,core,html,net,qa,xml
+   OUTPUT_VARIABLE wx_libs OUTPUT_STRIP_TRAILING_WHITESPACE
+   COMMAND_ERROR_IS_FATAL ANY
+)
+separate_arguments( wx_cxxflags UNIX_COMMAND "${wx_cxxflags}" )
+separate_arguments( wx_libs UNIX_COMMAND "${wx_libs}" )
+add_library( wxwidgets::wxwidgets INTERFACE IMPORTED GLOBAL )
+target_compile_options( wxwidgets::wxwidgets INTERFACE ${wx_cxxflags} )
+target_link_libraries( wxwidgets::wxwidgets INTERFACE ${wx_libs} )
+add_library( wxwidgets::base ALIAS wxwidgets::wxwidgets )
+add_library( wxBase ALIAS wxwidgets::wxwidgets )

@@ -480,7 +480,9 @@ function( audacity_module_fn NAME SOURCES IMPORT_TARGETS
 
    def_vars()
 
-   if (LIBTYPE STREQUAL "MODULE" AND CMAKE_SYSTEM_NAME MATCHES "Windows")
+   if( WASM AND LIBTYPE STREQUAL "SHARED" )
+      set( REAL_LIBTYPE STATIC )
+   elseif (LIBTYPE STREQUAL "MODULE" AND CMAKE_SYSTEM_NAME MATCHES "Windows")
       set( REAL_LIBTYPE SHARED )
    else()
       set( REAL_LIBTYPE "${LIBTYPE}" )
@@ -575,7 +577,7 @@ function( audacity_module_fn NAME SOURCES IMPORT_TARGETS
    target_link_options( ${TARGET} PRIVATE ${LOPTS} )
    target_link_libraries( ${TARGET} PUBLIC ${LIBRARIES} )
 
-   if( NOT CMAKE_SYSTEM_NAME MATCHES "Windows" )
+   if( NOT WASM AND NOT CMAKE_SYSTEM_NAME MATCHES "Windows" )
       # Generate-time boolean values must be "0" or "1",
       # not "on", "off", etc. like configure-time booleans
       if (CMAKE_BUILD_TYPE MATCHES "Debug|RelWithDebInfo")
