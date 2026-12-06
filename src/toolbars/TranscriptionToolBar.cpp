@@ -510,9 +510,12 @@ void TranscriptionToolBar::PlayAtSpeed(bool newDefault, bool cutPreview)
    // Fixed speed play is the old method, that uses a time track.
    // VariSpeed play reuses Scrubbing.
    bool bFixedSpeedPlay = !gPrefs->ReadBool(wxT("/AudioIO/VariSpeedPlay"), true);
+
+#ifdef USE_MIDI
    // Scrubbing doesn't support note tracks, but the fixed-speed method using time tracks does.
    if (TrackList::Get(*p).Any<NoteTrack>())
       bFixedSpeedPlay = true;
+#endif
 
    // If cutPreview, we have to fall back to fixed speed.
    if (newDefault)
