@@ -35,6 +35,13 @@ class EFFECTS_API EffectPlugin
    : public EffectInstanceFactory
 {
 public:
+   virtual void ShowInterfaceAsync( wxWindow &parent,
+      const EffectDialogFactory &factory,
+      EffectInstance &instance,
+      EffectSettingsAccess &access,
+      bool forceModal,
+      std::function<void (bool)> callback) = 0;
+
    using EffectSettingsAccessPtr = std::shared_ptr<EffectSettingsAccess>;
 
    const static wxString kUserPresetIdent;

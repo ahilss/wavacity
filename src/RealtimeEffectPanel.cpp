@@ -51,6 +51,10 @@
 #include "menus/GetEffectsHelper.h"
 #include "prefs/EffectsPrefs.h"
 
+#ifdef __WXWASM__
+extern wxMenu *wxCurrentPopupMenu;
+#endif
+
 #if wxUSE_ACCESSIBILITY
 #include "WindowAccessible.h"
 #endif
@@ -75,13 +79,14 @@ namespace
 
    using namespace MenuRegistry;
    class RealtimeEffectsMenuVisitor final : public Visitor<Traits> {
-      wxMenu& mMenu;
+      using Choice = std::function<void(const wxString&)>;
+      Choice mChoose;
       wxMenu* mMenuPtr { nullptr };
       int mMenuItemIdCounter { wxID_HIGHEST };
-      std::vector<Identifier> mIndexedPluginList;
+
       int mMenuLevelCounter { 0 };
    public:
-      RealtimeEffectsMenuVisitor(wxMenu& menu) : Visitor<Traits>{ std::tuple{
+      RealtimeEffectsMenuVisitor(wxMenu& menu, Choice choose) : Visitor<Traits>{ std::tuple{
       [this](const MenuRegistry::MenuItem &menuItem, const auto&) {
          //Don't create a group item for root
          if (mMenuLevelCounter != 0)
@@ -95,7 +100,10 @@ namespace
 
       [this](const MenuRegistry::CommandItem &commandItem, const auto&) {
          mMenuPtr->Append(mMenuItemIdCounter, commandItem.label_in.Translation());
-         mIndexedPluginList.push_back(commandItem.name);
+         mMenuPtr->Bind(wxEVT_MENU,
+            [choose = mChoose, id = commandItem.name.GET()](auto&) {
+               choose(id);
+            }, mMenuItemIdCounter);
          ++mMenuItemIdCounter;
       },
 
@@ -111,14 +119,10 @@ namespace
       [this]() {
          mMenuPtr->AppendSeparator();
       }}
-      , mMenu(menu), mMenuPtr(&mMenu)
+      , mChoose(std::move(choose)), mMenuPtr(&menu)
       {}
 
-      Identifier GetPluginID(int menuIndex) const
-      {
-         assert(menuIndex >= wxID_HIGHEST && menuIndex < (wxID_HIGHEST + mIndexedPluginList.size()));
-         return mIndexedPluginList[menuIndex - wxID_HIGHEST];
-      }
+
    };
 
    class EffectsMenuHelper final
@@ -128,39 +132,47 @@ namespace
       Observer::Subscription mPluginsChangedSubscription;
    public:
 
-      static std::optional<wxString> PickEffect(AudacityProject& project, wxWindow* parent, const wxString& selectedEffectID)
+      static void PickEffect(
+         AudacityProject& project,
+         wxWindow* parent,
+         const wxString& selectedEffectID,
+         std::function<void(const wxString&)> choose)
       {
-         wxMenu menu;
-         if(!selectedEffectID.empty())
-         {
-            //no need to handle language change since menu creates its own event loop
-            menu.Append(wxID_REMOVE, _("No Effect"));
-            menu.AppendSeparator();
+         auto owner = std::make_shared<wxMenu>();
+   #ifdef __WXWASM__
+         // Replacing an effect can destroy the button dispatching the menu event.
+         choose = [action = std::move(choose)](const wxString& id) {
+            wxTheApp->CallAfter([action, id] { action(id); });
+         };
+   #endif
+
+         if (!selectedEffectID.empty()) {
+            owner->Append(wxID_REMOVE, _("No Effect"));
+            owner->Bind(wxEVT_MENU, [choose](auto&) { choose({}); }, wxID_REMOVE);
+            owner->AppendSeparator();
          }
 
-         RealtimeEffectsMenuVisitor visitor { menu };
-
+         RealtimeEffectsMenuVisitor visitor { *owner, std::move(choose) };
          Get().Populate(project, visitor);
+   #if defined(__WXMSW__) || defined(__WXMAC__) || defined(__WXWASM__)
+         owner->AppendSeparator();
+         owner->Append(wxID_MORE, _("Get more effects..."));
+         owner->Bind(wxEVT_MENU, [](auto&) {
+            GetEffectsHelper::Get().GetEffects();
+         }, wxID_MORE);
+   #endif
 
-         int commandId = wxID_NONE;
-
-#if defined(__WXMSW__) || defined(__WXMAC__)
-         menu.AppendSeparator();
-         menu.Append(wxID_MORE, _("Get more effects..."));
-#endif
-         menu.Bind(wxEVT_MENU, [&](wxCommandEvent evt) { commandId = evt.GetId(); });
-
-         if(parent->PopupMenu(&menu, parent->GetClientRect().GetLeftBottom()) && commandId != wxID_NONE)
-         {
-            if(commandId == wxID_REMOVE)
-               return wxString {};
-            if(commandId == wxID_MORE)
-               GetEffectsHelper::Get().GetEffects();
-            else
-               return visitor.GetPluginID(commandId).GET();
-         }
-
-         return {};
+         const auto position = parent->GetClientRect().GetLeftBottom();
+   #ifdef __WXWASM__
+         parent->PopupMenu(owner.get(), position, [owner](bool) {
+            wxTheApp->CallAfter([owner] {
+               if (wxCurrentPopupMenu == owner.get())
+                  wxCurrentPopupMenu = nullptr;
+            });
+         });
+   #else
+         parent->PopupMenu(owner.get(), position);
+   #endif
       }
 
    private:
@@ -655,15 +667,20 @@ namespace
          if(mEffectState == nullptr)
             return;//not initialized
 
-         const auto effectID = EffectsMenuHelper::PickEffect(
+         wxWeakRef<RealtimeEffectControl> row(this);
+         EffectsMenuHelper::PickEffect(
             *mProject,
             mChangeButton,
-            mEffectState->GetID()
-         );
-         if(!effectID)
-            return;//nothing
+            mEffectState->GetID(),
+            [row](const wxString& id) {
+               if (row && row->mDelegate && row->mProject && row->mEffectState)
+                  row->ChangeEffect(id);
+            });
+      }
 
-         if(effectID->empty())
+      void ChangeEffect(const wxString& effectID)
+      {
+         if(effectID.empty())
             RemoveFromList();
          else
          {
@@ -676,7 +693,7 @@ namespace
             auto oldName = GetEffectName(*mEffectState);
 
             if (auto state = AudioIO::Get()
-               ->ReplaceState(project, mDelegate->GetChannelGroup(), *oIndex, *effectID)
+               ->ReplaceState(project, mDelegate->GetChannelGroup(), *oIndex, effectID)
             ){
                // Message subscription took care of updating the button text
                // and destroyed `this`!
@@ -1077,16 +1094,20 @@ public:
       if(!mDelegate || !mProject)
          return;
 
-      const auto effectId = EffectsMenuHelper::PickEffect(
+      wxWeakRef<RealtimeEffectListWindow> list(this);
+      EffectsMenuHelper::PickEffect(
          *mProject,
          dynamic_cast<wxWindow*>(event.GetEventObject()),
-         {}
-      );
+         {},
+         [list](const wxString& id) {
+            if (list && list->mDelegate && list->mProject && !id.empty())
+               list->AddEffect(id);
+         });
+   }
 
-      if(!effectId || effectId->empty())
-         return;
-
-      auto plug = PluginManager::Get().GetPlugin(*effectId);
+   void AddEffect(const wxString& id)
+   {
+      auto plug = PluginManager::Get().GetPlugin(id);
       if(!plug)
          return;
 
@@ -1099,7 +1120,7 @@ public:
          return;
       }
 
-      if(const auto state = AudioIO::Get()->AddState(*mProject, mDelegate->GetChannelGroup(), *effectId))
+      if(const auto state = AudioIO::Get()->AddState(*mProject, mDelegate->GetChannelGroup(), id))
       {
          auto effect = state->GetEffect();
          assert(effect); // postcondition of AddState
