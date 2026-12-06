@@ -277,7 +277,7 @@ void OnSetRegion(AudacityProject &project,
 
 #ifdef __WXWASM__
       auto dlg = safenew TimeDialog(&window, dialogTitle,
-         fmt, rate, getValue(), XO("Position"));
+         fmt, project, getValue(), XO("Position"));
       auto weakProject = project.weak_from_this();
       dlg->ShowModal([dlg, weakProject, setValue](int code) {
          auto project = weakProject.lock();
