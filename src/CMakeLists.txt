@@ -160,7 +160,7 @@ set( SOURCES
       PluginDataViewCtrl.h
       PluginRegistrationDialog.cpp
       PluginRegistrationDialog.h
-      PluginStartupRegistration.cpp
+      $<$<NOT:$<BOOL:${WASM}>>:PluginStartupRegistration.cpp>
       PluginStartupRegistration.h
       Profiler.cpp
       Profiler.h

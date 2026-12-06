@@ -83,6 +83,10 @@ if ( ${_OPT}use_lv2 )
    list( APPEND LIBRARIES lib-lv2)
 endif()
 
+if( WASM )
+   list( REMOVE_ITEM LIBRARIES lib-ipc )
+endif()
+
 if ( ${_OPT}has_networking )
    list( APPEND LIBRARIES lib-network-manager)
 endif()
