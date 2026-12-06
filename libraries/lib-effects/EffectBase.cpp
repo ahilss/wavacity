@@ -70,8 +70,6 @@ bool EffectBase::DoEffect(EffectSettings &settings,
    mProjectRate = projectRate;
 
    SetTracks(list);
-   // Don't hold a dangling pointer when done
-   Finally Do([&]{ SetTracks(nullptr); });
 
    // Update track/group counts
    CountWaveTracks();
@@ -90,6 +88,8 @@ bool EffectBase::DoEffect(EffectSettings &settings,
 
    auto finish = [this, oldDuration](
       bool applied, WaveTrack *created, EffectSettings &current) {
+      auto clearTracks = finally([this] { SetTracks(nullptr); });
+
       if (!applied) {
          if (created) {
             mTracks->Remove(*created);
