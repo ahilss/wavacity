@@ -163,6 +163,7 @@ try {
       && y > ${top + 4} && y < ${bottom - 22}
   ).sort((a,b) => a[2] - b[2])`);
   const pages = new Map((await rows()).map(row => [row[0], row]));
+  assert(['Devices', 'Audio Settings'].includes(firstPage), 'Unexpected first Preferences category ' + firstPage);
   assert(pages.has(firstPage), 'Selected page missing from the category tree');
   async function checkArrow(key, code, page) {
     await pressArrow(key, code);
@@ -203,7 +204,7 @@ try {
     for (const row of await rows()) pages.set(row[0], row);
   }
   const baseline = [
-    'Devices', 'Playback', 'Recording', 'Interface', 'Tracks',
+    firstPage, 'Playback', 'Recording', 'Interface', 'Tracks',
     'Tracks Behaviors', 'Spectrograms', 'Import / Export', 'Effects',
     'Keyboard', 'Mouse'
   ];

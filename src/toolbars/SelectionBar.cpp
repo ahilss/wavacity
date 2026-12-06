@@ -62,6 +62,10 @@ selection range.
 #include "../widgets/NumericTextCtrl.h"
 #include "wxWidgetsWindowPlacement.h"
 #include "NumericConverterFormats.h"
+#ifdef __WXWASM__
+#include <wx/app.h>
+extern wxMenu *wxCurrentPopupMenu;
+#endif
 
 IntSetting SelectionToolbarMode { "/SelectionToolbarMode", 0 };
 
@@ -249,7 +253,8 @@ void SelectionBar::AddSelectionSetupButton(wxSizer* pSizer)
          _("Length and Center of Selection"),
       };
 
-      wxMenu menu;
+      auto owner = std::make_shared<wxMenu>();
+      auto& menu = *owner;
       int selectionMode {};
       for (auto& choice : choices)
       {
@@ -272,7 +277,16 @@ void SelectionBar::AddSelectionSetupButton(wxSizer* pSizer)
 
       menu.Bind(wxEVT_MENU_CLOSE, [setupBtn](auto&) { setupBtn->PopUp(); });
 
+#ifdef __WXWASM__
+      setupBtn->PopupMenu(owner.get(), wxDefaultPosition, [owner](bool) {
+         wxTheApp->CallAfter([owner] {
+            if (wxCurrentPopupMenu == owner.get())
+               wxCurrentPopupMenu = nullptr;
+         });
+      });
+#else
       BasicMenu::Handle { &menu }.Popup(wxWidgetsWindowPlacement { setupBtn });
+#endif
    };
 
    setupBtn->Bind(wxEVT_BUTTON, [this, showMenu](auto&) { showMenu(); });

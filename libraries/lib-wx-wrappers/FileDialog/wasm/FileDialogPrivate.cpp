@@ -1,5 +1,5 @@
 #include "Internat.h"
-#include "widgets/AudacityMessageBox.h"
+#include "BasicUI.h"
 #include "../FileDialog.h"
 
 #include "emscripten.h"
@@ -161,11 +161,9 @@ void FileDialog::OnOpenFile(const wxString& fileName)
 
 void FileDialog::OnOpenFileFailed(const wxString& fileName)
 {
-    AudacityMessageBox(
-    XO("Could not open file: %s").Format( fileName ),
-    XO("Error Opening File"),
-    wxOK | wxCENTRE,
-    m_parent);
+    BasicUI::ShowMessageBox(
+        XO("Could not open file: %s").Format(fileName),
+        BasicUI::MessageBoxOptions{}.Caption(XO("Error Opening File")).Centered());
 }
 
 extern "C" {

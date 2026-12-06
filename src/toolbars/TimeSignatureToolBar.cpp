@@ -264,6 +264,8 @@ void TimeSignatureToolBar::AddTitle(
    pSizer->Add(pTitle, 0, flags, border);
 }
 
+void RegisterTimeSignatureToolBar() {}
+
 static RegisteredToolbarFactory factory{
    []( AudacityProject &project ){
    return ToolBar::Holder { safenew TimeSignatureToolBar { project } };

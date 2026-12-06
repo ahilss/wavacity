@@ -183,6 +183,8 @@ void RegisterMeterToolBar();
 void RegisterScrubbingToolBar();
 void RegisterSelectionToolBar();
 void RegisterSpectralSelectionToolBar();
+void RegisterSnappingToolBar();
+void RegisterTimeSignatureToolBar();
 void RegisterTimeToolBar();
 void RegisterToolsToolBar();
 void RegisterTransportToolBar();

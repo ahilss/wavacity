@@ -115,6 +115,7 @@ share/audacity/plug-ins/rhythmtrack.ny \
 share/audacity/plug-ins/rms.ny \
 share/audacity/plug-ins/rissetdrum.ny \
 share/audacity/plug-ins/highpass.ny \
+share/audacity/plug-ins/ShelfFilter.ny \
 share/audacity/plug-ins/equalabel.ny \
 share/audacity/plug-ins/label-sounds.ny \
 share/audacity/plug-ins/eq-xml-to-txt-converter.ny \

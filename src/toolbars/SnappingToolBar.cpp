@@ -19,6 +19,10 @@
 #include <wx/combo.h>
 #include <wx/menu.h>
 #include <wx/textctrl.h>
+#ifdef __WXWASM__
+#include <wx/app.h>
+extern wxMenu *wxCurrentPopupMenu;
+#endif
 
 #include "ToolManager.h"
 
@@ -108,7 +112,12 @@ public:
    void OnPopup() override
    {
       // Build a popup menu based on snap functions registry
+#ifdef __WXWASM__
+      auto owner = std::make_shared<wxMenu>();
+      auto& menu = *owner;
+#else
       wxMenu menu;
+#endif
       std::vector<wxMenu*> menuStack{ &menu };
 
       const auto visitor = std::tuple{
@@ -149,12 +158,24 @@ public:
       };
       SnapFunctionsRegistry::Visit(visitor);
 
+#ifdef __WXWASM__
+      wxWeakRef<wxComboCtrl> combo(GetComboCtrl());
+      combo->PopupMenu(owner.get(), { 0, combo->GetSize().y },
+         [owner, combo](bool) {
+            wxTheApp->CallAfter([owner, combo] {
+               if (wxCurrentPopupMenu == owner.get())
+                  wxCurrentPopupMenu = nullptr;
+
+               if (combo)
+                  combo->HidePopup();
+            });
+         });
+#else
       BasicMenu::Handle { &menu }.Popup(
          wxWidgetsWindowPlacement { GetComboCtrl() },
          { 0, GetComboCtrl()->GetSize().y });
-
-      // Hide the combobox list after the menu was closed
       BasicUI::CallAfter([this] { Dismiss(); });
+#endif
    }
 
    void SetStringValue(const wxString& value) override
@@ -425,6 +446,8 @@ void SnappingToolBar::OnSnapModeChanged()
    if (!snapEnabled)
       mSnapToCombo->SelectNone();
 }
+
+void RegisterSnappingToolBar() {}
 
 static RegisteredToolbarFactory factory{
    []( AudacityProject &project ){

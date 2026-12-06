@@ -2964,6 +2964,8 @@ void RegisterToolBars() {
   RegisterScrubbingToolBar();
   RegisterSelectionToolBar();
   RegisterSpectralSelectionToolBar();
+  RegisterSnappingToolBar();
+  RegisterTimeSignatureToolBar();
   RegisterTimeToolBar();
   RegisterToolsToolBar();
   RegisterTransportToolBar();
