@@ -719,17 +719,13 @@ namespace {
 
 // Menu handler functions
 
-void OnEditClipName(const CommandContext &context)
+void EditClipName(AudacityProject &project)
 {
-   auto &project = context.project;
-
+   
    if(auto pWaveTrack = dynamic_cast<WaveTrack *>(TrackFocus::Get(project).Get()))
    {
       if(auto pAffordance = FindAffordance(*pWaveTrack))
       {
-#ifdef __WXWASM__
-         TrackPanel::Get(project).SetFocus();
-#endif
          pAffordance->StartEditSelectedClipName(project);
          // Refresh so the cursor appears
          TrackPanel::Get(project).RefreshTrack(pWaveTrack);
@@ -785,6 +781,20 @@ void OnPitchUp(const CommandContext& context)
 void OnPitchDown(const CommandContext& context)
 {
    OnPitchShift(context, false);
+}
+
+void OnEditClipName(const CommandContext &context)
+{
+#ifdef __WXWASM__
+   // The popup restores focus after dispatching the menu command.
+   auto &panel = TrackPanel::Get(context.project);
+   panel.CallAfter([&panel] {
+      panel.SetFocus();
+      EditClipName(*panel.GetProject());
+   });
+#else
+   EditClipName(context.project);
+#endif
 }
 
 using namespace MenuRegistry;
