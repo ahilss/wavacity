@@ -12,7 +12,12 @@ include $(TOOLS_ROOT)/wxwasm.mk
 
 TARGET=wavacity
 
-APP_OBJECT=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir/AudacityApp.cpp.o
+ENGINE_OBJECT_DIR=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir
+APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o
+# Each theme registers itself during static initialization.
+THEME_OBJECTS=$(addprefix $(ENGINE_OBJECT_DIR)/, \
+  ClassicThemeAsCeeCode.cpp.o DarkThemeAsCeeCode.cpp.o \
+  HiContrastThemeAsCeeCode.cpp.o LightThemeAsCeeCode.cpp.o)
 
 EXPORTS='[ \
 "_main", \
@@ -168,7 +173,7 @@ share/audacity/nyquist/misc.lsp \
 share/audacity/nyquist/dspprims.lsp
 
 $(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
-$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
+$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
 $(OUTDIR)/$(TARGET).js: $(JS_SOURCES) $(FILES) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)
