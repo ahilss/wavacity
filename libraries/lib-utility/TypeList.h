@@ -441,7 +441,7 @@ private:
       static constexpr bool value = Is_v<And<Predicates...>, T>;
    };
 public:
-   template<typename T> using typemap = typename Conjunction<
+   template<typename T> using typemap = Conjunction<
       typename Predicate::template typemap<T>, Rest<T>
    >;
 };
