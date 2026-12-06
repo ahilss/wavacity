@@ -56,6 +56,9 @@ hold information about one contributor to Audacity.
 //#define REV_LONG "28864acb238cb3ca71dda190a2d93242591dd80e"
 //#define REV_TIME "Sun Apr 12 12:40:22 2015 +0100"
 #include "RevisionIdent.h"
+#ifdef __WXWASM__
+#include "../emscripten/apps/wavacity/AudacityRevision.h"
+#endif
 
 #ifndef REV_TIME
 #define REV_TIME "unknown date and time"
@@ -385,6 +388,22 @@ void AboutDialog::PopulateAudacityPage( ShuttleGui & S )
       << wxT(" ")
       << wxString(AUDACITY_VERSION_STRING)
       << wxT("</center></h3>")
+#ifdef __WXWASM__
+      << wxT("<p>") << XO("Based on Audacity %s").Format(
+         wxString::FromUTF8(WavacityUpstream::Version)) << wxT("<br>");
+   for (const char *commit : WavacityUpstream::Commits) {
+      const auto id = wxString::FromUTF8(commit);
+      informationStr << XO("Audacity commit") << wxT(" ")
+         << wxT("[[https://github.com/audacity/audacity/commit/")
+         << id << wxT("|") << id.Left(12) << wxT("]]<br>");
+   }
+   if (*WavacityUpstream::Checkpoint) {
+      informationStr << XO("Local checkpoint merge") << wxT(" ")
+         << wxString::FromUTF8(WavacityUpstream::Checkpoint).Left(12)
+         << wxT("<br>");
+   }
+   informationStr << wxT("</p>")
+#endif
       /* i18n-hint: The program's name substitutes for %s */
       << XO("A free, open source audio editor for the web.")
             .Format(ProgramName)
