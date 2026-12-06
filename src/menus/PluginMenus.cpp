@@ -39,20 +39,7 @@ namespace {
 
 void DoManagePluginsMenu(AudacityProject &project, int effectsCategory)
 {
-   auto &window = GetProjectFrame( project);
-
-#ifdef __WXWASM__
-   auto *dialog = safenew PluginRegistrationDialog(&window, effectsCategory);
-   dialog->ShowModal([dialog](int result) {
-      if (result == wxID_OK)
-         MenuCreator::RebuildAllMenuBars();
-      dialog->Destroy();
-   });
-#else
-   PluginRegistrationDialog dialog(&window, effectsCategory);
-   if (dialog.ShowModal() == wxID_OK)
-      MenuCreator::RebuildAllMenuBars();
-#endif
+   PluginRegistrationDialog::Manage(&GetProjectFrame(project), effectsCategory);
 }
 
 void DoManageRealtimeEffectsSidePanel(AudacityProject &project)

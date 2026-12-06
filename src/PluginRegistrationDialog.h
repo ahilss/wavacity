@@ -23,6 +23,7 @@ public:
    ///@param defaultCategory - sets the default effect plugins filter.
    ///Could be one of EffectType or set to -1 to disable it.
    PluginRegistrationDialog(wxWindow *parent, int defaultEffectCategory = -1);
+   static void Manage(wxWindow *parent, int effectsCategory = -1);
 
 private:
 

@@ -16,6 +16,7 @@
 #include "EffectInterface.h"
 #include "HelpSystem.h"
 #include "IncompatiblePluginsDialog.h"
+#include "Menus.h"
 #include "ModuleManager.h"
 #include "PluginManager.h"
 #include "PluginStartupRegistration.h"
@@ -58,6 +59,22 @@ BEGIN_EVENT_TABLE(PluginRegistrationDialog, wxDialogWrapper)
    EVT_CHOICE(ID_FilterType, PluginRegistrationDialog::OnTypeFilterValueChanged)
    EVT_CHOICE(ID_FilterCategory, PluginRegistrationDialog::OnCategoryFilterValueChanged)
 END_EVENT_TABLE()
+
+void PluginRegistrationDialog::Manage(wxWindow *parent, int effectsCategory)
+{
+#ifdef __WXWASM__
+   auto *dialog = safenew PluginRegistrationDialog(parent, effectsCategory);
+   dialog->ShowModal([dialog](int result) {
+      if (result == wxID_OK)
+         MenuCreator::RebuildAllMenuBars();
+      dialog->Destroy();
+   });
+#else
+   PluginRegistrationDialog dialog(parent, effectsCategory);
+   if (dialog.ShowModal() == wxID_OK)
+      MenuCreator::RebuildAllMenuBars();
+#endif
+}
 
 static const TranslatableStrings ShowFilterValues {
    XO("All"),

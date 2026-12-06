@@ -337,11 +337,7 @@ void EffectsPrefs::PopulateOrExchange(ShuttleGui & S)
 
    if (auto pButton = S.AddButton(XXO("Open Plugin &Manager"), wxALIGN_LEFT))
       pButton->Bind(wxEVT_BUTTON, [this](auto) {
-         //Adding dependency on PluginRegistrationDialog, not good. Alternatively
-         //that could be done with events, though event should be visible here too...
-         PluginRegistrationDialog dialog(wxGetTopLevelParent(this));
-         if(dialog.ShowModal() == wxID_OK)
-            MenuCreator::RebuildAllMenuBars();
+         PluginRegistrationDialog::Manage(wxGetTopLevelParent(this));
       });
 
    S.EndScroller();
