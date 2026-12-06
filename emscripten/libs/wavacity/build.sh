@@ -39,6 +39,7 @@ ConfigureStep() {
     -Daudacity_use_sbsms=off \
     -Daudacity_use_soundtouch=system \
     -Daudacity_use_twolame=off \
+    -Daudacity_has_vst3=OFF \
     -Daudacity_use_vst=off"
 
   DefaultConfigureStep
