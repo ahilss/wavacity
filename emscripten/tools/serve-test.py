@@ -3,6 +3,19 @@ import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/__preview__.html":
+            page = (b'<!doctype html><style>html,body,iframe{width:100%;'
+                    b'height:100%;margin:0;border:0;display:block}</style>'
+                    b'<iframe src="/wavacity.html" allow="autoplay"></iframe>')
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(page)))
+            self.end_headers()
+            self.wfile.write(page)
+        else:
+            super().do_GET()
+
     def end_headers(self):
         self.send_header("Cross-Origin-Opener-Policy","same-origin")
         self.send_header("Cross-Origin-Embedder-Policy","require-corp")

@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const url = new URL(process.argv[2]);
+const embedded = process.argv.includes('--embedded');
 const chrome = process.env.CHROME_BIN ||
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const profile = await mkdtemp(join(tmpdir(), 'wavacity-prefs-'));
@@ -71,6 +72,8 @@ try {
   await once(socket, 'open');
   let sequence = 0;
   const pending = new Map();
+  const contexts = new Map();
+  let contextId;
   socket.addEventListener('message', ({data}) => {
     const message = JSON.parse(data);
     if (message.id) {
@@ -78,6 +81,9 @@ try {
       pending.delete(message.id);
       if (message.error) request.reject(Error(message.error.message));
       else request.resolve(message.result);
+    } else if (message.method === 'Runtime.executionContextCreated') {
+      const {id, auxData} = message.params.context;
+      if (auxData?.isDefault) contexts.set(auxData.frameId, id);
     } else if (message.method === 'Runtime.exceptionThrown') {
       const details = message.params.exceptionDetails;
       browserError = Error(details.exception?.description || details.text);
@@ -97,7 +103,7 @@ try {
     });
   }
   async function evaluate(expression) {
-    const reply = await send('Runtime.evaluate', {expression, returnByValue: true});
+    const reply = await send('Runtime.evaluate', {expression, contextId, returnByValue: true});
     if (reply.exceptionDetails) throw Error(reply.exceptionDetails.text);
     return reply.result.value;
   }
@@ -128,7 +134,17 @@ try {
   await send('Page.addScriptToEvaluateOnNewDocument', {
     source: '(' + observePreferences.toString() + ')()'
   });
-  await send('Page.navigate', {url: url.href});
+  const start = embedded ? new URL('/__preview__.html', url) : url;
+  await send('Page.navigate', {url: start.href});
+
+  if (embedded) {
+    contextId = await waitFor(async () => {
+      const {frameTree} = await send('Page.getFrameTree');
+      const child = frameTree.childFrames?.find(({frame}) =>
+        frame.url === url.href);
+      return child && contexts.get(child.frame.id);
+    }, 'the embedded editor');
+  }
   await waitFor(() => evaluate("document.title === 'Drake_Stafford'"),
     'the demo track', 90000);
   await clickLabel('Edit');

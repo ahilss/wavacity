@@ -218,6 +218,13 @@
       canvas.style.height = window.innerHeight + 'px';
       canvas.oncontextmenu = function () { event.preventDefault(); }
 
+      if (window !== window.parent) {
+        canvas.tabIndex = -1;
+        window.addEventListener('pointerdown', function (event) {
+          if (event.target === canvas) canvas.focus({preventScroll: true});
+        }, true);
+      }
+
       mainWindow.appendChild(canvas);
 
       Module.canvas = canvas;
