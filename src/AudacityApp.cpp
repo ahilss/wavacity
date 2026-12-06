@@ -1118,9 +1118,9 @@ void AudacityApp::OnMRUFile(wxCommandEvent& event) {
 
 void AudacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
 {
-  AudacityProject *proj = GetActiveProject();
+  auto proj = GetActiveProject().lock();
   try {
-     ProjectManager::OpenProject( proj, "/Drake_Stafford.ogg", true, false );
+     ProjectManager::OpenProject( proj.get(), "/Drake_Stafford.ogg", true, false );
   } catch (MessageBoxException& e) {
      printf("Open failed\n");
   }
@@ -3038,7 +3038,7 @@ void RegisterViews() {
 extern "C" {
 
 void EMSCRIPTEN_KEEPALIVE ShowJavascriptError(const char* message) {
-   BasicUI::ShowErrorDialog(*ProjectFramePlacement(::GetActiveProject()),
+   BasicUI::ShowErrorDialog(*ProjectFramePlacement(::GetActiveProject().lock().get()),
                    XO("Error"),
                    TranslatableString(wxString::FromUTF8(message), {}), {});
 }
