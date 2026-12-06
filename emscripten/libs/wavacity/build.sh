@@ -16,6 +16,7 @@ ConfigureStep() {
   EXTRA_CMAKE_ARGS=" \
     -DWASM=1 \
     -DwxWidgets_CONFIG_EXECUTABLE=${NACL_PREFIX}/bin/wx-config \
+    -Daudacity_conan_enabled=OFF \
     -Daudacity_use_wxwidgets=system \
     -Daudacity_use_expat=system \
     -Daudacity_use_lame=system \
