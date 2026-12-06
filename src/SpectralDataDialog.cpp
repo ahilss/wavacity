@@ -192,8 +192,13 @@ static const AttachedWindows::RegisteredFactory key{
 
 static wxToggleButton *MakeButton(wxWindow *pParent)
 {
+#ifdef __WXWASM__
+   auto button = safenew wxToggleButton{
+      pParent, ID_BRUSH_BUTTON, XO("Brush Tool").Translation() };
+#else
    auto button = safenew wxBitmapToggleButton{
       pParent, ID_BRUSH_BUTTON, theTheme.Bitmap(bmpSpectralBrush) };
+#endif
    // Name isn't shown but may be pronounced by a screen reader
    button->SetName(XO("Brush Tool").Translation());
    return button;
