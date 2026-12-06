@@ -30,6 +30,15 @@ public:
       ShuttleGui& S, EffectInstance& instance, EffectSettingsAccess& access,
       const EffectOutputs* pOutputs) const override;
 
+private:
+   void ShowInterfaceAsync(
+      wxWindow &parent,
+      const EffectDialogFactory &factory,
+      EffectSettingsAccess &access,
+      bool forceModal,
+      std::function<void(bool)> callback) override;
+
+public:
    struct Editor;
 };
 
