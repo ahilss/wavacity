@@ -48,6 +48,7 @@ sqlite \
 vorbis \
 vorbisenc \
 vorbisfile \
+uuid \
 Audacity
 
 LIBS=$(WAVACITY_LIBS)

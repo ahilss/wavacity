@@ -28,3 +28,6 @@ target_compile_options( wxwidgets::wxwidgets INTERFACE ${wx_cxxflags} )
 target_link_libraries( wxwidgets::wxwidgets INTERFACE ${wx_libs} )
 add_library( wxwidgets::base ALIAS wxwidgets::wxwidgets )
 add_library( wxBase ALIAS wxwidgets::wxwidgets )
+
+add_library( libuuid::libuuid INTERFACE IMPORTED GLOBAL )
+target_link_libraries( libuuid::libuuid INTERFACE uuid )
