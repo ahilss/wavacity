@@ -184,6 +184,11 @@ public:
     */
    std::map<wxString, std::vector<wxString>> CheckPluginUpdates();
 
+#ifdef __WXWASM__
+   std::vector<wxString> RegisterBundledPlugins(
+      const std::map<wxString, std::vector<wxString>>& plugins);
+#endif
+
    //! Used only by Nyquist Workbench module
    const PluginID & RegisterPlugin(
       std::unique_ptr<EffectDefinitionInterface> effect, PluginType type );

@@ -114,9 +114,7 @@ It handles initialization and termination by subclassing wxApp.
 #include "wxWidgetsBasicUI.h"
 #include "LogWindow.h"
 #include "FrameStatisticsDialog.h"
-#ifdef __WXWASM__
-#include "PluginProvider.h"
-#else
+#ifndef __WXWASM__
 #include "PluginStartupRegistration.h"
 #endif
 #include "IncompatiblePluginsDialog.h"
@@ -1692,22 +1690,7 @@ bool AudacityApp::InitPart2()
       if(!newPlugins.empty())
       {
 #ifdef __WXWASM__
-         // The browser bundle ships its providers and has no plugin host process.
-         auto& modules = ModuleManager::Get();
-
-         for (const auto& [providerId, path] : newPlugins) {
-            auto provider = modules.CreateProviderInstance(providerId, {});
-
-            if (provider) {
-               TranslatableString error;
-               provider->DiscoverPluginsAtPath(
-                  path, error, PluginManager::DefaultRegistrationCallback);
-
-               if (!error.empty())
-                  failedPlugins.push_back(path);
-            }
-         }
-         PluginManager::Get().Save();
+         failedPlugins = PluginManager::Get().RegisterBundledPlugins(newPlugins);
 #else
          PluginStartupRegistration reg(newPlugins);
          reg.Run();

@@ -1235,6 +1235,38 @@ void PluginManager::ClearEffectPlugins()
    }
 }
 
+#ifdef __WXWASM__
+std::vector<wxString> PluginManager::RegisterBundledPlugins(
+   const std::map<wxString, std::vector<wxString>>& plugins)
+{
+   auto& modules = ModuleManager::Get();
+   std::vector<wxString> failed;
+
+   for (const auto& [path, providers] : plugins) {
+      bool registered = false;
+
+      for (const auto& id : providers) {
+         auto provider = modules.CreateProviderInstance(id, {});
+
+         if (provider) {
+            TranslatableString error;
+            registered = provider->DiscoverPluginsAtPath(
+               path, error, DefaultRegistrationCallback) > 0;
+
+            if (registered)
+               break;
+         }
+      }
+
+      if (!registered)
+         failed.push_back(path);
+   }
+
+   Save();
+   return failed;
+}
+#endif
+
 std::map<wxString, std::vector<wxString>> PluginManager::CheckPluginUpdates()
 {
    wxArrayString pathIndex;
