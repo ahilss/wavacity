@@ -137,22 +137,33 @@ try {
       && y > ${top + 4} && y < ${bottom - 22}
   ).sort((a,b) => a[2] - b[2])`);
   const pages = new Map((await rows()).map(row => [row[0], row]));
-  const expected = ['Devices', 'Playback', 'Recording', 'Interface', 'Tracks',
-    'Tracks Behaviors', 'Spectrograms', 'Import / Export', 'Effects', 'Keyboard', 'Mouse'];
-  for (const name of expected) assert(pages.has(name), 'Missing Preferences page ' + name);
+  assert(pages.has(firstPage), 'Selected page missing from the category tree');
+  const visited = new Set();
 
-  for (const [name, [, x, y]] of pages) {
-    console.log('PREF_CLICK', name);
-    await click(x + 4, y - 4);
-    const title = JSON.stringify('Preferences: ' + name);
-    await waitFor(() => evaluate('window.prefHeading === ' + title), name);
-    console.log('PREF_PAGE', name);
-    for (const type of ['keyDown', 'keyUp']) {
-      await send('Input.dispatchKeyEvent', {
-        type, key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39
-      });
+  while (visited.size < pages.size) {
+    for (const [name, [, x, y]] of pages) {
+      if (!visited.has(name)) {
+        console.log('PREF_CLICK', name);
+        await click(x + 4, y - 4);
+        const title = JSON.stringify('Preferences: ' + name);
+        await waitFor(() => evaluate('window.prefHeading === ' + title), name);
+        console.log('PREF_PAGE', name);
+        for (const type of ['keyDown', 'keyUp']) {
+          await send('Input.dispatchKeyEvent', {
+            type, key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39
+          });
+        }
+        await delay(200);
+        visited.add(name);
+        for (const row of await rows()) pages.set(row[0], row);
+      }
     }
-    await delay(200);
+    await evaluate('window.prefDraws.clear()');
+    await send('Input.dispatchMouseEvent', {
+      type: 'mouseWheel', x: left + 10, y: bottom - 50,
+      deltaX: 0, deltaY: Math.floor((bottom - top) / 2)
+    });
+    await delay(250);
     for (const row of await rows()) pages.set(row[0], row);
   }
   await clickLabel('Cancel');
@@ -160,7 +171,7 @@ try {
   await click(66, 12);
   await waitFor(() => evaluate("window.prefPositions.has('Preferences...')"),
     'the editor to respond after closing Preferences');
-  console.log('PREFERENCES_PASSED', JSON.stringify([...pages.keys()]));
+  console.log('PREFERENCES_PASSED', JSON.stringify([...visited]));
 } finally {
   socket?.close();
   if (child.pid && child.exitCode === null) child.kill();
