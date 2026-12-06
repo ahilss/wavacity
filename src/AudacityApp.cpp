@@ -932,9 +932,7 @@ int main(int argc, char *argv[])
    return wxEntry(argc, argv);
 }
 
-#elif defined(__WXGTK__)
-
-// Linux release build
+#elif defined(__WXGTK__) || defined(__WXWASM__)
 
 wxIMPLEMENT_WX_THEME_SUPPORT
 int main(int argc, char *argv[])
