@@ -68,7 +68,9 @@ AVIOContextWrapper::Open(const wxString& fileName, bool forWriting)
       buffer, BufferSize,
       static_cast<int>(forWriting),
       this,
-      FileRead, FileWrite, FileSeek
+      FileRead, [](void *opaque, AVWriteBuffer *data, int size) {
+         return FileWrite(opaque, data, size);
+      }, FileSeek
    );
 
    if (mAVIOContext == nullptr) {

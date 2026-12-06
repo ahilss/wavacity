@@ -55,8 +55,14 @@ void BindLinkedFFmpeg(
    functions.avformat_new_stream = ::avformat_new_stream;
    functions.avformat_alloc_context = ::avformat_alloc_context;
    functions.av_write_trailer = ::av_write_trailer;
-   functions.av_codec_get_tag = ::av_codec_get_tag;
-   functions.avformat_open_input = ::avformat_open_input;
+   functions.av_codec_get_tag = [](auto tags, int id) {
+      return ::av_codec_get_tag(tags, static_cast<AVCodecID>(id));
+   };
+   functions.avformat_open_input = [](auto context, auto name, auto format,
+      auto options) {
+      return ::avformat_open_input(context, name,
+         const_cast<AVInputFormat *>(format), options);
+   };
    functions.avio_size = ::avio_size;
    functions.avio_alloc_context = ::avio_alloc_context;
    functions.av_guess_format = ::av_guess_format;
@@ -64,13 +70,21 @@ void BindLinkedFFmpeg(
    functions.av_register_all = ::av_register_all;
    functions.AVCodecVersion = {LIBAVCODEC_VERSION_MAJOR,
       LIBAVCODEC_VERSION_MINOR, LIBAVCODEC_VERSION_MICRO};
-   functions.av_packet_ref = ::av_packet_ref;
+   functions.av_packet_ref = [](AVPacket *dst, const AVPacket *src) {
+      ::av_packet_ref(dst, src);
+   };
    functions.av_packet_unref = ::av_packet_unref;
    functions.av_init_packet = ::av_init_packet;
-   functions.avcodec_find_encoder = ::avcodec_find_encoder;
+   functions.avcodec_find_encoder = [](int id) {
+      return ::avcodec_find_encoder(static_cast<AVCodecID>(id));
+   };
    functions.avcodec_find_encoder_by_name = ::avcodec_find_encoder_by_name;
-   functions.avcodec_find_decoder = ::avcodec_find_decoder;
-   functions.avcodec_get_name = ::avcodec_get_name;
+   functions.avcodec_find_decoder = [](int id) {
+      return ::avcodec_find_decoder(static_cast<AVCodecID>(id));
+   };
+   functions.avcodec_get_name = [](int id) {
+      return ::avcodec_get_name(static_cast<AVCodecID>(id));
+   };
    functions.avcodec_open2 = ::avcodec_open2;
    functions.avcodec_is_open = ::avcodec_is_open;
    functions.avcodec_close = ::avcodec_close;
@@ -80,17 +94,27 @@ void BindLinkedFFmpeg(
    functions.avcodec_register_all = ::avcodec_register_all;
    functions.av_codec_next = ::av_codec_next;
    functions.av_codec_is_encoder = ::av_codec_is_encoder;
-   functions.avcodec_fill_audio_frame = ::avcodec_fill_audio_frame;
+   functions.avcodec_fill_audio_frame = [](auto frame, int channels,
+      int format, auto buffer, int size, int align) {
+      return ::avcodec_fill_audio_frame(frame, channels,
+         static_cast<AVSampleFormat>(format), buffer, size, align);
+   };
    functions.avcodec_free_context = ::avcodec_free_context;
    functions.AVUtilVersion = {LIBAVUTIL_VERSION_MAJOR,
       LIBAVUTIL_VERSION_MINOR, LIBAVUTIL_VERSION_MICRO};
    functions.av_malloc = ::av_malloc;
    functions.av_free = ::av_free;
    functions.av_dict_free = ::av_dict_free;
-   functions.av_dict_get = ::av_dict_get;
+   functions.av_dict_get = [](auto dict, auto key, auto prev, int flags) {
+      auto entry = ::av_dict_get(dict, key,
+         reinterpret_cast<const AVDictionaryEntry *>(prev), flags);
+      return reinterpret_cast<AudacityAVDictionaryEntry *>(entry);
+   };
    functions.av_dict_set = ::av_dict_set;
    functions.av_dict_copy = ::av_dict_copy;
-   functions.av_get_bytes_per_sample = ::av_get_bytes_per_sample;
+   functions.av_get_bytes_per_sample = [](int format) {
+      return ::av_get_bytes_per_sample(static_cast<AVSampleFormat>(format));
+   };
    functions.av_log_set_callback = ::av_log_set_callback;
    functions.av_log_default_callback = ::av_log_default_callback;
    functions.av_fifo_alloc = ::av_fifo_alloc;
@@ -99,10 +123,17 @@ void BindLinkedFFmpeg(
    functions.av_fifo_free = ::av_fifo_free;
    functions.av_fifo_size = ::av_fifo_size;
    functions.av_fifo_generic_write = ::av_fifo_generic_write;
-   functions.av_rescale_q = ::av_rescale_q;
+   functions.av_rescale_q = [](int64_t value, AudacityAVRational from,
+      AudacityAVRational to) {
+      return ::av_rescale_q(value, {from.num, from.den}, {to.num, to.den});
+   };
    functions.av_frame_alloc = ::av_frame_alloc;
    functions.av_frame_free = ::av_frame_free;
-   functions.av_samples_get_buffer_size = ::av_samples_get_buffer_size;
+   functions.av_samples_get_buffer_size = [](auto line, int channels,
+      int samples, int format, int align) {
+      return ::av_samples_get_buffer_size(line, channels, samples,
+         static_cast<AVSampleFormat>(format), align);
+   };
    functions.av_get_default_channel_layout = ::av_get_default_channel_layout;
    functions.av_strerror = ::av_strerror;
    functions.av_get_channel_layout_nb_channels = ::av_get_channel_layout_nb_channels;
