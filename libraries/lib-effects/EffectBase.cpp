@@ -165,7 +165,7 @@ bool EffectBase::DoEffect(EffectSettings &settings,
          return false;
    }
 
-   auto instance = MakeInstance();
+   auto instance = std::dynamic_pointer_cast<EffectInstanceEx>(MakeInstance());
    success = instance && instance->Init() && apply(*instance, settings);
    return success;
 }

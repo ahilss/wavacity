@@ -1,3 +1,5 @@
+include(WxBaseRestrictions)
+
 function( wasm_package target prefix requirement )
    pkg_check_modules( ${prefix} REQUIRED IMPORTED_TARGET GLOBAL "${requirement}" )
    add_library( ${target} ALIAS PkgConfig::${prefix} )

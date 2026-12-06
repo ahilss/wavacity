@@ -170,7 +170,7 @@ void EffectNoiseReduction::ShowInterfaceAsync(
    bool forceModal,
    EffectDialogCallback callback)
 {
-   auto instance = MakeInstance();
+   auto instance = std::dynamic_pointer_cast<EffectInstanceEx>(MakeInstance());
 
    if (instance && instance->Init()) {
       PromptUserAsync(*mSettings, this, access, parent, bool(mStatistics), forceModal,
