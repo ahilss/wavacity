@@ -628,8 +628,7 @@ AttachedItem sAttachment1{ Indirect(FileMenu()) };
 auto ExtraExportMenu()
 {
    static auto menu = std::shared_ptr{
-      Section( "Import-Export",
-         Menu( wxT("QuickExport"), XXO("&Export"),
+      Menu( wxT("QuickExport"), XXO("&Export"),
             // Enable Export audio commands only when there are audio tracks.
             Command( wxT("ExportMp3"), XXO("Export as MP&3"), OnExportMp3,
                AudioIONotBusyFlag() | WaveTracksExistFlag() ),
@@ -645,16 +644,15 @@ auto ExtraExportMenu()
                AudioIONotBusyFlag() | WaveTracksExistFlag() ),
             Command( wxT("ExportSel"), XXO("Expo&rt Selected Audio..."), OnExportSelectedAudio,
                AudioIONotBusyFlag() | WaveTracksSelectedFlag() | TimeSelectedFlag() )
-        ))};
+        )};
    return menu;
 }
 
 AttachedItem sAttachment3{
-   Indirect( ExtraExportMenu() ),
 #ifdef __WXWASM__
-   wxT("File")
+   Indirect(ExtraExportMenu()), wxT("File/Import-Export")
 #else
-   wxT("Optional/Extra/Part1")
+   Section("Import-Export", Indirect(ExtraExportMenu())), wxT("Optional/Extra/Part1")
 #endif
 };
 
