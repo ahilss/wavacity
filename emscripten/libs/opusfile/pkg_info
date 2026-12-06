@@ -1,0 +1,6 @@
+NAME=opusfile
+VERSION=0.12
+URL=https://downloads.xiph.org/releases/opus/opusfile-0.12.tar.gz
+LICENSE=CUSTOM:COPYING
+DEPENDS=(libogg opus)
+SHA1=3e86971fef28292f982a32730632b1d531059ed5

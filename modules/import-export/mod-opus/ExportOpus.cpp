@@ -889,3 +889,5 @@ ExportResult OpusExportProcessor::Process(ExportProcessorDelegate& delegate)
 static ExportPluginRegistry::RegisteredPlugin sRegisteredPlugin{ "Opus",
    []{ return std::make_unique< ExportOpus >(); }
 };
+
+void RegisterOpusExportPlugin() {}

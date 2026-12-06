@@ -419,3 +419,5 @@ OpusImportFileHandle::~OpusImportFileHandle()
    if (mOpusFile != nullptr)
       op_free(mOpusFile);
 }
+
+void RegisterOpusImportPlugin() {}

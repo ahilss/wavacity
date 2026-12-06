@@ -2982,6 +2982,9 @@ void RegisterImportPlugins() {
 #ifdef USE_WAVPACK
   RegisterWavPackImportPlugin();
 #endif
+#if defined(USE_LIBOPUS) && defined(USE_OPUSFILE)
+  RegisterOpusImportPlugin();
+#endif
   RegisterPCMImportPlugin();
 }
 
@@ -2992,6 +2995,9 @@ void RegisterExportPlugins() {
   RegisterOGGExportPlugin();
 #ifdef USE_WAVPACK
   RegisterWavPackExportPlugin();
+#endif
+#if defined(USE_LIBOPUS) && defined(USE_OPUSFILE)
+  RegisterOpusExportPlugin();
 #endif
   RegisterPCMExportPlugin();
 }

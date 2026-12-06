@@ -8,7 +8,7 @@ r="$WAVACITY_ROOT_DIR"
 app="$WAVACITY_SOURCE_ROOT/emscripten/apps/wavacity"
 cd "$PORT_ROOT"
 "$r/sdk/python/bin/python3" "$PORT_ROOT/preflight.py"
-for port in zlib expat libid3tag flac lame rapidjson mpg123 libogg libvorbis libsndfile wavpack ffmpeg soundtouch soxr portaudio wxwidgets-wasm; do
+for port in zlib expat libid3tag flac lame rapidjson mpg123 libogg opus opusfile libvorbis libsndfile wavpack ffmpeg soundtouch soxr portaudio wxwidgets-wasm; do
   bin/webports --from-source -v install "$port"
 done
 "$WAVACITY_SOURCE_ROOT/emscripten/libs/wxwidgets-wasm/prepare-config.sh"

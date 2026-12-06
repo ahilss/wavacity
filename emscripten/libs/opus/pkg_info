@@ -1,0 +1,5 @@
+NAME=opus
+VERSION=1.4
+URL=https://downloads.xiph.org/releases/opus/opus-1.4.tar.gz
+LICENSE=CUSTOM:COPYING
+SHA1=c53b3a74fc26fb2c2314afe958be30d169bd029a

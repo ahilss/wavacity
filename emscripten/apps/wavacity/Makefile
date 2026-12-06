@@ -54,6 +54,8 @@ id3tag \
 libnyquist \
 mpg123 \
 mp3lame \
+opusfile \
+opus \
 ogg \
 portaudio \
 sndfile \
