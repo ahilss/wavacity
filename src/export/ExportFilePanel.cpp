@@ -164,8 +164,10 @@ void ExportFilePanel::PopulateOrExchange(ShuttleGui& S)
       mFullName->Bind(wxEVT_KILL_FOCUS, &ExportFilePanel::OnFullNameFocusKill, this);
       S.AddSpace(1);
       
+#ifndef __WXWASM__
       mFolder = S.AddTextBox(XO("Fo&lder:"), {}, 0);
       S.Id(FolderBrowseID).AddButton(XO("&Browse..."));
+#endif
       
       mFormat = S.Id(FormatID).AddChoice(XO("&Format:"), formats);
       S.AddSpace(1);
@@ -232,7 +234,9 @@ void ExportFilePanel::Init(const wxFileName& filename,
                            const ExportProcessor::Parameters& parameters,
                            const MixerOptions::Downmix* mixerSpec)
 {
+#ifndef __WXWASM__
    mFolder->SetValue(filename.GetPath());
+#endif
    mFullName->SetValue(filename.GetFullName());
    mSampleRate = sampleRate;
 
@@ -318,7 +322,11 @@ void ExportFilePanel::SetCustomMappingEnabled(bool enabled)
 
 wxString ExportFilePanel::GetPath() const
 {
+#ifdef __WXWASM__
+   return "/tmp";
+#else
    return mFolder->GetValue();
+#endif
 }
 
 wxString ExportFilePanel::GetFullName()
@@ -427,6 +435,15 @@ void ExportFilePanel::OnSampleRateChange(wxCommandEvent &event)
    const auto clientData = event.GetClientData();
    if(clientData == nullptr)
    {
+#ifdef __WXWASM__
+      auto dialog = safenew CustomSampleRateDialog(this, mSampleRate);
+      dialog->ShowModal([this, dialog](int result) {
+         if (result == wxID_OK && dialog->GetSampleRate() > 0)
+            mSampleRate = dialog->GetSampleRate();
+         UpdateSampleRateList();
+         dialog->Destroy();
+      });
+#else
       CustomSampleRateDialog dialog(this, mSampleRate);
       if(dialog.ShowModal() == wxID_OK &&
          dialog.GetSampleRate() > 0)
@@ -434,6 +451,7 @@ void ExportFilePanel::OnSampleRateChange(wxCommandEvent &event)
          mSampleRate = dialog.GetSampleRate();
       }
       UpdateSampleRateList();
+#endif
    }
    else
       mSampleRate = *reinterpret_cast<const int*>(&clientData);
@@ -483,6 +501,16 @@ void ExportFilePanel::OnChannelsConfigure(wxCommandEvent &event)
    
    auto mixerSpec = std::make_unique<MixerOptions::Downmix>(*mMixerSpec);
    
+#ifdef __WXWASM__
+   auto mapping = std::shared_ptr<MixerOptions::Downmix>(std::move(mixerSpec));
+   auto dialog = safenew ExportMixerDialog(waveTracks, mapping.get(), nullptr,
+      1, XO("Advanced Mixing Options"));
+   dialog->ShowModal([this, dialog, mapping](int result) {
+      if (result == wxID_OK)
+         mMixerSpec = std::make_unique<MixerOptions::Downmix>(*mapping);
+      dialog->Destroy();
+   });
+#else
    ExportMixerDialog md(waveTracks,
                         mixerSpec.get(),
                         nullptr,
@@ -490,6 +518,7 @@ void ExportFilePanel::OnChannelsConfigure(wxCommandEvent &event)
                         XO("Advanced Mixing Options"));
    if(md.ShowModal() == wxID_OK)
       mMixerSpec.swap(mixerSpec);
+#endif
 }
 
 

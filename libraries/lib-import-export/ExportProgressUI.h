@@ -23,7 +23,7 @@ class Exporter;
 
 namespace ExportProgressUI
 {
-IMPORT_EXPORT_API ExportResult Show(ExportTask exportTask);
+IMPORT_EXPORT_API ExportResult Show(ExportTask exportTask, const wxFileName &file = {});
 
 template <typename Callable>
 void ExceptionWrappedCall(Callable callable)

@@ -63,8 +63,42 @@ void DoExport(
             false);
          return;
       }
+#ifdef __WXWASM__
+      if (format.empty()) {
+         auto dialog = safenew ExportAudioDialog(&GetProjectFrame(project),
+            project, projectName, format);
+         dialog->ShowModal([dialog](int) { dialog->Destroy(); });
+      }
+      else {
+         const auto [plugin, index] = ExportPluginRegistry::Get().FindFormat(format);
+
+         if (plugin) {
+            auto editor = plugin->CreateOptionsEditor(index, nullptr);
+            ExportProcessor::Parameters parameters;
+
+            if (editor) {
+               editor->Load(*gPrefs);
+               parameters = ExportUtils::ParametersFromEditor(*editor);
+            }
+            const auto info = plugin->GetFormatInfo(index);
+            const auto name = projectName.empty() ? wxString("Audio") : projectName;
+            wxFileName file("/tmp", wxFileName(name).GetFullName(),
+               info.extensions.front());
+            auto builder = ExportTaskBuilder{};
+            builder.SetFileName(file).SetPlugin(plugin, index)
+               .SetParameters(std::move(parameters))
+               .SetSampleRate(ProjectRate::Get(project).GetRate())
+               .SetNumChannels(tracks.Leaders().max(&Track::NChannels))
+               .SetRange(0.0, tracks.GetEndTime());
+            ExportProgressUI::ExceptionWrappedCall([&] {
+               ExportProgressUI::Show(builder.Build(project), file);
+            });
+         }
+      }
+#else
 
       ExportUtils::PerformInteractiveExport(project, format, trace, false);
+#endif
    }
    else {
       // We either use a configured output path,
@@ -595,12 +629,16 @@ auto ExtraExportMenu()
 {
    static auto menu = std::shared_ptr{
       Section( "Import-Export",
-         Menu( wxT("Export"), XXO("&Export"),
+         Menu( wxT("QuickExport"), XXO("&Export"),
             // Enable Export audio commands only when there are audio tracks.
             Command( wxT("ExportMp3"), XXO("Export as MP&3"), OnExportMp3,
                AudioIONotBusyFlag() | WaveTracksExistFlag() ),
             Command( wxT("ExportWav"), XXO("Export as &WAV"), OnExportWav,
                AudioIONotBusyFlag() | WaveTracksExistFlag() ),
+#if defined(__WXWASM__) && defined(USE_WAVPACK)
+            Command( wxT("ExportWavPack"), XXO("Export as WavPack"),
+               OnExportWavPack, AudioIONotBusyFlag() | WaveTracksExistFlag() ),
+#endif
             Command( wxT("ExportOgg"), XXO("Export as &OGG"), OnExportOgg,
                AudioIONotBusyFlag() | WaveTracksExistFlag() ),
             Command( wxT("ExportFLAC"), XXO("Export as FLAC"), OnExportFLAC,
@@ -613,7 +651,11 @@ auto ExtraExportMenu()
 
 AttachedItem sAttachment3{
    Indirect( ExtraExportMenu() ),
+#ifdef __WXWASM__
+   wxT("File")
+#else
    wxT("Optional/Extra/Part1")
+#endif
 };
 
 }

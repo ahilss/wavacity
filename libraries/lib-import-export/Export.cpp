@@ -99,7 +99,7 @@ ExportTask ExportTaskBuilder::Build(AudacityProject& project)
    auto processor = mPlugin->CreateProcessor(mFormat);
    if(!processor->Initialize(project,
       mParameters,
-      mFileName.GetFullPath(),
+      filename.GetFullPath(),
       mT0, mT1, mSelectedOnly,
       mSampleRate, mMixerSpec ? mMixerSpec->GetNumChannels() : mNumChannels,
       mMixerSpec,

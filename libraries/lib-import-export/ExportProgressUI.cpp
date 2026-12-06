@@ -77,18 +77,29 @@ namespace
 
 }
 
-ExportResult ExportProgressUI::Show(ExportTask exportTask)
+ExportResult ExportProgressUI::Show(ExportTask exportTask, const wxFileName &file)
 {
    assert(exportTask.valid());
 
    auto f = exportTask.get_future();
    DialogExportProgressDelegate delegate;
-   std::thread(std::move(exportTask), std::ref(delegate)).detach();
    auto result = ExportResult::Error;
+#ifdef __WXWASM__
+   exportTask(delegate);
+#else
+   std::thread(std::move(exportTask), std::ref(delegate)).detach();
    while(f.wait_for(std::chrono::milliseconds(50)) != std::future_status::ready)
       delegate.UpdateUI();
+#endif
 
    ExceptionWrappedCall([&] { result = f.get(); });
+
+#ifdef __WXWASM__
+   if (file.IsOk() &&
+       (result == ExportResult::Success || result == ExportResult::Stopped) &&
+       !FileNames::DownloadExport(file.GetFullPath()))
+      result = ExportResult::Error;
+#endif
 
    if(result == ExportResult::Error)
    {

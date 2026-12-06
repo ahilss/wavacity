@@ -464,8 +464,14 @@ void ExportAudioDialog::OnEditMetadata(wxCommandEvent &event)
          tags.push_back(&spec.tags);
          names.push_back(spec.filename.GetFullName());
       }
+#ifdef __WXWASM__
+      auto dialog = safenew TagsEditorDialog(this, XO("Edit Metadata Tags"),
+         tags, names, true, true);
+      dialog->ShowModal([dialog](int) { dialog->Destroy(); });
+#else
       TagsEditorDialog dialog(this, XO("Edit Metadata Tags"), tags, names, true, true);
       dialog.ShowModal();
+#endif
    }
    else
    {
@@ -627,7 +633,7 @@ void ExportAudioDialog::OnExport(wxCommandEvent &event)
 
       ExportProgressUI::ExceptionWrappedCall([&]
       {
-         result = ExportProgressUI::Show(builder.Build(mProject));
+         result = ExportProgressUI::Show(builder.Build(mProject), filename);
       });
    }
 
@@ -1043,7 +1049,7 @@ ExportResult ExportAudioDialog::DoExport(const ExportPlugin& plugin,
                                     .SetNumChannels(channels)
                                     .SetFileName(fullPath)
                                     .SetSampleRate(mExportOptionsPanel->GetSampleRate())
-                                    .Build(mProject));
+                                    .Build(mProject), fullPath);
    });
 
    success = result == ExportResult::Success || result == ExportResult::Stopped;
