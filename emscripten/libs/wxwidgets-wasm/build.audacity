@@ -48,7 +48,7 @@ export EXTRA_CONFIGURE_ARGS="
   --disable-filepicker \
   --disable-fontpicker \
   --enable-grid \
-  --disable-hyperlink \
+  --enable-hyperlink \
   --disable-infobar \
   --disable-listbook \
   --disable-notifmsg \
