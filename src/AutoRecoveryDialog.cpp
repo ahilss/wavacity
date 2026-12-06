@@ -468,7 +468,9 @@ bool ShowAutoRecoveryDialogIfNeeded(AudacityProject *&pproj, bool *didRecoverAny
    //    http://trac.wxwidgets.org/ticket/16440
    //
    // This must be done before "dlg" is declared.
+#ifndef __WXWASM__
    wxEventLoopBase::GetActive()->YieldFor(wxEVT_CATEGORY_UI | wxEVT_CATEGORY_USER_INPUT);
+#endif
 
    AutoRecoveryDialog dialog(pproj);
 
