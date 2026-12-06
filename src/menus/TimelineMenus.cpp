@@ -72,3 +72,5 @@ AttachedItem sAttachment2 { Indirect(ExtraSelectionMenu()),
    wxT("View/Other/Toolbars") };
 
 } // namespace
+
+void RegisterTimelineMenu() {}

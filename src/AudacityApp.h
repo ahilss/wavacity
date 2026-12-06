@@ -161,6 +161,7 @@ void RegisterSelectMenu();
 void RegisterToolbarMenu();
 void RegisterTrackMenu();
 void RegisterTimeTrackMenu();
+void RegisterTimelineMenu();
 void RegisterWaveTrackMenu();
 #ifdef USE_MIDI
 void RegisterNoteTrackMenu();

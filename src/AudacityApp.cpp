@@ -2942,6 +2942,7 @@ void RegisterMenus() {
   RegisterToolbarMenu();
   RegisterTrackMenu();
   RegisterTimeTrackMenu();
+  RegisterTimelineMenu();
   RegisterWaveTrackMenu();
 #ifdef USE_MIDI
   RegisterNoteTrackMenu();
