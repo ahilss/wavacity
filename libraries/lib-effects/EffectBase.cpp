@@ -165,7 +165,8 @@ bool EffectBase::DoEffect(EffectSettings &settings,
          return false;
    }
 
-   success = apply(settings);
+   auto instance = MakeInstance();
+   success = instance && instance->Init() && apply(*instance, settings);
    return success;
 }
 

@@ -35,12 +35,14 @@ class EFFECTS_API EffectPlugin
    : public EffectInstanceFactory
 {
 public:
+   using EffectDialogCallback =
+      std::function<void(std::shared_ptr<EffectInstance>)>;
+
    virtual void ShowInterfaceAsync( wxWindow &parent,
       const EffectDialogFactory &factory,
-      EffectInstance &instance,
       EffectSettingsAccess &access,
       bool forceModal,
-      std::function<void (bool)> callback) = 0;
+      EffectDialogCallback callback) = 0;
 
    using EffectSettingsAccessPtr = std::shared_ptr<EffectSettingsAccess>;
 
