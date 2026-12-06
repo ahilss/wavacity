@@ -14,6 +14,10 @@ Paul Licameli split from TrackPanel.cpp
 #include "widgets/BasicMenu.h"
 #include "wxWidgetsWindowPlacement.h"
 
+#ifdef __WXWASM__
+extern wxMenu *wxCurrentPopupMenu;
+#endif
+
 PopupMenuTableEntry::~PopupMenuTableEntry()
 {}
 
@@ -122,6 +126,10 @@ public:
 
 PopupMenuImpl::~PopupMenuImpl()
 {
+#ifdef __WXWASM__
+   if (::wxCurrentPopupMenu == this)
+      ::wxCurrentPopupMenu = nullptr;
+#endif
    // Event connections between the parent window and the singleton table
    // object must be broken when this menu is destroyed.
    Disconnect();
