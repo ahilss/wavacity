@@ -415,6 +415,18 @@ public:
    >;
 };
 
+#ifdef __EMSCRIPTEN__
+// The pinned libc++ conjunction loses the selected predicate's members.
+template<typename... Predicates> struct Conjunction;
+template<> struct Conjunction<> : std::true_type {};
+template<typename T> struct Conjunction<T> : T {};
+template<typename T, typename U, typename... Rest>
+struct Conjunction<T, U, Rest...>
+   : std::conditional_t<bool(T::value), Conjunction<U, Rest...>, T> {};
+#else
+template<typename... Ts> using Conjunction = std::conjunction<Ts...>;
+#endif
+
 //! Logical conjunction of metapredicates with short-circuit expansion,
 //! meaning substitution failure in predicates after the first that
 //! gives a false type, is not an error
@@ -429,7 +441,7 @@ private:
       static constexpr bool value = Is_v<And<Predicates...>, T>;
    };
 public:
-   template<typename T> using typemap = typename std::conjunction<
+   template<typename T> using typemap = typename Conjunction<
       typename Predicate::template typemap<T>, Rest<T>
    >;
 };
@@ -437,18 +449,8 @@ public:
 //! Derived from the Predicate, applied to the first of the types (often boolean
 //! constant types), for which the value is false; or std::true_type
 template<typename Predicate, typename TypeList> struct Every
-   : Apply_t<std::conjunction, Map_t<Predicate, TypeList>> {};
+   : Apply_t<Conjunction, Map_t<Predicate, TypeList>> {};
 
-#ifdef __EMSCRIPTEN__
-// The pinned libc++ conjunction discards the first failing predicate's type.
-template<typename Predicate, typename T>
-struct Every<Predicate, List<T>> : Is_t<Predicate, T> {};
-
-template<typename Predicate, typename T, typename U, typename... Rest>
-struct Every<Predicate, List<T, U, Rest...>>
-   : std::conditional_t<Is_v<Predicate, T>,
-        Every<Predicate, List<U, Rest...>>, Is_t<Predicate, T>> {};
-#endif
 //! The constant value in the corresponding type
 template<typename Predicate, typename TypeList> constexpr auto Every_v =
    Every<Predicate, TypeList>::value;
