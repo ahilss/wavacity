@@ -320,9 +320,6 @@ void AColor::Bevel2(wxDC & dc, bool up, const wxRect & r, bool bSel, bool bHighl
 
 void AColor::DrawHStretch(wxDC& dc, const wxRect& rect, wxBitmap& bitmap)
 {
-   wxMemoryDC srcDC;
-   srcDC.SelectObject(bitmap);
-
    const auto sh = bitmap.GetHeight();
    const auto dh = rect.height;
    const auto w0 = std::min((bitmap.GetWidth() - 1) / 2, rect.width / 2);
@@ -330,9 +327,26 @@ void AColor::DrawHStretch(wxDC& dc, const wxRect& rect, wxBitmap& bitmap)
    const auto dx1 = rect.x + w0;
    const auto dx2 = rect.x + rect.width - w0;
 
+#ifdef __WXWASM__
+   // The pinned wx canvas backend blits a source rectangle without scaling.
+   const auto image = bitmap.ConvertToImage();
+   const auto draw = [&](int x, int width, int sourceX, int sourceWidth) {
+      if (width > 0 && dh > 0) {
+         const auto slice = image.GetSubImage({sourceX, 0, sourceWidth, sh});
+         dc.DrawBitmap(wxBitmap(slice.Scale(width, dh, wxIMAGE_QUALITY_NEAREST)),
+            x, rect.y, true);
+      }
+   };
+   draw(dx0, w0, 0, w0);
+   draw(dx1, rect.width - w0 * 2, w0, 1);
+   draw(dx2, w0, bitmap.GetWidth() - w0, w0);
+#else
+   wxMemoryDC srcDC;
+   srcDC.SelectObject(bitmap);
    dc.StretchBlit(dx0, rect.y, w0, dh, &srcDC, 0, 0, w0, sh, wxCOPY, true);
    dc.StretchBlit(dx1, rect.y, rect.width - w0 * 2, dh, &srcDC, w0, 0, 1, sh, wxCOPY, true);
    dc.StretchBlit(dx2, rect.y, w0, dh, &srcDC, bitmap.GetWidth() - w0, 0, w0, sh, wxCOPY, true);
+#endif
 }
 
 void AColor::DrawFrame(wxDC& dc, const wxRect& r, wxBitmap& bitmap, int mid = 1)
