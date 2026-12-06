@@ -1064,11 +1064,6 @@ if( NOT CMAKE_SYSTEM_NAME MATCHES "Windows|Darwin" )
    endif()
 endif()
 
-if( WASM )
-    set( DISABLE_DYNAMIC_LOADING_LAME YES )
-    set( DISABLE_DYNAMIC_LOADING_FFMPEG YES )
-endif()
-
 if( CMAKE_SYSTEM_NAME MATCHES "Windows" )
    # Define the Windows specific resources
    set( WIN_RESOURCES

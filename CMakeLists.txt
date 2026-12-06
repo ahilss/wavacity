@@ -684,6 +684,13 @@ add_subdirectory( "plug-ins" )
 
 add_subdirectory( "tests/journals" )
 
+if( WASM )
+   set( DISABLE_DYNAMIC_LOADING_LAME YES )
+   set( DISABLE_DYNAMIC_LOADING_FFMPEG YES )
+   set( INSTALL_PREFIX "${_PREFIX}" )
+   set( LIBDIR "${CMAKE_INSTALL_FULL_LIBDIR}" )
+endif()
+
 # Generate config file
 if( CMAKE_SYSTEM_NAME MATCHES "Windows" )
    configure_file( src/audacity_config.h.in src/private/configwin.h )
