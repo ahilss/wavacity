@@ -119,4 +119,16 @@ foreach( LIBRARY ${LIBRARIES} )
    add_subdirectory( "${LIBRARY}" )
 endforeach()
 
+if( WASM )
+   set( wasm_archives )
+   foreach( lib IN LISTS LIBRARIES )
+      get_target_property( lib_type ${lib} TYPE )
+      if( lib_type STREQUAL "STATIC_LIBRARY" )
+         list( APPEND wasm_archives "$<TARGET_FILE:${lib}>" )
+      endif()
+   endforeach()
+   file( GENERATE OUTPUT "${CMAKE_BINARY_DIR}/wasm-libraries.mk"
+      CONTENT "ENGINE_ARCHIVES := $<JOIN:${wasm_archives}, >\n" )
+endif()
+
 set( GRAPH_EDGES "${GRAPH_EDGES}" PARENT_SCOPE )
