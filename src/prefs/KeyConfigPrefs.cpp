@@ -949,3 +949,5 @@ PrefsPanel::Registration sAttachment{ "KeyConfig",
    KeyConfigPrefsFactory()
 };
 }
+
+void RegisterKeyboardPrefs() {}

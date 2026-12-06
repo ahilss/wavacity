@@ -166,6 +166,15 @@ try {
     await delay(250);
     for (const row of await rows()) pages.set(row[0], row);
   }
+  const baseline = [
+    'Devices', 'Playback', 'Recording', 'Interface', 'Tracks',
+    'Tracks Behaviors', 'Spectrograms', 'Import / Export', 'Effects',
+    'Keyboard', 'Mouse'
+  ];
+  for (const name of baseline) {
+    assert(visited.has(name), 'Missing baseline Preferences page: ' + name);
+  }
+
   await clickLabel('Cancel');
   await evaluate('window.prefPositions.clear()');
   await click(66, 12);

@@ -255,6 +255,7 @@ void RegisterTrackView();
 void RegisterViews();
 
 void RegisterDevicePrefs();
+void RegisterKeyboardPrefs();
 void RegisterMousePrefs();
 void RegisterRecorderPrefs();
 void RegisterWarningPrefs();

@@ -2913,6 +2913,7 @@ void RegisterAll() {
 }
 
 void RegisterPrefs() {
+  RegisterKeyboardPrefs();
   RegisterMousePrefs();
   RegisterDevicePrefs();
   RegisterRecorderPrefs();
