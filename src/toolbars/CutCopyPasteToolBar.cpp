@@ -179,6 +179,8 @@ void CutCopyPasteToolBar::OnButton(wxCommandEvent & event)
    mButtons.OnButton(event);
 }
 
+void RegisterCutCopyPasteToolBar() {}
+
 static RegisteredToolbarFactory factory{
    []( AudacityProject &project ){
       return ToolBar::Holder{ safenew CutCopyPasteToolBar{ project } }; }

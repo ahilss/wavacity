@@ -175,6 +175,7 @@ void RegisterMenus();
 void RegisterLabelTrackControls();
 void RegisterAudioSetupToolBar();
 void RegisterDeviceToolBar();
+void RegisterCutCopyPasteToolBar();
 void RegisterEditToolBar();
 void RegisterMeterToolBar();
 void RegisterScrubbingToolBar();

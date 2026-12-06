@@ -2958,6 +2958,7 @@ void RegisterMenus() {
 void RegisterToolBars() {
   RegisterAudioSetupToolBar();
   RegisterDeviceToolBar();
+  RegisterCutCopyPasteToolBar();
   RegisterEditToolBar();
   RegisterMeterToolBar();
   RegisterScrubbingToolBar();
