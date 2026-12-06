@@ -727,6 +727,9 @@ void OnEditClipName(const CommandContext &context)
    {
       if(auto pAffordance = FindAffordance(*pWaveTrack))
       {
+#ifdef __WXWASM__
+         TrackPanel::Get(project).SetFocus();
+#endif
          pAffordance->StartEditSelectedClipName(project);
          // Refresh so the cursor appears
          TrackPanel::Get(project).RefreshTrack(pWaveTrack);
