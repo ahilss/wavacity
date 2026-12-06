@@ -19,7 +19,7 @@ function.
 *//*******************************************************************/
 
 
-#include "../FFmpeg.h"
+#include "FFmpeg.h"
 #include "FFmpegFunctions.h"
 #include "FifoBuffer.h"
 

@@ -4,4 +4,5 @@ EXTRA_CONFIGURE_ARGS="--with-cpu=generic_fpu \
   --enable-static \
   --disable-shared"
 
-EMPORTS_LDFLAGS="${EMPORTS_LDFLAGS} -pthread"
+NACLPORTS_CFLAGS+=" -pthread"
+NACLPORTS_LDFLAGS+=" -pthread"

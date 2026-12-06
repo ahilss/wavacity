@@ -62,10 +62,10 @@ bool FileNames::DownloadExport(const FilePath &path)
       std::vector<char> bytes(file.Length());
 
       if (file.Read(bytes.data(), bytes.size()) == file.Length()) {
-         const auto name = wxFileName(path).GetFullName().utf8_str();
+         const auto name = wxFileName(path).GetFullName();
          EM_ASM({
             downloadFile(UTF8ToString($0), $1, $2);
-         }, name.data(), bytes.size(), bytes.data());
+         }, name.utf8_str().data(), bytes.size(), bytes.data());
          file.Close();
          success = wxRemoveFile(path);
       }

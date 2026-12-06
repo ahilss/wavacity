@@ -9,7 +9,7 @@
 
 **********************************************************************/
 
-#include "../FFmpeg.h"
+#include "FFmpeg.h"
 #include "Internat.h"
 #include "BasicUI.h"
 #include "ShuttleGui.h"
