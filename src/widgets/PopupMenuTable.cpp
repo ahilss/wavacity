@@ -153,7 +153,7 @@ void PopupMenu::Show(
    auto owner = std::shared_ptr<PopupMenu>(std::move(menu));
    auto &popup = dynamic_cast<PopupMenuImpl &>(*owner);
    window.PopupMenu(&popup, position, [owner, data](bool) {
-      // wx dispatches the command after dismissing the popup.
+      // Keep the menu alive until wx has returned from dismissal.
       wxTheApp->CallAfter([owner, data] {});
    });
 #else

@@ -925,6 +925,7 @@ static const WaveChannelSubViews::RegisteredFactory key{
 // menu.  It is appropriate only to spectrum view and so is kept in this
 // source file with the rest of the spectrum view implementation.
 #include "WaveTrackControls.h"
+#include <wx/frame.h>
 #include "AudioIOBase.h"
 #include "../../../../MenuCreator.h"
 #include "Project.h"
@@ -1002,8 +1003,7 @@ void SpectrogramSettingsHandler::OnSpectrogramSettings(wxCommandEvent &)
    auto title = XO("%s:").Format(wc.GetTrack().GetName());
    ViewSettingsDialog *dialog = safenew ViewSettingsDialog(
 #ifdef __WXWASM__
-// TODO(ahilss): debug dangling reference when using mpData->pParent
-      NULL,
+      &GetProjectFrame(mpData->project),
 #else
       mpData->pParent,
 #endif
