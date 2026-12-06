@@ -777,7 +777,7 @@ void AudioSetupToolBar::CommonMenuItemSteps(bool audioSettingsChosen)
          window->ShowModal([window](int result) {
             window->Destroy();
 
-            if (result == wxID_OK)
+            if (result)
                PrefsListener::Broadcast(DeviceToolbarPrefsID());
          });
 #else
