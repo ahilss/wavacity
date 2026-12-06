@@ -3038,11 +3038,9 @@ void RegisterViews() {
 extern "C" {
 
 void EMSCRIPTEN_KEEPALIVE ShowJavascriptError(const char* message) {
-   ShowErrorDialog(&GetProjectFrame(*::GetActiveProject()),
+   BasicUI::ShowErrorDialog(*ProjectFramePlacement(::GetActiveProject()),
                    XO("Error"),
-                   TranslatableString(wxString::FromUTF8(message), {}),
-                   wxEmptyString,
-                   wxEmptyString);
+                   TranslatableString(wxString::FromUTF8(message), {}), {});
 }
 
 }
