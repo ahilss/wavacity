@@ -761,7 +761,17 @@ void ProjectManager::ResetProjectToEmpty() {
 
    Tags::Set( project, std::make_shared<Tags>() );
 
+#ifdef __WXWASM__
+   auto& clipboard = Clipboard::Get();
+
+   if (clipboard.Project().lock().get() == &project)
+      clipboard.Clear();
+
+   projectFileManager.CompactProjectOnClose();
+   projectFileIO.SetBypass();
+#else
    WaveTrackFactory::Reset( project );
+#endif
 
    // InitialState will reset UndoManager
    projectHistory.InitialState();
@@ -769,6 +779,11 @@ void ProjectManager::ResetProjectToEmpty() {
 
    projectFileManager.CloseProject();
    projectFileManager.OpenProject();
+
+#ifdef __WXWASM__
+   // Only the outgoing block factory should observe its undo history purge.
+   WaveTrackFactory::Reset(project);
+#endif
 }
 
 void ProjectManager::RestartTimer()
