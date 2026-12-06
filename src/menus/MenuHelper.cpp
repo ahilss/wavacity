@@ -538,10 +538,14 @@ bool IsBundledPlugin(const PluginDescriptor* plug)
 {
    if(IsDefaultPlugin(plug))
       return true;
-   auto applicationResourcePath = wxFileName(FileNames::ResourcesDir());
    auto pluginPath = wxFileName(plug->GetPath());
    pluginPath.MakeAbsolute();
+#ifdef __WXWASM__
+   return pluginPath.GetPath() == wxT("/share/audacity/plug-ins");
+#else
+   auto applicationResourcePath = wxFileName(FileNames::ResourcesDir());
    return pluginPath.GetPath().StartsWith(applicationResourcePath.GetPath());
+#endif
 }
 
 auto MakeGroupsFilter(const EffectsMenuGroups& list) -> auto
