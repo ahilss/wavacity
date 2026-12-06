@@ -125,7 +125,10 @@ try {
   await waitFor(() => evaluate("document.title === 'Drake_Stafford'"),
     'the demo track', 90000);
   await clickLabel('Edit');
-  await clickLabel('Preferences...');
+  const menuLabel = await waitFor(() => evaluate(
+    "[...window.prefPositions.keys()].find(text => /^Preferences(?:\\.\\.\\.|…)?$/.test(text))"
+  ), 'the Preferences menu item');
+  await clickLabel(menuLabel);
   const heading = await waitFor(() => evaluate('window.prefHeading'),
     'Preferences dialog');
   const firstPage = heading.slice('Preferences: '.length);
@@ -178,7 +181,8 @@ try {
   await clickLabel('Cancel');
   await evaluate('window.prefPositions.clear()');
   await click(66, 12);
-  await waitFor(() => evaluate("window.prefPositions.has('Preferences...')"),
+  await waitFor(() => evaluate(
+    'window.prefPositions.has(' + JSON.stringify(menuLabel) + ')'),
     'the editor to respond after closing Preferences');
   console.log('PREFERENCES_PASSED', JSON.stringify([...visited]));
 } finally {
