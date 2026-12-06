@@ -799,19 +799,17 @@ void MeterPanel::SetMixer(wxCommandEvent & WXUNUSED(event))
 #endif // USE_PORTMIXER
 }
 
-bool MeterPanel::ShowDialog()
+void MeterPanel::ShowDialog()
 {
-   if (!mSlider)
-      return false;
-
-   auto changed = mSlider->ShowDialog();
-   if (changed)
-   {
-      wxCommandEvent e;
-      SetMixer(e);
+   if (mSlider) {
+      wxWeakRef<MeterPanel> panel(this);
+      mSlider->ShowDialog([panel](bool changed) {
+         if (changed && panel) {
+            wxCommandEvent event;
+            panel->SetMixer(event);
+         }
+      });
    }
-
-   return changed;
 }
 
 void MeterPanel::Increase(float steps)
