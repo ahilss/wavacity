@@ -927,6 +927,7 @@ static const WaveChannelSubViews::RegisteredFactory key{
 #include "WaveTrackControls.h"
 #include "AudioIOBase.h"
 #include "../../../../MenuCreator.h"
+#include "../../../../Project.h"
 #include "ProjectHistory.h"
 #include "../../../../RefreshCode.h"
 #include "../../../../prefs/PrefsDialog.h"
@@ -990,9 +991,9 @@ void SpectrogramSettingsHandler::OnSpectrogramSettings(wxCommandEvent &)
 
    auto &wc = **static_cast<WaveTrack&>(mpData->track).Channels().begin();
 
-   PrefsPanel::Factories factories;
-   // factories.push_back(WaveformPrefsFactory(&track));
-   factories.push_back(SpectrumPrefsFactory(&wc));
+   // PrefsDialog borrows its factories until the modal callback finishes.
+   auto factories = std::make_shared<PrefsPanel::Factories>();
+   factories->push_back(SpectrumPrefsFactory(&wc));
    const int page =
       // (pTrack->GetDisplay() == WaveChannelViewConstants::Spectrum) ? 1 :
       0;
@@ -1005,20 +1006,21 @@ void SpectrogramSettingsHandler::OnSpectrogramSettings(wxCommandEvent &)
 #else
       mpData->pParent,
 #endif
-      mpData->project, title, factories, page);
+      mpData->project, title, *factories, page);
 
-   dialog->ShowModal([this, dialog](int retCode) {
-      if (retCode != 0) {
-         // Redraw
-         AudacityProject *const project = &mpData->project;
+   auto weakProject = mpData->project.weak_from_this();
+   dialog->ShowModal([dialog, factories, weakProject](int retCode) {
+      auto project = weakProject.lock();
+
+      if (retCode != 0 && project) {
          ProjectHistory::Get( *project ).ModifyState(true);
          //Bug 1725 Toolbar was left greyed out.
          //This solution is overkill, but does fix the problem and is what the
          //prefs dialog normally does.
          MenuCreator::RebuildAllMenuBars();
-         mpData->result = RefreshCode::RefreshAll;
+         GetProjectPanel(*project).Refresh();
       }
-      delete dialog;
+      dialog->Destroy();
    });
 }
 
