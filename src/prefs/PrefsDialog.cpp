@@ -624,6 +624,15 @@ void PrefsDialog::PrepareModal()
 void PrefsDialog::ShowModal(std::function<void (int)> callback) {
    PrepareModal();
    wxDialogWrapper::ShowModal(callback);
+#ifdef __WXWASM__
+   // The menu restores focus after the Preferences command returns.
+   if (mCategories) {
+      CallAfter([this] {
+         if (IsShown())
+            mCategories->GetTreeCtrl()->SetFocus();
+      });
+   }
+#endif
 }
 
 void PrefsDialog::OnCancel(wxCommandEvent & WXUNUSED(event))
