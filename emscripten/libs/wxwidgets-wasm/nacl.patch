@@ -19020,10 +19020,10 @@ index 0000000..393b4f7
 +        {
 +            wxTheApp->ProcessPendingEvents();
 +            wxTheApp->Paint();
-+            /*if (counter++ % 3 == 0)
++            if (counter++ % 3 == 0)
 +            {
 +                wxTheApp->ProcessIdle();
-+            }*/
++            }
 +        }
 +    }
 +
