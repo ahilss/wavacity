@@ -397,6 +397,7 @@ void TagsEditorDialog::PopulateOrExchange(ShuttleGui & S)
          S.EndStatic();
       }
       S.EndHorizontalLay();
+#endif
    }
    S.EndVerticalLay();
 
