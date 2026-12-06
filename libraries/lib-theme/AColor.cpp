@@ -76,6 +76,23 @@ wxBrush AColor::uglyBrush;
 
 namespace
 {
+#ifdef __WXWASM__
+   void DrawBrowserSlice(
+      wxDC& dc,
+      const wxImage& image,
+      const wxRect& dest,
+      const wxRect& source)
+   {
+      // The pinned wx canvas backend blits a source rectangle without scaling.
+      if (!dest.IsEmpty() && !source.IsEmpty()) {
+         const auto slice = image.GetSubImage(source);
+         const auto scaled = slice.Scale(
+            dest.width, dest.height, wxIMAGE_QUALITY_NEAREST);
+         dc.DrawBitmap(wxBitmap(scaled), dest.GetTopLeft(), true);
+      }
+   }
+#endif
+
    //Simplified variation of nine patch scale drawing
    //https://en.wikipedia.org/wiki/9-slice_scaling
    //Bitmap and rect expected to have at least 3px in both directions
@@ -85,8 +102,21 @@ namespace
       assert(bitmap.GetHeight() == mid + (bitmap.GetHeight() - mid) / 2 + (bitmap.GetHeight() - mid) / 2);
       assert(r.width >= bitmap.GetWidth() - mid);
       assert(r.height >= bitmap.GetHeight() - mid);
+#ifdef __WXWASM__
+      const auto image = bitmap.ConvertToImage();
+      const auto draw = [&](const wxRect& dest, const wxRect& source) {
+         DrawBrowserSlice(dc, image, dest, source);
+      };
+#else
       wxMemoryDC memDC;
       memDC.SelectObject(bitmap);
+      const auto draw = [&](const wxRect& dest, const wxRect& source) {
+         if (!dest.IsEmpty() && !source.IsEmpty()) {
+            dc.StretchBlit(dest.x, dest.y, dest.width, dest.height, &memDC,
+               source.x, source.y, source.width, source.height, wxCOPY, true);
+         }
+      };
+#endif
 
       // image slices
 
@@ -124,31 +154,17 @@ namespace
       const auto y1 = r.y + yh0;
       const auto y2 = r.y + yh0 + yh1;
 
-      //Draw corners
-      dc.StretchBlit(x0, y0, xw0, yh0, &memDC, u0, v0, uw0, vh0, wxCOPY, true);
-      dc.StretchBlit(x2, y0, xw2, yh0, &memDC, u2, v0, uw2, vh0, wxCOPY, true);
-      dc.StretchBlit(x0, y2, xw0, yh2, &memDC, u0, v2, uw0, vh2, wxCOPY, true);
-      dc.StretchBlit(x2, y2, xw2, yh2, &memDC, u2, v2, uw2, vh2, wxCOPY, true);
+      draw({x0, y0, xw0, yh0}, {u0, v0, uw0, vh0});
+      draw({x1, y0, xw1, yh0}, {u1, v0, uw1, vh0});
+      draw({x2, y0, xw2, yh0}, {u2, v0, uw2, vh0});
 
-      //Draw top/bottom sides mid section
-      if(xw1 > 0)
-      {
-         dc.StretchBlit(x1, y0, xw1, yh0, &memDC, u1, v0, uw1, vh0, wxCOPY, true);
-         dc.StretchBlit(x1, y2, xw1, yh2, &memDC, u1, v2, uw1, vh2, wxCOPY, true);
-      }
+      draw({x0, y1, xw0, yh1}, {u0, v1, uw0, vh1});
+      draw({x1, y1, xw1, yh1}, {u1, v1, uw1, vh1});
+      draw({x2, y1, xw2, yh1}, {u2, v1, uw2, vh1});
 
-      //Draw left/right sides mid section
-      if(yh1 > 0)
-      {
-         dc.StretchBlit(x0, y1, xw0, yh1, &memDC, u0, v1, uw0, vh1, wxCOPY, true);
-         dc.StretchBlit(x2, y1, xw2, yh1, &memDC, u2, v1, uw2, vh1, wxCOPY, true);
-      }
-
-      //Draw center
-      if(xw1 > 0 && yh1 > 0)
-      {
-         dc.StretchBlit(x1, y1, xw1, yh1, &memDC, u1, v1, uw1, vh1, wxCOPY, true);
-      }
+      draw({x0, y2, xw0, yh2}, {u0, v2, uw0, vh2});
+      draw({x1, y2, xw1, yh2}, {u1, v2, uw1, vh2});
+      draw({x2, y2, xw2, yh2}, {u2, v2, uw2, vh2});
    }
 
    int GetButtonImageIndex(bool up, bool selected, bool highlight)
@@ -328,18 +344,12 @@ void AColor::DrawHStretch(wxDC& dc, const wxRect& rect, wxBitmap& bitmap)
    const auto dx2 = rect.x + rect.width - w0;
 
 #ifdef __WXWASM__
-   // The pinned wx canvas backend blits a source rectangle without scaling.
    const auto image = bitmap.ConvertToImage();
-   const auto draw = [&](int x, int width, int sourceX, int sourceWidth) {
-      if (width > 0 && dh > 0) {
-         const auto slice = image.GetSubImage({sourceX, 0, sourceWidth, sh});
-         dc.DrawBitmap(wxBitmap(slice.Scale(width, dh, wxIMAGE_QUALITY_NEAREST)),
-            x, rect.y, true);
-      }
-   };
-   draw(dx0, w0, 0, w0);
-   draw(dx1, rect.width - w0 * 2, w0, 1);
-   draw(dx2, w0, bitmap.GetWidth() - w0, w0);
+   DrawBrowserSlice(dc, image, {dx0, rect.y, w0, dh}, {0, 0, w0, sh});
+   DrawBrowserSlice(dc, image,
+      {dx1, rect.y, rect.width - w0 * 2, dh}, {w0, 0, 1, sh});
+   DrawBrowserSlice(dc, image,
+      {dx2, rect.y, w0, dh}, {bitmap.GetWidth() - w0, 0, w0, sh});
 #else
    wxMemoryDC srcDC;
    srcDC.SelectObject(bitmap);
