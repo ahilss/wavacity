@@ -49,6 +49,7 @@ UnwritableLocationErrorDialog::UnwritableLocationErrorDialog(wxWindow* parent, c
                XO("Please check that the directory exists, has the necessary permissions, and the drive isn't full."),
                false, 0);
 
+#ifndef __WXWASM__
             S.AddSpace(0, 8);
 
             AccessibleLinksFormatter preferencesMessage(
@@ -68,6 +69,7 @@ UnwritableLocationErrorDialog::UnwritableLocationErrorDialog(wxWindow* parent, c
 
             
             preferencesMessage.Populate(S);
+#endif
          }
          S.EndVerticalLay();
 
