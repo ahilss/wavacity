@@ -290,7 +290,7 @@ std::shared_ptr<FFmpegFunctions> FFmpegFunctions::Load(bool fromUserPathOnly)
       std::make_shared<FFmpegFunctions>();
 
 #ifdef AUDACITY_LINKED_FFMPEG
-   ffmpeg->mPrivate->Load(*ffmpeg, {});
+   ffmpeg->mPrivate->Load(*ffmpeg, {}, fromUserPathOnly);
    weakFunctions = ffmpeg;
    return ffmpeg;
 #else
