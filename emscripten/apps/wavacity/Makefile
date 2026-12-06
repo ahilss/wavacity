@@ -186,7 +186,7 @@ share/audacity/nyquist/dspprims.lsp
 $(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
 $(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(FORMAT_OBJECTS) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
-$(OUTDIR)/$(TARGET).js: $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(SHELF_FILTER) \
+$(OUTDIR)/$(TARGET).js: Makefile $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(SHELF_FILTER) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)
 
 $(eval $(call AUDIO_WORKLET_RULE,js/audioprocessor.js,wavacity.js))
