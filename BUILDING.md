@@ -325,6 +325,19 @@ Pass `-Daudacity_use_vst3sdk=system` to CMake. CMake will build the SDK during t
 
 ## Wavacity browser release checks
 
+At each rebase checkpoint, update Help → About Audacity from the upstream
+commit used as the rebase base. Run this from the source checkout and commit
+the generated `emscripten/apps/wavacity/AudacityRevision.h` with the port.
+
+```sh
+python3 emscripten/tools/set-audacity-revision.py <upstream-base>
+```
+
+For a locally constructed checkpoint merge, append `--checkpoint-merge`.
+About shows the source version, links each upstream parent to its full
+Audacity commit, and identifies the local merge separately. A checkout
+built from a source archive uses the same recorded values.
+
 The 3.1.0 port is based on upstream `2379e463c7` (checkpoint 1,049).
 The comparison baseline was the shipped 3.0.2-based Wavacity 0.1.37
 browser bundle, which exposes the original menus. The locally rebuilt
