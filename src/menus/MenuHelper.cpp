@@ -604,7 +604,11 @@ void MenuHelper::PopulateEffectsMenu(
       if(type == EffectTypeProcess)
       {
          static auto effectMenuDefaults = [] {
+#ifdef __WXWASM__
+            wxFileName path("/res/EffectsMenuDefaults.xml");
+#else
             wxFileName path = wxFileName(FileNames::ResourcesDir(), wxT("EffectsMenuDefaults.xml"));
+#endif
             return LoadEffectsMenuGroups(path.GetFullPath());
          }();
          static auto groupsFilter = MakeGroupsFilter(effectMenuDefaults);
