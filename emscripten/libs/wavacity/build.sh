@@ -26,7 +26,7 @@ ConfigureStep() {
     -Daudacity_use_ffmpeg=linked \
     -Daudacity_use_id3tag=system \
     -Daudacity_use_mad=system \
-    -Daudacity_use_nyquist=local \
+    -Daudacity_use_nyquist=ON \
     -Daudacity_use_vamp=off \
     -Daudacity_use_ogg=system \
     -Daudacity_use_vorbis=system \
@@ -46,8 +46,8 @@ ConfigureStep() {
 InstallStep() {
   DefaultInstallStep
 
-  for lib in libnyquist sqlite ; do
-    pushd cmake-proxies/$lib
+  for lib in lib-src/libnyquist cmake-proxies/sqlite ; do
+    pushd "$lib"
     LogExecute make install "DESTDIR=${DESTDIR}"
     popd
   done 
