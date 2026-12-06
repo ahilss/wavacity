@@ -11,7 +11,7 @@ include $(TOOLS_ROOT)/wxwasm.mk
 
 TARGET=wavacity
 
-SOURCES=AudacityApp.cpp
+APP_OBJECT=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir/AudacityApp.cpp.o
 
 EXPORTS='[ \
 "_main", \
@@ -165,7 +165,8 @@ share/audacity/nyquist/envelopes.lsp \
 share/audacity/nyquist/misc.lsp \
 share/audacity/nyquist/dspprims.lsp
 
-$(eval $(call TARGET_RULE,$(TARGET),$(SOURCES),$(LIBS),$(LDFLAGS),$(JS_SOURCES),$(ASSETS),$(FILES)))
+$(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
+$(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
 $(OUTDIR)/$(TARGET).js: $(JS_SOURCES) $(FILES) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)

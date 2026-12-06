@@ -75,7 +75,7 @@ set( SOURCES
       AdornedRulerPanel.h
       AnalyzedWaveClip.cpp
       AnalyzedWaveClip.h
-      $<$<NOT:$<BOOL:${wxIS_WASM}>>:AudacityApp.cpp>
+      AudacityApp.cpp
       AudacityApp.h
       $<$<BOOL:${wxIS_MAC}>:AudacityApp.mm>
       AudacityFileConfig.cpp
