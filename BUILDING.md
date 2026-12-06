@@ -322,3 +322,35 @@ Set one of the following environment variables to the path to the VST3 SDK (i.e.
 or copy the VST3 SDK to `vst3sdk` directory in the Audacity source tree.
 
 Pass `-Daudacity_use_vst3sdk=system` to CMake. CMake will build the SDK during the configuration.
+
+## Wavacity browser release checks
+
+The 3.1.0 port is based on upstream `2379e463c7` (checkpoint 1,049).
+The comparison baseline was the shipped 3.0.2-based Wavacity 0.1.37
+browser bundle, which exposes the original menus. The locally rebuilt
+checkpoint zero omitted the menu bar.
+
+### Regressions found during the 3.1.0 audit
+
+- **Time Track → Range…** opened on the shipped build and checkpoint 800.
+  At checkpoint 900, opening it destroyed the lower-limit dialog along
+  with the track popup and left the editor unresponsive. To verify the
+  fix, add a Time Track and cancel each limit dialog separately. Set the
+  limits to 82% and 125%, reopen Range and verify both values. Undo
+  **Set Range** and verify the original 90% and 110% values return.
+- **File → Open** hung on a project captured from the shipped Wavacity
+  build. Its AUP3 header uses `wavacityversion`; the upstream spelling
+  is `audacityversion`. Verify that a project with each spelling opens,
+  plays audio and stops. A file missing the application-version field
+  should show **Error Opening Project**. Dismiss the error and verify that
+  a valid project opens and plays in the same session. Preserve both input
+  spellings when applying the final Wavacity rename.
+
+### Failures reproduced on the shipped 3.0.2-based build
+
+| Browser action | Observed behavior |
+| --- | --- |
+| View → Zoom → Advanced Vertical Zooming | A Wasm exception in `wxWindowBase::ReleaseMouse` leaves File unresponsive, including after clicking back into the editor. |
+| View → Extra Menus (on/off) | Toggling the menu throws in `wxPopupMenuWindow::ClickItem`. File still opens. |
+| Extra → Transport → Scrub Forwards or Scrub Backwards | Both directions show an audio-worklet loading error. The dialog can be dismissed and ordinary playback works. |
+| Edit an AUP3, export WAV, then close the project | Closing can show “Connection to project file is null”. The warning can remain visible over the next file. Inspect visible dialogs when testing reopen; the window title can update with the warning still open. |
