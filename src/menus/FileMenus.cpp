@@ -23,9 +23,6 @@
 #include "Import.h"
 #include "../import/ImportRaw.h"
 #include "AudacityMessageBox.h"
-#ifdef __WXWASM__
-#include "AudacityTextEntryDialog.h"
-#endif
 #include "ErrorDialog.h"
 #include "../widgets/FileHistory.h"
 #include "../widgets/MissingPluginsErrorDialog.h"
@@ -401,7 +398,7 @@ void WriteLabels(AudacityProject& project, const wxString& fName)
 #endif
 }
 
-void OnExportLabels(const CommandContext &context)
+void ExportLabels(const CommandContext &context, const wxString &extension)
 {
    auto &project = context.project;
    auto &tracks = TrackList::Get( project );
@@ -419,25 +416,15 @@ void OnExportLabels(const CommandContext &context)
    else
       fName = (*trackRange.rbegin())->GetName();
 #ifdef __WXWASM__
-   const auto defaultName = wxFileName(fName).GetName() + wxT(".txt");
-   auto dialog = safenew AudacityTextEntryDialog(
-      &window, XO("File name (.txt, .srt, or .vtt)"), XO("Export Labels"),
-      defaultName);
-   dialog->ShowModal([dialog, weak = project.weak_from_this()](int result) {
-      auto project = weak.lock();
-      const auto name = wxFileName(dialog->GetValue()).GetFullName();
-
-      if (result == wxID_OK && project && !name.empty())
-         WriteLabels(*project, wxFileName(wxFileName::GetTempDir(), name)
-                                  .GetFullPath());
-      dialog->Destroy();
-   });
+   wxFileName download(wxFileName::GetTempDir(), wxFileName(fName).GetName(),
+      extension);
+   WriteLabels(project, download.GetFullPath());
 #else
    fName = SelectFile(FileNames::Operation::Export,
       XO("Export Labels As:"),
       wxEmptyString,
       fName,
-      wxT("txt"),
+      extension,
 #ifdef EXPERIMENTAL_SUBRIP_LABEL_FORMATS
       { FileNames::TextFiles, LabelTrack::SubripFiles, LabelTrack::WebVTTFiles,
         LabelTrack::PodcastChaptersFiles },
@@ -449,6 +436,23 @@ void OnExportLabels(const CommandContext &context)
    WriteLabels(project, fName);
 #endif
 }
+
+void OnExportLabels(const CommandContext &context)
+{
+   ExportLabels(context, wxT("txt"));
+}
+
+#if defined(__WXWASM__) && defined(EXPERIMENTAL_SUBRIP_LABEL_FORMATS)
+void OnExportSubRip(const CommandContext &context)
+{
+   ExportLabels(context, wxT("srt"));
+}
+
+void OnExportWebVTT(const CommandContext &context)
+{
+   ExportLabels(context, wxT("vtt"));
+}
+#endif
 
 void OnImport(const CommandContext &context)
 {
@@ -614,6 +618,12 @@ auto FileMenu()
             AudioIONotBusyFlag() | WaveTracksExistFlag(), wxT("Ctrl+Shift+E") ),
 
          Menu( wxT("ExportOther"), XXO("Expo&rt Other"),
+#if defined(__WXWASM__) && defined(EXPERIMENTAL_SUBRIP_LABEL_FORMATS)
+            Command( wxT("ExportSubRip"), XXO("Export Labels as SubRip (.srt)"),
+               OnExportSubRip, AudioIONotBusyFlag() | LabelTracksExistFlag() ),
+            Command( wxT("ExportWebVTT"), XXO("Export Labels as WebVTT (.vtt)"),
+               OnExportWebVTT, AudioIONotBusyFlag() | LabelTracksExistFlag() ),
+#endif
             Command( wxT("ExportLabels"), XXO("Export &Labels..."),
                OnExportLabels,
                AudioIONotBusyFlag() | LabelTracksExistFlag() )
