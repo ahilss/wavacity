@@ -215,7 +215,8 @@ void SynchronizeProject(
    const auto isSingleFileImport = clips.size() == 1;
    project.RequestReconfiguration(
       chosenSyncInfo.rawAudioTempo, isSingleFileImport,
-      [clips, &project, chosenSyncInfo, oneshotIndices, synchronizeClips](
+      [clips, &project, chosenSyncInfo, oneshotIndices = oneshotIndices,
+       synchronizeClips](
          bool reconfigure) {
          if (reconfigure) {
             project.ReconfigureMusicGrid(
