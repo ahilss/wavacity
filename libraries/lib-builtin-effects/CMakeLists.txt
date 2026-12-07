@@ -94,7 +94,7 @@ set( LIBRARIES
    lib-dynamic-range-processor-interface
    lib-wave-track-fft-interface
    lib-label-track-interface
-   lib-note-track-interface
+   $<$<TARGET_EXISTS:lib-note-track-interface>:lib-note-track-interface>
    $<$<BOOL:${USE_SBSMS}>:libsbsms>
    $<$<BOOL:${USE_SOUNDTOUCH}>:soundtouch>
 )

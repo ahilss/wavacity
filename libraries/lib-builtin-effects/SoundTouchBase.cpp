@@ -24,7 +24,9 @@ effect that uses SoundTouch to do its processing (ChangeTempo
 #include "SyncLock.h"
 #include "WaveClip.h"
 #include "WaveTrack.h"
+#ifdef USE_MIDI
 #include "NoteTrack.h"
+#endif
 #include "TimeWarper.h"
 
 // Soundtouch defines these as well, which are also in generated configmac.h
