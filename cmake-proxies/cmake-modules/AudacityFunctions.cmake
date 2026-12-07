@@ -853,6 +853,12 @@ endfunction()
 # The list of modules is ordered so that each module occurs after any others
 # that it depends on
 macro( audacity_module_subdirectory modules )
+   if( WASM )
+      list( REMOVE_ITEM MODULES mod-midi-import-export mod-script-pipe
+         mod-null mod-nyq-bench mod-cl )
+      set_property( GLOBAL APPEND PROPERTY wasm_enabled_modules ${MODULES} )
+   endif()
+
    # Make a graphviz cluster of module nodes and maybe some 3p libraries
    set( subgraph )
    get_filename_component( name "${CMAKE_CURRENT_SOURCE_DIR}" NAME_WE )

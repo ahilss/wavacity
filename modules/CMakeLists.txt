@@ -22,7 +22,7 @@ foreach( FOLDER ${FOLDERS} )
 endforeach()
 
 if( WASM )
-   get_directory_property( MODULES DIRECTORY import-export DEFINITION MODULES )
+   get_property( MODULES GLOBAL PROPERTY wasm_enabled_modules )
    set( wasm_modules )
    foreach( module IN LISTS MODULES )
       list( APPEND wasm_modules "$<TARGET_FILE:${module}>" )
