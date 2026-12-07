@@ -601,7 +601,7 @@ set( SOURCES
       prefs/ImportExportPrefs.h
       prefs/KeyConfigPrefs.cpp
       prefs/KeyConfigPrefs.h
-      prefs/MidiIOPrefs.cpp
+      $<$<BOOL:${USE_MIDI}>:prefs/MidiIOPrefs.cpp>
       prefs/MidiIOPrefs.h
       prefs/ModulePrefs.cpp
       prefs/ModulePrefs.h
