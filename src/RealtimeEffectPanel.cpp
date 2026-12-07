@@ -1479,7 +1479,7 @@ void RealtimeEffectPanel::MakeTrackEffectPane()
          auto vSizer = std::make_unique<wxBoxSizer>(wxVERTICAL);
 
          auto headerText = safenew ThemedWindowWrapper<wxStaticText>(header, wxID_ANY, wxEmptyString);
-         headerText->SetFont(wxFont(wxFontInfo().Bold()));
+         headerText->SetFont(headerText->GetFont().Bold());
          headerText->SetTranslatableLabel(XO("Realtime Effects"));
          headerText->SetForegroundColorIndex(clrTrackPanelText);
 
@@ -1512,6 +1512,9 @@ void RealtimeEffectPanel::MakeTrackEffectPane()
       footer->SetBackgroundColorIndex(clrMedium);
 
       auto addEffectHint = safenew ThemedWindowWrapper<wxStaticText>(footer, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxST_NO_AUTORESIZE);
+#ifdef __WXWASM__
+      addEffectHint->SetMinSize({ 1, -1 });
+#endif
       //Workaround: text is set in the OnSizeChange
       addEffectHint->SetForegroundColorIndex(clrTrackPanelText);
 
@@ -1678,7 +1681,7 @@ void RealtimeEffectPanel::MakeMasterEffectPane()
          auto vSizer = std::make_unique<wxBoxSizer>(wxVERTICAL);
 
          auto headerText = safenew ThemedWindowWrapper<wxStaticText>(header, wxID_ANY, wxEmptyString);
-         headerText->SetFont(wxFont(wxFontInfo().Bold()));
+         headerText->SetFont(headerText->GetFont().Bold());
          headerText->SetTranslatableLabel(XO("Master Effects"));
          headerText->SetForegroundColorIndex(clrTrackPanelText);
          header->SetName(headerText->GetLabel());
