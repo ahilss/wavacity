@@ -254,6 +254,8 @@ public:
 #endif
 
 
+#ifdef USE_MIDI
 NOTE_TRACK_API wxString GetMIDIDeviceInfo();
+#endif
 
 #endif
