@@ -385,8 +385,14 @@ void WriteLabels(AudacityProject& project, const wxString& fName)
       return;
    }
 
-   for (auto lt : TrackList::Get(project).Any<const LabelTrack>())
-      lt->Export(f, format);
+   auto& tracks = TrackList::Get(project);
+
+   if (format == LabelFormat::PODCAST_CHAPTERS_JSON)
+      LabelTrack::ExportPodcastChapters(f, tracks);
+   else {
+      for (auto lt : tracks.Any<const LabelTrack>())
+         lt->Export(f, format);
+   }
 
    f.Write();
    f.Close();
@@ -445,6 +451,11 @@ void OnExportSubRip(const CommandContext &context)
 void OnExportWebVTT(const CommandContext &context)
 {
    ExportLabels(context, wxT("vtt"));
+}
+
+void OnExportPodcastChapters(const CommandContext &context)
+{
+   ExportLabels(context, wxT("json"));
 }
 #endif
 
@@ -613,6 +624,10 @@ auto FileMenu()
 
          Menu( wxT("ExportOther"), XXO("Expo&rt Other"),
 #ifdef __WXWASM__
+            Command( wxT("ExportPodcastChapters"),
+               XXO("Export Labels as Podcast Chapters (.json)"),
+               OnExportPodcastChapters,
+               AudioIONotBusyFlag() | LabelTracksExistFlag() ),
             Command( wxT("ExportSubRip"), XXO("Export Labels as SubRip (.srt)"),
                OnExportSubRip, AudioIONotBusyFlag() | LabelTracksExistFlag() ),
             Command( wxT("ExportWebVTT"), XXO("Export Labels as WebVTT (.vtt)"),

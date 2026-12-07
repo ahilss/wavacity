@@ -157,6 +157,7 @@ public:
    static LabelFormat FormatForFileName(const wxString & fileName);
    void Import(wxTextFile & f, LabelFormat format);
    void Export(wxTextFile & f, LabelFormat format) const;
+   static void ExportPodcastChapters(wxTextFile& file, const TrackList& tracks);
 
 private:
    void ExportHeader(wxTextFile &f, LabelFormat format) const;

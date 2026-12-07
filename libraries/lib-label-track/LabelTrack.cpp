@@ -752,6 +752,23 @@ void LabelTrack::Export(wxTextFile & f, LabelFormat format) const
    ExportFooter(f, format);
 }
 
+void LabelTrack::ExportPodcastChapters(wxTextFile& file, const TrackList& tracks)
+{
+   LabelTrack chapters;
+
+   for (const auto track : tracks.Any<const LabelTrack>()) {
+      const auto& labels = track->GetLabels();
+      chapters.mLabels.insert(chapters.mLabels.end(), labels.begin(),
+         labels.end());
+   }
+
+   std::stable_sort(chapters.mLabels.begin(), chapters.mLabels.end(),
+      [](const LabelStruct& left, const LabelStruct& right) {
+         return left.getT0() < right.getT0();
+      });
+   chapters.Export(file, LabelFormat::PODCAST_CHAPTERS_JSON);
+}
+
 LabelFormat LabelTrack::FormatForFileName(const wxString & fileName)
 {
    LabelFormat format = LabelFormat::TEXT;
