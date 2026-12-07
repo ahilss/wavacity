@@ -105,6 +105,8 @@ StaffPadTimeAndPitch::StaffPadTimeAndPitch(
 
 void StaffPadTimeAndPitch::GetSamples(float* const* output, size_t outputLen)
 {
+   std::lock_guard<std::mutex> lock(mTimeAndPitchMutex);
+
    if (!mTimeAndPitch)
       // Pass-through
       return mAudioSource.Pull(output, outputLen);

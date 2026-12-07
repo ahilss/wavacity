@@ -130,7 +130,7 @@ foreach( LIBRARY ${LIBRARIES} )
 endforeach()
 
 if( WASM )
-   set( wasm_archives )
+   set( wasm_archives "$<TARGET_FILE:pffft>" )
    foreach( lib IN LISTS LIBRARIES )
       if( TARGET ${lib} )
          get_target_property( lib_type ${lib} TYPE )
