@@ -365,9 +365,8 @@ bool TextEditHelper::Draw(wxDC& dc, const wxRect& rect)
     if(rect.IsEmpty())
        return false;
 
-    const auto cursorHeight = dc.GetFontMetrics().height;
-
     dc.SetFont(mFont);
+    const auto cursorHeight = dc.GetFontMetrics().height;
 
     wxDCClipper clipper(dc, rect);
 
@@ -421,7 +420,6 @@ bool TextEditHelper::Draw(wxDC& dc, const wxRect& rect)
 
         dc.SetTextBackground(wxTransparentColour);
         dc.SetTextForeground(mTextColor);
-        dc.SetFont(wxFont(wxFontInfo()));
         dc.DrawLabel(mText.Mid(mOffset), rect, (rtl ? wxALIGN_RIGHT : wxALIGN_LEFT) | wxALIGN_CENTER_VERTICAL);
     }
     else

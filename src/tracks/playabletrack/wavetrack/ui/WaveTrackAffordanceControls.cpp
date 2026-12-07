@@ -151,7 +151,7 @@ public:
 
 WaveTrackAffordanceControls::WaveTrackAffordanceControls(const std::shared_ptr<Track>& pTrack)
     : CommonTrackCell{ pTrack }
-    , mClipNameFont{ wxFontInfo{} }
+    , mClipNameFont{ *wxNORMAL_FONT }
 {
    if (auto trackList = pTrack->GetOwner()) {
       if (auto pProject = trackList->GetOwner()) {
