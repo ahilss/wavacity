@@ -1,5 +1,9 @@
 
-add_library( ${TARGET} SHARED )
+if( WASM )
+   add_library( ${TARGET} STATIC )
+else()
+   add_library( ${TARGET} SHARED )
+endif()
 
 def_vars()
 
