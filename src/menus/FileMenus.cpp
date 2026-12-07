@@ -423,12 +423,8 @@ void ExportLabels(const CommandContext &context, const wxString &extension)
       wxEmptyString,
       fName,
       extension,
-#ifdef EXPERIMENTAL_SUBRIP_LABEL_FORMATS
       { FileNames::TextFiles, LabelTrack::SubripFiles, LabelTrack::WebVTTFiles,
         LabelTrack::PodcastChaptersFiles },
-#else
-      { FileNames::TextFiles },
-#endif
       wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxRESIZE_BORDER,
       &window);
    WriteLabels(project, fName);
@@ -440,7 +436,7 @@ void OnExportLabels(const CommandContext &context)
    ExportLabels(context, wxT("txt"));
 }
 
-#if defined(__WXWASM__) && defined(EXPERIMENTAL_SUBRIP_LABEL_FORMATS)
+#ifdef __WXWASM__
 void OnExportSubRip(const CommandContext &context)
 {
    ExportLabels(context, wxT("srt"));
@@ -616,7 +612,7 @@ auto FileMenu()
             AudioIONotBusyFlag() | WaveTracksExistFlag(), wxT("Ctrl+Shift+E") ),
 
          Menu( wxT("ExportOther"), XXO("Expo&rt Other"),
-#if defined(__WXWASM__) && defined(EXPERIMENTAL_SUBRIP_LABEL_FORMATS)
+#ifdef __WXWASM__
             Command( wxT("ExportSubRip"), XXO("Export Labels as SubRip (.srt)"),
                OnExportSubRip, AudioIONotBusyFlag() | LabelTracksExistFlag() ),
             Command( wxT("ExportWebVTT"), XXO("Export Labels as WebVTT (.vtt)"),
