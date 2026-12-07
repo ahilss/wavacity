@@ -547,7 +547,7 @@ auto FileMenu()
 
          /*i18n-hint: (verb)*/
          Command( wxT("Open"), XXO("&Open..."), OnOpen,
-            AudioIONotBusyFlag(), wxT("Ctrl+O") ), /*
+            AudioIONotBusyFlag(), wxT("Ctrl+O") ) /*,
 
    #ifdef EXPERIMENTAL_RESET
          // Empty the current project and forget its name and path.  DANGEROUS
