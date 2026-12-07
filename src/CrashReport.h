@@ -15,7 +15,7 @@
 #undef HAS_CRASH_REPORT
 
 #include <wx/setup.h> // for wxUSE* macros
-#if defined(wxUSE_DEBUGREPORT) && wxUSE_DEBUGREPORT
+#if wxUSE_DEBUGREPORT && !defined(__WXWASM__)
    #define HAS_CRASH_REPORT
    #include <wx/debugrpt.h>
 
