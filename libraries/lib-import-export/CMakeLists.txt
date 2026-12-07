@@ -52,4 +52,8 @@ set( LIBRARIES
 audacity_library( lib-import-export "${SOURCES}" "${LIBRARIES}"
    "" ""
 )
-add_subdirectory(riff-test-util)
+if( WASM )
+   add_subdirectory(riff-test-util EXCLUDE_FROM_ALL)
+else()
+   add_subdirectory(riff-test-util)
+endif()
