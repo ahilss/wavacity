@@ -1023,7 +1023,9 @@ ExportResult ExportAudioDialog::DoExport(const ExportPlugin& plugin,
       name = filename;
       int i = 2;
       wxString base(name.GetName());
-      while (name.FileExists()) {
+      // Browser downloads remove each file from the temporary filesystem.
+      while (name.FileExists() ||
+             exportedFiles.Index(name.GetFullPath(), false) != wxNOT_FOUND) {
          name.SetName(wxString::Format(wxT("%s-%d"), base, i++));
       }
    }
