@@ -23,7 +23,8 @@
 static bool sInitialized = false;
 
 struct BuiltinEffectsModule::Entry {
-   ComponentInterfaceSymbol name;
+   // An effect's static symbol can be initialized after its registration.
+   const ComponentInterfaceSymbol &name;
    BuiltinEffectsModule::Factory factory;
    bool excluded;
 
