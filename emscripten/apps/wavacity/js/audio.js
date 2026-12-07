@@ -39,34 +39,51 @@ var openAudio = async function (enableMicrophone) {
     latency = parseInt(Module['queryParams']['latency']) / 1000;
   }
 
-  audioContext = new AudioContext({latencyHint: latency});
+  const context = new AudioContext({latencyHint: latency});
+  audioContext = context;
 
   console.log('audio latency: ' + Math.round(1000 * latency) + ' ms');
-  console.log('output channels: ' + audioContext.destination.channelCount);
+  console.log('output channels: ' + context.destination.channelCount);
 
   var source;
 
   if (enableMicrophone) {
     try {
-      recordStream = await navigator.mediaDevices.getUserMedia({
+      const stream = await navigator.mediaDevices.getUserMedia({
         video: false,
         audio: true
-      })
+      });
+
+      if (context !== audioContext) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      recordStream = stream;
     } catch (e) {
-      showJavascriptError('Error opening microphone: ' + e.message);
+      if (context === audioContext) {
+        closeAudio();
+        showJavascriptError('Error opening microphone: ' + e.message);
+      }
       return;
     };
-    source = audioContext.createMediaStreamSource(recordStream);
+    source = context.createMediaStreamSource(recordStream);
   } else {
-    source = new ConstantSourceNode(audioContext, {offset: 0.0});
+    source = new ConstantSourceNode(context, {offset: 0.0});
   }
 
   try {
-    await audioContext.audioWorklet.addModule('audioprocessor.js?v=266');
+    await context.audioWorklet.addModule('audioprocessor.js?v=266');
   } catch (e) {
-    showJavascriptError('Error opening audio: ' + e.message);
+    if (context === audioContext) {
+      closeAudio();
+      showJavascriptError('Error opening audio: ' + e.message);
+    }
     return;
   };
+
+  if (context !== audioContext) {
+    return;
+  }
 
   if (stackBase == null) {
     stackBase = _malloc(stackSize);
@@ -83,8 +100,8 @@ var openAudio = async function (enableMicrophone) {
     processorOptions: processorOptions
   };
 
-  const worklet = new SharedWorkletNode(audioContext, workletOptions);
-  source.connect(worklet).connect(audioContext.destination);
+  const worklet = new SharedWorkletNode(context, workletOptions);
+  source.connect(worklet).connect(context.destination);
   console.log("audio started");
 };
 
