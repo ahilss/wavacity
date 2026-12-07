@@ -55,7 +55,7 @@ constexpr auto HeightDbToPx(double db, double yPixelsPerDb)
 
 auto GetBrush(
    double kneeX, double kneeY, const wxColor& colorAtKnee, const wxSize& size,
-   const wxGraphicsContext& gc)
+   const DynamicRangeProcessorPanel::GraphicsContext& gc)
 {
    using namespace DynamicRangeProcessorPanel;
    constexpr auto w = .75;
@@ -98,7 +98,7 @@ void DrawTransferFunction(
       HeightDbToPx(settings.thresholdDb + settings.makeupGainDb, yPixelsPerDb);
 
    // Fill the area above the curve
-   wxGraphicsPath path = gc->CreatePath();
+   auto path = gc->CreatePath();
    path.MoveToPoint(X, 0);
    path.AddLineToPoint(0, 0);
    std::for_each(points.begin(), points.end(), [&path](const auto& point) {

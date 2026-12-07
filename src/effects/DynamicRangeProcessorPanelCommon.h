@@ -14,7 +14,16 @@
 #include <wx/colour.h>
 #include <wx/graphics.h>
 
-class wxGraphicsContext;
+#ifdef __WXWASM__
+#include "BrowserDynamicsGraphics.h"
+#else
+#include <wx/graphics.h>
+namespace DynamicRangeProcessorPanel
+{
+using GraphicsContext = wxGraphicsContext;
+using GraphicsBrush = wxGraphicsBrush;
+}
+#endif
 class wxPaintDC;
 class wxPanelWrapper;
 
@@ -34,7 +43,7 @@ static constexpr auto outputLineWidth = 2;
 static constexpr auto graphMinHeight = 270;
 static constexpr auto graphMinRangeDb = 20.f;
 
-std::unique_ptr<wxGraphicsContext> MakeGraphicsContext(const wxPaintDC& dc);
+std::unique_ptr<GraphicsContext> MakeGraphicsContext(wxPaintDC& dc);
 
 wxColor GetColorMix(const wxColor& a, const wxColor& b, double aWeight);
 

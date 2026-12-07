@@ -187,7 +187,7 @@ void InsertCrossings(
  */
 void FillUpTo(
    std::vector<wxPoint2DDouble> lines, const wxColor& color,
-   wxGraphicsContext& gc, const wxRect& rect)
+   DynamicRangeProcessorPanel::GraphicsContext& gc, const wxRect& rect)
 {
    const auto height = rect.GetHeight();
    const auto left = std::max<double>(rect.GetX(), lines.front().m_x);
@@ -203,7 +203,7 @@ void FillUpTo(
    gc.FillPath(area);
 }
 
-void DrawLegend(size_t height, wxPaintDC& dc, wxGraphicsContext& gc)
+void DrawLegend(size_t height, wxPaintDC& dc, DynamicRangeProcessorPanel::GraphicsContext& gc)
 {
    using namespace DynamicRangeProcessorPanel;
 

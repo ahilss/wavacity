@@ -15,12 +15,16 @@
 
 namespace DynamicRangeProcessorPanel
 {
-std::unique_ptr<wxGraphicsContext> MakeGraphicsContext(const wxPaintDC& dc)
+std::unique_ptr<GraphicsContext> MakeGraphicsContext(wxPaintDC& dc)
 {
+#ifdef __WXWASM__
+   return std::make_unique<GraphicsContext>(dc);
+#else
    auto gc = wxGraphicsContext::Create(dc);
    gc->SetAntialiasMode(wxANTIALIAS_DEFAULT);
    gc->SetInterpolationQuality(wxINTERPOLATION_BEST);
    return std::unique_ptr<wxGraphicsContext>(gc);
+#endif
 }
 
 wxColor GetColorMix(const wxColor& a, const wxColor& b, double aWeight)
