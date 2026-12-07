@@ -333,7 +333,7 @@ void OnExportWav(const CommandContext &context)
 #if defined(__WXWASM__) && defined(USE_WAVPACK)
 void OnExportWavPack(const CommandContext &context)
 {
-   DoExport(context.project, "WavPack");
+   DoExport(context.project, "WavPack", AudiocomTrace::ShareAudioExportExtraMenu);
 }
 #endif
 
