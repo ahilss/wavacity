@@ -153,7 +153,6 @@ set( SOURCES
       MouseWheelHandler.cpp
       MovableControl.cpp
       MovableControl.h
-      NoteTrackEditing.cpp
       PluginDataModel.cpp
       PluginDataModel.h
       PluginDataViewCtrl.cpp
@@ -681,6 +680,7 @@ set( SOURCES
       tracks/labeltrack/ui/LabelTrackView.h
 
       $<$<BOOL:${USE_MIDI}>:
+        NoteTrackEditing.cpp
         tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.h
         tracks/playabletrack/notetrack/ui/NoteTrackAffordanceControls.cpp
         tracks/playabletrack/notetrack/ui/NoteTrackButtonHandle.cpp
