@@ -11,7 +11,7 @@ set( SOURCES
 set( LIBRARIES
    lib-effects-interface
    lib-label-track-interface
-   lib-note-track-interface
+   $<$<TARGET_EXISTS:lib-note-track-interface>:lib-note-track-interface>
    lib-time-track-interface
    lib-wave-track-settings
    libnyquist

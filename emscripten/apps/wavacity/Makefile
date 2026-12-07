@@ -17,6 +17,7 @@ ENGINE_OBJECT_DIR=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir
 LABEL_OBJECT_DIR=$(WAVACITY_BUILD)/libraries/lib-label-track/CMakeFiles/lib-label-track.dir
 APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o \
   $(ENGINE_OBJECT_DIR)/effects/LegacyCompressor.cpp.o \
+  $(ENGINE_OBJECT_DIR)/effects/nyquist/Nyquist.cpp.o \
   $(ENGINE_OBJECT_DIR)/effects/Limiter.cpp.o \
   $(ENGINE_OBJECT_DIR)/export/ExportAudioDialog.cpp.o \
   $(ENGINE_OBJECT_DIR)/ProjectTempoListener.cpp.o \

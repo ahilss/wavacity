@@ -14,7 +14,9 @@
 #include "FileNames.h"
 #include "LabelTrack.h"
 #include "Languages.h"
+#ifdef USE_MIDI
 #include "NoteTrack.h"
+#endif
 #include "PlatformCompatibility.h"
 #include "PluginManager.h"
 #include "Prefs.h"
