@@ -83,7 +83,7 @@ export EXTRA_CONFIGURE_ARGS="
   --enable-choice \
   --enable-collpane \
   --enable-combobox \
-  --disable-dataviewctrl \
+  --enable-dataviewctrl \
   --disable-dirpicker \
   --disable-editablebox \
   --enable-filectrl \
