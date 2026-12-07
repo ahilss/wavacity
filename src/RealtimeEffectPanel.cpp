@@ -691,6 +691,7 @@ namespace
                return;
 
             auto oldName = GetEffectName(*mEffectState);
+            const auto sourceName = mDelegate->GetSourceName();
 
             if (auto state = AudioIO::Get()
                ->ReplaceState(project, mDelegate->GetChannelGroup(), *oIndex, effectID)
@@ -709,7 +710,7 @@ namespace
                    first parameter - realtime effect name */
                   XO("Replace %s").Format(oldName));
 
-                  ToggleUi(project, *state, mDelegate->GetSourceName());
+               ToggleUi(project, *state, sourceName);
             }
          }
       }
