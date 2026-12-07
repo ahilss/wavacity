@@ -61,6 +61,9 @@ and use it for toolbar and window layouts too.
 
 #include <wx/wxprec.h>
 #include <wx/brush.h>
+#ifdef __WXWASM__
+#include <wx/dcmemory.h>
+#endif
 #include <wx/pen.h>
 #include <wx/file.h>
 #include <wx/ffile.h>
@@ -90,6 +93,59 @@ Theme::~Theme(void)
 }
 
 namespace {
+#ifdef __WXWASM__
+wxBitmap BrowserThemeBitmap(
+   const wxImage &image,
+   size_t index,
+   const teThemeType &theme,
+   double scale)
+{
+   const bool modern = theme == "light" || theme == "dark";
+   const bool stock = modern || theme == "classic" || theme == "high-contrast";
+   const bool close = index == tcpClose;
+   const bool chevron = index == tcpChevron || index == tcpChevronDown;
+   const bool thumb = modern && (index == bmpSliderThumb ||
+      index == bmpSliderThumbHilited || index == bmpSliderThumbRotated ||
+      index == bmpSliderThumbRotatedHilited);
+   wxBitmap bitmap;
+
+   if (scale > 1 && stock && (close || chevron || thumb)) {
+      bitmap.CreateScaled(image.GetWidth(), image.GetHeight(), 32, scale);
+      wxMemoryDC dc(bitmap);
+
+      if (thumb) {
+         dc.SetPen(wxPen(wxColour(image.GetRed(4, 9), image.GetGreen(4, 9),
+            image.GetBlue(4, 9))));
+         dc.SetBrush(wxBrush(wxColour(image.GetRed(10, 10),
+            image.GetGreen(10, 10), image.GetBlue(10, 10),
+            image.GetAlpha(10, 10))));
+         dc.DrawEllipse(5, 5, 10, 10);
+      }
+      else {
+         const int y = close ? 7 : (index == tcpChevron ? 6 : 9);
+         wxPen pen(wxColour(image.GetRed(7, y), image.GetGreen(7, y),
+            image.GetBlue(7, y)));
+         pen.SetCap(wxCAP_BUTT);
+         dc.SetPen(pen);
+
+         if (close) {
+            dc.DrawLine(4, 4, 12, 12);
+            dc.DrawLine(12, 4, 4, 12);
+         }
+         else {
+            const int end = index == tcpChevron ? 10 : 6;
+            const wxPoint points[] = { {4, end}, {8, 16 - end}, {12, end} };
+            dc.DrawLines(3, points);
+         }
+      }
+   }
+   else
+      bitmap = wxBitmap(image);
+
+   return bitmap;
+}
+#endif
+
 // Side of a square painted in one of the theme colours in image caches
 constexpr int iColSize = 10;
 
@@ -922,6 +978,9 @@ bool ThemeBase::ReadImageCache( teThemeType type, bool bOkIfNotFound)
       ImageCache.Rescale(  ImageCacheWidth, h );
    }
    FlowPacker context{ ImageCacheWidth };
+#ifdef __WXWASM__
+   const double scale = wxContentScaleFactor();
+#endif
    // Load the bitmaps
    for (size_t i = 0; i < resources.mImages.size(); ++i)
    {
@@ -933,7 +992,11 @@ bool ThemeBase::ReadImageCache( teThemeType type, bool bOkIfNotFound)
          wxRect R = context.RectInner();
          //wxLogDebug( "[%i, %i, %i, %i, \"%s\"], ", R.x, R.y, R.width, R.height, mBitmapNames[i].c_str() );
          Image = GetSubImageWithAlpha( ImageCache, context.RectInner() );
+#ifdef __WXWASM__
+         resources.mBitmaps[i] = BrowserThemeBitmap(Image, i, type, scale);
+#else
          resources.mBitmaps[i] = wxBitmap(Image);
+#endif
       }
    }
    if( !ImageCache.HasAlpha() )
