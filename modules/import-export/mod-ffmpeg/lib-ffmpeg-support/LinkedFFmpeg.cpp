@@ -18,6 +18,7 @@ extern "C" {
 namespace {
 #include "impl/AVCodecIDLookup.inl"
 #include "impl/avcodec/AVCodecContextWrapperImpl.inl"
+#include "impl/avcodec/AVCodecCapabilitiesLegacy.inl"
 #include "impl/avcodec/AVCodecWrapperImpl.inl"
 #include "impl/avcodec/AVPacketWrapperImpl.inl"
 #include "impl/avformat/AVFormatContextWrapperImpl.inl"
