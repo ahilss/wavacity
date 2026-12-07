@@ -631,22 +631,22 @@ auto FileMenu()
             Command( wxT("ImportRaw"), XXO("&Raw Data..."), OnImportRaw,
                AudioIONotBusyFlag() )
          )
-      )/*
       ),
 
       Section( "Close", Command( wxT("Close"), XXO("&Close Project"), OnClose,
             AudioIONotBusyFlag(), wxT("Ctrl+W") )
-      ),
-
+      )
+#ifndef __WXWASM__
+      ,
       Section( "Exit",
          // On the Mac, the Exit item doesn't actually go here...wxMac will
          // pull it out
          // and put it in the Audacity menu for us based on its ID.
-         // i18n-hint: (verb) It's item on a menu.
+         /* i18n-hint: (verb) It's item on a menu. */
          Command( wxT("Exit"), XXO("&Quit Audacity"), OnExit,
             AlwaysEnabledFlag, wxT("Ctrl+Q") )
       )
-*/
+#endif
    ) };
    return menu;
 }
