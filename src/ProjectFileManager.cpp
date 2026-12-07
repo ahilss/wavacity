@@ -1469,10 +1469,10 @@ bool ProjectFileManager::ImportWithTempoDetection(
    {
       const auto pProj = mProject.shared_from_this();
       BasicUI::CallAfter([=] {
-         AudacityMirProject mirInterface { *pProj };
+         auto mirInterface = std::make_shared<AudacityMirProject>(*pProj);
          const auto analyzedClips =
-            RunTempoDetection(resultingReaders, mirInterface, projectWasEmpty);
-         MIR::SynchronizeProject(analyzedClips, mirInterface, projectWasEmpty);
+            RunTempoDetection(resultingReaders, *mirInterface, projectWasEmpty);
+         MIR::SynchronizeProject(analyzedClips, *mirInterface, projectWasEmpty);
       });
    }
    return success;

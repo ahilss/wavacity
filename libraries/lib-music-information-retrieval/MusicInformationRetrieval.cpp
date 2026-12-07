@@ -166,7 +166,7 @@ void SynchronizeProject(
           }))
       return;
 
-   Finally Do = [&] {
+   auto synchronizeClips = [clips, &project] {
       // Re-evaluate if we are in B&M view - we might have convinced the user to
       // switch:
       if (!project.ViewIsBeatsAndMeasures())
@@ -180,7 +180,10 @@ void SynchronizeProject(
    };
 
    if (!projectWasEmpty && isBeatsAndMeasures)
+   {
+      synchronizeClips();
       return;
+   }
 
    const auto [loopIndices, oneshotIndices] = [&] {
       std::vector<size_t> loopIndices;
@@ -210,17 +213,18 @@ void SynchronizeProject(
 
    const auto& chosenSyncInfo = *clips[chosenIndex]->GetSyncInfo();
    const auto isSingleFileImport = clips.size() == 1;
-   if (!project.ShouldBeReconfigured(
-          chosenSyncInfo.rawAudioTempo, isSingleFileImport))
-      return;
+   project.RequestReconfiguration(
+      chosenSyncInfo.rawAudioTempo, isSingleFileImport,
+      [clips, &project, chosenSyncInfo, oneshotIndices, synchronizeClips](
+         bool reconfigure) {
+         if (reconfigure) {
+            project.ReconfigureMusicGrid(
+               chosenSyncInfo.rawAudioTempo, chosenSyncInfo.timeSignature);
 
-   project.ReconfigureMusicGrid(
-      chosenSyncInfo.rawAudioTempo, chosenSyncInfo.timeSignature);
-
-   // Reset tempo of one-shots to this new project tempo, so that they don't
-   // get stretched:
-   std::for_each(oneshotIndices.begin(), oneshotIndices.end(), [&](size_t i) {
-      clips[i]->SetRawAudioTempo(chosenSyncInfo.rawAudioTempo);
-   });
+            for (auto i : oneshotIndices)
+               clips[i]->SetRawAudioTempo(chosenSyncInfo.rawAudioTempo);
+         }
+         synchronizeClips();
+      });
 }
 } // namespace MIR

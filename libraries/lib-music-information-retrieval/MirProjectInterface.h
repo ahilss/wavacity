@@ -11,6 +11,7 @@
 #pragma once
 
 #include "MirTypes.h"
+#include <functional>
 #include <optional>
 
 namespace MIR
@@ -23,8 +24,10 @@ public:
    virtual void ReconfigureMusicGrid(
       double newTempo, std::optional<MIR::TimeSignature> timeSignature) = 0;
    virtual double GetTempo() const = 0;
-   virtual bool
-   ShouldBeReconfigured(double newTempo, bool isSingleFileImport) = 0;
+   virtual void RequestReconfiguration(
+      double newTempo,
+      bool isSingleFileImport,
+      std::function<void(bool)> respond) = 0;
    virtual void OnClipsSynchronized() = 0;
 };
 } // namespace MIR

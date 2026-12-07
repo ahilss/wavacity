@@ -81,8 +81,10 @@ double AudacityMirProject::GetTempo() const
    return mProjectTempo;
 }
 
-bool AudacityMirProject::ShouldBeReconfigured(
-   double newTempo, bool isSingleFileImport)
+void AudacityMirProject::RequestReconfiguration(
+   double newTempo,
+   bool isSingleFileImport,
+   std::function<void(bool)> respond)
 {
    const auto policy = ImportExportPrefs::MusicFileImportSetting.Read();
    if (policy == wxString("Ask"))
@@ -94,20 +96,35 @@ bool AudacityMirProject::ShouldBeReconfigured(
                .Format(displayedTempo, displayedTempo) :
             XO("Audacity detected one or more files to be %s bpm.\nWould you like to enable music view and set the project tempo to %s?")
                .Format(displayedTempo, displayedTempo);
-      AudacityDontAskAgainMessageDialog m(
+      auto finish = [this, respond](bool yes, bool checked) {
+         if (checked)
+            ImportExportPrefs::MusicFileImportSetting.Write(
+               yes ? wxString("Yes") : wxString("No"));
+         if (yes)
+            mMostSignificantModification = ModificationType::Manual;
+         respond(yes);
+      };
+#ifdef __WXWASM__
+      auto dialog = safenew AudacityDontAskAgainMessageDialog(
+         &GetProjectFrame(mProject), XO("Music Import"), message);
+      dialog->ShowModal([dialog, project = mProject.shared_from_this(),
+                            owner = shared_from_this(), finish](int result) {
+         finish(result == wxID_YES, dialog->IsChecked());
+         dialog->Destroy();
+      });
+#else
+      AudacityDontAskAgainMessageDialog dialog(
          &GetProjectPanel(mProject), XO("Music Import"), message);
-      const auto yes = m.ShowDialog();
-      if (m.IsChecked())
-         ImportExportPrefs::MusicFileImportSetting.Write(
-            yes ? wxString("Yes") : wxString("No"));
-      if (yes)
-         mMostSignificantModification = ModificationType::Manual;
-      return yes;
+      const auto yes = dialog.ShowDialog();
+      finish(yes, dialog.IsChecked());
+#endif
    }
-   const auto yes = policy == wxString("Yes");
-   if (yes)
-      mMostSignificantModification = ModificationType::Automatic;
-   return yes;
+   else {
+      const auto yes = policy == wxString("Yes");
+      if (yes)
+         mMostSignificantModification = ModificationType::Automatic;
+      respond(yes);
+   }
 }
 
 void AudacityMirProject::OnClipsSynchronized()

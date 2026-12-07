@@ -86,9 +86,12 @@ public:
       return projectTempo;
    }
 
-   bool ShouldBeReconfigured(double qpm, bool isSingleFileImport) override
+   void RequestReconfiguration(
+      double qpm,
+      bool isSingleFileImport,
+      std::function<void(bool)> respond) override
    {
-      return shouldBeReconfigured;
+      respond(shouldBeReconfigured);
    }
 
    void OnClipsSynchronized() override
