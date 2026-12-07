@@ -14,12 +14,14 @@ include $(TOOLS_ROOT)/wxwasm.mk
 TARGET=wavacity
 
 ENGINE_OBJECT_DIR=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir
+LABEL_OBJECT_DIR=$(WAVACITY_BUILD)/libraries/lib-label-track/CMakeFiles/lib-label-track.dir
 APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o \
   $(ENGINE_OBJECT_DIR)/effects/LegacyCompressor.cpp.o \
   $(ENGINE_OBJECT_DIR)/effects/Limiter.cpp.o \
   $(ENGINE_OBJECT_DIR)/export/ExportAudioDialog.cpp.o \
   $(ENGINE_OBJECT_DIR)/ProjectTempoListener.cpp.o \
-  $(ENGINE_OBJECT_DIR)/LabelTrackEditing.cpp.o \
+  $(ENGINE_OBJECT_DIR)/ExportLabelTrack.cpp.o \
+  $(LABEL_OBJECT_DIR)/LabelTrackEditing.cpp.o \
   $(ENGINE_OBJECT_DIR)/TimeTrackEditing.cpp.o
 FORMAT_OBJECT_DIR=$(WAVACITY_BUILD)/libraries/lib-numeric-formats/CMakeFiles/lib-numeric-formats.dir
 # Beat format registration reads the converter types during initialization.
