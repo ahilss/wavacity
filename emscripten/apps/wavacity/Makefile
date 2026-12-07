@@ -15,6 +15,7 @@ TARGET=wavacity
 
 ENGINE_OBJECT_DIR=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir
 APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o \
+  $(ENGINE_OBJECT_DIR)/effects/LegacyCompressor.cpp.o \
   $(ENGINE_OBJECT_DIR)/effects/Limiter.cpp.o \
   $(ENGINE_OBJECT_DIR)/export/ExportAudioDialog.cpp.o \
   $(ENGINE_OBJECT_DIR)/ProjectTempoListener.cpp.o \
@@ -77,8 +78,10 @@ LIBS=$(WAVACITY_LIBS)
 LDFLAGS=$(PTHREAD_FLAGS) -s INITIAL_MEMORY=384MB $(WX_LDFLAGS) -s EXPORTED_FUNCTIONS=$(EXPORTS) -Wl,--no-check-features -fexceptions --profiling
 
 EFFECT_MENU_GROUPS=$(WAVACITY_ROOT)/resources/EffectsMenuDefaults.xml
+LEGACY_LIMITER=$(WAVACITY_ROOT)/plug-ins/legacy-limiter.ny
 SHELF_FILTER=$(WAVACITY_ROOT)/plug-ins/ShelfFilter.ny
 LDFLAGS += --preload-file $(EFFECT_MENU_GROUPS)@res/EffectsMenuDefaults.xml
+LDFLAGS += --preload-file $(LEGACY_LIMITER)@share/audacity/plug-ins/legacy-limiter.ny
 LDFLAGS += --preload-file $(SHELF_FILTER)@share/audacity/plug-ins/ShelfFilter.ny
 
 JS_SOURCES=wx.js js/audio.js js/crash.js js/version.js
@@ -127,7 +130,6 @@ share/audacity/plug-ins/sample-data-export.ny \
 share/audacity/plug-ins/StudioFadeOut.ny \
 share/audacity/plug-ins/sample-data-import.ny \
 share/audacity/plug-ins/beat.ny \
-share/audacity/plug-ins/limiter.ny \
 share/audacity/plug-ins/rhythmtrack.ny \
 share/audacity/plug-ins/rms.ny \
 share/audacity/plug-ins/rissetdrum.ny \
@@ -195,7 +197,7 @@ share/audacity/nyquist/dspprims.lsp
 $(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
 $(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(FORMAT_OBJECTS) $(SNAP_OBJECTS) $(FORMAT_ARCHIVES) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
-$(OUTDIR)/$(TARGET).js: Makefile $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(SHELF_FILTER) \
+$(OUTDIR)/$(TARGET).js: Makefile $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(SHELF_FILTER) $(LEGACY_LIMITER) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)
 
 $(eval $(call AUDIO_WORKLET_RULE,js/audioprocessor.js,wavacity.js))
