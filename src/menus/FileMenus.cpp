@@ -65,7 +65,7 @@ void DoExport(
       }
 #ifdef __WXWASM__
       if (format.empty()) {
-         ExportUtils::PerformInteractiveExport(project, format, false);
+         ExportUtils::PerformInteractiveExport(project, format, trace, false);
       }
       else {
          const auto [plugin, index] = ExportPluginRegistry::Get().FindFormat(format);

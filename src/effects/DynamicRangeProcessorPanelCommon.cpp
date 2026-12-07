@@ -42,7 +42,7 @@ float GetGraphDbRange(int height)
    return factor * graphMinRangeDb;
 }
 
-wxGraphicsBrush GetGraphBackgroundBrush(wxGraphicsContext& gc, int height)
+GraphicsBrush GetGraphBackgroundBrush(GraphicsContext& gc, int height)
 {
    // It looks like we're not going to use a gradient for the background after
    // all, but keep the way we had it available for a while, in case we change

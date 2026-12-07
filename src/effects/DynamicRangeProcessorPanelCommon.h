@@ -49,7 +49,7 @@ wxColor GetColorMix(const wxColor& a, const wxColor& b, double aWeight);
 
 float GetGraphDbRange(int height);
 
-wxGraphicsBrush GetGraphBackgroundBrush(wxGraphicsContext& gc, int height);
+GraphicsBrush GetGraphBackgroundBrush(GraphicsContext& gc, int height);
 
 wxRect GetPanelRect(const wxPanelWrapper& panel);
 } // namespace DynamicRangeProcessorPanel
