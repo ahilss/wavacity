@@ -56,14 +56,21 @@ const bool hookRegistered = [] {
    ExportUtils::RegisterExportHook(
       [](AudacityProject& project, const FileExtension& format,
          AudiocomTrace /*ignore*/, bool selectedOnly) {
+         const auto mode = selectedOnly ? ExportAudioDialog::ExportMode::SelectedOnly
+                                        : ExportAudioDialog::ExportMode::Auto;
+#ifdef __WXWASM__
+         auto *dialog = safenew ExportAudioDialog(
+            &GetProjectFrame(project),
+            project,
+            project.GetProjectName(),
+            format,
+            mode);
+         dialog->ShowModal([dialog](int) { dialog->Destroy(); });
+#else
          ExportAudioDialog dialog { &GetProjectFrame(project), project,
-                                    project.GetProjectName(), format,
-                                    selectedOnly
-                                       ? ExportAudioDialog::ExportMode::SelectedOnly
-                                       : ExportAudioDialog::ExportMode::Auto
-         };
-
+                                    project.GetProjectName(), format, mode };
          dialog.ShowModal();
+#endif
          return ExportUtils::ExportHookResult::Handled;
       });
    return true;

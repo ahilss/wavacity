@@ -65,9 +65,7 @@ void DoExport(
       }
 #ifdef __WXWASM__
       if (format.empty()) {
-         auto dialog = safenew ExportAudioDialog(&GetProjectFrame(project),
-            project, projectName, format);
-         dialog->ShowModal([dialog](int) { dialog->Destroy(); });
+         ExportUtils::PerformInteractiveExport(project, format, false);
       }
       else {
          const auto [plugin, index] = ExportPluginRegistry::Get().FindFormat(format);
