@@ -11,7 +11,6 @@
 #include "EffectBase.h"
 #include "AudacityMessageBox.h"
 #ifdef __WXWASM__
-#include "widgets/VetoDialogHook.h"
 #include <wx/dialog.h>
 #endif
 
@@ -63,7 +62,7 @@ void EffectUIServices::ShowInterfaceAsync(
       dialog->SetMinSize(dialog->GetSize());
    }
 
-   if (!dialog || !instance || VetoDialogHook::Call(dialog)) {
+   if (!dialog || !instance) {
       if (dialog)
          dialog->Destroy();
       callback(nullptr);
