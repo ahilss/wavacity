@@ -132,7 +132,7 @@ void HighlitClipButtonHandle::Highlight(const wxRect& rect, wxDC& dc)
    constexpr auto penWidth = 0;
    const auto col = theTheme.Colour(clrClipAffordanceButton);
    wxDCBrushChanger brush { dc, col };
-   wxDCPenChanger pen { dc, { wxPenInfo { col, penWidth } } };
+   wxDCPenChanger pen { dc, wxPen { col, penWidth } };
    constexpr auto radius = 3;
    dc.DrawRoundedRectangle(rect, radius);
 }

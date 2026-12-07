@@ -89,7 +89,7 @@ void ClipButtonSpecializations<ClipButtonId::Overflow>::DrawOnClip(
    auto& dc = args.dc;
    const auto& rect = args.rect;
    constexpr auto penWidth = 0;
-   wxDCPenChanger pen { args.dc, { wxPenInfo { theTheme.Colour(clrClipNameText), penWidth } } };
+   wxDCPenChanger pen { args.dc, wxPen { theTheme.Colour(clrClipNameText), penWidth } };
    wxDCBrushChanger brush { dc, theTheme.Colour(clrClipNameText) };
    constexpr auto numDots = 3;
    constexpr auto radius = 1;
