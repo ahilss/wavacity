@@ -2,7 +2,7 @@ extern "C" {
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
 #include <libavutil/channel_layout.h>
-#include <libavutil/fifo.h>
+#include <libavutil/mem.h>
 }
 
 #include <algorithm>
@@ -25,6 +25,7 @@ namespace {
 #include "impl/avformat/AVIOContextWrapperImpl.inl"
 #include "impl/avformat/AVOutputFormatWrapperImpl.inl"
 #include "impl/avformat/AVStreamWrapperImpl.inl"
+#include "impl/avutil/AVChannelLayoutWrapperImpl.inl"
 #include "impl/avutil/AVFrameWrapperImpl.inl"
 #include "impl/avutil/FFmpegLogImpl.inl"
 }
@@ -40,7 +41,9 @@ void BindLinkedFFmpeg(
       CreateAVStreamWrapper};
    codec = {CreateAVCodecContextWrapper, CreateAVCodecContextWrapperFromCodec,
       CreateAVCodecWrapper, CreateAVPacketWrapper};
-   util = {CreateAVFrameWrapper, CreateLogCallbackSetter};
+   util = {CreateAVFrameWrapper, CreateLogCallbackSetter,
+      CreateDefaultChannelLayout, CreateLegacyChannelLayout,
+      CreateAVChannelLayout};
    functions.GetAVCodecID = GetAVCodeID;
    functions.GetAudacityCodecID = GetAudacityCodecID;
    functions.AVFormatVersion = {LIBAVFORMAT_VERSION_MAJOR,
@@ -104,6 +107,7 @@ void BindLinkedFFmpeg(
       LIBAVUTIL_VERSION_MINOR, LIBAVUTIL_VERSION_MICRO};
    functions.av_malloc = ::av_malloc;
    functions.av_free = ::av_free;
+   functions.av_strdup = ::av_strdup;
    functions.av_dict_free = ::av_dict_free;
    functions.av_dict_get = [](auto dict, auto key, auto prev, int flags) {
       auto entry = ::av_dict_get(dict, key,
@@ -117,12 +121,6 @@ void BindLinkedFFmpeg(
    };
    functions.av_log_set_callback = ::av_log_set_callback;
    functions.av_log_default_callback = ::av_log_default_callback;
-   functions.av_fifo_alloc = ::av_fifo_alloc;
-   functions.av_fifo_generic_read = ::av_fifo_generic_read;
-   functions.av_fifo_realloc2 = ::av_fifo_realloc2;
-   functions.av_fifo_free = ::av_fifo_free;
-   functions.av_fifo_size = ::av_fifo_size;
-   functions.av_fifo_generic_write = ::av_fifo_generic_write;
    functions.av_rescale_q = [](int64_t value, AudacityAVRational from,
       AudacityAVRational to) {
       return ::av_rescale_q(value, {from.num, from.den}, {to.num, to.den});
@@ -136,5 +134,4 @@ void BindLinkedFFmpeg(
    };
    functions.av_get_default_channel_layout = ::av_get_default_channel_layout;
    functions.av_strerror = ::av_strerror;
-   functions.av_get_channel_layout_nb_channels = ::av_get_channel_layout_nb_channels;
 }
