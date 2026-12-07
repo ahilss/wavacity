@@ -1026,6 +1026,17 @@ public:
       {
          removeItem();
       }
+      UpdateListLayout();
+   }
+
+   void UpdateListLayout()
+   {
+#ifdef __WXWASM__
+      mEffectListContainer->InvalidateBestSize();
+      Layout();
+      mEffectListContainer->Layout();
+      FitInside();
+#endif
       SendSizeEventToParent();
    }
 
@@ -1086,7 +1097,7 @@ public:
       if(mFooter != nullptr)
          mFooter->Show(isEmpty);
 
-      SendSizeEventToParent();
+      UpdateListLayout();
    }
 
    void OnAddEffectClicked(const wxCommandEvent& event)

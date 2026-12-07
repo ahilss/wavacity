@@ -15,6 +15,7 @@ TARGET=wavacity
 
 ENGINE_OBJECT_DIR=$(WAVACITY_BUILD)/src/CMakeFiles/Audacity.dir
 APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o \
+  $(ENGINE_OBJECT_DIR)/effects/Limiter.cpp.o \
   $(ENGINE_OBJECT_DIR)/export/ExportAudioDialog.cpp.o \
   $(ENGINE_OBJECT_DIR)/ProjectTempoListener.cpp.o \
   $(ENGINE_OBJECT_DIR)/LabelTrackEditing.cpp.o \
