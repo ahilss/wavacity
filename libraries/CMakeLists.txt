@@ -84,7 +84,7 @@ if ( ${_OPT}use_lv2 )
 endif()
 
 if( WASM )
-   list( REMOVE_ITEM LIBRARIES lib-ipc )
+   list( REMOVE_ITEM LIBRARIES lib-ipc lib-note-track )
    if( NOT ${_OPT}use_lv2 )
       list( REMOVE_ITEM LIBRARIES lib-lv2 )
    endif()

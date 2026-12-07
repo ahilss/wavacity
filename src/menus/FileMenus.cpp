@@ -179,7 +179,7 @@ void DoImport(const CommandContext &context, bool isRaw)
       extraType,
       [isRaw, &project](const wxArrayString& files) {
          auto &trackFactory = WaveTrackFactory::Get( project );
-         auto &window = ProjectWindow::Get( project );
+         auto &window = GetProjectFrame(project);
 
          auto selectedFiles = files;
          if (selectedFiles.size() == 0) {
@@ -443,9 +443,7 @@ void OnImportLabels(const CommandContext &context)
          wxRESIZE_BORDER,        // Flags
          &window,    // Parent
          [&project](const FilePath &fileName) {
-     auto &trackFactory = WaveTrackFactory::Get( project );
      auto &tracks = TrackList::Get( project );
-     auto &window = ProjectWindow::Get( project );
 
      if (!fileName.empty()) {
         LabelFormat format = LabelTrack::FormatForFileName(fileName);

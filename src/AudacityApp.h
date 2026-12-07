@@ -171,7 +171,6 @@ void RegisterViewMenu();
 void RegisterHistoryMenuItem();
 void RegisterMetadataMenuItem();
 void RegisterTimerRecordMenuItem();
-void RegisterLyricsMenuItem();
 void RegisterMixerBoardMenuItem();
 void RegisterMenus();
 
@@ -272,7 +271,6 @@ void RegisterViews();
 
 void RegisterDevicePrefs();
 void RegisterKeyboardPrefs();
-void RegisterMousePrefs();
 void RegisterRecorderPrefs();
 void RegisterWarningPrefs();
 void RegisterExtImportPrefs();

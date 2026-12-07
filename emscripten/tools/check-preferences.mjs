@@ -206,7 +206,7 @@ try {
   const baseline = [
     firstPage, 'Playback', 'Recording', 'Interface', 'Tracks',
     'Tracks Behaviors', 'Spectrograms', 'Import / Export', 'Effects',
-    'Shortcuts', 'Mouse'
+    'Shortcuts'
   ];
   for (const name of baseline) {
     assert(visited.has(name), 'Missing baseline Preferences page: ' + name);

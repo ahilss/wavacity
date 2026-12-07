@@ -1316,6 +1316,8 @@ set( AUDACITY_LIBRARIES
    lib-stretching-sequence-interface
    lib-import-export-interface
    lib-export-ui-interface
+   lib-menus-interface
+   lib-viewport-interface
    lib-wave-track-paint-interface
    lib-wave-track-fft-interface
    lib-music-information-retrieval-interface

@@ -2921,7 +2921,6 @@ void RegisterAll() {
 
 void RegisterPrefs() {
   RegisterKeyboardPrefs();
-  RegisterMousePrefs();
   RegisterDevicePrefs();
   RegisterRecorderPrefs();
   //RegisterWarningPrefs();
@@ -2951,7 +2950,6 @@ void RegisterMenus() {
   RegisterHistoryMenuItem();
   RegisterMetadataMenuItem();
   RegisterTimerRecordMenuItem();
-  RegisterLyricsMenuItem();
   RegisterMixerBoardMenuItem();
 }
 
