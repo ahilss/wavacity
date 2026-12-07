@@ -1,9 +1,9 @@
 #pragma once
 
 namespace WavacityUpstream {
-constexpr char Version[] = "3.7.6";
+constexpr char Version[] = "3.7.7";
 constexpr char Checkpoint[] = "";
 constexpr const char *Commits[] = {
-   "8e08bc51b9d33072b9a3fff3dd770602421a3470",
+   "9751522b9ab937482390b20a0f10d617bf4bf45d",
 };
 }
