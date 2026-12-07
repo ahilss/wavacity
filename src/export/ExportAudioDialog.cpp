@@ -540,11 +540,21 @@ void ExportAudioDialog::OnExport(wxCommandEvent &event)
       // TODO: give some warning dialog first, when only some files exported
       // successfully.
 
+#ifdef __WXWASM__
+      // A successful export closes this dialog before the notice is dismissed.
+      auto parent = result == ExportResult::Success || result == ExportResult::Stopped
+         ? GetParent() : this;
+      parent->CallAfter([parent, msg, fileList] {
+         HelpSystem::ShowInfoDialog(parent, XO("Export Audio"), msg, fileList,
+                                    450, 400);
+      });
+#else
       HelpSystem::ShowInfoDialog( this,
                                  XO("Export Audio"),
                                  msg,
                                  fileList,
                                  450,400);
+#endif
    }
    else
    {
