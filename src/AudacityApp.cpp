@@ -2959,7 +2959,6 @@ void RegisterToolBars() {
   RegisterCutCopyPasteToolBar();
   RegisterEditToolBar();
   RegisterMeterToolBar();
-  RegisterScrubbingToolBar();
   RegisterSelectionToolBar();
   RegisterSpectralSelectionToolBar();
   RegisterSnappingToolBar();

@@ -180,7 +180,6 @@ void RegisterDeviceToolBar();
 void RegisterCutCopyPasteToolBar();
 void RegisterEditToolBar();
 void RegisterMeterToolBar();
-void RegisterScrubbingToolBar();
 void RegisterSelectionToolBar();
 void RegisterSpectralSelectionToolBar();
 void RegisterSnappingToolBar();
