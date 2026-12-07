@@ -22,6 +22,9 @@ Paul Licameli split from TrackPanel.cpp
 #include "ShuttleGui.h"
 #include "wxPanelWrapper.h"
 #include <wx/spinctrl.h>
+#ifdef __WXWASM__
+#include <wx/valnum.h>
+#endif
 #include "AudacityMessageBox.h"
 
 TimeTrackControls::~TimeTrackControls()
@@ -120,6 +123,12 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
    dlg.Fit();
    dlg.CenterOnParent();
 #ifdef __WXWASM__
+   // The generic spin control validates each keystroke, including the first
+   // digit of a multi-digit limit. The control clamps the value on focus loss.
+   wxIntegerValidator<int> digits;
+   digits.SetRange(0, TimeTrackControls::kRangeMax);
+   scLower->GetText()->SetValidator(digits);
+   scUpper->GetText()->SetValidator(digits);
    dlg.Bind(wxEVT_BUTTON, [dialog, scLower, scUpper](wxCommandEvent& event) {
       if (scLower->GetValue() < scUpper->GetValue()) {
          event.Skip();
