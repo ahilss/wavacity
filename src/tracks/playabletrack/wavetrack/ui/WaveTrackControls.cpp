@@ -30,6 +30,7 @@ Paul Licameli split from TrackPanel.cpp
 #include "../../../../TrackPanel.h"
 #include "TrackFocus.h"
 #include "../../../../TrackPanelMouseEvent.h"
+#include "Viewport.h"
 #include "WaveClip.h"
 #include "WaveTrack.h"
 #include "WaveTrackUtilities.h"
@@ -316,7 +317,10 @@ struct RateMenuTable : PopupMenuTable
 
    static int IdOfRate(int rate);
    /// Sets the sample rate for a track
-   void SetRate(WaveTrack &track, double rate);
+   static void SetRate(
+      AudacityProject &project,
+      WaveTrack &track,
+      double rate);
 
    void OnRateChange(wxCommandEvent & event);
    void OnRateOther(wxCommandEvent & event);
@@ -378,12 +382,14 @@ int RateMenuTable::IdOfRate(int rate)
    return OnRateOtherID;
 }
 
-void RateMenuTable::SetRate(WaveTrack &track, double rate)
+void RateMenuTable::SetRate(
+   AudacityProject &project,
+   WaveTrack &track,
+   double rate)
 {
-   AudacityProject *const project = &mpData->project;
    auto end1 = track.GetEndTime();
    track.SetRate(rate);
-   if (SyncLockState::Get(*project).IsSyncLocked()) {
+   if (SyncLockState::Get(project).IsSyncLocked()) {
       auto end2 = track.GetEndTime();
       for (auto pLocked : SyncLock::Group(track)) {
          if (pLocked != &track)
@@ -393,7 +399,7 @@ void RateMenuTable::SetRate(WaveTrack &track, double rate)
 
    // Separate conversion of "rate" enables changing the decimals without affecting i18n
    wxString rateString = wxString::Format(wxT("%.3f"), rate);
-   ProjectHistory::Get( *project )
+   ProjectHistory::Get(project)
    /* i18n-hint: The string names a track */
       .PushState(XO("Changed '%s' to %s Hz")
          .Format(track.GetName(), rateString),
@@ -408,7 +414,7 @@ void RateMenuTable::OnRateChange(wxCommandEvent & event)
    wxASSERT(id >= OnRate8ID && id <= OnRate384ID);
    auto &track = static_cast<WaveTrack&>(mpData->track);
 
-   SetRate(track, gRates[id - OnRate8ID]);
+   SetRate(mpData->project, track, gRates[id - OnRate8ID]);
 
    using namespace RefreshCode;
    mpData->result = RefreshAll | FixScrollbars;
@@ -422,7 +428,9 @@ void RateMenuTable::OnRateOther(wxCommandEvent &)
    /// \todo Make a real dialog box out of this!!
    //while (true)
    {
-      wxDialogWrapper *dlg = safenew wxDialogWrapper(mpData->pParent, wxID_ANY, XO("Set Rate"));
+      auto &project = mpData->project;
+      auto *dlg = safenew wxDialogWrapper(
+         &GetProjectFrame(project), wxID_ANY, XO("Set Rate"));
       dlg->SetName();
       ShuttleGui *S = safenew ShuttleGui(dlg, eIsCreating);
       wxString rate;
@@ -467,30 +475,29 @@ void RateMenuTable::OnRateOther(wxCommandEvent &)
       dlg->SetClientSize(dlg->GetSizer()->CalcMin());
       dlg->Center();
 
-      dlg->ShowModal([this, pTrack, dlg, S, cb](int retCode) {
-         if (pTrack == mpData->pTrack && retCode == wxID_OK)
-         {
-            long lrate;
-            if (cb->GetValue().ToLong(&lrate) && lrate >= 1 && lrate <= 1000000)
-            {
-               int newRate = (int)lrate;
-               SetRate(pTrack, newRate);
+      auto weakProject = project.weak_from_this();
+      std::weak_ptr<WaveTrack> weakTrack = track.SharedPointer<WaveTrack>();
+      dlg->ShowModal([weakProject, weakTrack, dlg, S, cb](int retCode) {
+         auto project = weakProject.lock();
+         auto track = weakTrack.lock();
 
-               using namespace RefreshCode;
-               mpData->result = RefreshAll | FixScrollbars;
+         if (retCode == wxID_OK && project && track && track->HasOwner()) {
+            long rate;
+
+            if (cb->GetValue().ToLong(&rate) && rate >= 1 && rate <= 1000000) {
+               SetRate(*project, *track, rate);
+               Viewport::Get(*project).HandleResize();
+               GetProjectPanel(*project).Refresh();
             }
-            else
-            {
-              AudacityMessageBox(
-                 XO("The entered value is invalid"),
-                 XO("Error"),
-                 wxICON_ERROR,
-                 mpData->pParent);
+            else {
+               AudacityMessageBox(
+                  XO("The entered value is invalid"), XO("Error"),
+                  wxICON_ERROR, &GetProjectFrame(*project));
             }
-        }
-        delete S;
-        delete dlg;
-     });
+         }
+         delete S;
+         dlg->Destroy();
+      });
    }
 
 }
