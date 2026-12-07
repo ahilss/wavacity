@@ -18,6 +18,9 @@
 #include "TimeDisplayMode.h"
 #include "WaveTrack.h"
 #include "prefs/ImportExportPrefs.h"
+#ifdef __WXWASM__
+#include <wx/frame.h>
+#endif
 
 namespace
 {
