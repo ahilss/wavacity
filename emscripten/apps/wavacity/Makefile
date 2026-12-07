@@ -130,9 +130,7 @@ share/audacity/plug-ins/rissetdrum.ny \
 share/audacity/plug-ins/highpass.ny \
 share/audacity/plug-ins/equalabel.ny \
 share/audacity/plug-ins/label-sounds.ny \
-share/audacity/plug-ins/eq-xml-to-txt-converter.ny \
 share/audacity/plug-ins/vocoder.ny \
-share/audacity/plug-ins/vocalrediso.ny \
 share/audacity/plug-ins/SpectralEditParametricEQ.ny \
 share/audacity/plug-ins/clipfix.ny \
 share/audacity/plug-ins/nyquist-plug-in-installer.ny \
