@@ -1258,7 +1258,7 @@ else()
       configure_file( audacity-url-handler.desktop.in ${_INTDIR}/audacity-url-handler.desktop )
    endif()
 
-   if( CMAKE_SYSTEM_NAME MATCHES "Linux" )
+   if( CMAKE_SYSTEM_NAME MATCHES "Linux" AND NOT WASM )
       add_executable(findlib ../linux/findlib.c)
       target_link_libraries(findlib ${CMAKE_DL_LIBS})
       set_target_property_all( findlib SKIP_BUILD_RPATH On )
