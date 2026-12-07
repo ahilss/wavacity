@@ -16,7 +16,7 @@
 #include "EffectInterface.h"
 #include "HelpSystem.h"
 #include "IncompatiblePluginsDialog.h"
-#include "Menus.h"
+#include "MenuCreator.h"
 #include "ModuleManager.h"
 #include "PluginManager.h"
 #include "PluginStartupRegistration.h"
