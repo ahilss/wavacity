@@ -23,6 +23,9 @@
 #include "Import.h"
 #include "../import/ImportRaw.h"
 #include "AudacityMessageBox.h"
+#ifdef __WXWASM__
+#include "AudacityTextEntryDialog.h"
+#endif
 #include "ErrorDialog.h"
 #include "../widgets/FileHistory.h"
 #include "../widgets/MissingPluginsErrorDialog.h"
@@ -355,34 +358,8 @@ void OnExportAudio(const CommandContext &context)
       AudiocomTrace::ShareAudioExportMenu);
 }
 
-void OnExportLabels(const CommandContext &context)
+void WriteLabels(AudacityProject& project, const wxString& fName)
 {
-   auto &project = context.project;
-   auto &tracks = TrackList::Get( project );
-   auto &window = GetProjectFrame(project);
-
-   /* i18n-hint: filename containing exported text from label tracks */
-   wxString fName = _("labels.txt");
-   auto trackRange = tracks.Any<const LabelTrack>();
-   auto numLabelTracks = trackRange.size();
-
-   if (numLabelTracks == 0) {
-      AudacityMessageBox( XO("There are no label tracks to export.") );
-      return;
-   }
-   else
-      fName = (*trackRange.rbegin())->GetName();
-#ifndef __WXWASM__
-   fName = SelectFile(FileNames::Operation::Export,
-      XO("Export Labels As:"),
-      wxEmptyString,
-      fName,
-      wxT("txt"),
-      { FileNames::TextFiles, LabelTrack::SubripFiles, LabelTrack::WebVTTFiles, LabelTrack::PodcastChaptersFiles },
-      wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxRESIZE_BORDER,
-      &window);
-#endif
-
    if (fName.empty())
       return;
 
@@ -413,7 +390,7 @@ void OnExportLabels(const CommandContext &context)
       return;
    }
 
-   for (auto lt : trackRange)
+   for (auto lt : TrackList::Get(project).Any<const LabelTrack>())
       lt->Export(f, format);
 
    f.Write();
@@ -421,6 +398,55 @@ void OnExportLabels(const CommandContext &context)
 
 #ifdef __WXWASM__
    FileNames::DownloadExport(fName);
+#endif
+}
+
+void OnExportLabels(const CommandContext &context)
+{
+   auto &project = context.project;
+   auto &tracks = TrackList::Get( project );
+   auto &window = GetProjectFrame(project);
+
+   /* i18n-hint: filename containing exported text from label tracks */
+   wxString fName = _("labels.txt");
+   auto trackRange = tracks.Any<const LabelTrack>();
+   auto numLabelTracks = trackRange.size();
+
+   if (numLabelTracks == 0) {
+      AudacityMessageBox( XO("There are no label tracks to export.") );
+      return;
+   }
+   else
+      fName = (*trackRange.rbegin())->GetName();
+#ifdef __WXWASM__
+   const auto defaultName = wxFileName(fName).GetName() + wxT(".txt");
+   auto dialog = safenew AudacityTextEntryDialog(
+      &window, XO("File name (.txt, .srt, or .vtt)"), XO("Export Labels"),
+      defaultName);
+   dialog->ShowModal([dialog, weak = project.weak_from_this()](int result) {
+      auto project = weak.lock();
+      const auto name = wxFileName(dialog->GetValue()).GetFullName();
+
+      if (result == wxID_OK && project && !name.empty())
+         WriteLabels(*project, wxFileName(wxFileName::GetTempDir(), name)
+                                  .GetFullPath());
+      dialog->Destroy();
+   });
+#else
+   fName = SelectFile(FileNames::Operation::Export,
+      XO("Export Labels As:"),
+      wxEmptyString,
+      fName,
+      wxT("txt"),
+#ifdef EXPERIMENTAL_SUBRIP_LABEL_FORMATS
+      { FileNames::TextFiles, LabelTrack::SubripFiles, LabelTrack::WebVTTFiles,
+        LabelTrack::PodcastChaptersFiles },
+#else
+      { FileNames::TextFiles },
+#endif
+      wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxRESIZE_BORDER,
+      &window);
+   WriteLabels(project, fName);
 #endif
 }
 
