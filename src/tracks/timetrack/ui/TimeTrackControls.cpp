@@ -19,7 +19,6 @@ Paul Licameli split from TrackPanel.cpp
 #include "TimeTrack.h"
 #include "../../../widgets/PopupMenuTable.h"
 #include <wx/frame.h>
-#include <wx/numdlg.h>
 #include "ShuttleGui.h"
 #include "wxPanelWrapper.h"
 #include <wx/spinctrl.h>
@@ -61,68 +60,16 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
    long lower = (long)(track.GetRangeLower() * 100.0 + 0.5);
    long upper = (long)(track.GetRangeUpper() * 100.0 + 0.5);
 
+   // MB: these lower/upper limits match the maximum allowed range of the time track
+   // envelope, but this is not strictly required
+
 #ifdef __WXWASM__
-   // MB: these lower/upper limits match the maximum allowed range of the time track
-   // envelope, but this is not strictly required
-   auto weakProject = mpData->project.weak_from_this();
-   std::weak_ptr<TimeTrack> weakTrack = track.SharedPointer<TimeTrack>();
-   wxNumberEntryDialog *lowerDlg = safenew wxNumberEntryDialog(
-      &GetProjectFrame(mpData->project),
-      _("Change lower speed limit (%) to:"),
-      _("Lower speed limit"),
-      _("Lower speed limit"),
-      lower,
-      1,
-      TimeTrackControls::kRangeMax,
-      wxDefaultPosition);
-
-   lowerDlg->ShowModal([weakProject, weakTrack, upper, lowerDlg]
-                       (int retCode) {
-      auto project = weakProject.lock();
-
-      if (retCode == wxID_OK && project) {
-         long newLower = lowerDlg->GetValue();
-
-         wxNumberEntryDialog *upperDlg = safenew wxNumberEntryDialog(
-            &GetProjectFrame(*project),
-            _("Change upper speed limit (%) to:"),
-            _("Upper speed limit"),
-            _("Upper speed limit"),
-            upper,
-            1,
-            TimeTrackControls::kRangeMax,
-            wxDefaultPosition);
-
-         upperDlg->ShowModal([weakProject, weakTrack, newLower, upperDlg]
-                             (int retCode) {
-            auto project = weakProject.lock();
-            auto track = weakTrack.lock();
-            long newUpper = upperDlg->GetValue();
-
-            if (retCode == wxID_OK && project && track &&
-                track->HasOwner() &&
-                newLower >= TimeTrackControls::kRangeMin &&
-                newUpper <= TimeTrackControls::kRangeMax &&
-                newLower < newUpper) {
-               track->SetRangeLower(newLower / 100.0);
-               track->SetRangeUpper(newUpper / 100.0);
-               ProjectHistory::Get(*project).PushState(
-                  XO("Set range to '%ld' - '%ld'")
-                     .Format(newLower, newUpper),
-                  /* i18n-hint: (verb)*/
-                  XO("Set Range"));
-               GetProjectPanel(*project).Refresh();
-            }
-            upperDlg->Destroy();
-         });
-      }
-      lowerDlg->Destroy();
-   });
+   auto *dialog = safenew wxDialogWrapper(
+      &GetProjectFrame(mpData->project), wxID_ANY, XO("Change Speed Limits"));
+   auto &dlg = *dialog;
 #else
-   // MB: these lower/upper limits match the maximum allowed range of the time track
-   // envelope, but this is not strictly required
-
    wxDialogWrapper dlg(mpData->pParent, wxID_ANY, XO("Change Speed Limits"));
+#endif
    dlg.SetName();
    ShuttleGui S(&dlg, eIsCreating);
    wxSpinCtrl *scLower;
@@ -172,6 +119,39 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
    dlg.Layout();
    dlg.Fit();
    dlg.CenterOnParent();
+#ifdef __WXWASM__
+   dlg.Bind(wxEVT_BUTTON, [dialog, scLower, scUpper](wxCommandEvent& event) {
+      if (scLower->GetValue() < scUpper->GetValue()) {
+         event.Skip();
+      }
+      else {
+         AudacityMessageBox(
+            XO("Upper Speed Limit must be greater than the Lower Speed Limit"),
+            XO("Invalid Limits"), wxOK | wxICON_ERROR, dialog);
+      }
+   }, wxID_OK);
+
+   auto weakProject = mpData->project.weak_from_this();
+   std::weak_ptr<TimeTrack> weakTrack = track.SharedPointer<TimeTrack>();
+   dlg.ShowModal([weakProject, weakTrack, dialog, scLower, scUpper](int code) {
+      auto project = weakProject.lock();
+      auto track = weakTrack.lock();
+      long lower = scLower->GetValue();
+      long upper = scUpper->GetValue();
+
+      if (code == wxID_OK && project && track && track->HasOwner() &&
+          lower >= TimeTrackControls::kRangeMin &&
+          upper <= TimeTrackControls::kRangeMax && lower < upper) {
+         track->SetRangeLower(lower / 100.0);
+         track->SetRangeUpper(upper / 100.0);
+         ProjectHistory::Get(*project).PushState(
+            XO("Set range to '%ld' - '%ld'").Format(lower, upper),
+            XO("Set Range"));
+         GetProjectPanel(*project).Refresh();
+      }
+      dialog->Destroy();
+   });
+#else
    if (dlg.ShowModal() == wxID_CANCEL)
       return;
 
