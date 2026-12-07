@@ -2981,7 +2981,7 @@ bool WaveChannel::Set(constSamplePtr buffer, sampleFormat format,
       if (clipEnd > start && clipStart < start+len)
       {
          // Test as also in WaveTrack::GetOne()
-         if (clip->HasPitchOrSpeed())
+         if (clip->GetClip().HasPitchOrSpeed())
             return false;
 
          // Clip sample region and Get/Put sample region overlap
