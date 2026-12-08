@@ -4,13 +4,14 @@
 from io import BytesIO
 from pathlib import Path
 
-from PIL import Image, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 
 DIRECTORY = Path(__file__).resolve().parent
 CELL_WIDTH = 74
 CELL_HEIGHT = 54
 COLUMNS = 4
+TOOL_OUTLINE_SCALE = 16
 GLYPHS = (
     ("Pause", 0xF44B),
     ("Play", 0xF446),
@@ -38,8 +39,10 @@ GLYPHS = (
     ("Setup", 0xEF4E),
 )
 
+TOOLS = ("Envelope", "Draw", "Multi")
+
 font = ImageFont.truetype(str(DIRECTORY / "ToolbarGlyphs.ttf"), 384)
-rows = (len(GLYPHS) + COLUMNS - 1) // COLUMNS
+rows = (len(GLYPHS) + len(TOOLS) + COLUMNS - 1) // COLUMNS
 alpha = Image.new("L", (CELL_WIDTH * COLUMNS, CELL_HEIGHT * rows))
 
 
@@ -53,6 +56,55 @@ def paste_glyph(codepoint, bounds, origin):
     left = origin[0] + x * 2 + (width - mask.width) // 2
     top = origin[1] + y * 2 + (height - mask.height) // 2
     alpha.paste(mask, (left, top))
+
+
+def tool_outline(name, size):
+    scale = TOOL_OUTLINE_SCALE
+    mask = Image.new("L", (size[0] * scale, size[1] * scale))
+    draw = ImageDraw.Draw(mask)
+
+    def points(vertices):
+        return [(round(x * scale), round(y * scale)) for x, y in vertices]
+
+    if name == "Envelope":
+        draw.line(
+            points(((3.625, 18.5), (9, 18.5), (18, 9.5), (23.375, 9.5))),
+            fill=255,
+            width=scale,
+        )
+        for x, y in ((9, 18.5), (18, 9.5)):
+            draw.ellipse(
+                points(((x - 2.65, y - 2.65), (x + 2.65, y + 2.65))),
+                fill=255,
+            )
+    elif name == "Draw":
+        draw.polygon(
+            points(((6.1, 21.65), (7, 17), (17.5, 6.5), (21, 10),
+                    (10.5, 20.5))),
+            fill=255,
+        )
+        draw.ellipse(points(((16.65, 6.05), (21.55, 10.95))), fill=255)
+        draw.polygon(
+            points(((8.3, 17.1), (16.7, 8.7), (18.75, 10.75), (10.4, 19.1),
+                    (9.25, 20), (8.05, 19.25), (7.35, 18.45))),
+            fill=0,
+        )
+        draw.polygon(
+            points(((17.4, 8.05), (18.25, 7.3), (19.2, 7.2), (20.05, 7.55),
+                    (20.55, 8.35), (20.45, 9.15), (19.75, 9.95))),
+            fill=0,
+        )
+    else:
+        for start, end, width in (
+            ((13.5, 6.125), (13.5, 21.875), 1.0),
+            ((7, 10.15), (20, 17.85), 1.1),
+            ((7, 17.85), (20, 10.15), 1.1),
+        ):
+            draw.line(
+                points((start, end)), fill=255, width=round(width * scale)
+            )
+
+    return mask.resize((size[0] * 2, size[1] * 2), Image.Resampling.LANCZOS)
 
 
 templates = DIRECTORY.parent / "light" / "Components"
@@ -75,6 +127,12 @@ for index, (name, codepoint) in enumerate(GLYPHS):
         templates / f"{name}Disabled.png"
     ).is_file() else "-1"
     pairs.append(f"      {{ bmp{name}, {disabled} }},")
+
+for index, name in enumerate(TOOLS, start=len(GLYPHS)):
+    origin = ((index % COLUMNS) * CELL_WIDTH, (index // COLUMNS) * CELL_HEIGHT)
+    with Image.open(templates / (name + ".png")) as image:
+        alpha.paste(tool_outline(name, image.size), origin)
+    pairs.append(f"      {{ bmp{name}, -1 }},")
 
 atlas = Image.new("RGBA", alpha.size, "white")
 atlas.putalpha(alpha)

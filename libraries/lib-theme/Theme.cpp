@@ -153,7 +153,9 @@ wxBitmap BrowserThemeBitmap(
    const bool thumb = modern && (index == bmpSliderThumb ||
       index == bmpSliderThumbHilited || index == bmpSliderThumbRotated ||
       index == bmpSliderThumbRotatedHilited);
-   auto bitmap = modern && scale > 1
+   const bool legacyTool =
+      index == bmpEnvelope || index == bmpDraw || index == bmpMulti;
+   auto bitmap = scale > 1 && (modern || (stock && legacyTool))
       ? BrowserToolbarBitmap(image, index) : wxNullBitmap;
 
    if (!bitmap.IsOk() && scale > 1 && stock && (close || chevron || thumb)) {
