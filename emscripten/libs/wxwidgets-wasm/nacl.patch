@@ -1,8 +1,8 @@
 diff --git a/Makefile.in b/Makefile.in
-index 482cf73..1b420fd 100644
+index 482cf73..4711ae3 100644
 --- a/Makefile.in
 +++ b/Makefile.in
-@@ -2872,6 +2872,39 @@ COND_TOOLKIT_MSW_LOWLEVEL_HDR =  \
+@@ -2872,6 +2872,38 @@ COND_TOOLKIT_MSW_LOWLEVEL_HDR =  \
  	wx/msw/joystick.h \
  	wx/msw/evtloop.h
  @COND_TOOLKIT_MSW@LOWLEVEL_HDR = $(COND_TOOLKIT_MSW_LOWLEVEL_HDR)
@@ -32,7 +32,6 @@ index 482cf73..1b420fd 100644
 +  wx/wasm/evtloop.h \
 +  wx/wasm/font.h \
 +  wx/wasm/nonownedwnd.h \
-+  wx/wasm/private.h \
 +  wx/wasm/pen.h \
 +  wx/wasm/popupwin.h \
 +  wx/wasm/region.h \
@@ -42,7 +41,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@LOWLEVEL_HDR = 
  @COND_TOOLKIT_OSX_IPHONE@LOWLEVEL_HDR = 
  COND_TOOLKIT_X11_LOWLEVEL_HDR =  \
-@@ -4721,6 +4754,7 @@ COND_USE_GUI_1_WXUNIV_1___CORE_SRC_OBJECTS =  \
+@@ -4721,6 +4753,7 @@ COND_USE_GUI_1_WXUNIV_1___CORE_SRC_OBJECTS =  \
  	monodll_gtk.o \
  	monodll_metal.o \
  	monodll_mono.o \
@@ -50,7 +49,7 @@ index 482cf73..1b420fd 100644
  	monodll_win32.o \
  	monodll_accelcmn.o \
  	monodll_accesscmn.o \
-@@ -5209,6 +5243,44 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS =  \
+@@ -5209,6 +5242,45 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS =  \
  	monodll_msw_evtloop.o \
  	monodll_access.o
  @COND_TOOLKIT_MSW@__LOWLEVEL_SRC_OBJECTS = $(COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS)
@@ -80,6 +79,7 @@ index 482cf73..1b420fd 100644
 +  monodll_wasm_font.o \
 +  monodll_wasm_fontenum.o \
 +  monodll_wasm_fontutil.o \
++  monodll_wasm_graphics.o \
 +  monodll_keyboard.o \
 +  monodll_mouse.o \
 +  monodll_wasm_nonownedwnd.o \
@@ -95,7 +95,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@__LOWLEVEL_SRC_OBJECTS = \
  @COND_TOOLKIT_OSX_COCOA@	$(__OSX_LOWLEVEL_SRC_OBJECTS)
  @COND_TOOLKIT_OSX_IPHONE@__LOWLEVEL_SRC_OBJECTS = \
-@@ -6116,6 +6188,44 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_1 =  \
+@@ -6116,6 +6188,45 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_1 =  \
  	monodll_msw_evtloop.o \
  	monodll_access.o
  @COND_TOOLKIT_MSW@__LOWLEVEL_SRC_OBJECTS_1 = $(COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_1)
@@ -125,6 +125,7 @@ index 482cf73..1b420fd 100644
 +  monodll_wasm_font.o \
 +  monodll_wasm_fontenum.o \
 +  monodll_wasm_fontutil.o \
++  monodll_wasm_graphics.o \
 +  monodll_keyboard.o \
 +  monodll_mouse.o \
 +  monodll_wasm_nonownedwnd.o \
@@ -140,7 +141,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@__LOWLEVEL_SRC_OBJECTS_1 = \
  @COND_TOOLKIT_OSX_COCOA@	$(__OSX_LOWLEVEL_SRC_OBJECTS)
  @COND_TOOLKIT_OSX_IPHONE@__LOWLEVEL_SRC_OBJECTS_1 \
-@@ -6714,6 +6824,7 @@ COND_USE_GUI_1_WXUNIV_1___CORE_SRC_OBJECTS_1 =  \
+@@ -6714,6 +6825,7 @@ COND_USE_GUI_1_WXUNIV_1___CORE_SRC_OBJECTS_1 =  \
  	monolib_gtk.o \
  	monolib_metal.o \
  	monolib_mono.o \
@@ -148,7 +149,7 @@ index 482cf73..1b420fd 100644
  	monolib_win32.o \
  	monolib_accelcmn.o \
  	monolib_accesscmn.o \
-@@ -7202,6 +7313,44 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_2 =  \
+@@ -7202,6 +7314,45 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_2 =  \
  	monolib_msw_evtloop.o \
  	monolib_access.o
  @COND_TOOLKIT_MSW@__LOWLEVEL_SRC_OBJECTS_2 = $(COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_2)
@@ -178,6 +179,7 @@ index 482cf73..1b420fd 100644
 +  monolib_wasm_font.o \
 +  monolib_wasm_fontenum.o \
 +  monolib_wasm_fontutil.o \
++  monolib_wasm_graphics.o \
 +  monolib_keyboard.o \
 +  monolib_mouse.o \
 +  monolib_wasm_nonownedwnd.o \
@@ -193,7 +195,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@__LOWLEVEL_SRC_OBJECTS_2 = \
  @COND_TOOLKIT_OSX_COCOA@	$(__OSX_LOWLEVEL_SRC_OBJECTS_17)
  @COND_TOOLKIT_OSX_IPHONE@__LOWLEVEL_SRC_OBJECTS_2 \
-@@ -8109,6 +8258,44 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_3 =  \
+@@ -8109,6 +8260,45 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_3 =  \
  	monolib_msw_evtloop.o \
  	monolib_access.o
  @COND_TOOLKIT_MSW@__LOWLEVEL_SRC_OBJECTS_3 = $(COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_3)
@@ -223,6 +225,7 @@ index 482cf73..1b420fd 100644
 +  monolib_wasm_font.o \
 +  monolib_wasm_fontenum.o \
 +  monolib_wasm_fontutil.o \
++  monolib_wasm_graphics.o \
 +  monolib_keyboard.o \
 +  monolib_mouse.o \
 +  monolib_wasm_nonownedwnd.o \
@@ -238,7 +241,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@__LOWLEVEL_SRC_OBJECTS_3 = \
  @COND_TOOLKIT_OSX_COCOA@	$(__OSX_LOWLEVEL_SRC_OBJECTS_17)
  @COND_TOOLKIT_OSX_IPHONE@__LOWLEVEL_SRC_OBJECTS_3 \
-@@ -8857,6 +9044,7 @@ COND_USE_GUI_1_WXUNIV_1___CORE_SRC_OBJECTS_2 =  \
+@@ -8857,6 +9047,7 @@ COND_USE_GUI_1_WXUNIV_1___CORE_SRC_OBJECTS_2 =  \
  	coredll_gtk.o \
  	coredll_metal.o \
  	coredll_mono.o \
@@ -246,7 +249,7 @@ index 482cf73..1b420fd 100644
  	coredll_win32.o \
  	coredll_accelcmn.o \
  	coredll_accesscmn.o \
-@@ -9345,6 +9533,44 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_4 =  \
+@@ -9345,6 +9536,45 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_4 =  \
  	coredll_msw_evtloop.o \
  	coredll_access.o
  @COND_TOOLKIT_MSW@__LOWLEVEL_SRC_OBJECTS_4 = $(COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_4)
@@ -276,6 +279,7 @@ index 482cf73..1b420fd 100644
 +  coredll_wasm_font.o \
 +  coredll_wasm_fontenum.o \
 +  coredll_wasm_fontutil.o \
++  coredll_wasm_graphics.o \
 +  coredll_keyboard.o \
 +  coredll_mouse.o \
 +  coredll_wasm_nonownedwnd.o \
@@ -291,7 +295,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@__LOWLEVEL_SRC_OBJECTS_4 = \
  @COND_TOOLKIT_OSX_COCOA@	$(__OSX_LOWLEVEL_SRC_OBJECTS_1_1)
  @COND_TOOLKIT_OSX_IPHONE@__LOWLEVEL_SRC_OBJECTS_4 \
-@@ -10252,6 +10478,44 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_5 =  \
+@@ -10252,6 +10482,45 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_5 =  \
  	coredll_msw_evtloop.o \
  	coredll_access.o
  @COND_TOOLKIT_MSW@__LOWLEVEL_SRC_OBJECTS_5 = $(COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_5)
@@ -321,6 +325,7 @@ index 482cf73..1b420fd 100644
 +  coredll_wasm_font.o \
 +  coredll_wasm_fontenum.o \
 +  coredll_wasm_fontutil.o \
++  coredll_wasm_graphics.o \
 +  coredll_keyboard.o \
 +  coredll_mouse.o \
 +  coredll_wasm_nonownedwnd.o \
@@ -336,7 +341,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@__LOWLEVEL_SRC_OBJECTS_5 = \
  @COND_TOOLKIT_OSX_COCOA@	$(__OSX_LOWLEVEL_SRC_OBJECTS_1_1)
  @COND_TOOLKIT_OSX_IPHONE@__LOWLEVEL_SRC_OBJECTS_5 \
-@@ -10582,6 +10846,7 @@ COND_USE_GUI_1_WXUNIV_1___CORE_SRC_OBJECTS_3 =  \
+@@ -10582,6 +10851,7 @@ COND_USE_GUI_1_WXUNIV_1___CORE_SRC_OBJECTS_3 =  \
  	corelib_gtk.o \
  	corelib_metal.o \
  	corelib_mono.o \
@@ -344,7 +349,7 @@ index 482cf73..1b420fd 100644
  	corelib_win32.o \
  	corelib_accelcmn.o \
  	corelib_accesscmn.o \
-@@ -11070,6 +11335,44 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_6 =  \
+@@ -11070,6 +11340,45 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_6 =  \
  	corelib_msw_evtloop.o \
  	corelib_access.o
  @COND_TOOLKIT_MSW@__LOWLEVEL_SRC_OBJECTS_6 = $(COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_6)
@@ -374,6 +379,7 @@ index 482cf73..1b420fd 100644
 +  corelib_wasm_font.o \
 +  corelib_wasm_fontenum.o \
 +  corelib_wasm_fontutil.o \
++  corelib_wasm_graphics.o \
 +  corelib_keyboard.o \
 +  corelib_mouse.o \
 +  corelib_wasm_nonownedwnd.o \
@@ -389,7 +395,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@__LOWLEVEL_SRC_OBJECTS_6 = \
  @COND_TOOLKIT_OSX_COCOA@	$(__OSX_LOWLEVEL_SRC_OBJECTS_1_4)
  @COND_TOOLKIT_OSX_IPHONE@__LOWLEVEL_SRC_OBJECTS_6 \
-@@ -11977,6 +12280,44 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_7 =  \
+@@ -11977,6 +12286,45 @@ COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_7 =  \
  	corelib_msw_evtloop.o \
  	corelib_access.o
  @COND_TOOLKIT_MSW@__LOWLEVEL_SRC_OBJECTS_7 = $(COND_TOOLKIT_MSW___LOWLEVEL_SRC_OBJECTS_7)
@@ -419,6 +425,7 @@ index 482cf73..1b420fd 100644
 +  corelib_wasm_font.o \
 +  corelib_wasm_fontenum.o \
 +  corelib_wasm_fontutil.o \
++  corelib_wasm_graphics.o \
 +  corelib_keyboard.o \
 +  corelib_mouse.o \
 +  corelib_wasm_nonownedwnd.o \
@@ -434,7 +441,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_OSX_COCOA@__LOWLEVEL_SRC_OBJECTS_7 = \
  @COND_TOOLKIT_OSX_COCOA@	$(__OSX_LOWLEVEL_SRC_OBJECTS_1_4)
  @COND_TOOLKIT_OSX_IPHONE@__LOWLEVEL_SRC_OBJECTS_7 \
-@@ -14777,7 +15118,7 @@ install-wxconfig:
+@@ -14777,7 +15125,7 @@ install-wxconfig:
  	$(INSTALL_DIR) $(DESTDIR)$(bindir)
  	$(INSTALL_DIR) $(DESTDIR)$(libdir)/wx/config
  	$(INSTALL_SCRIPT) lib/wx/config/$(TOOLCHAIN_FULLNAME) $(DESTDIR)$(libdir)/wx/config
@@ -443,7 +450,7 @@ index 482cf73..1b420fd 100644
  
  locale_install: 
  	$(INSTALL_DIR) $(DESTDIR)$(datadir)/locale
-@@ -17100,6 +17441,9 @@ monodll_metal.o: $(srcdir)/src/univ/themes/metal.cpp $(MONODLL_ODEP)
+@@ -17100,6 +17448,9 @@ monodll_metal.o: $(srcdir)/src/univ/themes/metal.cpp $(MONODLL_ODEP)
  monodll_mono.o: $(srcdir)/src/univ/themes/mono.cpp $(MONODLL_ODEP)
  	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/univ/themes/mono.cpp
  
@@ -453,7 +460,7 @@ index 482cf73..1b420fd 100644
  monodll_win32.o: $(srcdir)/src/univ/themes/win32.cpp $(MONODLL_ODEP)
  	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/univ/themes/win32.cpp
  
-@@ -17730,6 +18074,10 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
+@@ -17730,6 +18081,10 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@monodll_generic_caret.o: $(srcdir)/src/generic/caret.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/generic/caret.cpp
  
@@ -464,7 +471,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_MACOSX_1_TOOLKIT_OSX_COCOA_USE_GUI_1_WXUNIV_0@monodll_generic_imaglist.o: $(srcdir)/src/generic/imaglist.cpp $(MONODLL_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_OSX_COCOA_USE_GUI_1_WXUNIV_0@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/generic/imaglist.cpp
  
-@@ -17790,6 +18138,18 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
+@@ -17790,6 +18145,18 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@monodll_unix_dialup.o: $(srcdir)/src/unix/dialup.cpp $(MONODLL_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/unix/dialup.cpp
  
@@ -483,7 +490,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_UNIX_1_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@monodll_unix_dialup.o: $(srcdir)/src/unix/dialup.cpp $(MONODLL_ODEP)
  @COND_PLATFORM_UNIX_1_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/unix/dialup.cpp
  
-@@ -18243,6 +18603,9 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
+@@ -18243,6 +18610,9 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@monodll_generic_icon.o: $(srcdir)/src/generic/icon.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/generic/icon.cpp
  
@@ -493,7 +500,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_4_USE_GUI_1@monodll_paletteg.o: $(srcdir)/src/generic/paletteg.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_4_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/generic/paletteg.cpp
  
-@@ -18261,6 +18624,21 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
+@@ -18261,6 +18631,21 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@monodll_gtk_app.o: $(srcdir)/src/gtk/app.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/gtk/app.cpp
  
@@ -515,7 +522,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@monodll_gtk_app.o: $(srcdir)/src/gtk/app.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/gtk/app.cpp
  
-@@ -18582,6 +18960,18 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
+@@ -18582,6 +18967,18 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@monodll_generic_textmeasure.o: $(srcdir)/src/generic/textmeasure.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/generic/textmeasure.cpp
  
@@ -534,7 +541,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION__USE_GUI_1@monodll_gtk1_app.o: $(srcdir)/src/gtk1/app.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION__USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/gtk1/app.cpp
  
-@@ -19134,6 +19524,96 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
+@@ -19134,6 +19531,99 @@ monodll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@monodll_wrapdfb.o: $(srcdir)/src/dfb/wrapdfb.cpp $(MONODLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/dfb/wrapdfb.cpp
  
@@ -595,6 +602,9 @@ index 482cf73..1b420fd 100644
 +@COND_TOOLKIT_WASM_USE_GUI_1@monodll_wasm_fontutil.o: $(srcdir)/src/wasm/fontutil.cpp $(MONODLL_ODEP)
 +@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/wasm/fontutil.cpp
 +
++@COND_TOOLKIT_WASM_USE_GUI_1@monodll_wasm_graphics.o: $(srcdir)/src/wasm/graphics.cpp $(MONODLL_ODEP)
++@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/wasm/graphics.cpp
++
 +@COND_TOOLKIT_WASM_USE_GUI_1@monodll_keyboard.o: $(srcdir)/src/wasm/keyboard.cpp $(MONODLL_ODEP)
 +@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/wasm/keyboard.cpp
 +
@@ -631,7 +641,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_UNIX_1_USE_GUI_1@monodll_unix_apptraits.o: $(srcdir)/src/unix/apptraits.cpp $(MONODLL_ODEP)
  @COND_PLATFORM_UNIX_1_USE_GUI_1@	$(CXXC) -c -o $@ $(MONODLL_CXXFLAGS) $(srcdir)/src/unix/apptraits.cpp
  
-@@ -22377,6 +22857,9 @@ monolib_metal.o: $(srcdir)/src/univ/themes/metal.cpp $(MONOLIB_ODEP)
+@@ -22377,6 +22867,9 @@ monolib_metal.o: $(srcdir)/src/univ/themes/metal.cpp $(MONOLIB_ODEP)
  monolib_mono.o: $(srcdir)/src/univ/themes/mono.cpp $(MONOLIB_ODEP)
  	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/univ/themes/mono.cpp
  
@@ -641,7 +651,7 @@ index 482cf73..1b420fd 100644
  monolib_win32.o: $(srcdir)/src/univ/themes/win32.cpp $(MONOLIB_ODEP)
  	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/univ/themes/win32.cpp
  
-@@ -23007,6 +23490,10 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
+@@ -23007,6 +23500,10 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@monolib_generic_caret.o: $(srcdir)/src/generic/caret.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/generic/caret.cpp
  
@@ -652,7 +662,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_MACOSX_1_TOOLKIT_OSX_COCOA_USE_GUI_1_WXUNIV_0@monolib_generic_imaglist.o: $(srcdir)/src/generic/imaglist.cpp $(MONOLIB_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_OSX_COCOA_USE_GUI_1_WXUNIV_0@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/generic/imaglist.cpp
  
-@@ -23067,6 +23554,18 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
+@@ -23067,6 +23564,18 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@monolib_unix_dialup.o: $(srcdir)/src/unix/dialup.cpp $(MONOLIB_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/unix/dialup.cpp
  
@@ -671,7 +681,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_UNIX_1_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@monolib_unix_dialup.o: $(srcdir)/src/unix/dialup.cpp $(MONOLIB_ODEP)
  @COND_PLATFORM_UNIX_1_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/unix/dialup.cpp
  
-@@ -23520,6 +24019,9 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
+@@ -23520,6 +24029,9 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@monolib_generic_icon.o: $(srcdir)/src/generic/icon.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/generic/icon.cpp
  
@@ -681,7 +691,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_4_USE_GUI_1@monolib_paletteg.o: $(srcdir)/src/generic/paletteg.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_4_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/generic/paletteg.cpp
  
-@@ -23538,6 +24040,21 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
+@@ -23538,6 +24050,21 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@monolib_gtk_app.o: $(srcdir)/src/gtk/app.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/gtk/app.cpp
  
@@ -703,7 +713,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@monolib_gtk_app.o: $(srcdir)/src/gtk/app.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/gtk/app.cpp
  
-@@ -23859,6 +24376,18 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
+@@ -23859,6 +24386,18 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@monolib_generic_textmeasure.o: $(srcdir)/src/generic/textmeasure.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/generic/textmeasure.cpp
  
@@ -722,7 +732,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION__USE_GUI_1@monolib_gtk1_app.o: $(srcdir)/src/gtk1/app.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION__USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/gtk1/app.cpp
  
-@@ -24411,6 +24940,96 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
+@@ -24411,6 +24950,99 @@ monolib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@monolib_wrapdfb.o: $(srcdir)/src/dfb/wrapdfb.cpp $(MONOLIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/dfb/wrapdfb.cpp
  
@@ -783,6 +793,9 @@ index 482cf73..1b420fd 100644
 +@COND_TOOLKIT_WASM_USE_GUI_1@monolib_wasm_fontutil.o: $(srcdir)/src/wasm/fontutil.cpp $(MONOLIB_ODEP)
 +@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/wasm/fontutil.cpp
 +
++@COND_TOOLKIT_WASM_USE_GUI_1@monolib_wasm_graphics.o: $(srcdir)/src/wasm/graphics.cpp $(MONOLIB_ODEP)
++@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/wasm/graphics.cpp
++
 +@COND_TOOLKIT_WASM_USE_GUI_1@monolib_keyboard.o: $(srcdir)/src/wasm/keyboard.cpp $(MONOLIB_ODEP)
 +@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/wasm/keyboard.cpp
 +
@@ -819,7 +832,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_UNIX_1_USE_GUI_1@monolib_unix_apptraits.o: $(srcdir)/src/unix/apptraits.cpp $(MONOLIB_ODEP)
  @COND_PLATFORM_UNIX_1_USE_GUI_1@	$(CXXC) -c -o $@ $(MONOLIB_CXXFLAGS) $(srcdir)/src/unix/apptraits.cpp
  
-@@ -28323,6 +28942,9 @@ coredll_metal.o: $(srcdir)/src/univ/themes/metal.cpp $(COREDLL_ODEP)
+@@ -28323,6 +28955,9 @@ coredll_metal.o: $(srcdir)/src/univ/themes/metal.cpp $(COREDLL_ODEP)
  coredll_mono.o: $(srcdir)/src/univ/themes/mono.cpp $(COREDLL_ODEP)
  	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/univ/themes/mono.cpp
  
@@ -829,7 +842,7 @@ index 482cf73..1b420fd 100644
  coredll_win32.o: $(srcdir)/src/univ/themes/win32.cpp $(COREDLL_ODEP)
  	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/univ/themes/win32.cpp
  
-@@ -28377,6 +28999,9 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
+@@ -28377,6 +29012,9 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@coredll_generic_caret.o: $(srcdir)/src/generic/caret.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/generic/caret.cpp
  
@@ -839,7 +852,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_MACOSX_1_TOOLKIT_OSX_COCOA_USE_GUI_1_WXUNIV_0@coredll_generic_imaglist.o: $(srcdir)/src/generic/imaglist.cpp $(COREDLL_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_OSX_COCOA_USE_GUI_1_WXUNIV_0@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/generic/imaglist.cpp
  
-@@ -28437,6 +29062,18 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
+@@ -28437,6 +29075,18 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@coredll_unix_dialup.o: $(srcdir)/src/unix/dialup.cpp $(COREDLL_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/unix/dialup.cpp
  
@@ -858,7 +871,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_UNIX_1_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@coredll_unix_dialup.o: $(srcdir)/src/unix/dialup.cpp $(COREDLL_ODEP)
  @COND_PLATFORM_UNIX_1_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/unix/dialup.cpp
  
-@@ -28890,6 +29527,9 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
+@@ -28890,6 +29540,9 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@coredll_generic_icon.o: $(srcdir)/src/generic/icon.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/generic/icon.cpp
  
@@ -868,7 +881,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_4_USE_GUI_1@coredll_paletteg.o: $(srcdir)/src/generic/paletteg.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_4_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/generic/paletteg.cpp
  
-@@ -28908,6 +29548,21 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
+@@ -28908,6 +29561,21 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@coredll_gtk_app.o: $(srcdir)/src/gtk/app.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/gtk/app.cpp
  
@@ -890,7 +903,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@coredll_gtk_app.o: $(srcdir)/src/gtk/app.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/gtk/app.cpp
  
-@@ -29229,6 +29884,18 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
+@@ -29229,6 +29897,18 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@coredll_generic_textmeasure.o: $(srcdir)/src/generic/textmeasure.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/generic/textmeasure.cpp
  
@@ -909,7 +922,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION__USE_GUI_1@coredll_gtk1_app.o: $(srcdir)/src/gtk1/app.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION__USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/gtk1/app.cpp
  
-@@ -29781,6 +30448,96 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
+@@ -29781,6 +30461,99 @@ coredll_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@coredll_wrapdfb.o: $(srcdir)/src/dfb/wrapdfb.cpp $(COREDLL_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/dfb/wrapdfb.cpp
  
@@ -969,6 +982,9 @@ index 482cf73..1b420fd 100644
 +@COND_TOOLKIT_WASM_USE_GUI_1@coredll_wasm_fontutil.o: $(srcdir)/src/wasm/fontutil.cpp $(COREDLL_ODEP)
 +@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/wasm/fontutil.cpp
 +
++@COND_TOOLKIT_WASM_USE_GUI_1@coredll_wasm_graphics.o: $(srcdir)/src/wasm/graphics.cpp $(COREDLL_ODEP)
++@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/wasm/graphics.cpp
++
 +@COND_TOOLKIT_WASM_USE_GUI_1@coredll_keyboard.o: $(srcdir)/src/wasm/keyboard.cpp $(COREDLL_ODEP)
 +@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/wasm/keyboard.cpp
 +
@@ -1006,7 +1022,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_UNIX_1_USE_GUI_1@coredll_unix_apptraits.o: $(srcdir)/src/unix/apptraits.cpp $(COREDLL_ODEP)
  @COND_PLATFORM_UNIX_1_USE_GUI_1@	$(CXXC) -c -o $@ $(COREDLL_CXXFLAGS) $(srcdir)/src/unix/apptraits.cpp
  
-@@ -32577,6 +33334,9 @@ corelib_metal.o: $(srcdir)/src/univ/themes/metal.cpp $(CORELIB_ODEP)
+@@ -32577,6 +33350,9 @@ corelib_metal.o: $(srcdir)/src/univ/themes/metal.cpp $(CORELIB_ODEP)
  corelib_mono.o: $(srcdir)/src/univ/themes/mono.cpp $(CORELIB_ODEP)
  	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/univ/themes/mono.cpp
  
@@ -1016,7 +1032,7 @@ index 482cf73..1b420fd 100644
  corelib_win32.o: $(srcdir)/src/univ/themes/win32.cpp $(CORELIB_ODEP)
  	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/univ/themes/win32.cpp
  
-@@ -32631,6 +33391,9 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
+@@ -32631,6 +33407,9 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@corelib_generic_caret.o: $(srcdir)/src/generic/caret.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/generic/caret.cpp
  
@@ -1026,7 +1042,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_MACOSX_1_TOOLKIT_OSX_COCOA_USE_GUI_1_WXUNIV_0@corelib_generic_imaglist.o: $(srcdir)/src/generic/imaglist.cpp $(CORELIB_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_OSX_COCOA_USE_GUI_1_WXUNIV_0@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/generic/imaglist.cpp
  
-@@ -32691,6 +33454,18 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
+@@ -32691,6 +33470,18 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@corelib_unix_dialup.o: $(srcdir)/src/unix/dialup.cpp $(CORELIB_ODEP)
  @COND_PLATFORM_MACOSX_1_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/unix/dialup.cpp
  
@@ -1045,7 +1061,7 @@ index 482cf73..1b420fd 100644
  @COND_PLATFORM_UNIX_1_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@corelib_unix_dialup.o: $(srcdir)/src/unix/dialup.cpp $(CORELIB_ODEP)
  @COND_PLATFORM_UNIX_1_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/unix/dialup.cpp
  
-@@ -33144,6 +33919,9 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
+@@ -33144,6 +33935,9 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@corelib_generic_icon.o: $(srcdir)/src/generic/icon.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/generic/icon.cpp
  
@@ -1055,7 +1071,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_4_USE_GUI_1@corelib_paletteg.o: $(srcdir)/src/generic/paletteg.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_4_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/generic/paletteg.cpp
  
-@@ -33162,6 +33940,21 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
+@@ -33162,6 +33956,21 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@corelib_gtk_app.o: $(srcdir)/src/gtk/app.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_3_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/gtk/app.cpp
  
@@ -1077,7 +1093,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@corelib_gtk_app.o: $(srcdir)/src/gtk/app.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION_2_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/gtk/app.cpp
  
-@@ -33483,6 +34276,18 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
+@@ -33483,6 +34292,18 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@corelib_generic_textmeasure.o: $(srcdir)/src/generic/textmeasure.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/generic/textmeasure.cpp
  
@@ -1096,7 +1112,7 @@ index 482cf73..1b420fd 100644
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION__USE_GUI_1@corelib_gtk1_app.o: $(srcdir)/src/gtk1/app.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_GTK_TOOLKIT_VERSION__USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/gtk1/app.cpp
  
-@@ -34035,6 +34840,96 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
+@@ -34035,6 +34856,99 @@ corelib_sound_sdl.o: $(srcdir)/src/unix/sound_sdl.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@corelib_wrapdfb.o: $(srcdir)/src/dfb/wrapdfb.cpp $(CORELIB_ODEP)
  @COND_TOOLKIT_DFB_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/dfb/wrapdfb.cpp
  
@@ -1156,6 +1172,9 @@ index 482cf73..1b420fd 100644
 +
 +@COND_TOOLKIT_WASM_USE_GUI_1@corelib_wasm_fontutil.o: $(srcdir)/src/wasm/fontutil.cpp $(CORELIB_ODEP)
 +@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/wasm/fontutil.cpp
++
++@COND_TOOLKIT_WASM_USE_GUI_1@corelib_wasm_graphics.o: $(srcdir)/src/wasm/graphics.cpp $(CORELIB_ODEP)
++@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/wasm/graphics.cpp
 +
 +@COND_TOOLKIT_WASM_USE_GUI_1@corelib_keyboard.o: $(srcdir)/src/wasm/keyboard.cpp $(CORELIB_ODEP)
 +@COND_TOOLKIT_WASM_USE_GUI_1@	$(CXXC) -c -o $@ $(CORELIB_CXXFLAGS) $(srcdir)/src/wasm/keyboard.cpp
@@ -1232,7 +1251,7 @@ index b172d39..3a756ed 100644
        ;;
  
 diff --git a/build/bakefiles/files.bkl b/build/bakefiles/files.bkl
-index ab4f770..aca9fd5 100644
+index ab4f770..79b2c3b 100644
 --- a/build/bakefiles/files.bkl
 +++ b/build/bakefiles/files.bkl
 @@ -2007,7 +2007,79 @@ IMPORTANT: please read docs/tech/tn0016.txt before modifying this file!
@@ -1268,6 +1287,7 @@ index ab4f770..aca9fd5 100644
 +    src/wasm/font.cpp
 +    src/wasm/fontenum.cpp
 +    src/wasm/fontutil.cpp
++    src/wasm/graphics.cpp
 +    src/wasm/keyboard.cpp
 +    src/wasm/mouse.cpp
 +    src/wasm/nonownedwnd.cpp
@@ -1305,7 +1325,6 @@ index ab4f770..aca9fd5 100644
 +    wx/wasm/evtloop.h
 +    wx/wasm/font.h
 +    wx/wasm/nonownedwnd.h
-+    wx/wasm/private.h
 +    wx/wasm/pen.h
 +    wx/wasm/popupwin.h
 +    wx/wasm/region.h
@@ -1345,7 +1364,7 @@ index 8107a99..5d30e4b 100644
          </action>
  
 diff --git a/build/cmake/files.cmake b/build/cmake/files.cmake
-index 3b90eda..74c0797 100644
+index 3b90eda..2ad1844 100644
 --- a/build/cmake/files.cmake
 +++ b/build/cmake/files.cmake
 @@ -2268,6 +2268,77 @@ set(DFB_LOWLEVEL_HDR
@@ -1377,6 +1396,7 @@ index 3b90eda..74c0797 100644
 +    src/wasm/font.cpp
 +    src/wasm/fontenum.cpp
 +    src/wasm/fontutil.cpp
++    src/wasm/graphics.cpp
 +    src/wasm/keyboard.cpp
 +    src/wasm/mouse.cpp
 +    src/wasm/nonownedwnd.cpp
@@ -1415,7 +1435,6 @@ index 3b90eda..74c0797 100644
 +    wx/wasm/evtloop.h
 +    wx/wasm/font.h
 +    wx/wasm/nonownedwnd.h
-+    wx/wasm/private.h
 +    wx/wasm/pen.h
 +    wx/wasm/popupwin.h
 +    wx/wasm/region.h
@@ -1476,7 +1495,7 @@ index bcbbd75..f9cfce9 100644
      list(APPEND wxTOOLKIT_INCLUDE_DIRS ${X11_INCLUDE_DIR})
      list(APPEND wxTOOLKIT_LIBRARIES ${X11_LIBRARIES})
 diff --git a/build/files b/build/files
-index 5c68b80..ec38252 100644
+index 5c68b80..9f823a7 100644
 --- a/build/files
 +++ b/build/files
 @@ -2558,6 +2558,77 @@ OSX_IPHONE_HDR =
@@ -1510,7 +1529,6 @@ index 5c68b80..ec38252 100644
 +    wx/wasm/evtloop.h
 +    wx/wasm/font.h
 +    wx/wasm/nonownedwnd.h
-+    wx/wasm/private.h
 +    wx/wasm/pen.h
 +    wx/wasm/popupwin.h
 +    wx/wasm/region.h
@@ -1542,6 +1560,7 @@ index 5c68b80..ec38252 100644
 +     src/wasm/font.cpp
 +     src/wasm/fontenum.cpp
 +     src/wasm/fontutil.cpp
++     src/wasm/graphics.cpp
 +     src/wasm/keyboard.cpp
 +     src/wasm/mouse.cpp
 +     src/wasm/nonownedwnd.cpp
@@ -1559,7 +1578,7 @@ index 5c68b80..ec38252 100644
  UNIV_THEMES_SRC =
 diff --git a/build/wasm/common.mk b/build/wasm/common.mk
 new file mode 100644
-index 0000000..6b6545f
+index 0000000..87ebe6f
 --- /dev/null
 +++ b/build/wasm/common.mk
 @@ -0,0 +1,228 @@
@@ -1656,7 +1675,7 @@ index 0000000..6b6545f
 +# Default Paths
 +#
 +INC_PATHS := $(EXTRA_INC_PATHS)
-+LIB_PATHS := $(NACL_SDK_ROOT)/lib $(EXTRA_LIB_PATHS)
++LIB_PATHS := $(EXTRA_LIB_PATHS)
 +
 +
 +# Define a LOG macro that allow a command to be run in quiet mode where
@@ -1792,7 +1811,7 @@ index 0000000..6b6545f
 +$(call LINKER_RULE,$(OUTDIR)/$(1),$(foreach src,$(2),$(call SRC_TO_OBJ,$(src))),$(3),$(4),$(LIB_PATHS),$(5),,$(6))
 +endef
 diff --git a/build/wasm/httpd.py b/build/wasm/httpd.py
-new file mode 100755
+new file mode 100644
 index 0000000..04745b4
 --- /dev/null
 +++ b/build/wasm/httpd.py
@@ -4069,10 +4088,34 @@ index 3fd3ce5..d4154b3 100644
  /* --- end wxUniv options --- */
  
 diff --git a/include/wx/app.h b/include/wx/app.h
-index 45e35ef..b948d92 100644
+index 45e35ef..ca3fbfd 100644
 --- a/include/wx/app.h
 +++ b/include/wx/app.h
-@@ -739,6 +739,8 @@ protected:
+@@ -667,6 +667,23 @@ public:
+     // Change the theme used by the application, return true on success.
+     virtual bool SetNativeTheme(const wxString& WXUNUSED(theme)) { return false; }
+ 
++    enum class Appearance
++    {
++        System,
++        Light,
++        Dark
++    };
++
++    enum class AppearanceResult
++    {
++        Failure,
++        Ok,
++        CannotChange
++    };
++
++    virtual AppearanceResult SetAppearance(Appearance WXUNUSED(appearance))
++        { return AppearanceResult::Failure; }
++
+ 
+     // command line parsing (GUI-specific)
+     // ------------------------------------------------------------------------
+@@ -739,6 +756,8 @@ protected:
      #include "wx/osx/app.h"
  #elif defined(__WXQT__)
      #include "wx/qt/app.h"
@@ -4334,6 +4377,28 @@ index 176da52..742362a 100644
  
      wxNativeEncodingInfo()
          : facename()
+diff --git a/include/wx/event.h b/include/wx/event.h
+index c14b5de..829089b 100644
+--- a/include/wx/event.h
++++ b/include/wx/event.h
+@@ -3663,6 +3663,8 @@ public:
+     // needed normally).
+     bool ProcessEventLocally(wxEvent& event);
+ 
++    virtual int GetPendingEventCount() const;
++
+     // Schedule the given event to be processed later. It takes ownership of
+     // the event pointer, i.e. it will be deleted later. This is safe to call
+     // from multiple threads although you still need to ensure that wxString
+@@ -4016,7 +4018,7 @@ protected:
+ 
+ #if wxUSE_THREADS
+     // critical section protecting m_pendingEvents
+-    wxCriticalSection m_pendingEventsLock;
++    mutable wxCriticalSection m_pendingEventsLock;
+ #endif // wxUSE_THREADS
+ 
+     // Is event handler enabled?
 diff --git a/include/wx/evtloop.h b/include/wx/evtloop.h
 index 223dee0..59e2283 100644
 --- a/include/wx/evtloop.h
@@ -4581,6 +4646,28 @@ index 4344426..fa8b1ed 100644
      bool m_rawControlDown : 1;
  #endif
  };
+diff --git a/include/wx/log.h b/include/wx/log.h
+index b6d3ecc..e8a5e84 100644
+--- a/include/wx/log.h
++++ b/include/wx/log.h
+@@ -144,7 +144,7 @@ public:
+     // default ctor creates an uninitialized object
+     wxLogRecordInfo()
+     {
+-        memset(this, 0, sizeof(*this));
++        memset((void*) this, 0, sizeof(*this));
+     }
+ 
+     // normal ctor, used by wxLogger specifies the location of the log
+@@ -278,7 +278,7 @@ public:
+ private:
+     void Copy(const wxLogRecordInfo& other)
+     {
+-        memcpy(this, &other, sizeof(*this));
++        memcpy((void*) this, &other, sizeof(*this));
+         if ( other.m_data )
+            m_data = new ExtraData(*other.m_data);
+     }
 diff --git a/include/wx/motif/setup.h b/include/wx/motif/setup.h
 index cf4ee95..b380ca3 100644
 --- a/include/wx/motif/setup.h
@@ -4978,19 +5065,20 @@ index 711e0a6..e6ea79f 100644
      // in the same group with us here
      virtual void OnCheck() wxOVERRIDE;
 diff --git a/include/wx/univ/renderer.h b/include/wx/univ/renderer.h
-index 986535c..9f0e47d 100644
+index 986535c..1c38970 100644
 --- a/include/wx/univ/renderer.h
 +++ b/include/wx/univ/renderer.h
-@@ -63,6 +63,8 @@ public:
+@@ -63,6 +63,9 @@ public:
      // get the total size of the menu
      virtual wxSize GetSize() const = 0;
  
 +    virtual wxCoord GetOverflowHeight() const { return 0; }
++    virtual wxCoord GetSeparatorLineOffset() const { return 0; }
 +
      virtual ~wxMenuGeometryInfo();
  };
  
-@@ -248,6 +250,7 @@ public:
+@@ -248,6 +251,7 @@ public:
      // draw the slider shaft
      virtual void DrawSliderShaft(wxDC& dc,
                                   const wxRect& rect,
@@ -4998,7 +5086,7 @@ index 986535c..9f0e47d 100644
                                   int lenThumb,
                                   wxOrientation orient,
                                   int flags = 0,
-@@ -297,6 +300,11 @@ public:
+@@ -297,6 +301,11 @@ public:
      virtual void DrawMenuSeparator(wxDC& dc,
                                     wxCoord y,
                                     const wxMenuGeometryInfo& geomInfo) = 0;
@@ -5010,7 +5098,7 @@ index 986535c..9f0e47d 100644
  #endif // wxUSE_MENUS
  
  #if wxUSE_STATUSBAR
-@@ -375,7 +383,7 @@ public:
+@@ -375,7 +384,7 @@ public:
  
  #if wxUSE_SCROLLBAR
      // get the size of a scrollbar arrow
@@ -5019,7 +5107,7 @@ index 986535c..9f0e47d 100644
  #endif // wxUSE_SCROLLBAR
  
      // get the height of a listbox item from the base font height
-@@ -649,12 +657,13 @@ public:
+@@ -649,12 +658,13 @@ public:
  
      virtual void DrawSliderShaft(wxDC& dc,
                                   const wxRect& rect,
@@ -5034,7 +5122,7 @@ index 986535c..9f0e47d 100644
      virtual void DrawSliderThumb(wxDC& dc,
                                   const wxRect& rect,
                                   wxOrientation orient,
-@@ -695,6 +704,12 @@ public:
+@@ -695,6 +705,12 @@ public:
                                     wxCoord y,
                                     const wxMenuGeometryInfo& geomInfo) wxOVERRIDE
          { m_renderer->DrawMenuSeparator(dc, y, geomInfo); }
@@ -5047,7 +5135,7 @@ index 986535c..9f0e47d 100644
  #endif // wxUSE_MENUS
  
  #if wxUSE_STATUSBAR
-@@ -755,8 +770,8 @@ public:
+@@ -755,8 +771,8 @@ public:
          { return m_renderer->AreScrollbarsInsideBorder(); }
  
  #if wxUSE_SCROLLBAR
@@ -5270,10 +5358,10 @@ index b7b149e..2ccb3a9 100644
      // is this item selected?
 diff --git a/include/wx/wasm/app.h b/include/wx/wasm/app.h
 new file mode 100644
-index 0000000..2898540
+index 0000000..85bfcd1
 --- /dev/null
 +++ b/include/wx/wasm/app.h
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,84 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/app.h
 +// Purpose:     wxApp class
@@ -5304,6 +5392,9 @@ index 0000000..2898540
 +    wxApp();
 +    virtual ~wxApp();
 +
++    AppearanceResult SetAppearance(Appearance appearance) wxOVERRIDE;
++    Appearance GetAppearance() const { return m_appearance; }
++
 +    void Paint();
 +
 +    bool IsKeyPressed(long keyCode);
@@ -5322,19 +5413,25 @@ index 0000000..2898540
 +    void HandleActivateEvent(wxActivateEvent *event);
 +    void HandleCloseEvent(wxCloseEvent* event);
 +
++    inline bool IsAnimationFrame() const { return m_animationFrame; }
++    inline void SetAnimationFrame(bool enable) { m_animationFrame = enable; }
++
 +protected:
 +    void SetKeyPressed(long keyCode, bool pressed);
 +
 +    void SendMouseEventToWindow(wxMouseEvent *event, wxWindow *window);
 +
++    void ResetInputState();
 +    void UpdateMouseState(const wxMouseEvent& event);
 +    void UpdateMouseState(const wxKeyEvent& event);
 +
 +private:
 +    wxDECLARE_DYNAMIC_CLASS(wxApp);
 +
++    Appearance m_appearance;
++
 +    // Display
-+    wxWasmDisplay *m_display; 
++    wxWasmDisplay *m_display;
 +
 +    // Keyboard
 +    WX_DECLARE_HASH_SET(long, wxIntegerHash, wxIntegerEqual, KeyCodeSet);
@@ -5343,16 +5440,18 @@ index 0000000..2898540
 +    // Mouse
 +    wxMouseState m_mouseState;
 +
++    bool m_animationFrame;
++
 +    friend class wxDropSource;
 +};
 +
 +#endif // _WX_WASM_APP_H_
 diff --git a/include/wx/wasm/bitmap.h b/include/wx/wasm/bitmap.h
 new file mode 100644
-index 0000000..f50a50f
+index 0000000..f81bd93
 --- /dev/null
 +++ b/include/wx/wasm/bitmap.h
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,138 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/bitmap.h
 +// Purpose:     wxBitmap class
@@ -5419,6 +5518,7 @@ index 0000000..f50a50f
 +    virtual void UngetRawData(wxPixelDataBase& data);
 +
 +    virtual void *BeginRawAccess() const;
++    void *BeginRawWrite() const;
 +    virtual void EndRawAccess() const;
 +
 +    int GetBytesPerPixel() const;
@@ -6069,10 +6169,10 @@ index 0000000..595c2ae
 +
 diff --git a/include/wx/wasm/dc.h b/include/wx/wasm/dc.h
 new file mode 100644
-index 0000000..aaaa4ae
+index 0000000..de275e6
 --- /dev/null
 +++ b/include/wx/wasm/dc.h
-@@ -0,0 +1,145 @@
+@@ -0,0 +1,147 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/dc.h
 +// Purpose:     wxDC class
@@ -6140,6 +6240,8 @@ index 0000000..aaaa4ae
 +
 +    virtual void SetTextForeground(const wxColour& colour) ;
 +    virtual void SetTextBackground(const wxColour& colour) ;
++
++    virtual void* GetHandle() const { return reinterpret_cast<void*>(m_jsId); }
 +
 +protected:
 +    virtual void DoSetDeviceClippingRegion(const wxRegion& region);
@@ -6220,10 +6322,10 @@ index 0000000..aaaa4ae
 +#endif // _WX_WASM_DC_H_
 diff --git a/include/wx/wasm/dcclient.h b/include/wx/wasm/dcclient.h
 new file mode 100644
-index 0000000..fcea023
+index 0000000..b760c82
 --- /dev/null
 +++ b/include/wx/wasm/dcclient.h
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,65 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/dcclient.h
 +// Purpose:     wxWindowDC, wxClientDC, wxPaintDC classes
@@ -6250,6 +6352,8 @@ index 0000000..fcea023
 +    virtual void DoGetSize(int *width, int *height) const wxOVERRIDE;
 +
 +protected:
++    bool m_isClient;
++
 +    wxDECLARE_DYNAMIC_CLASS(wxWindowDCImpl);
 +    wxDECLARE_NO_COPY_CLASS(wxWindowDCImpl);
 +
@@ -6811,30 +6915,6 @@ index 0000000..931cc61
 +};
 +
 +#endif // _WX_WASM_POPUPWIN_H_
-diff --git a/include/wx/wasm/private.h b/include/wx/wasm/private.h
-new file mode 100644
-index 0000000..d71b852
---- /dev/null
-+++ b/include/wx/wasm/private.h
-@@ -0,0 +1,18 @@
-+/////////////////////////////////////////////////////////////////////////////
-+// Name:        wx/wasm/private.h
-+// Purpose:     
-+// Author:      Adam Hilss
-+// Copyright:   (c) 2019 Adam Hilss
-+// Licence:     LGPL v2
-+/////////////////////////////////////////////////////////////////////////////
-+
-+#ifndef _WX_WASM_PRIVATE_H_
-+#define _WX_WASM_PRIVATE_H_
-+
-+#include <wx/string.h>
-+
-+/*
-+pp::FileSystem *GetFileSystem();
-+*/
-+
-+#endif // _WX_WASM_PRIVATE_H_
 diff --git a/include/wx/wasm/private/display.h b/include/wx/wasm/private/display.h
 new file mode 100644
 index 0000000..a94c615
@@ -6878,6 +6958,31 @@ index 0000000..a94c615
 +};
 +
 +#endif // _WX_WASM_PRIVATE_DISPLAY_H_
+diff --git a/include/wx/wasm/private/graphics.h b/include/wx/wasm/private/graphics.h
+new file mode 100644
+index 0000000..b46c436
+--- /dev/null
++++ b/include/wx/wasm/private/graphics.h
+@@ -0,0 +1,19 @@
++/////////////////////////////////////////////////////////////////////////////
++// Name:        wx/wasm/private/graphics.h
++// Purpose:     HTML graphics context methods
++// Author:      Adam Hilss
++// Copyright:   (c) 2019 Adam Hilss
++// Licence:     LGPL v2
++/////////////////////////////////////////////////////////////////////////////
++
++#ifndef _WX_WASM_PRIVATE_GRAPHICS_H_
++#define _WX_WASM_PRIVATE_GRAPHICS_H_
++
++#include "wx/brush.h"
++#include "wx/pen.h"
++
++void SetBrushForGraphicsContext(const wxBrush& brush, int contextId);
++
++void SetPenForGraphicsContext(const wxPen& pen, int contextId);
++
++#endif // _WX_WASM_PRIVATE_GRAPHICS_H_
 diff --git a/include/wx/wasm/private/keyboard.h b/include/wx/wasm/private/keyboard.h
 new file mode 100644
 index 0000000..149bc72
@@ -6907,10 +7012,10 @@ index 0000000..149bc72
 +#endif // _WX_WASM_PRIVATE_KEYBOARD_H_
 diff --git a/include/wx/wasm/private/mouse.h b/include/wx/wasm/private/mouse.h
 new file mode 100644
-index 0000000..fecf59f
+index 0000000..72b1d0c
 --- /dev/null
 +++ b/include/wx/wasm/private/mouse.h
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,29 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/private/mouse.h
 +// Purpose:     Mouse event converter
@@ -6926,6 +7031,8 @@ index 0000000..fecf59f
 +
 +#include <emscripten/html5.h>
 +
++class wxApp;
++
 +bool EmscriptenMouseEventToWXEvent(int emscriptenEventType,
 +                                   const EmscriptenMouseEvent &emscriptenEvent,
 +                                   wxMouseEvent *mouseEvent);
@@ -6934,9 +7041,8 @@ index 0000000..fecf59f
 +                                   wxOrientation orientation,
 +                                   wxMouseEvent *mouseEvent);
 +
-+bool EmscriptenTouchEventToWXEvent(int touchEventType,
-+                                   const EmscriptenTouchEvent &touchEvent,
-+                                   wxMouseEvent *mouseEvent);
++bool wxWasmHandleTouch(wxApp& app, int eventType, const EmscriptenTouchEvent& event);
++void wxWasmResetTouch();
 +
 +#endif // _WX_WASM_PRIVATE_MOUSE_H_
 diff --git a/include/wx/wasm/private/timer.h b/include/wx/wasm/private/timer.h
@@ -8630,10 +8736,10 @@ index 0000000..5a68a22
 +
 diff --git a/include/wx/wasm/toplevel.h b/include/wx/wasm/toplevel.h
 new file mode 100644
-index 0000000..7a593c6
+index 0000000..f7f6674
 --- /dev/null
 +++ b/include/wx/wasm/toplevel.h
-@@ -0,0 +1,108 @@
+@@ -0,0 +1,114 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/toplevel.h
 +// Purpose:
@@ -8644,6 +8750,8 @@ index 0000000..7a593c6
 +
 +#ifndef _WX_WASM_TOPLEVEL_H_
 +#define _WX_WASM_TOPLEVEL_H_
++
++WXDLLIMPEXP_CORE wxNonOwnedWindow *wxGetMainFrameWindow();
 +
 +//-----------------------------------------------------------------------------
 +// wxTopLevelWindowWasm
@@ -8716,6 +8824,10 @@ index 0000000..7a593c6
 +
 +    void SetActive(bool active) { m_isActive = active; }
 +
++    wxColour GetTitleBarBackgroundColour() const;
++    wxColour GetTitleBarForegroundColour() const;
++    wxColour GetTitleBarBorderColour() const;
++
 +    void DrawTitleText(wxDC& dc, const wxRect& rect);
 +    void DrawMinimizeButton(wxDC& dc, const wxRect& rect);
 +
@@ -8744,10 +8856,10 @@ index 0000000..7a593c6
 +#endif // _WX_WASM_TOPLEVEL_H_
 diff --git a/include/wx/wasm/window.h b/include/wx/wasm/window.h
 new file mode 100644
-index 0000000..7f7b9fc
+index 0000000..78285a9
 --- /dev/null
 +++ b/include/wx/wasm/window.h
-@@ -0,0 +1,129 @@
+@@ -0,0 +1,133 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/window.h
 +// Purpose:     wxWindowWasm
@@ -8792,6 +8904,9 @@ index 0000000..7f7b9fc
 +    virtual bool Show(bool show = true) wxOVERRIDE;
 +
 +    virtual void SetFocus() wxOVERRIDE;
++
++    bool EnableTouchEvents(int eventsMask) wxOVERRIDE;
++    bool IsVerticalPanEnabled() const { return m_verticalPanEnabled; }
 +
 +    virtual void WarpPointer(int x, int y) wxOVERRIDE;
 +
@@ -8869,6 +8984,7 @@ index 0000000..7f7b9fc
 +
 +    bool m_childNeedsPaint;
 +    bool m_selfNeedsPaint;
++    bool m_verticalPanEnabled;
 +
 +    wxDECLARE_DYNAMIC_CLASS(wxWindowWasm);
 +    wxDECLARE_NO_COPY_CLASS(wxWindowWasm);
@@ -9130,7 +9246,7 @@ index 74958fc..c84b0f5 100644
              delete ms_buffer;
  
 diff --git a/src/common/event.cpp b/src/common/event.cpp
-index a2c64b7..438017a 100644
+index a2c64b7..c0bf285 100644
 --- a/src/common/event.cpp
 +++ b/src/common/event.cpp
 @@ -608,6 +608,8 @@ void wxMouseEvent::Assign(const wxMouseEvent& event)
@@ -9142,6 +9258,22 @@ index a2c64b7..438017a 100644
      m_wheelRotation = event.m_wheelRotation;
      m_wheelDelta = event.m_wheelDelta;
      m_wheelInverted = event.m_wheelInverted;
+@@ -1269,6 +1271,15 @@ bool wxEvtHandler::ProcessThreadEvent(const wxEvent& event)
+ 
+ #endif // wxUSE_THREADS
+ 
++int wxEvtHandler::GetPendingEventCount() const
++{
++    wxENTER_CRIT_SECT( m_pendingEventsLock );
++    int count = m_pendingEvents ? m_pendingEvents->GetCount() : 0;
++    wxLEAVE_CRIT_SECT( m_pendingEventsLock );
++
++    return count;
++}
++
+ void wxEvtHandler::QueueEvent(wxEvent *event)
+ {
+     wxCHECK_RET( event, "NULL event can't be posted" );
 diff --git a/src/common/file.cpp b/src/common/file.cpp
 index cae785b..9872a1c 100644
 --- a/src/common/file.cpp
@@ -9218,6 +9350,287 @@ index 3ae09d0..9089eb0 100644
  #endif // generic wxNativeFontInfo implementation
  
  // conversion to/from user-readable string: this is used in the generic
+diff --git a/src/common/imagbmp.cpp b/src/common/imagbmp.cpp
+index 7c93096..ad4ae02 100644
+--- a/src/common/imagbmp.cpp
++++ b/src/common/imagbmp.cpp
+@@ -518,8 +518,24 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+     // allocate space for palette if needed:
+     BMPPalette *cmap;
+ 
+-    if ( bpp < 16 )
++    if ( bpp <= 8 )
+     {
++        // The bit depth is 8bpp, 4bpp, or 1bpp, which means that ncolors is
++        // the size of a palette.  The largest useful palette is 256 since
++        // anything larger couldn't be referenced by a pixel.  Since ncolors
++        // comes from the file, which could be corrupt or malicious, reject
++        // any bitmaps that have a dubious palette size.
++        if ( ncolors < 0 || 256 < ncolors )
++        {
++            if ( verbose )
++            {
++                wxLogError(
++                    _("BMP: header has biClrUsed=%d when biBitCount=%d."),
++                    ncolors, bpp);
++            }
++            return false;
++        }
++
+         cmap = new BMPPalette[ncolors];
+         if ( !cmap )
+         {
+@@ -547,11 +563,7 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+ 
+     // destroy existing here instead of:
+     image->Destroy();
+-    image->Create(width, height);
+-
+-    unsigned char *ptr = image->GetData();
+-
+-    if ( !ptr )
++    if ( !image->Create(width, height) )
+     {
+         if ( verbose )
+         {
+@@ -560,6 +572,8 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+         return false;
+     }
+ 
++    unsigned char *ptr = image->GetData();
++
+     unsigned char *alpha;
+     if ( bpp == 32 )
+     {
+@@ -756,11 +770,15 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+ 
+                         if ( first == 0 )
+                         {
++                            // This is an escape sequence with special meaning.
+                             if ( aByte == 0 )
+                             {
+                                 // end of scanline marker
+-                                column = width;
+-                                row--;
++                                // This is ignored if the end-of-line was
++                                // implicitly assumed when column==width,
++                                // in which case column is now 0.
++                                if (column != 0)
++                                    column = width;
+                             }
+                             else if ( aByte == 1 )
+                             {
+@@ -771,19 +789,33 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+                             else if ( aByte == 2 )
+                             {
+                                 // delta marker, move in image
++
++                                // process column offset
+                                 aByte = stream.GetC();
+                                 if ( !stream.IsOk() )
+                                     return false;
+                                 column += aByte;
+-                                linepos = column * bpp / 4;
++
++                                // process row offset
+                                 aByte = stream.GetC();
+                                 if ( !stream.IsOk() )
+                                     return false;
+-                                row += aByte; // upside down
++                                row += aByte;
++                                if (row >= height)
++                                    return false;
++                                line = isUpsideDown ? height - 1 - row : row;
+                             }
+                             else
+                             {
++                                // absolute mode (pixels not runs)
+                                 int absolute = aByte;
++                                // RLE runs do not span scanlines; reject a
++                                // file whose absolute run would advance past
++                                // the right edge of the row and write into
++                                // adjacent rows or past the end of the image
++                                // buffer.
++                                if ( column + absolute > width )
++                                    return false;
+                                 wxUint8 nibble[2] ;
+                                 int readBytes = 0 ;
+                                 for (int k = 0; k < absolute; k++)
+@@ -797,12 +829,12 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+                                         nibble[0] = (wxUint8)( (aByte & 0xF0) >> 4 ) ;
+                                         nibble[1] = (wxUint8)( aByte & 0x0F ) ;
+                                     }
++                                    if ( nibble[k%2] >= ncolors )
++                                        return false;
+                                     ptr[poffset    ] = cmap[nibble[k%2]].r;
+                                     ptr[poffset + 1] = cmap[nibble[k%2]].g;
+                                     ptr[poffset + 2] = cmap[nibble[k%2]].b;
+                                     column++;
+-                                    if ( k % 2 )
+-                                        linepos++;
+                                 }
+                                 if ( readBytes & 0x01 )
+                                 {
+@@ -820,12 +852,12 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+ 
+                             for ( int l = 0; l < first && column < width; l++ )
+                             {
++                                if ( nibble[l%2] >= ncolors )
++                                    return false;
+                                 ptr[poffset    ] = cmap[nibble[l%2]].r;
+                                 ptr[poffset + 1] = cmap[nibble[l%2]].g;
+                                 ptr[poffset + 2] = cmap[nibble[l%2]].b;
+                                 column++;
+-                                if ( l % 2 )
+-                                    linepos++;
+                             }
+                         }
+                     }
+@@ -834,8 +866,8 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+                         for (int nibble = 0; nibble < 2 && column < width; nibble++)
+                         {
+                             int index = ((aByte & (0xF0 >> (nibble * 4))) >> (!nibble * 4));
+-                            if ( index >= 16 )
+-                                index = 15;
++                            if ( index >= ncolors )
++                                return false;
+                             ptr[poffset] = cmap[index].r;
+                             ptr[poffset + 1] = cmap[index].g;
+                             ptr[poffset + 2] = cmap[index].b;
+@@ -858,8 +890,11 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+                             if ( aByte == 0 )
+                             {
+                                 // end of scanline marker
+-                                column = width;
+-                                row--;
++                                // This is ignored if the end-of-line was
++                                // implicitly assumed when column==width,
++                                // in which case column is now 0.
++                                if (column != 0)
++                                    column = width;
+                             }
+                             else if ( aByte == 1 )
+                             {
+@@ -870,25 +905,40 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+                             else if ( aByte == 2 )
+                             {
+                                 // delta marker, move in image
++
++                                // process column offset
+                                 aByte = stream.GetC();
+                                 if ( !stream.IsOk() )
+                                     return false;
+                                 column += aByte;
+-                                linepos = column * bpp / 8;
++
++                                // process row offset
+                                 aByte = stream.GetC();
+                                 if ( !stream.IsOk() )
+                                     return false;
+-                                row -= aByte;
++                                row += aByte;
++                                if (row >= height)
++                                    return false;
++                                line = isUpsideDown ? height - 1 - row : row;
+                             }
+                             else
+                             {
++                                // absolute mode (pixels not runs)
+                                 int absolute = aByte;
++                                // RLE runs do not span scanlines; reject a
++                                // file whose absolute run would advance past
++                                // the right edge of the row and write into
++                                // adjacent rows or past the end of the image
++                                // buffer.
++                                if ( column + absolute > width )
++                                    return false;
+                                 for (int k = 0; k < absolute; k++)
+                                 {
+-                                    linepos++;
+                                     aByte = stream.GetC();
+                                     if ( !stream.IsOk() )
+                                         return false;
++                                    if ( aByte >= ncolors )
++                                        return false;
+                                     ptr[poffset    ] = cmap[aByte].r;
+                                     ptr[poffset + 1] = cmap[aByte].g;
+                                     ptr[poffset + 2] = cmap[aByte].b;
+@@ -904,18 +954,22 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+                         }
+                         else
+                         {
++                            // encoded mode (repeat aByte first times)
++                            if ( aByte >= ncolors )
++                                return false;
+                             for ( int l = 0; l < first && column < width; l++ )
+                             {
+                                 ptr[poffset    ] = cmap[aByte].r;
+                                 ptr[poffset + 1] = cmap[aByte].g;
+                                 ptr[poffset + 2] = cmap[aByte].b;
+                                 column++;
+-                                linepos++;
+                             }
+                         }
+                     }
+                     else
+                     {
++                        if ( aByte >= ncolors )
++                            return false;
+                         ptr[poffset    ] = cmap[aByte].r;
+                         ptr[poffset + 1] = cmap[aByte].g;
+                         ptr[poffset + 2] = cmap[aByte].b;
+@@ -978,7 +1032,7 @@ bool wxBMPHandler::DoLoadDib(wxImage * image, int width, int height,
+                 column++;
+             }
+         }
+-        while ( (linepos < linesize) && (comp != 1) && (comp != 2) )
++        while ( (linepos < linesize) && (comp != BI_RLE8) && (comp != BI_RLE4) )
+         {
+             ++linepos;
+             if ( !stream.ReadAll(&aByte, 1) )
+@@ -1059,6 +1113,9 @@ bool wxBMPHandler::LoadDib(wxImage *image, wxInputStream& stream,
+     }
+     if ( !IsBmp) height /= 2; // for icons divide by 2
+ 
++    if ( width <= 0 || height == 0 )
++        return false;
++
+     if ( width > 32767 )
+     {
+         if (verbose)
+diff --git a/src/common/image.cpp b/src/common/image.cpp
+index 78fe5b8..21fe6ce 100644
+--- a/src/common/image.cpp
++++ b/src/common/image.cpp
+@@ -156,15 +156,22 @@ bool wxImage::Create( int width, int height, bool clear )
+ {
+     UnRef();
+ 
+-    m_refData = new wxImageRefData();
++    if (width <= 0 || height <= 0)
++        return false;
+ 
+-    M_IMGDATA->m_data = (unsigned char *) malloc( width*height*3 );
+-    if (!M_IMGDATA->m_data)
+-    {
+-        UnRef();
++    const unsigned long long size = (unsigned long long)width * height * 3;
++
++    // In theory, 64-bit architectures could handle larger sizes,
++    // but wxImage code is riddled with int-based arithmetic which will overflow
++    if (size > INT_MAX)
++        return false;
++
++    unsigned char* p = (unsigned char*)malloc(size_t(size));
++    if (p == NULL)
+         return false;
+-    }
+ 
++    m_refData = new wxImageRefData;
++    M_IMGDATA->m_data = p;
+     M_IMGDATA->m_width = width;
+     M_IMGDATA->m_height = height;
+     M_IMGDATA->m_ok = true;
 diff --git a/src/common/init.cpp b/src/common/init.cpp
 index 6b2cc19..200c15d 100644
 --- a/src/common/init.cpp
@@ -9235,7 +9648,7 @@ index 6b2cc19..200c15d 100644
          // ensure that OnExit() is called if OnInit() had succeeded
          class CallOnExit
 diff --git a/src/common/intl.cpp b/src/common/intl.cpp
-index 0b0d879..3215ac2 100644
+index 0b0d879..fdafdeb 100644
 --- a/src/common/intl.cpp
 +++ b/src/common/intl.cpp
 @@ -72,6 +72,10 @@
@@ -9249,16 +9662,17 @@ index 0b0d879..3215ac2 100644
  // ----------------------------------------------------------------------------
  // constants
  // ----------------------------------------------------------------------------
-@@ -362,7 +366,7 @@ bool wxLocale::DoCommonPostInit(bool success,
+@@ -362,7 +366,9 @@ bool wxLocale::DoCommonPostInit(bool success,
  {
      if ( !success )
      {
--        wxLogWarning(_("Cannot set locale to language \"%s\"."), name);
-+        //wxLogWarning(_("Cannot set locale to language \"%s\"."), name);
++#ifndef __WXWASM__
+         wxLogWarning(_("Cannot set locale to language \"%s\"."), name);
++#endif
  
          // As we failed to change locale, there is no need to restore the
          // previous one: it's still valid.
-@@ -648,6 +652,16 @@ inline bool wxGetNonEmptyEnvVar(const wxString& name, wxString* value)
+@@ -648,6 +654,16 @@ inline bool wxGetNonEmptyEnvVar(const wxString& name, wxString* value)
      langFull = str.AsString()+"_";
      str.reset(wxCFRetain((CFStringRef)CFLocaleGetValue(userLocaleRef, kCFLocaleCountryCode)));
      langFull += str.AsString();
@@ -9315,7 +9729,7 @@ index b19f6f9..a68f1cb 100644
  
  /* static */
 diff --git a/src/common/popupcmn.cpp b/src/common/popupcmn.cpp
-index 51657f2..659e3ef 100644
+index 51657f2..848b84d 100644
 --- a/src/common/popupcmn.cpp
 +++ b/src/common/popupcmn.cpp
 @@ -372,7 +372,7 @@ bool wxPopupTransientWindow::Show( bool show )
@@ -9353,6 +9767,14 @@ index 51657f2..659e3ef 100644
                  {
                      // translate the event coords to the ones of the window
                      // which is going to get the event
+@@ -683,6 +684,7 @@ void wxPopupFocusHandler::OnChar(wxKeyEvent& event)
+     {
+         // by default, dismiss the popup
+         m_popup->DismissAndNotify();
++        event.Skip(false);
+     }
+ }
+ 
 diff --git a/src/common/statboxcmn.cpp b/src/common/statboxcmn.cpp
 index 110199a..254d6b8 100644
 --- a/src/common/statboxcmn.cpp
@@ -9505,18 +9927,18 @@ index c43f6f8..cafd257 100644
      wxWindow *winOld = GetCapture();
      if ( winOld )
 diff --git a/src/common/wxcrt.cpp b/src/common/wxcrt.cpp
-index 8437ce6..b6b96f9 100644
+index 8437ce6..0c0f327 100644
 --- a/src/common/wxcrt.cpp
 +++ b/src/common/wxcrt.cpp
-@@ -144,7 +144,7 @@ char* wxSetlocale(int category, const char *locale)
+@@ -143,6 +143,8 @@ char* wxSetlocale(int category, const char *locale)
+     }
      else
          rv = setlocale(category, locale);
++#elif __WXWASM__
++    char *rv = NULL;
  #else
--    char *rv = setlocale(category, locale);
-+    char *rv = NULL; //setlocale(category, locale);
+     char *rv = setlocale(category, locale);
  #endif
-     if ( locale != NULL /* setting locale, not querying */ &&
-          rv /* call was successful */ )
 diff --git a/src/expat/expat/conftools/config.sub b/src/expat/expat/conftools/config.sub
 index 9ccf09a..d9d2ddc 100755
 --- a/src/expat/expat/conftools/config.sub
@@ -10189,7 +10611,7 @@ index 8de1a92..da54b68 100644
 +    }
  }
 diff --git a/src/univ/menu.cpp b/src/univ/menu.cpp
-index 4dcce95..055df5c 100644
+index 4dcce95..ee1549a 100644
 --- a/src/univ/menu.cpp
 +++ b/src/univ/menu.cpp
 @@ -32,6 +32,7 @@
@@ -10419,7 +10841,7 @@ index 4dcce95..055df5c 100644
      const wxMenuGeometryInfo& gi = m_menu->GetGeometryInfo();
      for ( wxMenuItemIter node = m_menu->GetMenuItems().GetFirst();
            node;
-@@ -565,61 +662,75 @@ void wxPopupMenuWindow::DoDraw(wxControlRenderer *renderer)
+@@ -565,61 +662,77 @@ void wxPopupMenuWindow::DoDraw(wxControlRenderer *renderer)
      {
          wxMenuItem *item = node->GetData();
  
@@ -10462,10 +10884,12 @@ index 4dcce95..055df5c 100644
 +
 +              if ( !bmp.IsOk() )
 +              {
-+                  // strangely enough, for unchecked item we use the
-+                  // "checked" bitmap because this is the default one - this
-+                  // explains this strange boolean expression
 +                  bmp = item->GetBitmap(!item->IsCheckable() || item->IsChecked());
++
++                  if ( !bmp.IsOk() )
++                  {
++                      bmp = item->GetBitmap();
++                  }
 +              }
 +
 +              rend->DrawMenuItem
@@ -10504,12 +10928,12 @@ index 4dcce95..055df5c 100644
 -                flags |= wxCONTROL_SELECTED;
 -
 -            wxBitmap bmp;
--
+ 
 -            if ( !item->IsEnabled() )
 -            {
 -                bmp = item->GetDisabledBitmap();
 -            }
- 
+-
 -            if ( !bmp.IsOk() )
 -            {
 -                // strangely enough, for unchecked item we use the
@@ -10546,7 +10970,7 @@ index 4dcce95..055df5c 100644
      }
  }
  
-@@ -634,12 +745,10 @@ void wxPopupMenuWindow::ClickItem(wxMenuItem *item)
+@@ -634,12 +747,10 @@ void wxPopupMenuWindow::ClickItem(wxMenuItem *item)
      wxASSERT_MSG( !item->IsSeparator() && !item->IsSubMenu(),
                    wxT("can't click this item") );
  
@@ -10560,16 +10984,26 @@ index 4dcce95..055df5c 100644
  }
  
  void wxPopupMenuWindow::OpenSubmenu(wxMenuItem *item, InputMethod how)
-@@ -650,7 +759,7 @@ void wxPopupMenuWindow::OpenSubmenu(wxMenuItem *item, InputMethod how)
+@@ -649,8 +760,16 @@ void wxPopupMenuWindow::OpenSubmenu(wxMenuItem *item, InputMethod how)
+     wxMenu *submenu = item->GetSubMenu();
      wxCHECK_RET( submenu, wxT("can only open submenus!") );
  
-     // FIXME: should take into account the border width
+-    // FIXME: should take into account the border width
 -    submenu->Popup(ClientToScreen(wxPoint(0, item->GetPosition())),
-+    submenu->Popup(ClientToScreen(wxPoint(0, item->GetPosition() + GetOffsetY())),
++    int y = item->GetPosition() + GetOffsetY();
++    wxMenuItemIter previous = m_menu->GetMenuItems().Find(item)->GetPrevious();
++
++    if (previous && previous->GetData()->IsSeparator())
++    {
++        y -= previous->GetData()->GetHeight() -
++            m_menu->GetGeometryInfo().GetSeparatorLineOffset();
++    }
++
++    submenu->Popup(ClientToScreen(wxPoint(0, y)),
                     wxSize(m_menu->GetGeometryInfo().GetSize().x, 0),
                     how == WithKeyboard /* preselect first item then */);
  
-@@ -751,8 +860,47 @@ void wxPopupMenuWindow::OnMouseMove(wxMouseEvent& event)
+@@ -751,8 +870,47 @@ void wxPopupMenuWindow::OnMouseMove(wxMouseEvent& event)
      event.Skip();
  }
  
@@ -10617,7 +11051,7 @@ index 4dcce95..055df5c 100644
      wxMenuItemIter node = GetMenuItemFromPoint(pt);
  
      // don't reset current to NULL here, we only do it when the mouse leaves
-@@ -761,54 +909,110 @@ void wxPopupMenuWindow::ProcessMouseMove(const wxPoint& pt)
+@@ -761,54 +919,110 @@ void wxPopupMenuWindow::ProcessMouseMove(const wxPoint& pt)
      {
          if ( !m_nodeCurrent || (node != m_nodeCurrent) )
          {
@@ -10759,7 +11193,7 @@ index 4dcce95..055df5c 100644
      }
  }
  
-@@ -822,8 +1026,8 @@ void wxPopupMenuWindow::OnMouseLeave(wxMouseEvent& event)
+@@ -822,8 +1036,8 @@ void wxPopupMenuWindow::OnMouseLeave(wxMouseEvent& event)
          // we shouldn't change the current them if our submenu is opened and
          // mouse moved there, in this case the submenu is responsable for
          // handling it
@@ -10770,7 +11204,7 @@ index 4dcce95..055df5c 100644
          {
              wxMenuItem *item = GetCurrentItem();
              wxCHECK_RET( CanOpen(item), wxT("where is our open submenu?") );
-@@ -831,10 +1035,15 @@ void wxPopupMenuWindow::OnMouseLeave(wxMouseEvent& event)
+@@ -831,10 +1045,15 @@ void wxPopupMenuWindow::OnMouseLeave(wxMouseEvent& event)
              wxPopupMenuWindow *win = item->GetSubMenu()->m_popupMenu;
              wxCHECK_RET( win, wxT("submenu is opened but not shown?") );
  
@@ -10790,7 +11224,7 @@ index 4dcce95..055df5c 100644
          }
          else
          {
-@@ -851,6 +1060,25 @@ void wxPopupMenuWindow::OnMouseLeave(wxMouseEvent& event)
+@@ -851,6 +1070,25 @@ void wxPopupMenuWindow::OnMouseLeave(wxMouseEvent& event)
      event.Skip();
  }
  
@@ -10816,7 +11250,7 @@ index 4dcce95..055df5c 100644
  void wxPopupMenuWindow::OnKeyDown(wxKeyEvent& event)
  {
      wxMenuBar *menubar = m_menu->GetMenuBar();
-@@ -1041,6 +1269,58 @@ bool wxPopupMenuWindow::ProcessKeyDown(int key)
+@@ -1041,6 +1279,58 @@ bool wxPopupMenuWindow::ProcessKeyDown(int key)
      return processed;
  }
  
@@ -10875,7 +11309,7 @@ index 4dcce95..055df5c 100644
  // ----------------------------------------------------------------------------
  // wxMenu
  // ----------------------------------------------------------------------------
-@@ -1285,7 +1565,7 @@ void wxMenu::Detach()
+@@ -1285,7 +1575,7 @@ void wxMenu::Detach()
  
  wxWindow *wxMenu::GetRootWindow() const
  {
@@ -10884,7 +11318,7 @@ index 4dcce95..055df5c 100644
  }
  
  wxRenderer *wxMenu::GetRenderer() const
-@@ -1358,6 +1638,7 @@ void wxMenu::OnDismiss(bool dismissParent)
+@@ -1358,6 +1648,7 @@ void wxMenu::OnDismiss(bool dismissParent)
              wxCHECK_RET( win, wxT("what kind of menu is this?") );
  
              win->DismissPopupMenu();
@@ -10892,7 +11326,37 @@ index 4dcce95..055df5c 100644
          }
      }
  }
-@@ -1741,6 +2022,11 @@ void wxMenuBar::Attach(wxFrame *frame)
+@@ -1381,7 +1672,28 @@ void wxMenu::Popup(const wxPoint& pos, const wxSize& size, bool selectFirst)
+     m_popupMenu->SetClientSize(GetGeometryInfo().GetSize());
+ 
+     // position it as specified
+-    m_popupMenu->Position(pos, size);
++    if (GetParent() && GetParent()->m_popupMenu)
++    {
++        const wxRect bounds = wxGetClientDisplayRect();
++        const wxRect parentRect =
++            GetParent()->m_popupMenu->GetRect();
++        const wxSize popupSize = m_popupMenu->GetSize();
++        int x = parentRect.GetRight() + 1;
++
++        if (x + popupSize.x > bounds.GetRight() + 1)
++        {
++            x = parentRect.x - popupSize.x;
++        }
++
++        x = wxMax(bounds.x,
++                  wxMin(x, bounds.GetRight() + 1 - popupSize.x));
++        const int y = wxMax(bounds.y, pos.y);
++        m_popupMenu->Move(x, y, wxSIZE_NO_ADJUSTMENTS);
++    }
++    else
++    {
++        m_popupMenu->Position(pos, size);
++    }
+ 
+     // the menu can't have the focus itself (it is a Windows limitation), so
+     // always keep the focus at the originating window
+@@ -1741,6 +2053,11 @@ void wxMenuBar::Attach(wxFrame *frame)
  
  void wxMenuBar::Detach()
  {
@@ -10904,7 +11368,7 @@ index 4dcce95..055df5c 100644
      // don't delete the window because we may be reattached later, just hide it
      if ( m_frameLast )
      {
-@@ -2102,9 +2388,9 @@ void wxMenuBar::OnKillFocus(wxFocusEvent& event)
+@@ -2102,9 +2419,9 @@ void wxMenuBar::OnKillFocus(wxFocusEvent& event)
  
  void wxMenuBar::OnLeftDown(wxMouseEvent& event)
  {
@@ -10916,7 +11380,7 @@ index 4dcce95..055df5c 100644
  
          event.Skip();
      }
-@@ -2544,6 +2830,7 @@ wxEventLoop *wxWindow::ms_evtLoopPopup = NULL;
+@@ -2544,6 +2861,7 @@ wxEventLoop *wxWindow::ms_evtLoopPopup = NULL;
  
  bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
  {
@@ -10924,7 +11388,7 @@ index 4dcce95..055df5c 100644
      wxCHECK_MSG( !ms_evtLoopPopup, false,
                   wxT("can't show more than one popup menu at a time") );
  
-@@ -2570,8 +2857,11 @@ bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
+@@ -2570,8 +2888,11 @@ bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
      Update();
  #endif // 0
  
@@ -10936,7 +11400,7 @@ index 4dcce95..055df5c 100644
      // this is not very useful if the menu was popped up because of the mouse
      // click but I think it is nice to do when it appears because of a key
      // press (i.e. Windows menu key)
-@@ -2595,14 +2885,29 @@ bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
+@@ -2595,14 +2916,29 @@ bool wxWindow::DoPopupMenu(wxMenu *menu, int x, int y)
      SetCursor(cursorOld);
  #endif // __WXMSW__
  
@@ -11446,10 +11910,10 @@ index e028eae..c77a54f 100644
                                       int WXUNUSED(flags),
 diff --git a/src/univ/themes/wasm.cpp b/src/univ/themes/wasm.cpp
 new file mode 100644
-index 0000000..9b65b24
+index 0000000..8593d65
 --- /dev/null
 +++ b/src/univ/themes/wasm.cpp
-@@ -0,0 +1,2960 @@
+@@ -0,0 +1,3006 @@
 +///////////////////////////////////////////////////////////////////////////////
 +// Name:        src/univ/themes/wasm.cpp
 +// Purpose:     wxUniversal theme for WASM
@@ -11470,6 +11934,7 @@ index 0000000..9b65b24
 +#include "wx/wxprec.h"
 +
 +
++#include "wx/app.h"
 +#include "wx/univ/theme.h"
 +
 +#if wxUSE_THEME_WASM
@@ -12167,6 +12632,23 @@ index 0000000..9b65b24
 +
 +wxColour wxWasmColourScheme::Get(wxWasmColourScheme::StdColour col) const
 +{
++    if ( wxTheApp->GetAppearance() == wxApp::Appearance::Light )
++    {
++        switch ( col )
++        {
++            case FRAME:
++            case WINDOW:
++            case CONTROL:           return wxColour(242, 238, 246);
++            case CONTROL_TEXT:      return wxColour(40, 40, 40);
++            case CONTROL_TEXT_DISABLED:
++                                    return wxColour(117, 117, 117);
++            case HIGHLIGHT:         return wxColour(132, 125, 140);
++            case HIGHLIGHT_TEXT:    return *wxWHITE;
++            case SHADOW_OUT:        return wxColour(191, 185, 201);
++            default:                break;
++        }
++    }
++
 +    switch ( col )
 +    {
 +        case FRAME:
@@ -12323,7 +12805,7 @@ index 0000000..9b65b24
 +
 +void wxWasmRenderer::DrawStaticBorder(wxDC& dc, wxRect *rect)
 +{
-+    DrawRect(dc, rect, m_penDarkGrey);
++    DrawRect(dc, rect, wxPen(wxSCHEME_COLOUR(m_scheme, SHADOW_OUT)));
 +}
 +
 +void
@@ -13229,7 +13711,10 @@ index 0000000..9b65b24
 +    virtual wxSize GetSize() const wxOVERRIDE { return m_size; }
 +
 +    virtual wxCoord GetOverflowHeight() const wxOVERRIDE { return MENU_OVERFLOW_HEIGHT; }
++    virtual wxCoord GetSeparatorLineOffset() const wxOVERRIDE
++        { return MENU_VERT_MARGIN; }
 +
++    wxCoord GetBitmapOffset() const { return m_ofsBitmap; }
 +    wxCoord GetLabelOffset() const { return m_ofsLabel; }
 +    wxCoord GetAccelOffset() const { return m_ofsAccel; }
 +
@@ -13241,6 +13726,7 @@ index 0000000..9b65b24
 +
 +    // the offset of the start of the menu item label
 +    wxCoord m_ofsLabel;
++    wxCoord m_ofsBitmap;
 +
 +    // the offset of the start of the accel label
 +    wxCoord m_ofsAccel;
@@ -13298,6 +13784,20 @@ index 0000000..9b65b24
 +        DrawBackground(dc, wxSCHEME_COLOUR(m_scheme, HIGHLIGHT), rect);
 +        dc.SetTextForeground(wxSCHEME_COLOUR(m_scheme, HIGHLIGHT_TEXT));
 +    }
++    else if ( wxTheApp->GetAppearance() != wxApp::Appearance::System )
++    {
++        dc.SetTextForeground(wxSCHEME_COLOUR(m_scheme, CONTROL_TEXT));
++    }
++
++    int labelFlags = flags;
++
++    if ( wxTheApp->GetAppearance() == wxApp::Appearance::Light &&
++         (flags & wxCONTROL_DISABLED) )
++    {
++        dc.SetTextForeground(
++            wxSCHEME_COLOUR(m_scheme, CONTROL_TEXT_DISABLED));
++        labelFlags &= ~wxCONTROL_DISABLED;
++    }
 +
 +    rect.Deflate(MENU_HORZ_MARGIN, MENU_VERT_MARGIN);
 +
@@ -13315,8 +13815,11 @@ index 0000000..9b65b24
 +
 +        if ( bmp.IsOk() )
 +        {
-+            rect.SetRight(geometryInfo->GetLabelOffset());
-+            wxControlRenderer::DrawBitmap(dc, bmp, rect);
++            wxRect bitmapRect = rect;
++            bitmapRect.x = geometryInfo->GetBitmapOffset();
++            bitmapRect.SetRight(
++                geometryInfo->GetLabelOffset() - MENU_BMP_MARGIN - 1);
++            wxControlRenderer::DrawBitmap(dc, bmp, bitmapRect);
 +        }
 +    }
 +    //else: menubar items don't have bitmaps
@@ -13328,7 +13831,7 @@ index 0000000..9b65b24
 +        rect.SetRight(geometryInfo->GetAccelOffset());
 +    }
 +
-+    DrawLabel(dc, label, rect, flags, wxALIGN_CENTRE_VERTICAL, -1);
++    DrawLabel(dc, label, rect, labelFlags, wxALIGN_CENTRE_VERTICAL, -1);
 +
 +    // draw the accel string
 +    if ( !accel.empty() )
@@ -13340,7 +13843,8 @@ index 0000000..9b65b24
 +        rect.SetRight(geometryInfo->GetSize().x - MENU_RIGHT_MARGIN);
 +
 +        wxString accelString = RenderAccelString(accel);
-+        DrawLabel(dc, accelString, rect, flags, wxALIGN_RIGHT | wxALIGN_CENTRE_VERTICAL);
++        DrawLabel(dc, accelString, rect, labelFlags,
++                  wxALIGN_RIGHT | wxALIGN_CENTRE_VERTICAL);
 +    }
 +
 +    // draw the submenu indicator
@@ -13367,7 +13871,10 @@ index 0000000..9b65b24
 +                                      const wxMenuGeometryInfo& geomInfo)
 +{
 +    y += MENU_VERT_MARGIN;
-+    dc.SetPen(m_penMediumGrey);
++    if ( wxTheApp->GetAppearance() == wxApp::Appearance::System )
++        dc.SetPen(m_penMediumGrey);
++    else
++        dc.SetPen(wxPen(wxSCHEME_COLOUR(m_scheme, SHADOW_OUT)));
 +    dc.DrawLine(0, y, geomInfo.GetSize().x + 1, y);
 +}
 +
@@ -13500,7 +14007,7 @@ index 0000000..9b65b24
 +    wxCoord widthLabelMax = 0,
 +            widthAccelMax = 0,
 +            widthCheck = 0,
-+            widthBmpMax = MENU_LEFT_MARGIN;
++            widthBmpMax = 0;
 +
 +    bool hasCheck = false;
 +
@@ -13546,7 +14053,8 @@ index 0000000..9b65b24
 +                if ( widthBmp > widthBmpMax )
 +                    widthBmpMax = widthBmp;
 +            }
-+            else if ( item->IsChecked() )
++
++            if ( item->IsCheckable() )
 +            {
 +                hasCheck = true;
 +            }
@@ -13568,7 +14076,9 @@ index 0000000..9b65b24
 +        widthCheck = CHECK_WIDTH + MENU_CHECK_MARGIN;
 +    }
 +
-+    gi->m_ofsLabel = widthCheck + widthBmpMax + 2*MENU_BMP_MARGIN;
++    gi->m_ofsBitmap = MENU_HORZ_MARGIN + widthCheck;
++    gi->m_ofsLabel = wxMax(MENU_LEFT_MARGIN + 2*MENU_BMP_MARGIN,
++        gi->m_ofsBitmap + widthBmpMax + 2*MENU_BMP_MARGIN);
 +    gi->m_ofsAccel = gi->m_ofsLabel + widthLabelMax;
 +    if ( widthAccelMax > 0 )
 +    {
@@ -14531,10 +15041,10 @@ index 36906c8..dc305f0 100644
  {
 diff --git a/src/wasm/app.cpp b/src/wasm/app.cpp
 new file mode 100644
-index 0000000..c61fccf
+index 0000000..d22d02a
 --- /dev/null
 +++ b/src/wasm/app.cpp
-@@ -0,0 +1,685 @@
+@@ -0,0 +1,713 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        src/wasm/app.cpp
 +// Purpose      wxApp implementation
@@ -14571,7 +15081,9 @@ index 0000000..c61fccf
 +IMPLEMENT_DYNAMIC_CLASS(wxApp, wxAppBase)
 +
 +wxApp::wxApp()
-+    : m_display(new wxWasmDisplay())
++    : m_appearance(Appearance::System),
++      m_display(new wxWasmDisplay()),
++      m_animationFrame(false)
 +{
 +    printf("Creating app\n");
 +
@@ -14581,6 +15093,27 @@ index 0000000..c61fccf
 +wxApp::~wxApp()
 +{
 +    delete m_display;
++}
++
++wxApp::AppearanceResult wxApp::SetAppearance(Appearance appearance)
++{
++    if (appearance != Appearance::Light && appearance != Appearance::Dark &&
++        appearance != Appearance::System)
++    {
++        return AppearanceResult::CannotChange;
++    }
++
++    if (appearance != GetAppearance())
++    {
++        m_appearance = appearance;
++
++        for (wxWindow* window : wxTopLevelWindows)
++        {
++            window->Refresh();
++        }
++    }
++
++    return AppearanceResult::Ok;
 +}
 +
 +void wxApp::Paint()
@@ -14636,6 +15169,24 @@ index 0000000..c61fccf
 +    {
 +        m_keyCodeSet.erase(keyCode);
 +    }
++}
++
++void wxApp::ResetInputState()
++{
++    wxWasmResetTouch();
++    m_keyCodeSet.clear();
++
++    m_mouseState.SetControlDown(false);
++    m_mouseState.SetShiftDown(false);
++    m_mouseState.SetAltDown(false);
++    m_mouseState.SetMetaDown(false);
++    m_mouseState.SetRawControlDown(false);
++
++    m_mouseState.SetLeftDown(false);
++    m_mouseState.SetMiddleDown(false);
++    m_mouseState.SetRightDown(false);
++    m_mouseState.SetAux1Down(false);
++    m_mouseState.SetAux2Down(false);
 +}
 +
 +void wxApp::GetMousePosition(int *x, int *y)
@@ -14816,8 +15367,8 @@ index 0000000..c61fccf
 +
 +void wxApp::HandleMouseWheelEvent(wxMouseEvent *event)
 +{
-+    wxPoint mousePosition = wxGetMousePosition();
-+    event->SetPosition(mousePosition);
++    wxPoint mousePosition = event->GetPosition();
++    UpdateMouseState(*event);
 +    wxWindow *window = GetMouseWindow(mousePosition);
 +
 +    if (window != NULL)
@@ -14834,7 +15385,7 @@ index 0000000..c61fccf
 +    GetDisplay()->SetScreenSize(newSize);
 +    GetDisplay()->UpdateScaleFactor();
 +
-+    wxWindow *topWindow = GetTopWindow();
++    wxWindow *topWindow = wxGetMainFrameWindow();
 +    if (topWindow != NULL)
 +    {
 +        //printf("SetSize %d %d\n", newSize.GetWidth(), newSize.GetHeight());
@@ -14848,6 +15399,11 @@ index 0000000..c61fccf
 +    //printf("HandleActivateEvent\n");
 +    wxWindow *topWindow = GetTopWindow();
 +
++    if (!event->GetActive())
++    {
++        ResetInputState();
++    }
++
 +    if (topWindow != NULL)
 +    {
 +        event->SetId(topWindow->GetId());
@@ -14859,7 +15415,7 @@ index 0000000..c61fccf
 +void wxApp::HandleCloseEvent(wxCloseEvent *event)
 +{
 +    //printf("close message\n");
-+    wxWindow *topWindow = GetTopWindow();
++    wxWindow *topWindow = wxGetMainFrameWindow();
 +
 +    if (topWindow != NULL)
 +    {
@@ -15066,30 +15622,8 @@ index 0000000..c61fccf
 +                      const EmscriptenTouchEvent *emscriptenEvent,
 +                      void *userData)
 +{
-+    //const char *eventName = GetEventName(eventType);
-+    //printf("TouchCallback: %s %d %ld %ld\n", eventName, emscriptenEvent->numTouches, emscriptenEvent->touches[0].targetX, emscriptenEvent->touches[0].targetY);
-+
-+    wxApp* app = static_cast<wxApp*>(userData);
-+    wxMouseEvent event;
-+
-+    if (EmscriptenTouchEventToWXEvent(eventType, *emscriptenEvent, &event))
-+    {
-+        if (event.GetEventType() == wxEVT_LEFT_DOWN)
-+        {
-+            // Mirroring browser behavior, move the mouse to the new location
-+            // before sending the mouse down event.
-+            wxMouseEvent moveEvent(event);
-+            moveEvent.SetEventType(wxEVT_MOTION);
-+            moveEvent.SetLeftDown(false);
-+            moveEvent.m_clickCount = 0;
-+            app->HandleMouseEvent(&moveEvent);
-+
-+        }
-+        app->HandleMouseEvent(&event);
-+        return true;
-+    } else {
-+        return false;
-+    }
++    return wxWasmHandleTouch(*static_cast<wxApp*>(userData), eventType,
++                             *emscriptenEvent);
 +}
 +
 +EM_BOOL WheelCallback(int WXUNUSED(eventType),
@@ -15103,6 +15637,7 @@ index 0000000..c61fccf
 +
 +    if (EmscriptenWheelEventToWXEvent(*emscriptenEvent, wxHORIZONTAL, &event))
 +    {
++        app->HandleMouseWheelEvent(&event);
 +    }
 +
 +    if (EmscriptenWheelEventToWXEvent(*emscriptenEvent, wxVERTICAL, &event))
@@ -15119,10 +15654,13 @@ index 0000000..c61fccf
 +{
 +    //printf("ResizeCallback: %d %d\n", event->windowInnerWidth, event->windowInnerHeight);
 +    wxApp* app = static_cast<wxApp*>(userData);
-+    int offset = EM_ASM_INT({
-+        return mainWindow.offsetTop;
++    int width = EM_ASM_INT({
++        return mainWindow.clientWidth;
 +    });
-+    wxSize size(emscriptenEvent->windowInnerWidth, emscriptenEvent->windowInnerHeight - offset);
++    int height = EM_ASM_INT({
++        return mainWindow.clientHeight;
++    });
++    wxSize size(width, height);
 +    wxSizeEvent event(size);
 +
 +    app->HandleSizeEvent(event);
@@ -15222,10 +15760,10 @@ index 0000000..c61fccf
 +}
 diff --git a/src/wasm/bitmap.cpp b/src/wasm/bitmap.cpp
 new file mode 100644
-index 0000000..ef062b3
+index 0000000..298222e
 --- /dev/null
 +++ b/src/wasm/bitmap.cpp
-@@ -0,0 +1,846 @@
+@@ -0,0 +1,914 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/bitmap.cpp
 +// Purpose:     wxBitmap implementation
@@ -15249,7 +15787,6 @@ index 0000000..ef062b3
 +#include "wx/rawbmp.h"
 +#include "wx/tokenzr.h"
 +#include "wx/wasm/dc.h"
-+#include "wx/wasm/private.h"
 +
 +#include <emscripten.h>
 +
@@ -15633,26 +16170,84 @@ index 0000000..ef062b3
 +
 +bool wxBitmap::Create(const char bits[], int width, int height, int depth)
 +{
-+    if (!Create(width, height, depth))
++    int bitmapDepth = depth;
++    if (depth == 1)
++    {
++        bitmapDepth = 32;
++    }
++
++    if (!Create(width, height, bitmapDepth))
 +    {
 +        return false;
 +    }
 +
-+    int srcBytesPerRow = static_cast<int>(ceil(width * depth / 8.0));
-+    int dstBytesPerRow = GetBytesPerRow();
-+
 +    unsigned char *data = static_cast<unsigned char*>(BeginRawAccess());
 +    wxASSERT_MSG(data != NULL, wxT("bitmap not allocated"));
 +
-+    const char *srcPtr = bits;
-+    unsigned char *dstPtr = data;
-+
-+    for (int y = 0; y < height; y++)
++    if (depth == 1)
 +    {
-+        memcpy(dstPtr, srcPtr, srcBytesPerRow);
++        int srcBytesPerRow = (width + 7) / 8;
++        unsigned char *dstRow = data;
 +
-+        srcPtr += srcBytesPerRow;
-+        dstPtr += dstBytesPerRow;
++        for (int y = 0; y < height; y++)
++        {
++            const unsigned char* srcRow =
++                reinterpret_cast<const unsigned char*>(bits) + y * srcBytesPerRow;
++            unsigned char *dstPixel = dstRow;
++
++            for (int x = 0; x < width; x++)
++            {
++                bool isBlack = (srcRow[x / 8] & (1 << (x % 8))) != 0;
++                unsigned char color = isBlack ? 0x00 : 0xff;
++                *dstPixel++ = color;
++                *dstPixel++ = color;
++                *dstPixel++ = color;
++                *dstPixel++ = 0xff;
++            }
++
++            dstRow += GetBytesPerRow();
++        }
++    }
++    else if (depth == 24)
++    {
++        int srcBytesPerRow = width * 3;
++        unsigned char *dstRow = data;
++
++        for (int y = 0; y < height; y++)
++        {
++            const unsigned char* srcPixel =
++                reinterpret_cast<const unsigned char*>(bits) + y * srcBytesPerRow;
++            unsigned char *dstPixel = dstRow;
++
++            for (int x = 0; x < width; x++)
++            {
++                *dstPixel++ = *srcPixel++;
++                *dstPixel++ = *srcPixel++;
++                *dstPixel++ = *srcPixel++;
++                *dstPixel++ = 0xff;
++            }
++
++            dstRow += GetBytesPerRow();
++        }
++    }
++    else if (depth == 32)
++    {
++        int bytesPerRow = width * 4;
++        unsigned char *dstRow = data;
++
++        for (int y = 0; y < height; y++)
++        {
++            const unsigned char* srcRow =
++                reinterpret_cast<const unsigned char*>(bits) + y * bytesPerRow;
++            memcpy(dstRow, srcRow, bytesPerRow);
++            dstRow += GetBytesPerRow();
++        }
++    }
++    else
++    {
++        EndRawAccess();
++        wxFAIL_MSG(wxT("unsupported bitmap depth"));
++        return false;
 +    }
 +
 +    EndRawAccess();
@@ -15748,8 +16343,8 @@ index 0000000..ef062b3
 +{
 +    wxCHECK_MSG(IsOk(), wxNullImage, wxT("invalid bitmap"));
 +
-+    const int width = GetWidth();
-+    const int height = GetHeight();
++    const int width = GetScaledWidth();
++    const int height = GetScaledHeight();
 +    const int depth = GetDepth();
 +    const bool hasAlpha = HasAlpha();
 +
@@ -15851,7 +16446,8 @@ index 0000000..ef062b3
 +    delete M_BITMAPDATA->m_mask;
 +    M_BITMAPDATA->m_mask = NULL;
 +
-+    if (mask->GetDataSize() != GetScaledWidth() * GetScaledHeight())
++    if (mask != NULL &&
++        mask->GetDataSize() != GetScaledWidth() * GetScaledHeight())
 +    {
 +        wxFAIL_MSG("bitmap and mask dimensions must match");
 +        delete mask;
@@ -15952,6 +16548,16 @@ index 0000000..ef062b3
 +    wxCHECK_MSG(IsOk(), NULL, wxT("invalid bitmap"));
 +
 +    M_BITMAPDATA->SyncToCpp();
++
++    return M_BITMAPDATA->m_bitmap;
++}
++
++void *wxBitmap::BeginRawWrite() const
++{
++    wxCHECK_MSG(IsOk(), NULL, wxT("invalid bitmap"));
++
++    M_BITMAPDATA->AllocateData();
++    M_BITMAPDATA->m_dataSource = BITMAP_DATA_SOURCE_CPP;
 +
 +    return M_BITMAPDATA->m_bitmap;
 +}
@@ -16854,10 +17460,10 @@ index 0000000..780978a
 +#endif // wxUSE_CONFIG
 diff --git a/src/wasm/cursor.cpp b/src/wasm/cursor.cpp
 new file mode 100644
-index 0000000..c4bb988
+index 0000000..e557881
 --- /dev/null
 +++ b/src/wasm/cursor.cpp
-@@ -0,0 +1,342 @@
+@@ -0,0 +1,340 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/cursor.cpp
 +// Purpose:     wxCursor implementation
@@ -16876,8 +17482,6 @@ index 0000000..c4bb988
 +#include "wx/bitmap.h"
 +#include "wx/log.h"
 +#endif // WX_PRECOMP
-+
-+#include "wx/wasm/private.h"
 +
 +#include <emscripten.h>
 +
@@ -17202,10 +17806,10 @@ index 0000000..c4bb988
 +}
 diff --git a/src/wasm/dataobj.cpp b/src/wasm/dataobj.cpp
 new file mode 100644
-index 0000000..fd809ab
+index 0000000..cbf0c38
 --- /dev/null
 +++ b/src/wasm/dataobj.cpp
-@@ -0,0 +1,364 @@
+@@ -0,0 +1,362 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/dataobj.cpp
 +// Purpose:     wxDataObject implementation
@@ -17456,14 +18060,12 @@ index 0000000..fd809ab
 +
 +    wxImage image = m_bitmap.ConvertToImage();
 +
-+    wxCountingOutputStream count;
-+    image.SaveFile(count, wxBITMAP_TYPE_PNG);
-+
-+    m_pngSize = count.GetSize() + 100; // sometimes the size seems to vary ???
-+    m_pngData = new char[m_pngSize];
-+
-+    wxMemoryOutputStream mstream((char*) m_pngData, m_pngSize);
++    wxMemoryOutputStream mstream;
 +    image.SaveFile(mstream, wxBITMAP_TYPE_PNG);
++
++    m_pngSize = mstream.GetLength();
++    m_pngData = new char[m_pngSize];
++    mstream.CopyTo(m_pngData, m_pngSize);
 +}
 +
 +// ----------------------------------------------------------------------------
@@ -17572,10 +18174,10 @@ index 0000000..fd809ab
 +#endif // wxUSE_DATAOBJ
 diff --git a/src/wasm/dc.cpp b/src/wasm/dc.cpp
 new file mode 100644
-index 0000000..d9249f4
+index 0000000..537e1ce
 --- /dev/null
 +++ b/src/wasm/dc.cpp
-@@ -0,0 +1,591 @@
+@@ -0,0 +1,523 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/dc.cpp
 +// Purpose:     wxDC implementation
@@ -17591,6 +18193,7 @@ index 0000000..d9249f4
 +#include "wx/app.h"
 +#include "wx/wasm/dc.h"
 +#include "wx/wasm/private/display.h"
++#include "wx/wasm/private/graphics.h"
 +
 +#include <emscripten.h>
 +
@@ -17633,108 +18236,19 @@ index 0000000..d9249f4
 +    m_fontDirty = true;
 +}
 +
-+enum HTML5LineJoin
-+{
-+    HTML5_LINE_JOIN_ROUND = 0,
-+    HTML5_LINE_JOIN_BEVEL = 1,
-+    HTML5_LINE_JOIN_MITER = 2
-+};
-+
-+enum HTML5LineCap
-+{
-+    HTML5_LINE_CAP_BUTT = 0,
-+    HTML5_LINE_CAP_ROUND = 1,
-+    HTML5_LINE_CAP_SQUARE = 2
-+};
-+
-+HTML5LineJoin wxPenJoinToHTML5LineJoin(wxPenJoin penJoin)
-+{
-+    switch (penJoin)
-+    {
-+        case wxJOIN_BEVEL:
-+            return HTML5_LINE_JOIN_BEVEL;
-+            break;
-+        case wxJOIN_MITER:
-+            return HTML5_LINE_JOIN_MITER;
-+            break;
-+        case wxJOIN_ROUND:
-+            return HTML5_LINE_JOIN_ROUND;
-+            break;
-+        default:
-+            wxFAIL_MSG(wxT("Invalid pen join"));
-+            return HTML5_LINE_JOIN_ROUND;
-+            break;
-+    }
-+}
-+
-+HTML5LineCap wxPenCapToHTML5LineCap(wxPenCap penCap)
-+{
-+    switch (penCap)
-+    {
-+        case wxCAP_ROUND:
-+            return HTML5_LINE_CAP_ROUND;
-+            break;
-+        case wxCAP_PROJECTING:
-+            return HTML5_LINE_CAP_SQUARE;
-+            break;
-+        case wxCAP_BUTT:
-+            return HTML5_LINE_CAP_BUTT;
-+            break;
-+        default:
-+            wxFAIL_MSG(wxT("Invalid pen cap"));
-+            return HTML5_LINE_CAP_ROUND;
-+            break;
-+    }
-+}
-+
 +void wxWasmDCImpl::SetPen(const wxPen& pen)
 +{
 +    if (pen != m_pen)
 +    {
 +        m_pen = pen;
-+
-+        int bitmapId = -1;
-+
-+        if (m_pen.GetStyle() == wxPENSTYLE_STIPPLE)
-+        {
-+            wxBitmap *stippleBitmap = m_pen.GetStipple();
-+            wxASSERT_MSG(stippleBitmap != NULL, "stipple pen without bitmap");
-+
-+            stippleBitmap->SyncToJs();
-+            bitmapId = stippleBitmap->GetJavascriptId();
-+        }
-+
-+        EM_ASM({
-+            setPen($0, $1, $2, $3, $4, $5, $6, $7);
-+        }, GetJavascriptId(),
-+           m_pen.GetColour().GetRGBA(),
-+           m_pen.GetWidth(),
-+           wxPenJoinToHTML5LineJoin(m_pen.GetJoin()),
-+           wxPenCapToHTML5LineCap(m_pen.GetCap()),
-+           m_pen.GetDashCount(),
-+           m_pen.GetDash(),
-+           bitmapId);
++        SetPenForGraphicsContext(m_pen, GetJavascriptId());
 +    }
 +}
 +
 +void wxWasmDCImpl::SetBrush(const wxBrush& brush)
 +{
 +    m_brush = brush;
-+
-+    int bitmapId = -1;
-+
-+    if (m_brush.GetStyle() == wxBRUSHSTYLE_STIPPLE)
-+    {
-+        wxBitmap *stippleBitmap = m_brush.GetStipple();
-+        wxASSERT_MSG(stippleBitmap != NULL, "stipple brush without bitmap");
-+
-+        stippleBitmap->SyncToJs();
-+        bitmapId = stippleBitmap->GetJavascriptId();
-+    }
-+
-+    EM_ASM({
-+        setBrush($0, $1, $2);
-+    }, GetJavascriptId(), m_brush.GetColour().GetRGBA(), bitmapId);
++    SetBrushForGraphicsContext(m_brush, GetJavascriptId());
 +}
 +
 +void wxWasmDCImpl::SetBackground(const wxBrush& brush)
@@ -17826,12 +18340,28 @@ index 0000000..d9249f4
 +
 +void wxWasmDCImpl::DoSetDeviceClippingRegion(const wxRegion& region)
 +{
-+    // TODO: implement for non-rectangular regions
-+    wxRect rect = region.GetBox();
++    if (region.IsEmpty())
++    {
++        DestroyClippingRegion();
++    }
++    else
++    {
++        // TODO: implement for non-rectangular regions
++        wxRect rect = region.GetBox();
 +
-+    EM_ASM({
-+        clipRect($0, $1, $2, $3, $4);
-+    }, GetJavascriptId(), rect.x, rect.y, rect.width, rect.height);
++        wxDCImpl::DoSetClippingRegion(DeviceToLogicalX(rect.x),
++                                      DeviceToLogicalY(rect.y),
++                                      DeviceToLogicalXRel(rect.width),
++                                      DeviceToLogicalYRel(rect.height));
++
++        EM_ASM({
++            clipRect($0, $1, $2, $3, $4);
++        }, GetJavascriptId(),
++           LogicalToDeviceDoubleX(m_clipX1),
++           LogicalToDeviceDoubleY(m_clipY1),
++           LogicalToDeviceXRel(m_clipX2 - m_clipX1),
++           LogicalToDeviceYRel(m_clipY2 - m_clipY1));
++    }
 +}
 +
 +void wxWasmDCImpl::DoSetClippingRegion(wxCoord x, wxCoord y,
@@ -17850,7 +18380,7 @@ index 0000000..d9249f4
 +
 +void wxWasmDCImpl::DestroyClippingRegion()
 +{
-+    m_clipping = false;
++    wxDCImpl::DestroyClippingRegion();
 +
 +    EM_ASM({
 +        destroyClip($0);
@@ -18051,9 +18581,9 @@ index 0000000..d9249f4
 +    EM_ASM({
 +        drawBitmap($0, $1, $2, $3);
 +    }, GetJavascriptId(),
-+    bitmap.GetJavascriptId(),
-+    LogicalToDeviceDoubleX(x),
-+    LogicalToDeviceDoubleY(y));
++       bitmap.GetJavascriptId(),
++       LogicalToDeviceDoubleX(x),
++       LogicalToDeviceDoubleY(y));
 +}
 +
 +bool wxWasmDCImpl::DoBlit(wxCoord xdest, wxCoord ydest,
@@ -18071,10 +18601,10 @@ index 0000000..d9249f4
 +    EM_ASM({
 +        blit($0, $1, $2, $3, $4, $5, $6, $7);
 +    }, srcImpl->GetJavascriptId(),
-+    GetJavascriptId(),
-+    xsrc, ysrc,
-+    width, height,
-+    xdest, ydest);
++       GetJavascriptId(),
++       xsrc, ysrc,
++       width, height,
++       xdest, ydest);
 +
 +    return true;
 +}
@@ -18107,13 +18637,13 @@ index 0000000..d9249f4
 +    wxCoord devX = LogicalToDeviceDoubleX(x);
 +    wxCoord devY = LogicalToDeviceDoubleY(y);
 +
-+    wxCoord textWidth;
 +    wxCoord textHeight;
-+
-+    DoGetTextExtent(text, &textWidth, &textHeight);
 +
 +    if (m_backgroundMode == wxSOLID && m_textBackgroundColour.Alpha() != 0)
 +    {
++        wxCoord textWidth;
++        DoGetTextExtent(text, &textWidth, &textHeight);
++
 +        wxBrush saveBrush = m_brush;
 +        SetBrush(m_textBackgroundColour);
 +
@@ -18128,6 +18658,10 @@ index 0000000..d9249f4
 +           false);
 +
 +        SetBrush(saveBrush);
++    }
++    else
++    {
++        DoGetTextExtent(text, NULL, &textHeight);
 +    }
 +
 +    wxCoord textY = devY + textHeight * (5.0 / 6.0);
@@ -18169,10 +18703,10 @@ index 0000000..d9249f4
 +}
 diff --git a/src/wasm/dcclient.cpp b/src/wasm/dcclient.cpp
 new file mode 100644
-index 0000000..38d578c
+index 0000000..dc76ca9
 --- /dev/null
 +++ b/src/wasm/dcclient.cpp
-@@ -0,0 +1,154 @@
+@@ -0,0 +1,162 @@
 +
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/dcclient.cpp
@@ -18205,12 +18739,13 @@ index 0000000..38d578c
 +    wxASSERT(win);
 +
 +    m_window = win;
++    m_isClient = isClient;
 +    m_contentScaleFactor = wxContentScaleFactor();
 +
 +    if (win->IsTopLevel())
 +    {
 +        if (isClient)
-+            Create(wxRect(win->GetClientAreaOrigin(), win->GetSize()));
++            Create(wxRect(win->GetClientAreaOrigin(), win->GetClientSize()));
 +        else
 +            Create(wxRect(wxPoint(0, 0), win->GetSize()));
 +    }
@@ -18295,7 +18830,14 @@ index 0000000..38d578c
 +{
 +    wxCHECK_RET(IsOk(), wxT("invalid dc"));
 +
-+    m_window->GetSize(width, height);
++    if (m_isClient)
++    {
++        m_window->GetClientSize(width, height);
++    }
++    else
++    {
++        m_window->GetSize(width, height);
++    }
 +}
 +
 +// ----------------------------------------------------------------------------
@@ -18433,10 +18975,10 @@ index 0000000..cfea46a
 +// TODO: wrap drawing methods and SyncToJs the selected bitmap
 diff --git a/src/wasm/dcscreen.cpp b/src/wasm/dcscreen.cpp
 new file mode 100644
-index 0000000..c09ea08
+index 0000000..0e2b7e8
 --- /dev/null
 +++ b/src/wasm/dcscreen.cpp
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,64 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/dcscreen.cpp
 +// Purpose:     wxScreenDC implementation
@@ -18450,7 +18992,7 @@ index 0000000..c09ea08
 +#include "wx/wasm/dcscreen.h"
 +
 +#include "wx/app.h"
-+#include "wx/nonownedwnd.h"
++#include "wx/toplevel.h"
 +#include "wx/wasm/private/display.h"
 +
 +#include <emscripten.h>
@@ -18466,30 +19008,40 @@ index 0000000..c09ea08
 +{
 +    m_contentScaleFactor = wxContentScaleFactor();
 +
-+    wxNonOwnedWindow *topWindow = wxTheApp->GetTopWindow()->GetTopLevelWindow();
-+    wxSize size = topWindow->GetSize();
++    wxNonOwnedWindow *topWindow = wxGetMainFrameWindow();
++    if (topWindow != NULL)
++    {
++        wxSize size = topWindow->GetSize();
 +
-+    int windowId = topWindow->GetCSSId();
++        int windowId = topWindow->GetCSSId();
 +
-+    int jsId = EM_ASM_INT({
-+        return createWindowContext($0, $1, $2, $3, $4, $5);
-+    }, windowId, 0, 0, size.x, size.y, m_contentScaleFactor);
++        int jsId = EM_ASM_INT({
++            return createWindowContext($0, $1, $2, $3, $4, $5);
++        }, windowId, 0, 0, size.x, size.y, m_contentScaleFactor);
 +
-+    SetJavascriptId(jsId);
++        SetJavascriptId(jsId);
++    }
 +}
 +
 +wxScreenDCImpl::~wxScreenDCImpl(void)
 +{
-+    EM_ASM({
-+        destroyWindowContext($0);
-+    }, GetJavascriptId());
++    if (IsOk())
++    {
++        EM_ASM({
++            destroyWindowContext($0);
++        }, GetJavascriptId());
++    }
 +}
 +
 +void wxScreenDCImpl::DoGetSize(int *width, int *height) const
 +{
 +    wxCHECK_RET(IsOk(), wxT("invalid dc"));
 +
-+    wxTheApp->GetTopWindow()->GetSize(width, height);
++    wxNonOwnedWindow *topWindow = wxGetMainFrameWindow();
++    if (topWindow != NULL)
++    {
++        topWindow->GetSize(width, height);
++    }
 +}
 diff --git a/src/wasm/display.cpp b/src/wasm/display.cpp
 new file mode 100644
@@ -18609,10 +19161,10 @@ index 0000000..7e5eda4
 +
 diff --git a/src/wasm/dnd.cpp b/src/wasm/dnd.cpp
 new file mode 100644
-index 0000000..5583efb
+index 0000000..8bfe84c
 --- /dev/null
 +++ b/src/wasm/dnd.cpp
-@@ -0,0 +1,375 @@
+@@ -0,0 +1,376 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/dnd.cpp
 +// Purpose:     wxDropTaraget implementation
@@ -18922,7 +19474,8 @@ index 0000000..5583efb
 +// wxDropTarget
 +// ----------------------------------------------------------------------------
 +
-+wxDropTarget::wxDropTarget(wxDataObject *WXUNUSED(dataObject))
++wxDropTarget::wxDropTarget(wxDataObject *dataObject)
++    : wxDropTargetBase(dataObject)
 +{
 +}
 +
@@ -18990,10 +19543,10 @@ index 0000000..5583efb
 +#endif // wxUSE_DRAG_AND_DROP
 diff --git a/src/wasm/evtloop.cpp b/src/wasm/evtloop.cpp
 new file mode 100644
-index 0000000..393b4f7
+index 0000000..a84b062
 --- /dev/null
 +++ b/src/wasm/evtloop.cpp
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,112 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/evtloop.cpp
 +// Purpose:     wxGUIEventLoop implementation
@@ -19018,8 +19571,10 @@ index 0000000..393b4f7
 +
 +        if (wxTheApp)
 +        {
++            wxTheApp->SetAnimationFrame(true);
 +            wxTheApp->ProcessPendingEvents();
 +            wxTheApp->Paint();
++            wxTheApp->SetAnimationFrame(false);
 +            if (counter++ % 3 == 0)
 +            {
 +                wxTheApp->ProcessIdle();
@@ -19070,12 +19625,12 @@ index 0000000..393b4f7
 +
 +void wxGUIEventLoop::DoYieldFor(long eventsToProcess)
 +{
-+    while (Pending())
-+    {
-+        Dispatch();
-+    }
-+
 +    wxEventLoopBase::DoYieldFor(eventsToProcess);
++
++    if (eventsToProcess == wxEVT_CATEGORY_ALL && wxTheApp)
++    {
++        wxTheApp->Paint();
++    }
 +}
 +
 +int wxGUIEventLoop::DoRun()
@@ -19087,10 +19642,10 @@ index 0000000..393b4f7
 +        wxWindow *topWindow = wxTopLevelWindows.front();
 +
 +        int width = EM_ASM_INT({
-+            return window.innerWidth;
++            return mainWindow.clientWidth;
 +        });
 +        int height = EM_ASM_INT({
-+            return window.innerHeight - mainWindow.offsetTop;
++            return mainWindow.clientHeight;
 +        });
 +        topWindow->SetSize(0, 0, width, height);
 +        topWindow->Refresh();
@@ -19106,10 +19661,10 @@ index 0000000..393b4f7
 +}
 diff --git a/src/wasm/font.cpp b/src/wasm/font.cpp
 new file mode 100644
-index 0000000..31d2d97
+index 0000000..b8ab655
 --- /dev/null
 +++ b/src/wasm/font.cpp
-@@ -0,0 +1,480 @@
+@@ -0,0 +1,479 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/font.cpp
 +// Purpose:     wxFont implementation
@@ -19350,13 +19905,12 @@ index 0000000..31d2d97
 +                                  wxCoord *descent,
 +                                  wxCoord *externalLeading) const
 +{
-+    wxString fontInfoDesc = m_nativeFontInfo.ToString();
-+    const char *fontString = fontInfoDesc.utf8_str();
-+
-+    const char *s = string.utf8_str();
-+
 +    if (x != NULL)
 +    {
++        wxString fontInfoDesc = m_nativeFontInfo.ToString();
++        const char *fontString = fontInfoDesc.utf8_str();
++        const char *s = string.utf8_str();
++
 +        *x = EM_ASM_INT({
 +            return measureText(UTF8ToString($0), UTF8ToString($1));
 +        }, s, fontString);
@@ -19691,12 +20245,1172 @@ index 0000000..f30848e
 +    wxFAIL_MSG(wxT("wxTestFontEncoding is not implemented"));
 +    return false;
 +}
+diff --git a/src/wasm/graphics.cpp b/src/wasm/graphics.cpp
+new file mode 100644
+index 0000000..b95411f
+--- /dev/null
++++ b/src/wasm/graphics.cpp
+@@ -0,0 +1,1154 @@
++/////////////////////////////////////////////////////////////////////////////
++// Name:        wx/wasm/graphics.cpp
++// Purpose:     wxGraphicsContext implementation
++// Author:      Adam Hilss
++// Copyright:   (c) 2022 Adam Hilss
++// Licence:     LGPL v2
++/////////////////////////////////////////////////////////////////////////////
++
++#include "wx/wxprec.h"
++
++#include <cmath>
++
++#include "wx/dc.h"
++#include "wx/dcclient.h"
++#include "wx/dcmemory.h"
++#include "wx/graphics.h"
++
++#include "wx/private/graphics.h"
++
++#include <emscripten.h>
++
++void SetBrushForGraphicsContext(const wxBrush& brush, int contextId)
++{
++    int bitmapId = -1;
++
++    if (brush.GetStyle() == wxBRUSHSTYLE_STIPPLE)
++    {
++        wxBitmap *stippleBitmap = brush.GetStipple();
++        wxASSERT_MSG(stippleBitmap != NULL, "stipple brush without bitmap");
++
++        stippleBitmap->SyncToJs();
++        bitmapId = stippleBitmap->GetJavascriptId();
++    }
++
++    EM_ASM({
++        setBrush($0, $1, $2);
++    }, contextId, brush.GetColour().GetRGBA(), bitmapId);
++}
++
++enum HTML5LineJoin
++{
++    HTML5_LINE_JOIN_ROUND = 0,
++    HTML5_LINE_JOIN_BEVEL = 1,
++    HTML5_LINE_JOIN_MITER = 2
++};
++
++enum HTML5LineCap
++{
++    HTML5_LINE_CAP_BUTT = 0,
++    HTML5_LINE_CAP_ROUND = 1,
++    HTML5_LINE_CAP_SQUARE = 2
++};
++
++HTML5LineJoin wxPenJoinToHTML5LineJoin(wxPenJoin penJoin)
++{
++    switch (penJoin)
++    {
++        case wxJOIN_BEVEL:
++            return HTML5_LINE_JOIN_BEVEL;
++            break;
++        case wxJOIN_MITER:
++            return HTML5_LINE_JOIN_MITER;
++            break;
++        case wxJOIN_ROUND:
++            return HTML5_LINE_JOIN_ROUND;
++            break;
++        default:
++            wxFAIL_MSG(wxT("Invalid pen join"));
++            return HTML5_LINE_JOIN_ROUND;
++            break;
++    }
++}
++
++HTML5LineCap wxPenCapToHTML5LineCap(wxPenCap penCap)
++{
++    switch (penCap)
++    {
++        case wxCAP_ROUND:
++            return HTML5_LINE_CAP_ROUND;
++            break;
++        case wxCAP_PROJECTING:
++            return HTML5_LINE_CAP_SQUARE;
++            break;
++        case wxCAP_BUTT:
++            return HTML5_LINE_CAP_BUTT;
++            break;
++        default:
++            wxFAIL_MSG(wxT("Invalid pen cap"));
++            return HTML5_LINE_CAP_ROUND;
++            break;
++    }
++}
++
++void SetPenForGraphicsContext(const wxPen& pen, int contextId)
++{
++    int bitmapId = -1;
++
++    if (pen.GetStyle() == wxPENSTYLE_STIPPLE)
++    {
++        wxBitmap *stippleBitmap = pen.GetStipple();
++        wxASSERT_MSG(stippleBitmap != NULL, "stipple pen without bitmap");
++
++        stippleBitmap->SyncToJs();
++        bitmapId = stippleBitmap->GetJavascriptId();
++    }
++
++    EM_ASM({
++        setPen($0, $1, $2, $3, $4, $5, $6, $7);
++    }, contextId,
++       pen.GetColour().GetRGBA(),
++       pen.GetWidth(),
++       wxPenJoinToHTML5LineJoin(pen.GetJoin()),
++       wxPenCapToHTML5LineCap(pen.GetCap()),
++       pen.GetDashCount(),
++       pen.GetDash(),
++       bitmapId);
++}
++
++class wxWasmBrushData : public wxGraphicsObjectRefData
++{
++public:
++    wxWasmBrushData(wxGraphicsRenderer* renderer)
++        : wxGraphicsObjectRefData(renderer)
++    {
++    }
++
++    wxWasmBrushData(wxGraphicsRenderer* renderer, const wxBrush& brush)
++        : wxGraphicsObjectRefData(renderer),
++          m_brush(brush)
++    {
++    }
++
++    const wxBrush& GetBrush() const
++    {
++        return m_brush;
++    }
++
++private:
++    wxBrush m_brush;
++
++    wxDECLARE_NO_COPY_CLASS(wxWasmBrushData);
++};
++
++class wxWasmPenData : public wxGraphicsObjectRefData
++{
++public:
++    wxWasmPenData(wxGraphicsRenderer* renderer, const wxGraphicsPenInfo& info)
++        : wxGraphicsObjectRefData(renderer),
++          m_pen(CreatePenFromInfo(info))
++    {
++    }
++
++    const wxPen& GetPen() const
++    {
++        return m_pen;
++    }
++
++private:
++    static wxPen CreatePenFromInfo(const wxGraphicsPenInfo& info)
++    {
++        wxPen pen(info.GetColour(), info.GetWidth(), info.GetStyle());
++        pen.SetDashes(info.GetDashCount(), info.GetDash());
++        pen.SetJoin(info.GetJoin());
++        pen.SetCap(info.GetCap());
++        switch (info.GetStyle())
++        {
++            case wxPENSTYLE_STIPPLE:
++            case wxPENSTYLE_STIPPLE_MASK:
++            case wxPENSTYLE_STIPPLE_MASK_OPAQUE:
++            {
++                pen.SetStipple(info.GetStipple());
++                break;
++            }
++            default:
++                break;
++        }
++
++        return pen;
++    }
++
++    wxPen m_pen;
++
++    wxDECLARE_NO_COPY_CLASS(wxWasmPenData);
++};
++
++class wxWasmBitmapData : public wxGraphicsBitmapData
++{
++public :
++    wxWasmBitmapData(wxGraphicsRenderer* renderer, const wxBitmap& bitmap) :
++       wxGraphicsBitmapData(renderer),
++       m_bitmap(bitmap)
++    {
++    }
++
++    virtual ~wxWasmBitmapData() {}
++
++    const wxBitmap& GetBitmap() const
++    {
++        return m_bitmap;
++    }
++
++    virtual void* GetNativeBitmap() const wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("GetNativeBitmap is not implemented"));
++        return NULL;
++    }
++
++private:
++    wxBitmap m_bitmap;
++
++    wxDECLARE_NO_COPY_CLASS(wxWasmBitmapData);
++};
++
++class wxWasmMatrixData : public wxGraphicsMatrixData {
++public:
++    wxWasmMatrixData(wxGraphicsRenderer* renderer)
++    : wxGraphicsMatrixData(renderer)
++    {
++        SetIdentity();
++    }
++
++    virtual ~wxWasmMatrixData() {}
++
++    virtual wxGraphicsObjectRefData* Clone() const wxOVERRIDE
++    {
++        wxWasmMatrixData* clone = new wxWasmMatrixData(m_renderer);
++        std::copy(&m_matrix[0][0], &m_matrix[0][0] + 3*3, &clone->m_matrix[0][0]);
++        return clone;
++    }
++
++    virtual void Concat(const wxGraphicsMatrixData* t) wxOVERRIDE
++    {
++        const wxWasmMatrixData* other = dynamic_cast<const wxWasmMatrixData*>(t);
++        wxASSERT(other);
++        Concat(other->m_matrix);
++    }
++
++    virtual void Set(wxDouble a=1.0, wxDouble b=0.0, wxDouble c=0.0, wxDouble d=1.0, wxDouble tx=0.0, wxDouble ty=0.0) wxOVERRIDE
++    {
++        m_matrix[0][0] = a;
++        m_matrix[0][1] = b;
++        m_matrix[0][2] = 0;
++        m_matrix[1][0] = c;
++        m_matrix[1][1] = d;
++        m_matrix[1][2] = 0;
++        m_matrix[2][0] = tx;
++        m_matrix[2][1] = ty;
++        m_matrix[2][2] = 1;
++    }
++
++    virtual void Get(wxDouble* a=NULL, wxDouble* b=NULL, wxDouble* c=NULL, wxDouble* d=NULL, wxDouble* tx=NULL, wxDouble* ty=NULL) const wxOVERRIDE
++    {
++        if (a) *a = m_matrix[0][0];
++        if (b) *b = m_matrix[0][1];
++        if (c) *c = m_matrix[1][0];
++        if (d) *d = m_matrix[1][1];
++        if (tx) *tx = m_matrix[2][0];
++        if (ty) *ty = m_matrix[2][1];
++    }
++
++    virtual void Invert() wxOVERRIDE {
++        // Calculate the determinant of the matrix
++        wxDouble det = m_matrix[0][0] * (m_matrix[1][1] * m_matrix[2][2] - m_matrix[2][1] * m_matrix[1][2]) -
++                       m_matrix[0][1] * (m_matrix[1][0] * m_matrix[2][2] - m_matrix[1][2] * m_matrix[2][0]) +
++                       m_matrix[0][2] * (m_matrix[1][0] * m_matrix[2][1] - m_matrix[1][1] * m_matrix[2][0]);
++
++        if (det == 0)
++        {
++            // The matrix is not invertible (singular matrix).
++            return;
++        }
++
++        // Calculate the inverse of the matrix
++        wxDouble invDet = 1.0 / det;
++        wxDouble inverse[3][3];
++
++        inverse[0][0] =  (m_matrix[1][1] * m_matrix[2][2] - m_matrix[2][1] * m_matrix[1][2]) * invDet;
++        inverse[0][1] = -(m_matrix[0][1] * m_matrix[2][2] - m_matrix[0][2] * m_matrix[2][1]) * invDet;
++        inverse[0][2] =  (m_matrix[0][1] * m_matrix[1][2] - m_matrix[0][2] * m_matrix[1][1]) * invDet;
++        inverse[1][0] = -(m_matrix[1][0] * m_matrix[2][2] - m_matrix[1][2] * m_matrix[2][0]) * invDet;
++        inverse[1][1] =  (m_matrix[0][0] * m_matrix[2][2] - m_matrix[0][2] * m_matrix[2][0]) * invDet;
++        inverse[1][2] = -(m_matrix[0][0] * m_matrix[1][2] - m_matrix[1][0] * m_matrix[0][2]) * invDet;
++        inverse[2][0] =  (m_matrix[1][0] * m_matrix[2][1] - m_matrix[2][0] * m_matrix[1][1]) * invDet;
++        inverse[2][1] = -(m_matrix[0][0] * m_matrix[2][1] - m_matrix[2][0] * m_matrix[0][1]) * invDet;
++        inverse[2][2] =  (m_matrix[0][0] * m_matrix[1][1] - m_matrix[1][0] * m_matrix[0][1]) * invDet;
++
++        // Copy the inverse matrix back to m_matrix
++        std::copy(&inverse[0][0], &inverse[0][0] + 3*3, &m_matrix[0][0]);
++    }
++
++    virtual bool IsEqual(const wxGraphicsMatrixData* t) const wxOVERRIDE
++    {
++        const wxWasmMatrixData* other = dynamic_cast<const wxWasmMatrixData*>(t);
++        for (int i = 0; i < 3; ++i)
++        {
++            for (int j = 0; j < 3; ++j)
++            {
++                if (m_matrix[i][j] != other->m_matrix[i][j])
++                {
++                    return false;
++                }
++            }
++        }
++        return true;
++    }
++
++    virtual bool IsIdentity() const wxOVERRIDE
++    {
++        return m_matrix[0][0] == 1.0 && m_matrix[0][1] == 0.0 && m_matrix[1][0] == 0.0 && m_matrix[1][1] == 1.0 &&
++               m_matrix[2][0] == 0.0 && m_matrix[2][1] == 0.0 && m_matrix[2][2] == 1.0;
++    }
++
++    virtual void Translate(wxDouble dx, wxDouble dy) wxOVERRIDE
++    {
++        wxDouble matrix[3][3] = {
++            {1.0, 0.0, 0.0},
++            {0.0, 1.0, 0.0},
++            {dx, dy, 1.0}
++        };
++        Concat(matrix);
++    }
++
++    virtual void Scale(wxDouble xScale, wxDouble yScale) wxOVERRIDE
++    {
++        wxDouble matrix[3][3] = {
++            {xScale, 0.0, 0.0},
++            {0.0, yScale, 0.0},
++            {0.0, 0.0, 1.0}
++        };
++        Concat(matrix);
++    }
++
++    virtual void Rotate(wxDouble angle) wxOVERRIDE
++    {
++        wxDouble matrix[3][3] = {
++            {std::cos(angle), -std::sin(angle), 0.0},
++            {std::sin(angle), std::cos(angle), 0.0},
++            {0.0, 0.0, 1.0}
++        };
++        Concat(matrix);
++    }
++
++    virtual void TransformPoint(wxDouble* x, wxDouble* y) const wxOVERRIDE
++    {
++        wxDouble tx = *x * m_matrix[0][0] + *y * m_matrix[1][0] + m_matrix[2][0];
++        wxDouble ty = *x * m_matrix[0][1] + *y * m_matrix[1][1] + m_matrix[2][1];
++        *x = tx;
++        *y = ty;
++    }
++
++    virtual void TransformDistance(wxDouble* dx, wxDouble* dy) const wxOVERRIDE
++    {
++        wxDouble tdx = *dx * m_matrix[0][0] + *dy * m_matrix[1][0];
++        wxDouble tdy = *dx * m_matrix[0][1] + *dy * m_matrix[1][1];
++        *dx = tdx;
++        *dy = tdy;
++    }
++
++    virtual void* GetNativeMatrix() const wxOVERRIDE
++    {
++        return NULL;
++    }
++
++private:
++    void Concat(const wxDouble other[3][3])
++    {
++        wxDouble result[3][3] = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
++
++        for (int i = 0; i < 3; ++i)
++        {
++            for (int j = 0; j < 3; ++j)
++            {
++                for (int k = 0; k < 3; ++k)
++                {
++                    result[i][j] += m_matrix[i][k] * other[k][j];
++                }
++            }
++        }
++
++        std::copy(&result[0][0], &result[0][0] + 3 * 3, &m_matrix[0][0]);
++    }
++
++    void SetIdentity()
++    {
++        Set();
++    }
++
++    wxDouble m_matrix[3][3];
++};
++
++class wxWasmFontData : public wxGraphicsObjectRefData
++{
++public:
++    wxWasmFontData(wxGraphicsRenderer* renderer,
++                   const wxFont& font,
++                   const wxColour& col)
++        : wxGraphicsObjectRefData(renderer),
++          m_font(font),
++          m_color(col)
++    {
++    }
++
++    const wxFont& GetFont() const
++    {
++        return m_font;
++    }
++
++    const wxColour& GetColor() const
++    {
++        return m_color;
++    }
++
++private:
++    wxFont m_font;
++    wxColor m_color;
++
++    wxDECLARE_NO_COPY_CLASS(wxWasmFontData);
++};
++
++enum PathCommand {
++  PATH_COMMAND_MOVE = 0,
++  PATH_COMMAND_LINE,
++  PATH_COMMAND_QUAD_CURVE,
++  PATH_COMMAND_CUBIC_CURVE,
++  PATH_COMMAND_ARC,
++  PATH_COMMAND_RECT,
++  PATH_COMMAND_ROUND_RECT,
++  PATH_COMMAND_ELLIPSE,
++  PATH_COMMAND_CLOSE
++};
++
++class wxWasmGraphicsPathData : public wxGraphicsPathData {
++public:
++    wxWasmGraphicsPathData(wxGraphicsRenderer* renderer) : wxGraphicsPathData(renderer) {}
++    virtual ~wxWasmGraphicsPathData() {}
++
++    virtual wxGraphicsObjectRefData *Clone() const wxOVERRIDE
++    {
++        return new wxWasmGraphicsPathData(*this);
++    }
++
++    virtual void MoveToPoint(wxDouble x, wxDouble y) wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_MOVE);
++        m_commandBuffer.push_back(x);
++        m_commandBuffer.push_back(y);
++    }
++
++    virtual void AddLineToPoint(wxDouble x, wxDouble y) wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_LINE);
++        m_commandBuffer.push_back(x);
++        m_commandBuffer.push_back(y);
++    }
++
++    virtual void AddCurveToPoint(wxDouble cx1, wxDouble cy1, wxDouble cx2, wxDouble cy2, wxDouble x, wxDouble y) wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_CUBIC_CURVE);
++        m_commandBuffer.push_back(cx1);
++        m_commandBuffer.push_back(cy1);
++        m_commandBuffer.push_back(cx2);
++        m_commandBuffer.push_back(cy2);
++        m_commandBuffer.push_back(x);
++        m_commandBuffer.push_back(y);
++    }
++
++    virtual void AddPath(const wxGraphicsPathData* path) wxOVERRIDE
++    {
++        const wxWasmGraphicsPathData* wasmPath =
++            dynamic_cast<const wxWasmGraphicsPathData*>(path);
++        wxASSERT(wasmPath);
++
++        m_commandBuffer.insert(m_commandBuffer.end(),
++                               wasmPath->m_commandBuffer.begin(),
++                               wasmPath->m_commandBuffer.end());
++    }
++
++    virtual void CloseSubpath() wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_CLOSE);
++    }
++
++    virtual void GetCurrentPoint(wxDouble* WXUNUSED(x), wxDouble* WXUNUSED(y)) const wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("GetCurrentPoint is not implemented"));
++    }
++
++    virtual void AddArc(wxDouble x, wxDouble y, wxDouble r, wxDouble startAngle, wxDouble endAngle, bool clockwise) wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_ARC);
++        m_commandBuffer.push_back(x);
++        m_commandBuffer.push_back(y);
++        m_commandBuffer.push_back(r);
++        m_commandBuffer.push_back(startAngle);
++        m_commandBuffer.push_back(endAngle);
++        m_commandBuffer.push_back(clockwise ? 0.0 : 1.0);
++    }
++
++    virtual void AddQuadCurveToPoint(wxDouble cx, wxDouble cy, wxDouble x, wxDouble y) wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_QUAD_CURVE);
++        m_commandBuffer.push_back(cx);
++        m_commandBuffer.push_back(cy);
++        m_commandBuffer.push_back(x);
++        m_commandBuffer.push_back(y);
++    }
++
++    virtual void AddRectangle(wxDouble x, wxDouble y, wxDouble w, wxDouble h) wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_RECT);
++        m_commandBuffer.push_back(x);
++        m_commandBuffer.push_back(y);
++        m_commandBuffer.push_back(w);
++        m_commandBuffer.push_back(h);
++    }
++
++    virtual void AddCircle(wxDouble x, wxDouble y, wxDouble r) wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_ELLIPSE);
++        m_commandBuffer.push_back(x);
++        m_commandBuffer.push_back(y);
++        m_commandBuffer.push_back(r);
++        m_commandBuffer.push_back(r);
++    }
++
++    virtual void AddEllipse( wxDouble x, wxDouble y, wxDouble w, wxDouble h) wxOVERRIDE
++    {
++        if (w > 0.0 && h > 0.0)
++        {
++            const wxDouble rx = w / 2.0;
++            const wxDouble ry = h / 2.0;
++
++            m_commandBuffer.push_back(PATH_COMMAND_ELLIPSE);
++            m_commandBuffer.push_back(x + rx);
++            m_commandBuffer.push_back(y + ry);
++            m_commandBuffer.push_back(rx);
++            m_commandBuffer.push_back(ry);
++        }
++    }
++
++    virtual void AddRoundedRectangle( wxDouble x, wxDouble y, wxDouble w, wxDouble h, wxDouble radius) wxOVERRIDE
++    {
++        m_commandBuffer.push_back(PATH_COMMAND_ROUND_RECT);
++        m_commandBuffer.push_back(x);
++        m_commandBuffer.push_back(y);
++        m_commandBuffer.push_back(w);
++        m_commandBuffer.push_back(h);
++        m_commandBuffer.push_back(radius);
++    }
++
++    virtual void* GetNativePath() const wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("GetNativePath is not implemented"));
++        return NULL;
++    }
++
++    virtual void UnGetNativePath(void *WXUNUSED(p)) const wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("UnGetNativePath is not implemented"));
++    }
++
++    virtual void Transform(const wxGraphicsMatrixData* WXUNUSED(matrix)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("Transform is not implemented"));
++    }
++
++    virtual void GetBox(wxDouble *WXUNUSED(x), wxDouble *WXUNUSED(y), wxDouble *WXUNUSED(w), wxDouble *WXUNUSED(h)) const wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("GetBox is not implemented"));
++    }
++
++    virtual bool Contains(wxDouble WXUNUSED(x), wxDouble WXUNUSED(y), wxPolygonFillMode WXUNUSED(fillStyle) = wxODDEVEN_RULE) const wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("Contains is not implemented"));
++        return false;
++    }
++
++    inline const std::vector<double>& GetCommandBuffer() const {
++      return m_commandBuffer;
++    }
++
++private:
++    wxWasmGraphicsPathData(const wxWasmGraphicsPathData& rhs)
++        : wxWasmGraphicsPathData(rhs.GetRenderer())
++    {
++        m_commandBuffer = rhs.m_commandBuffer;
++    }
++
++    std::vector<double> m_commandBuffer;
++};
++
++class wxWasmGraphicsContext : public wxGraphicsContext
++{
++public:
++    wxWasmGraphicsContext(wxGraphicsRenderer* renderer, const wxWindowDC& dc)
++       : wxGraphicsContext(renderer)
++    {
++        InitFromDC(dc);
++    }
++
++    wxWasmGraphicsContext(wxGraphicsRenderer* renderer, const wxMemoryDC& dc)
++       : wxGraphicsContext(renderer)
++    {
++        InitFromDC(dc);
++    }
++
++    void InitFromDC(const wxDC& dc)
++    {
++        m_jsId = reinterpret_cast<int>(dc.GetHandle());
++    }
++
++    virtual void PushState() wxOVERRIDE
++    {
++        EM_ASM({
++          pushState($0);
++        }, GetJavascriptId());
++    }
++
++    virtual void PopState() wxOVERRIDE
++    {
++        EM_ASM({
++          popState($0);
++        }, GetJavascriptId());
++    }
++
++    virtual void Clip(const wxRegion& region) wxOVERRIDE
++    {
++        // TODO: implement for non-rectangular regions
++        wxRect rect = region.GetBox();
++        Clip(rect.x, rect.y, rect.width, rect.height);
++    }
++
++    virtual void Clip(wxDouble x, wxDouble y, wxDouble w, wxDouble h) wxOVERRIDE
++    {
++        EM_ASM({
++            clipRect($0, $1, $2, $3, $4);
++        }, GetJavascriptId(), x, y, w, h);
++    }
++
++    virtual void ResetClip() wxOVERRIDE
++    {
++        EM_ASM({
++            destroyClip($0);
++        }, GetJavascriptId());
++    }
++
++    virtual void GetClipBox(wxDouble* WXUNUSED(x), wxDouble* WXUNUSED(y), wxDouble* WXUNUSED(w), wxDouble* WXUNUSED(h)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("GetClipBox is not implemented"));
++    }
++
++    virtual void* GetNativeContext() wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("GetNativeContext is not implemented"));
++        return NULL;
++    }
++
++    virtual bool SetAntialiasMode(wxAntialiasMode WXUNUSED(antialias)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("SetAntialiasMode is not implemented"));
++        return false;
++    }
++
++    virtual bool SetInterpolationQuality(wxInterpolationQuality WXUNUSED(interpolation)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("SetInterpolationQuality is not implemented"));
++        return false;
++    }
++
++    virtual bool SetCompositionMode(wxCompositionMode WXUNUSED(op)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("SetCompositionMode is not implemented"));
++        return false;
++    }
++
++    virtual void BeginLayer(wxDouble WXUNUSED(opacity)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("BeginLayer is not implemented"));
++    }
++
++    virtual void EndLayer() wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("EndLayer is not implemented"));
++    }
++
++    virtual void Translate(wxDouble dx, wxDouble dy) wxOVERRIDE
++    {
++        EM_ASM({
++          translate($0, $1, $2);
++        }, GetJavascriptId(), dx, dy);
++    }
++
++    virtual void Scale(wxDouble xScale, wxDouble yScale) wxOVERRIDE
++    {
++        EM_ASM({
++          scale($0, $1, $2);
++        }, GetJavascriptId(), xScale, yScale);
++    }
++
++    virtual void Rotate(wxDouble angle) wxOVERRIDE
++    {
++        EM_ASM({
++          rotate($0, $1);
++        }, GetJavascriptId(), angle);
++    }
++
++    virtual void ConcatTransform(const wxGraphicsMatrix& matrix) wxOVERRIDE
++    {
++        double a, b, c, d, tx, ty;
++        matrix.Get(&a, &b, &c, &d, &tx, &ty);
++
++        // b and c are intentionally swapped
++        EM_ASM({
++          transform($0, $1, $2, $3, $4, $5, $6);
++        }, GetJavascriptId(), a, c, b, d, tx, ty);
++    }
++
++    virtual void SetTransform(const wxGraphicsMatrix& matrix) wxOVERRIDE
++    {
++        double a, b, c, d, tx, ty;
++        matrix.Get(&a, &b, &c, &d, &tx, &ty);
++
++        // b and c are intentionally swapped
++        EM_ASM({
++          setTransform($0, $1, $2, $3, $4, $5, $6);
++        }, GetJavascriptId(), a, c, b, d, tx, ty);
++    }
++
++    virtual wxGraphicsMatrix GetTransform() const wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("GetTransform is not implemented"));
++        return wxGraphicsMatrix();
++    }
++
++    virtual void SetPen(const wxGraphicsPen& pen) wxOVERRIDE
++    {
++        wxGraphicsContext::SetPen(pen);
++        if (!m_pen.IsNull())
++        {
++            const wxPen& wxpen = GetWXPen();
++            SetPenForGraphicsContext(wxpen, GetJavascriptId());
++        }
++    }
++
++    virtual void SetBrush(const wxGraphicsBrush& brush) wxOVERRIDE
++    {
++        wxGraphicsContext::SetBrush(brush);
++        if (!m_brush.IsNull())
++        {
++            SetBrushForGraphicsContext(GetWXBrush(), GetJavascriptId());
++        }
++    }
++
++    virtual void SetFont(const wxGraphicsFont& font) wxOVERRIDE
++    {
++        wxGraphicsContext::SetFont(font);
++        if (!m_font.IsNull())
++        {
++            const wxFont& font = GetWXFont();
++            wxString fontInfoDesc = font.GetNativeFontInfoDesc();
++            const char *fontString = fontInfoDesc.utf8_str();
++
++            // TODO: set underline and strikethrough when context supports textDecoration attribute
++            EM_ASM({
++                setFont($0, UTF8ToString($1));
++            }, GetJavascriptId(), fontString);
++        }
++    }
++
++    virtual void StrokePath(const wxGraphicsPath& path) wxOVERRIDE
++    {
++        if (!m_pen.IsNull() && GetWXPen().IsNonTransparent())
++        {
++            const wxWasmGraphicsPathData* pathData = static_cast<const wxWasmGraphicsPathData*>(path.GetPathData());
++            const std::vector<double>& commandBuffer = pathData->GetCommandBuffer();
++            EM_ASM({
++                drawPath($0, $1, $2, true, false, true);
++            }, GetJavascriptId(),
++               commandBuffer.size(),
++               commandBuffer.data());
++        }
++    }
++
++    virtual void FillPath(const wxGraphicsPath& path, wxPolygonFillMode fillStyle = wxODDEVEN_RULE) wxOVERRIDE
++    {
++        if (!m_brush.IsNull() && GetWXBrush().IsNonTransparent())
++        {
++            const wxWasmGraphicsPathData* pathData = static_cast<const wxWasmGraphicsPathData*>(path.GetPathData());
++            const std::vector<double>& commandBuffer = pathData->GetCommandBuffer();
++            EM_ASM({
++                drawPath($0, $1, $2, $3, true, false);
++            }, GetJavascriptId(),
++               commandBuffer.size(),
++               commandBuffer.data(),
++               fillStyle == wxODDEVEN_RULE);
++        }
++    }
++
++    virtual void DrawPath(const wxGraphicsPath& path, wxPolygonFillMode fillStyle = wxODDEVEN_RULE) wxOVERRIDE
++    {
++        bool fill = !m_brush.IsNull() && GetWXBrush().IsNonTransparent();
++        bool stroke = !m_pen.IsNull() && GetWXPen().IsNonTransparent();
++
++        if (fill || stroke)
++        {
++            const wxWasmGraphicsPathData* pathData = static_cast<const wxWasmGraphicsPathData*>(path.GetPathData());
++            const std::vector<double>& commandBuffer = pathData->GetCommandBuffer();
++            EM_ASM({
++                drawPath($0, $1, $2, $3, $4, $5);
++            }, GetJavascriptId(),
++               commandBuffer.size(),
++               commandBuffer.data(),
++               fillStyle == wxODDEVEN_RULE,
++               fill,
++               stroke);
++        }
++    }
++
++    virtual void GetTextExtent(const wxString &text, wxDouble *width, wxDouble *height,
++          wxDouble *descent = NULL, wxDouble *externalLeading = NULL) const wxOVERRIDE
++    {
++        if (!m_font.IsNull())
++        {
++            const wxFont& font = GetWXFont();
++            wxCoord w, h, d, e;
++
++            font.GetTextExtent(text,
++                               width ? &w : NULL,
++                               height ? &h : NULL,
++                               descent ? &d : NULL,
++                               externalLeading ? &e : NULL);
++
++            if (width) *width = w;
++            if (height) *height = h;
++            if (descent) *descent = d;
++            if (externalLeading) *externalLeading = e;
++        }
++        else
++        {
++            if (width) *width = 0;
++            if (height) *height = 0;
++            if (descent) *descent = 0;
++            if (externalLeading) *externalLeading = 0;
++        }
++    }
++
++    virtual void GetPartialTextExtents(const wxString& WXUNUSED(text), wxArrayDouble& WXUNUSED(widths)) const wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("GetPartialTextExtents is not implemented"));
++    }
++
++    virtual void DrawBitmap(const wxGraphicsBitmap &bmp,
++                            wxDouble x, wxDouble y,
++                            wxDouble w, wxDouble h) wxOVERRIDE
++    {
++        if (!bmp.IsNull())
++        {
++            const wxWasmBitmapData* data = static_cast<const wxWasmBitmapData*>(bmp.GetRefData());
++            const wxBitmap& bitmap = data->GetBitmap();
++            DrawBitmap(bitmap, x, y, w, h);
++        }
++    }
++
++    virtual void DrawBitmap(const wxBitmap &bitmap,
++                            wxDouble x, wxDouble y,
++                            wxDouble w, wxDouble h) wxOVERRIDE
++    {
++        bitmap.SyncToJs();
++
++        EM_ASM({
++            drawBitmap($0, $1, $2, $3, $4, $5);
++        }, GetJavascriptId(), bitmap.GetJavascriptId(), x, y, w, h);
++    }
++
++    virtual void DrawIcon(const wxIcon &icon, wxDouble x, wxDouble y, wxDouble w, wxDouble h) wxOVERRIDE
++    {
++        wxBitmap bitmap;
++        bitmap.CopyFromIcon(icon);
++        DrawBitmap(bitmap, x, y, w, h);
++    }
++
++    virtual void DrawRectangle(wxDouble x, wxDouble y, wxDouble w, wxDouble h) wxOVERRIDE
++    {
++        EM_ASM({
++            drawRect($0, $1, $2, $3, $4, $5, $6);
++        }, GetJavascriptId(),
++           x,
++           y,
++           w,
++           h,
++           !m_brush.IsNull() && GetWXBrush().IsNonTransparent(),
++           !m_pen.IsNull() && GetWXPen().IsNonTransparent());
++    }
++
++    virtual void DrawEllipse(wxDouble x, wxDouble y, wxDouble w, wxDouble h) wxOVERRIDE
++    {
++        EM_ASM({
++            drawEllipse($0, $1, $2, $3, $4, $5, $6);
++        }, GetJavascriptId(),
++           x,
++           y,
++           w,
++           h,
++           !m_brush.IsNull() && GetWXBrush().IsNonTransparent(),
++           !m_pen.IsNull() && GetWXPen().IsNonTransparent());
++    }
++
++protected:
++    virtual void DoDrawText(const wxString& str, wxDouble x, wxDouble y) wxOVERRIDE
++    {
++        if (!m_font.IsNull())
++        {
++            const wxWasmFontData* fontData =
++                static_cast<const wxWasmFontData*>(m_font.GetRefData());
++            const wxColour& textColor = fontData->GetColor();
++
++            const char* s = str.utf8_str();
++
++            wxDouble textHeight;
++            GetTextExtent(str, NULL, &textHeight);
++
++            y += textHeight * (5.0 / 6.0);
++
++            EM_ASM({
++                drawText($0, UTF8ToString($1), $2, $3, $4);
++            }, GetJavascriptId(), s, x, y, textColor.GetRGBA());
++        }
++    }
++
++    inline const wxBrush& GetWXBrush() const {
++        wxASSERT(!m_brush.IsNull());
++        wxWasmBrushData* data = static_cast<wxWasmBrushData*>(m_brush.GetRefData());
++        return data->GetBrush();
++    }
++
++    inline const wxPen& GetWXPen() const {
++        wxASSERT(!m_pen.IsNull());
++        wxWasmPenData* data = static_cast<wxWasmPenData*>(m_pen.GetRefData());
++        return data->GetPen();
++    }
++
++    inline const wxFont& GetWXFont() const {
++        wxASSERT(!m_font.IsNull());
++        wxWasmFontData* data = static_cast<wxWasmFontData*>(m_font.GetRefData());
++        return data->GetFont();
++    }
++
++    inline int GetJavascriptId() const { return m_jsId; }
++
++private:
++    int m_jsId;
++};
++
++class WXDLLIMPEXP_CORE wxWasmGraphicsRenderer : public wxGraphicsRenderer
++{
++public:
++    wxWasmGraphicsRenderer() {}
++
++    virtual ~wxWasmGraphicsRenderer() {}
++
++    virtual wxGraphicsContext* CreateContext(const wxWindowDC& dc) wxOVERRIDE
++    {
++        return new wxWasmGraphicsContext(this, dc);
++    }
++
++    virtual wxGraphicsContext* CreateContext(const wxMemoryDC& dc) wxOVERRIDE
++    {
++        return new wxWasmGraphicsContext(this, dc);
++    }
++
++#if wxUSE_PRINTING_ARCHITECTURE
++    virtual wxGraphicsContext* CreateContext(
++        const wxPrinterDC& WXUNUSED(dc)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("CreateContext for a printer is not implemented"));
++        return NULL;
++    }
++#endif
++
++    virtual wxGraphicsContext* CreateContextFromNativeContext(void* WXUNUSED(context)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("CreateContextFromNativeContext is not implemented"));
++        return NULL;
++    }
++
++    virtual wxGraphicsContext* CreateContextFromNativeWindow(void* WXUNUSED(window)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("CreateContextFromNativeWindow is not implemented"));
++        return NULL;
++    }
++
++#if wxUSE_IMAGE
++    virtual wxGraphicsContext* CreateContextFromImage(wxImage& WXUNUSED(image)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("CreateContextFromImage is not implemented"));
++        return NULL;
++    }
++#endif // wxUSE_IMAGE
++
++    virtual wxGraphicsContext* CreateContext(wxWindow* WXUNUSED(window)) wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("CreateContext is not implemented"));
++        return NULL;
++    }
++
++    virtual wxGraphicsContext* CreateMeasuringContext() wxOVERRIDE
++    {
++        wxFAIL_MSG(wxT("CreateMeasuringContext is not implemented"));
++        return NULL;
++    }
++
++    // Path
++
++    virtual wxGraphicsPath CreatePath() wxOVERRIDE {
++        wxGraphicsPath path;
++        path.SetRefData(new wxWasmGraphicsPathData(this));
++        return path;
++    }
++
++    // Matrix
++
++    virtual wxGraphicsMatrix CreateMatrix(wxDouble a = 1.0, wxDouble b = 0.0,
++                                          wxDouble c = 0.0, wxDouble d = 1.0,
++                                          wxDouble tx = 0.0, wxDouble ty = 0.0) wxOVERRIDE {
++        wxGraphicsMatrix m;
++        wxWasmMatrixData* data = new wxWasmMatrixData(this);
++        data->Set(a, b, c, d, tx, ty);
++        m.SetRefData(data);
++        return m;
++    }
++
++    virtual wxGraphicsPen CreatePen(const wxGraphicsPenInfo& info) wxOVERRIDE {
++        wxGraphicsPen pen;
++        pen.SetRefData(new wxWasmPenData(this, info));
++        return pen;
++    }
++
++    virtual wxGraphicsBrush CreateBrush(const wxBrush& wxbrush) wxOVERRIDE {
++        wxGraphicsBrush brush;
++        brush.SetRefData(new wxWasmBrushData(this, wxbrush));
++        return brush;
++    }
++
++    virtual wxGraphicsBrush
++        CreateLinearGradientBrush(wxDouble WXUNUSED(x1), wxDouble WXUNUSED(y1),
++        wxDouble WXUNUSED(x2), wxDouble WXUNUSED(y2),
++        const wxGraphicsGradientStops& WXUNUSED(stops),
++        const wxGraphicsMatrix& WXUNUSED(matrix) = wxNullGraphicsMatrix) wxOVERRIDE {
++        wxFAIL_MSG(wxT("CreateLinearGradientBrush is not implemented"));
++        return wxGraphicsBrush();
++    }
++
++    virtual wxGraphicsBrush
++        CreateRadialGradientBrush(wxDouble WXUNUSED(startX), wxDouble WXUNUSED(startY),
++        wxDouble WXUNUSED(endX), wxDouble WXUNUSED(endY),
++        wxDouble WXUNUSED(radius),
++        const wxGraphicsGradientStops& WXUNUSED(stops),
++        const wxGraphicsMatrix& WXUNUSED(matrix) = wxNullGraphicsMatrix) wxOVERRIDE {
++        wxFAIL_MSG(wxT("CreateRadialGradientBrush is not implemented"));
++        return wxGraphicsBrush();
++    }
++
++    // sets the font
++    virtual wxGraphicsFont CreateFont(const wxFont& wxfont,
++                                      const wxColour& col = *wxBLACK) wxOVERRIDE {
++        wxGraphicsFont font;
++        if (wxfont.IsOk())
++        {
++            font.SetRefData(new wxWasmFontData(this, wxfont, col));
++        }
++        return font;
++    }
++
++    virtual wxGraphicsFont CreateFont(double sizeInPixels,
++        const wxString& facename,
++        int flags = wxFONTFLAG_DEFAULT,
++        const wxColour& col = *wxBLACK) wxOVERRIDE {
++        wxFont wxfont(wxFontInfo(sizeInPixels).FaceName(facename).AllFlags(flags));
++
++        wxGraphicsFont font;
++        font.SetRefData(new wxWasmFontData(this, wxfont, col));
++        return wxGraphicsFont();
++    }
++
++    virtual wxGraphicsFont CreateFontAtDPI(const wxFont& wxfont,
++                                           const wxRealPoint& WXUNUSED(dpi),
++                                           const wxColour& col) wxOVERRIDE {
++        wxGraphicsFont font;
++        if (wxfont.IsOk())
++        {
++            font.SetRefData(new wxWasmFontData(this, wxfont, col));
++        }
++        return font;
++    }
++
++    // create a native bitmap representation
++    virtual wxGraphicsBitmap CreateBitmap(const wxBitmap& wxbitmap) wxOVERRIDE {
++        wxGraphicsBitmap bitmap;
++        if (wxbitmap.IsOk())
++        {
++            bitmap.SetRefData(new wxWasmBitmapData(this, wxbitmap));
++        }
++        return bitmap;
++    }
++
++#if wxUSE_IMAGE
++    virtual wxGraphicsBitmap CreateBitmapFromImage(const wxImage& WXUNUSED(image)) wxOVERRIDE {
++        wxFAIL_MSG(wxT("CreateBitmapFromImage is not implemented"));
++        return wxGraphicsBitmap();
++    }
++
++    virtual wxImage CreateImageFromBitmap(const wxGraphicsBitmap& WXUNUSED(bmp)) wxOVERRIDE {
++        wxFAIL_MSG(wxT("CreateImageFromBitmap is not implemented"));
++        return wxImage();
++    }
++#endif // wxUSE_IMAGE
++
++    // create a graphics bitmap from a native bitmap
++    virtual wxGraphicsBitmap CreateBitmapFromNativeBitmap(void* WXUNUSED(bitmap)) wxOVERRIDE {
++        wxFAIL_MSG(wxT("CreateBitmapFromNativeBitmap is not implemented"));
++        return wxGraphicsBitmap();
++    }
++
++    // create a subimage from a native image representation
++    virtual wxGraphicsBitmap CreateSubBitmap(const wxGraphicsBitmap& WXUNUSED(bitmap),
++                                             wxDouble WXUNUSED(x), wxDouble WXUNUSED(y),
++                                             wxDouble WXUNUSED(w), wxDouble WXUNUSED(h)) wxOVERRIDE {
++        wxFAIL_MSG(wxT("CreateSubBitmap is not implemented"));
++        return wxGraphicsBitmap();
++    }
++
++    virtual wxString GetName() const wxOVERRIDE {
++        return wxEmptyString;
++    }
++
++    virtual void GetVersion(int *major,
++                            int *minor,
++                            int *micro) const wxOVERRIDE {
++        if (major) *major = 1;
++        if (minor) *minor = 0;
++        if (micro) *micro = 0;
++    }
++
++    wxDECLARE_DYNAMIC_CLASS_NO_COPY(wxWasmGraphicsRenderer);
++};
++
++wxIMPLEMENT_DYNAMIC_CLASS(wxWasmGraphicsRenderer, wxGraphicsRenderer);
++
++static wxWasmGraphicsRenderer gs_wasmGraphicsRenderer;
++
++wxGraphicsRenderer* wxGraphicsRenderer::GetDefaultRenderer()
++{
++    return &gs_wasmGraphicsRenderer;
++}
 diff --git a/src/wasm/keyboard.cpp b/src/wasm/keyboard.cpp
 new file mode 100644
-index 0000000..add7a29
+index 0000000..78a4771
 --- /dev/null
 +++ b/src/wasm/keyboard.cpp
-@@ -0,0 +1,359 @@
+@@ -0,0 +1,372 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        src/wasm/keyboard.cpp
 +// Purpose      Keyboard event converter
@@ -19935,12 +21649,10 @@ index 0000000..add7a29
 +    event->SetRawControlDown(emscriptenEvent.ctrlKey);
 +}
 +
-+void InitKeyEvent(int emscriptenEventType,
++bool InitKeyEvent(int emscriptenEventType,
 +                  const EmscriptenKeyboardEvent& emscriptenEvent,
 +                  wxKeyEvent *event)
 +{
-+    static wxMBConvUTF8 converter;
-+
 +    SetKeyboardModifiers(emscriptenEvent, event);
 +
 +    event->m_rawCode = emscriptenEvent.keyCode;
@@ -19948,32 +21660,42 @@ index 0000000..add7a29
 +
 +    const std::string domKeyCode(emscriptenEvent.code);
 +    const std::string charText(emscriptenEvent.key);
++    const wxString keyText(wxString::FromUTF8(charText.c_str()));
 +
++    //printf("event type: %d\n", emscriptenEventType);
 +    //printf("key code: %lu\n", emscriptenEvent.keyCode);
 +    //printf("char code: %c\n", static_cast<char>(emscriptenEvent.keyCode));
 +    //printf("dom code: %s\n", domKeyCode.c_str());
 +    //printf("char text: %s\n", charText.c_str());
 +
-+    if (emscriptenEventType == EMSCRIPTEN_EVENT_KEYPRESS &&
-+        charText.size() == 1 &&
-+        static_cast<wxKeyCode>(charText.at(0)) <= WXK_DELETE)
++    if (emscriptenEventType == EMSCRIPTEN_EVENT_KEYPRESS)
 +    {
-+        event->m_keyCode = charText.at(0);
++        if (keyText.length() == 1)
++        {
++            event->m_keyCode = keyText[0];
++        }
++        else
++        {
++            return false;
++        }
 +    }
 +    else if (!domKeyCode.empty())
 +    {
 +        event->m_keyCode = DOMKeyCodeToWXKeyCode(domKeyCode.c_str());
++        if (event->m_keyCode == WXK_NONE)
++        {
++            return false;
++        }
 +    }
 +    else
 +    {
-+        event->m_keyCode = WXK_NONE;
++        return false;
 +    }
 +
 +#if wxUSE_UNICODE
-+    if (event->m_keyCode <= WXK_DELETE && event->m_keyCode != WXK_NONE)
++    if (emscriptenEventType == EMSCRIPTEN_EVENT_KEYPRESS)
 +    {
-+        char temp = event->m_keyCode;
-+        converter.ToWChar(&event->m_uniChar, 1, &temp, 1);
++        event->m_uniChar = keyText[0];
 +    }
 +    else
 +    {
@@ -19982,6 +21704,8 @@ index 0000000..add7a29
 +#endif
 +
 +    event->SetTimestamp(0);
++
++    return true;
 +}
 +
 +} // anonymous namespace
@@ -19993,7 +21717,10 @@ index 0000000..add7a29
 +    wxEventType eventType = GetKeyEventType(emscriptenEventType);
 +
 +    keyEvent->SetEventType(eventType);
-+    InitKeyEvent(emscriptenEventType, emscriptenEvent, keyEvent);
++    if (!InitKeyEvent(emscriptenEventType, emscriptenEvent, keyEvent))
++    {
++        return false;
++    }
 +
 +    return true;
 +}
@@ -20058,10 +21785,10 @@ index 0000000..add7a29
 +}
 diff --git a/src/wasm/mouse.cpp b/src/wasm/mouse.cpp
 new file mode 100644
-index 0000000..e3a2d1c
+index 0000000..5f18acb
 --- /dev/null
 +++ b/src/wasm/mouse.cpp
-@@ -0,0 +1,312 @@
+@@ -0,0 +1,374 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        src/wasm/mouse.cpp
 +// Purpose      Mouse event converter
@@ -20072,7 +21799,11 @@ index 0000000..e3a2d1c
 +
 +#include "wx/wxprec.h"
 +
++#include "wx/app.h"
 +#include "wx/event.h"
++#include "wx/weakref.h"
++#include "wx/window.h"
++#include "wx/wasm/private/mouse.h"
 +#include "wx/log.h"
 +#include <emscripten/html5.h>
 +
@@ -20228,8 +21959,8 @@ index 0000000..e3a2d1c
 +                                   wxOrientation orientation,
 +                                   wxMouseEvent *mouseEvent)
 +{
-+    float delta = orientation == wxHORIZONTAL ? delta = emscriptenEvent.deltaX
-+                  : delta = -emscriptenEvent.deltaY;
++    float delta = orientation == wxHORIZONTAL ? emscriptenEvent.deltaX
++                                              : -emscriptenEvent.deltaY;
 +
 +    if (delta == 0)
 +    {
@@ -20289,97 +22020,155 @@ index 0000000..e3a2d1c
 +    return true;
 +}
 +
-+bool EmscriptenTouchEventToWXEvent(int touchEventType,
-+                                   const EmscriptenTouchEvent &touchEvent,
-+                                   wxMouseEvent *mouseEvent)
++namespace
 +{
-+    static bool hasTouch = false;
-+    static long firstTouchId = 0;
 +
-+    wxEventType eventType = wxEVT_NULL;
-+    unsigned short buttons;
-+    int clickCount;
-+    int touchIndex;
++enum class TouchMode { Idle, Mouse, PendingPan, Panning };
 +
-+    if (touchEventType == EMSCRIPTEN_EVENT_TOUCHSTART)
++struct TouchState
++{
++    TouchMode mode = TouchMode::Idle;
++    long id = 0;
++    wxWeakRef<wxWindow> target;
++    wxPoint previous;
++    double startTime = 0;
++};
++
++TouchState touch;
++
++void SendTouchMouseEvent(wxApp& app, const EmscriptenTouchEvent& input,
++                         wxEventType type, const wxPoint& pos)
++{
++    wxMouseEvent event(type);
++    SetKeyboardState(input.ctrlKey, input.shiftKey, input.altKey, input.metaKey, &event);
++    event.SetPosition(pos);
++    event.SetLeftDown(type != wxEVT_LEFT_UP);
++    event.m_clickCount = type == wxEVT_MOTION ? 0 : 1;
++
++    if (type == wxEVT_LEFT_DOWN)
 +    {
-+        if (!hasTouch && touchEvent.numTouches == 1)
-+        {
-+            hasTouch = true;
-+            firstTouchId = touchEvent.touches[0].identifier;
-+
-+            eventType = wxEVT_LEFT_DOWN;
-+            buttons = 1;
-+            clickCount = 1;
-+            touchIndex = 0;
-+        }
++        wxMouseEvent move(event);
++        move.SetEventType(wxEVT_MOTION);
++        move.SetLeftDown(false);
++        move.m_clickCount = 0;
++        app.HandleMouseEvent(&move);
 +    }
-+    else if (touchEventType == EMSCRIPTEN_EVENT_TOUCHEND ||
-+             touchEventType == EMSCRIPTEN_EVENT_TOUCHCANCEL)
++    app.HandleMouseEvent(&event);
++}
++
++void SendPan(const wxPoint& pos, bool start, bool end)
++{
++    wxPanGestureEvent pan(touch.target->GetId());
++    pan.SetEventObject(touch.target.get());
++    pan.SetPosition(touch.target->ScreenToClient(pos));
++    pan.SetDelta(wxPoint(0, pos.y - touch.previous.y));
++    pan.SetGestureStart(start);
++    pan.SetGestureEnd(end);
++    touch.previous = pos;
++    touch.target->HandleWindowEvent(pan);
++}
++
++void UpdateTouch(wxApp& app, int type, const EmscriptenTouchEvent& input,
++                 const wxPoint& pos)
++{
++    const bool cancelled = type == EMSCRIPTEN_EVENT_TOUCHCANCEL;
++    const bool ended = cancelled || type == EMSCRIPTEN_EVENT_TOUCHEND;
++    if (touch.mode != TouchMode::Mouse)
 +    {
-+        if (hasTouch)
++        if (!touch.target || !touch.target->IsEnabled() ||
++            !touch.target->IsShownOnScreen() || !touch.target->IsVerticalPanEnabled())
++            return;
++
++        if (touch.mode == TouchMode::Panning)
 +        {
-+            for (int i = 0; i < touchEvent.numTouches; i++)
-+            {
-+                if (firstTouchId == touchEvent.touches[i].identifier &&
-+                    (touchEvent.touches[i].isChanged ||
-+                     touchEventType == EMSCRIPTEN_EVENT_TOUCHCANCEL))
-+                {
-+                    hasTouch = false;
-+
-+                    eventType = wxEVT_LEFT_UP;
-+                    buttons = 0;
-+                    clickCount = 1;
-+                    touchIndex = i;
-+                }
-+            }
++            SendPan(cancelled ? touch.previous : pos, false, ended);
++            return;
 +        }
-+    }
-+    else if (touchEventType == EMSCRIPTEN_EVENT_TOUCHMOVE)
-+    {
-+        if (hasTouch)
++
++        if (cancelled)
++            return;
++
++        const wxPoint delta = pos - touch.previous;
++        const int threshold = 6; // Canvas coordinates are CSS pixels.
++        const bool moved = abs(delta.x) >= threshold || abs(delta.y) >= threshold;
++        if (!moved && !ended)
++            return;
++
++        // Holding before moving preserves vertical drag-and-drop on a scrollable list.
++        const bool held = input.timestamp - touch.startTime >= 400;
++        if (moved && !held && abs(delta.y) >= abs(delta.x))
 +        {
-+            for (int i = 0; i < touchEvent.numTouches; i++)
-+            {
-+                if (firstTouchId == touchEvent.touches[i].identifier &&
-+                    touchEvent.touches[i].isChanged)
-+                {
-+                    eventType = wxEVT_MOTION;
-+                    buttons = 1;
-+                    clickCount = 0;
-+                    touchIndex = i;
-+                }
-+            }
++            touch.mode = TouchMode::Panning;
++            SendPan(pos, true, ended);
++            return;
 +        }
++
++        // A popup or a layout change may have replaced the original target.
++        if (app.GetMouseWindow(touch.previous) != touch.target.get())
++            return;
++
++        touch.mode = TouchMode::Mouse;
++        SendTouchMouseEvent(app, input, wxEVT_LEFT_DOWN, touch.previous);
 +    }
 +
-+    if (eventType != wxEVT_NULL)
-+    {
-+        mouseEvent->SetEventType(eventType);
-+        mouseEvent->m_clickCount = clickCount;
++    SendTouchMouseEvent(app, input, ended ? wxEVT_LEFT_UP : wxEVT_MOTION, pos);
++}
 +
-+        SetKeyboardState(touchEvent.ctrlKey,
-+                         touchEvent.shiftKey,
-+                         touchEvent.altKey,
-+                         touchEvent.metaKey,
-+                         mouseEvent);
-+        SetMouseState(touchEvent.touches[touchIndex].targetX,
-+                      touchEvent.touches[touchIndex].targetY,
-+                      buttons,
-+                      mouseEvent);
++} // anonymous namespace
++
++void wxWasmResetTouch()
++{
++    touch.mode = TouchMode::Idle;
++    touch.target.Release();
++}
++
++bool wxWasmHandleTouch(wxApp& app, int type, const EmscriptenTouchEvent& input)
++{
++    if (type == EMSCRIPTEN_EVENT_TOUCHSTART)
++    {
++        if (touch.mode != TouchMode::Idle || input.numTouches != 1)
++            return touch.mode != TouchMode::Idle;
++
++        const EmscriptenTouchPoint& point = input.touches[0];
++        touch.id = point.identifier;
++        touch.previous = wxPoint(point.targetX, point.targetY);
++        touch.startTime = input.timestamp;
++        wxWindow* window = app.GetMouseWindow(touch.previous);
++        if (window && window->IsVerticalPanEnabled() && window->IsEnabled())
++        {
++            touch.target = window;
++            touch.mode = TouchMode::PendingPan;
++        }
++        else
++        {
++            touch.mode = TouchMode::Mouse;
++            SendTouchMouseEvent(app, input, wxEVT_LEFT_DOWN, touch.previous);
++        }
 +        return true;
 +    }
-+    else
-+    {
++
++    if (touch.mode == TouchMode::Idle)
 +        return false;
++
++    for (int i = 0; i < input.numTouches; ++i)
++    {
++        const EmscriptenTouchPoint& point = input.touches[i];
++        if (point.identifier == touch.id && point.isChanged)
++        {
++            UpdateTouch(app, type, input, wxPoint(point.targetX, point.targetY));
++            if (type != EMSCRIPTEN_EVENT_TOUCHMOVE)
++                wxWasmResetTouch();
++            break;
++        }
 +    }
++    return true;
 +}
 diff --git a/src/wasm/nonownedwnd.cpp b/src/wasm/nonownedwnd.cpp
 new file mode 100644
-index 0000000..b4bf41e
+index 0000000..759d387
 --- /dev/null
 +++ b/src/wasm/nonownedwnd.cpp
-@@ -0,0 +1,160 @@
+@@ -0,0 +1,165 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/nonownedwnd.cpp
 +// Purpose:     wxNonOwnedWindow implementation
@@ -20392,7 +22181,6 @@ index 0000000..b4bf41e
 +
 +#include "wx/app.h"
 +#include "wx/nonownedwnd.h"
-+#include "wx/wasm/private.h"
 +#include "wx/wasm/private/display.h"
 +
 +#include <emscripten.h>
@@ -20492,6 +22280,9 @@ index 0000000..b4bf41e
 +
 +void wxNonOwnedWindow::Raise()
 +{
++    wxTopLevelWindows.DeleteObject(this);
++    wxTopLevelWindows.Append(this);
++
 +    EM_ASM({
 +        raiseWindow($0);
 +    }, GetCSSId());
@@ -20523,6 +22314,9 @@ index 0000000..b4bf41e
 +        }
 +    }
 +
++    wxTopLevelWindows.DeleteObject(this);
++    wxTopLevelWindows.Insert(this);
++
 +    EM_ASM({
 +        lowerWindow($0);
 +    }, GetCSSId());
@@ -20538,14 +22332,14 @@ index 0000000..b4bf41e
 +
 +bool wxNonOwnedWindow::IsMainFrame() const
 +{
-+    return !wxTopLevelWindows.IsEmpty() && this == wxTopLevelWindows[0];
++    return GetCSSId() == 0;
 +}
 diff --git a/src/wasm/pen.cpp b/src/wasm/pen.cpp
 new file mode 100644
-index 0000000..8e86b77
+index 0000000..1352188
 --- /dev/null
 +++ b/src/wasm/pen.cpp
-@@ -0,0 +1,306 @@
+@@ -0,0 +1,325 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/pen.cpp
 +// Purpose:     wxPen implementation
@@ -20591,12 +22385,22 @@ index 0000000..8e86b77
 +        m_cap = data.m_cap;
 +        m_stipple = data.m_stipple ? new wxBitmap(*data.m_stipple) : NULL;
 +        m_dashCount = data.m_dashCount;
-+        m_dash = data.m_dash;
++        if (m_dashCount > 0)
++        {
++            wxDash* dash = new wxDash[m_dashCount];
++            memcpy(dash, data.m_dash, m_dashCount * sizeof(wxDash));
++            m_dash = dash;
++        }
++        else
++        {
++            m_dash = NULL;
++        }
 +    }
 +
 +    ~wxPenRefData()
 +    {
 +        delete m_stipple;
++        delete [] m_dash;
 +    }
 +
 +    bool operator==(const wxPenRefData& data) const
@@ -20636,8 +22440,18 @@ index 0000000..8e86b77
 +
 +    inline void SetDashes(int dashCount, const wxDash *dash)
 +    {
++        delete [] m_dash;
 +        m_dashCount = dashCount;
-+        m_dash = dash;
++        if (m_dashCount > 0)
++        {
++            wxDash* dashCopy = new wxDash[m_dashCount];
++            memcpy(dashCopy, dash, m_dashCount * sizeof(wxDash));
++            m_dash = dashCopy;
++        }
++        else
++        {
++            m_dash = NULL;
++        }
 +    }
 +
 +protected:
@@ -20708,7 +22522,7 @@ index 0000000..8e86b77
 +{
 +    AllocExclusive();
 +
-+    M_PENDATA->SetColour(colour.GetRGBA());
++    M_PENDATA->SetColour(colour);
 +}
 +
 +void wxPen::SetColour(unsigned char red, unsigned char green, unsigned char blue)
@@ -20851,7 +22665,6 @@ index 0000000..8e86b77
 +
 +    return const_cast<wxDash*>(M_PENDATA->GetDash());
 +}
-+
 diff --git a/src/wasm/popupwin.cpp b/src/wasm/popupwin.cpp
 new file mode 100644
 index 0000000..8ebf758
@@ -20997,10 +22810,10 @@ index 0000000..10e2ffb
 +}
 diff --git a/src/wasm/timer.cpp b/src/wasm/timer.cpp
 new file mode 100644
-index 0000000..73c6b94
+index 0000000..f05f119
 --- /dev/null
 +++ b/src/wasm/timer.cpp
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,111 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        src/wasm/timer.cpp
 +// Purpose:     wxTimer implementation
@@ -21069,11 +22882,12 @@ index 0000000..73c6b94
 +{
 +    int intervalMs = m_timer->GetInterval();
 +
-+    m_deadlineMs += intervalMs;
++    wxLongLong curTimeMs = wxGetUTCTimeMillis();
 +
-+    int timeLeftMs = (m_deadlineMs - wxGetUTCTimeMillis()).ToLong();
-+    timeLeftMs = wxMax(timeLeftMs, 0);
-+    timeLeftMs = wxMin(timeLeftMs, intervalMs);
++    int timeLeftMs = (m_deadlineMs + intervalMs - curTimeMs).ToLong();
++    timeLeftMs = wxClip(timeLeftMs, 0, intervalMs);
++
++    m_deadlineMs = curTimeMs + timeLeftMs;
 +
 +    ScheduleTimerCallback(timeLeftMs, m_callbackFunc);
 +}
@@ -21113,10 +22927,10 @@ index 0000000..73c6b94
 +#endif // wxUSE_TIMER
 diff --git a/src/wasm/toplevel.cpp b/src/wasm/toplevel.cpp
 new file mode 100644
-index 0000000..ce006aa
+index 0000000..bb7d9a3
 --- /dev/null
 +++ b/src/wasm/toplevel.cpp
-@@ -0,0 +1,286 @@
+@@ -0,0 +1,359 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/toplevel.cpp
 +// Purpose:     wxTopLevelWindowWasm implementation
@@ -21133,18 +22947,49 @@ index 0000000..ce006aa
 +#include "wx/settings.h"
 +#include "wx/toplevel.h"
 +
-+#include "wx/wasm/private.h"
 +#include "wx/wasm/private/display.h"
 +
 +#include <emscripten.h>
 +#include <emscripten/html5.h>
 +
-+static const wxCoord TITLE_BAR_HEIGHT = 22;
++static const wxCoord TITLE_BAR_HEIGHT = 33;
 +static const wxColour TITLE_BAR_BACKGROUND_COLOUR(200, 200, 200);
 +static const wxColour TITLE_BAR_FOREGROUND_COLOUR(40, 40, 40);
++static const wxColour TITLE_BAR_BACKGROUND_COLOUR_LIGHT(242, 238, 246);
++static const wxColour TITLE_BAR_FOREGROUND_COLOUR_LIGHT(40, 40, 40);
++static const wxColour TITLE_BAR_BACKGROUND_COLOUR_DARK(40, 40, 40);
++static const wxColour TITLE_BAR_FOREGROUND_COLOUR_DARK(200, 200, 200);
++static const wxColour TITLE_BAR_BORDER_COLOUR_LIGHT(191, 185, 201);
++static const wxColour TITLE_BAR_BORDER_COLOUR_DARK(0, 0, 0);
 +
 +static const wxCoord MINIMIZE_BUTTON_SIZE = 16;
 +static const wxCoord MINIMIZE_BUTTON_PADDING = 3;
++
++wxNonOwnedWindow *wxGetMainFrameWindow()
++{
++    wxNonOwnedWindow *window = NULL;
++
++    for (wxWindowList::iterator windowIter = wxTopLevelWindows.begin();
++         windowIter != wxTopLevelWindows.end();
++         ++windowIter)
++    {
++        wxNonOwnedWindow *topLevelWindow =
++            static_cast<wxNonOwnedWindow *>(*windowIter);
++
++        if (topLevelWindow->IsMainFrame())
++        {
++            window = topLevelWindow;
++            break;
++        }
++    }
++
++    if (window == NULL && wxTheApp != NULL && wxTheApp->GetTopWindow() != NULL)
++    {
++        window = wxTheApp->GetTopWindow()->GetTopLevelWindow();
++    }
++
++    return window;
++}
 +
 +// ----------------------------------------------------------------------------
 +// wxTopLevelWindowWasm
@@ -21188,7 +23033,7 @@ index 0000000..ce006aa
 +bool wxTopLevelWindowWasm::HasTitleBar() const
 +{
 +    // Main frame already has a native title bar.
-+    return !IsMainFrame() && !(GetWindowStyle() & wxFRAME_NO_TASKBAR);
++    return !IsMainFrame() && (GetWindowStyle() & wxCAPTION) != 0;
 +}
 +
 +wxPoint wxTopLevelWindowWasm::GetClientAreaOrigin() const
@@ -21285,6 +23130,34 @@ index 0000000..ce006aa
 +            document.title = UTF8ToString($0);
 +        }, static_cast<const char *>(title.utf8_str()));
 +    }
++    else if (HasTitleBar())
++    {
++        Refresh();
++    }
++}
++
++wxColour wxTopLevelWindowWasm::GetTitleBarBackgroundColour() const
++{
++    if (wxTheApp->GetAppearance() == wxApp::Appearance::System)
++        return TITLE_BAR_BACKGROUND_COLOUR;
++
++    return wxTheApp->GetAppearance() == wxApp::Appearance::Dark
++        ? TITLE_BAR_BACKGROUND_COLOUR_DARK : TITLE_BAR_BACKGROUND_COLOUR_LIGHT;
++}
++
++wxColour wxTopLevelWindowWasm::GetTitleBarForegroundColour() const
++{
++    if (wxTheApp->GetAppearance() == wxApp::Appearance::System)
++        return TITLE_BAR_FOREGROUND_COLOUR;
++
++    return wxTheApp->GetAppearance() == wxApp::Appearance::Dark
++        ? TITLE_BAR_FOREGROUND_COLOUR_DARK : TITLE_BAR_FOREGROUND_COLOUR_LIGHT;
++}
++
++wxColour wxTopLevelWindowWasm::GetTitleBarBorderColour() const
++{
++    return wxTheApp->GetAppearance() == wxApp::Appearance::Dark
++        ? TITLE_BAR_BORDER_COLOUR_DARK : TITLE_BAR_BORDER_COLOUR_LIGHT;
 +}
 +
 +void wxTopLevelWindowWasm::DrawTitleText(wxDC& dc, const wxRect& rect)
@@ -21298,8 +23171,8 @@ index 0000000..ce006aa
 +
 +    wxFont font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT).Bold();
 +
-+    dc.SetTextBackground(TITLE_BAR_BACKGROUND_COLOUR);
-+    dc.SetTextForeground(TITLE_BAR_FOREGROUND_COLOUR);
++    dc.SetTextBackground(GetTitleBarBackgroundColour());
++    dc.SetTextForeground(GetTitleBarForegroundColour());
 +    dc.SetFont(font);
 +
 +    dc.DrawText(GetTitle(), textX, textY);
@@ -21317,7 +23190,7 @@ index 0000000..ce006aa
 +    m_minimizeButtonRect.x = buttonX - MINIMIZE_BUTTON_PADDING;
 +    m_minimizeButtonRect.y = buttonY - MINIMIZE_BUTTON_PADDING;
 +
-+    dc.SetPen(wxPen(TITLE_BAR_FOREGROUND_COLOUR, 2));
++    dc.SetPen(wxPen(GetTitleBarForegroundColour(), 2));
 +
 +    dc.DrawLine(buttonX, buttonY, buttonX + buttonWidth, buttonY + buttonHeight);
 +    dc.DrawLine(buttonX, buttonY + buttonHeight, buttonX + buttonWidth, buttonY);
@@ -21348,13 +23221,27 @@ index 0000000..ce006aa
 +        wxWindowDC dc(this);
 +        wxRect ncRect(0, 0, GetSize().x, TITLE_BAR_HEIGHT);
 +
-+        dc.SetBrush(TITLE_BAR_BACKGROUND_COLOUR);
++        dc.SetBrush(GetTitleBarBackgroundColour());
 +        dc.SetPen(*wxTRANSPARENT_PEN);
 +
 +        dc.DrawRectangle(ncRect);
 +
-+        DrawTitleText(dc, ncRect);
-+        DrawMinimizeButton(dc, ncRect);
++        wxRect contentRect = ncRect;
++        const bool hasAppearance =
++            wxTheApp->GetAppearance() != wxApp::Appearance::System;
++
++        if (hasAppearance)
++            contentRect.height -= 1;
++
++        DrawTitleText(dc, contentRect);
++        DrawMinimizeButton(dc, contentRect);
++
++        if (hasAppearance)
++        {
++            dc.SetBrush(GetTitleBarBorderColour());
++            dc.SetPen(*wxTRANSPARENT_PEN);
++            dc.DrawRectangle(0, ncRect.GetBottom(), ncRect.width, 1);
++        }
 +    }
 +}
 +
@@ -21405,10 +23292,10 @@ index 0000000..ce006aa
 +}
 diff --git a/src/wasm/utils.cpp b/src/wasm/utils.cpp
 new file mode 100644
-index 0000000..7d1df3f
+index 0000000..18d577d
 --- /dev/null
 +++ b/src/wasm/utils.cpp
-@@ -0,0 +1,172 @@
+@@ -0,0 +1,171 @@
 +
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        src/wasm/utils.cpp
@@ -21423,7 +23310,6 @@ index 0000000..7d1df3f
 +#include "wx/app.h"
 +#endif // WX_PRECOMP
 +
-+#include "wx/wasm/private.h"
 +#include "wx/private/launchbrowser.h"
 +
 +#include <emscripten.h>
@@ -21583,10 +23469,10 @@ index 0000000..7d1df3f
 +
 diff --git a/src/wasm/window.cpp b/src/wasm/window.cpp
 new file mode 100644
-index 0000000..d6d0286
+index 0000000..be459bd
 --- /dev/null
 +++ b/src/wasm/window.cpp
-@@ -0,0 +1,706 @@
+@@ -0,0 +1,745 @@
 +/////////////////////////////////////////////////////////////////////////////
 +// Name:        wx/wasm/window.cpp
 +// Purpose:     wxWasmWindow implementation
@@ -21607,6 +23493,8 @@ index 0000000..d6d0286
 +#include "wx/menu.h"
 +#include "wx/nonownedwnd.h"
 +#include "wx/wasm/private/display.h"
++
++#include <emscripten.h>
 +
 +#define TRACE_WINDOW wxT("window")
 +#define TRACE_PAINT wxT("paint")
@@ -21678,6 +23566,16 @@ index 0000000..d6d0286
 +
 +    m_childNeedsPaint = true;
 +    m_selfNeedsPaint = true;
++    m_verticalPanEnabled = false;
++}
++
++bool wxWindowWasm::EnableTouchEvents(int eventsMask)
++{
++    if (eventsMask != wxTOUCH_NONE && eventsMask != wxTOUCH_VERTICAL_PAN_GESTURE)
++        return false;
++
++    m_verticalPanEnabled = eventsMask == wxTOUCH_VERTICAL_PAN_GESTURE;
++    return true;
 +}
 +
 +bool wxWindowWasm::Create(wxWindow *parent,
@@ -21722,6 +23620,7 @@ index 0000000..d6d0286
 +        wxWindowList& children = GetParent()->GetChildren();
 +        children.DeleteObject(this);
 +        children.Append(this);
++        GetParent()->Refresh();
 +    }
 +}
 +
@@ -21732,6 +23631,7 @@ index 0000000..d6d0286
 +        wxWindowList& children = GetParent()->GetChildren();
 +        children.DeleteObject(this);
 +        children.Insert(this);
++        GetParent()->Refresh();
 +    }
 +}
 +
@@ -21739,6 +23639,19 @@ index 0000000..d6d0286
 +{
 +    if (wxWindowBase::Show(show))
 +    {
++        if (!show)
++        {
++            if (gs_captureWindow != NULL && IsDescendant(gs_captureWindow))
++            {
++                gs_captureWindow->ReleaseMouse();
++            }
++
++            if (gs_focusWindow != NULL && IsDescendant(gs_focusWindow))
++            {
++                gs_focusWindow->KillFocus();
++            }
++        }
++
 +        if (show)
 +        {
 +            Refresh();
@@ -21867,7 +23780,10 @@ index 0000000..d6d0286
 +    //printf("PaintSelf: %p %d %d %d %d\n",
 +    //       this, r.GetX(), r.GetY(), r.GetWidth(), r.GetHeight());
 +
-+    EraseBackgroundWindow();
++    if (GetBackgroundStyle() != wxBG_STYLE_PAINT)
++    {
++        EraseBackgroundWindow();
++    }
 +
 +    if (GetClientRect() != GetRect())
 +    {
@@ -21951,9 +23867,7 @@ index 0000000..d6d0286
 +        return false;
 +    }
 +
-+    bool mouseInsideWindow = GetScreenRect().Contains(wxGetMousePosition());
-+
-+    if (GetCapture() == NULL && mouseInsideWindow)
++    if (g_mouseWindow == this)
 +    {
 +        if (cursor.IsOk())
 +        {
@@ -22225,6 +24139,12 @@ index 0000000..d6d0286
 +void wxWindowWasm::DoCaptureMouse()
 +{
 +    gs_captureWindow = this;
++
++    EM_ASM({
++        if (typeof onCaptureMouse !== 'undefined') {
++            onCaptureMouse(true);
++        }
++    });
 +}
 +
 +void wxWindowWasm::DoReleaseMouse()
@@ -22232,6 +24152,12 @@ index 0000000..d6d0286
 +    wxASSERT_MSG(gs_captureWindow == this, wxT("attempt to release mouse, but this window hasn't captured it"));
 +
 +    gs_captureWindow = NULL;
++
++    EM_ASM({
++        if (typeof onCaptureMouse !== 'undefined') {
++            onCaptureMouse(false);
++        }
++    });
 +}
 +
 +void wxWindowWasm::DoThaw()
@@ -22292,7 +24218,6 @@ index 0000000..d6d0286
 +{
 +    return wxGenericFindWindowAtPoint(pt);
 +}
-+
 diff --git a/src/zlib/gzguts.h b/src/zlib/gzguts.h
 index 990a4d2..aefbbd8 100644
 --- a/src/zlib/gzguts.h

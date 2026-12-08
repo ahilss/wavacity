@@ -325,6 +325,34 @@ Pass `-Daudacity_use_vst3sdk=system` to CMake. CMake will build the SDK during t
 
 ## Wavacity browser release checks
 
+### Updating wxWidgets-Wasm
+
+The browser build applies `emscripten/libs/wxwidgets-wasm/nacl.patch` to the
+pinned wxWidgets 3.1.5 archive. The `3.1.5-6` package replays the
+Transitions DJ commits after `0128881` through `96cef578c0b5`. The local
+replay is on `codex/audacity-wasm-port` in
+`build/emscripten/wxwidgets-wasm-audacity` at `b2991f41d397`.
+
+- Cherry-pick each change onto the Audacity wx tree so the menu-bar sizing
+  and idle-event dispatch fixes carry forward.
+- Keep the log record change from `63cb7aa` and the title-bar height change
+  from `42554d7`. The later appearance API from `e6d1017` is opt-in, so
+  Audacity starts with its existing palette.
+- The replay includes an Audacity compatibility commit for its enabled
+  printing architecture. The canvas renderer provides the required printer
+  overload and returns no canvas context for a printer device.
+- Generate `nacl.patch` from the unpatched archive commit to the replay
+  tip. Bump the version in `pkg_info` to invalidate the installed package.
+  Move the old source checkout and object directory out of
+  `build/emscripten/out/build/wxwidgets-wasm/` so webports can apply the
+  new patch and regenerate dependencies for the updated headers. Keep
+  the archive and SDK in place.
+- Run `./build_emscripten.sh` from the Audacity port checkout. Compare the
+  patched wx tree with the replay tip and run the browser checks against
+  the new bundle. The updated port measures the editor host element. The
+  HTML wrapper sizes that element with CSS and applies wx window bounds
+  to the canvas and secondary windows.
+
 At each rebase checkpoint, update Help → About Audacity from the upstream
 commit used as the rebase base. Run this from the source checkout and commit
 the generated `emscripten/apps/wavacity/AudacityRevision.h` with the port.

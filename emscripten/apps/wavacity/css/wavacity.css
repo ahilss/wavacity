@@ -83,6 +83,12 @@ body {
   z-index: 200;
 }
 
+#main-window {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
 #splash-screen {
   width: 100%;
   text-align: center;

@@ -163,14 +163,15 @@ if (typeof navigator !== 'undefined') {
 
     var windowData = windowMap.get(id);
 
-    var header = document.getElementsByClassName('header')[0];
-    var headerHeight = header ? header.offsetHeight : 0;
-
-    var window = windowData.window;
-    window.style.left = x + 'px';
-    window.style.top = y + headerHeight + 'px';
-    window.style.width = width + 'px';
-    window.style.height = height + 'px';
+    if (id !== 0) {
+      var header = document.getElementsByClassName('header')[0];
+      var headerHeight = header ? header.offsetHeight : 0;
+      var window = windowData.window;
+      window.style.left = x + 'px';
+      window.style.top = y + headerHeight + 'px';
+      window.style.width = width + 'px';
+      window.style.height = height + 'px';
+    }
 
     var canvas = windowData.canvas;
 
