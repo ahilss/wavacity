@@ -239,6 +239,11 @@ void AButton::SetAlternateImages(unsigned idx,
    mImages[idx][AButtonDis] = dis;
 }
 
+void AButton::SetIcon(const wxBitmap& icon)
+{
+   SetIcons(icon, wxNullBitmap, wxNullBitmap);
+}
+
 void AButton::SetIcon(const wxImage& icon)
 {
    SetAlternateIcon(0, icon);
@@ -368,7 +373,26 @@ void AButton::OnPaint(wxPaintEvent & WXUNUSED(event))
       const auto buttonState = GetState();
       const auto isFrameTextButton = mType == FrameTextVButton || mType == FrameTextHButton;
       if(mType == ImageButton)
-         dc.DrawBitmap(mImages[imageIdx][buttonState], buttonRect.GetTopLeft());
+      {
+         const auto &image = mImages[imageIdx][buttonState];
+         dc.DrawBitmap(image, buttonRect.GetTopLeft());
+
+         if(imageIdx < mIcons.size())
+         {
+            const auto &icon = mIcons[imageIdx][buttonState];
+
+            if(icon.IsOk())
+            {
+               const int inset = buttonState == AButtonDown ||
+                  buttonState == AButtonOverDown ? 1 : 0;
+               const auto offset = (image.GetSize() - icon.GetSize()) / 2;
+               dc.DrawBitmap(icon,
+                  wxPoint(
+                     std::max(0, offset.x) + inset,
+                     std::max(0, offset.y) + inset));
+            }
+         }
+      }
       else if(mType == FrameButton || isFrameTextButton)
       {
          wxBitmap bitmap = mImages[imageIdx][buttonState];

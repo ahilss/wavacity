@@ -258,7 +258,7 @@ void MeterToolBar::Populate()
          theTheme.Image(bmpRecoloredDownSmall),
          theTheme.Image(bmpRecoloredHiliteSmall),
          theTheme.Image(bmpRecoloredUpSmall));
-      mRecordSetupButton->SetIcon(theTheme.Image(bmpMic));
+      mRecordSetupButton->SetIcon(theTheme.Bitmap(bmpMic));
       mRecordSetupButton->SetButtonType(AButton::Type::FrameButton);
       mRecordSetupButton->SetMinSize({25, 25});
       mRecordSetupButton->SetMaxSize({25, 25});
@@ -312,7 +312,7 @@ void MeterToolBar::Populate()
          theTheme.Image(bmpRecoloredDownSmall),
          theTheme.Image(bmpRecoloredHiliteSmall),
          theTheme.Image(bmpRecoloredUpSmall));
-      mPlaySetupButton->SetIcon(theTheme.Image(bmpSpeaker));
+      mPlaySetupButton->SetIcon(theTheme.Bitmap(bmpSpeaker));
       mPlaySetupButton->SetButtonType(AButton::Type::FrameButton);
       mPlaySetupButton->SetMinSize({25, 25});
       mPlaySetupButton->SetMaxSize({25, 25});

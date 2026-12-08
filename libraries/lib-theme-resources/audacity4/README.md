@@ -3,7 +3,7 @@
 Copyright © MuseScore/Audacity and others. Distributed under GPL-3.0-only.
 The repository’s LICENSE.txt includes GPLv3.
 
-ToolbarGlyphs.ttf contains the 12 glyphs selected from MusescoreIcon.ttf at
+ToolbarGlyphs.ttf contains glyphs selected from MusescoreIcon.ttf at
 Muse Framework commit dc29e8c4dde7bb7de379f74f19a71034e889099f.
 Audacity 4.0.2 pins that framework version. The generator lists the
 codepoints and fits each glyph inside the original toolbar image’s 2×

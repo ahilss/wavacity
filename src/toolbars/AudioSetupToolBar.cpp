@@ -161,7 +161,7 @@ void AudioSetupToolBar::MakeAudioSetupButton()
       theTheme.Image(bmpRecoloredDownSmall),
       theTheme.Image(bmpRecoloredHiliteSmall),
       theTheme.Image(bmpRecoloredUpSmall));
-   mAudioSetup->SetIcon(theTheme.Image(bmpSetup));
+   mAudioSetup->SetIcon(theTheme.Bitmap(bmpSetup));
    mAudioSetup->SetForegroundColour(theTheme.Colour(clrTrackPanelText));
    mAudioSetup->SetMinSize(size);
    mAudioSetup->SetMaxSize(size);

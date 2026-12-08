@@ -849,21 +849,14 @@ AButton * ToolBar::MakeButton(wxWindow *parent,
                               bool processdownevents,
                               wxSize size)
 {
-   // wxMax to cater for case of image being bigger than the button.
-   int xoff = wxMax( 0, (size.GetWidth() - theTheme.Image(eStandardUp).GetWidth())/2);
-   int yoff = wxMax( 0, (size.GetHeight() - theTheme.Image(eStandardUp).GetHeight())/2);
-
-   typedef std::unique_ptr<wxImage> wxImagePtr;
-   wxImagePtr up2        (OverlayImage(eUp,     eStandardUp, xoff, yoff));
-   wxImagePtr hilite2    (OverlayImage(eHilite, eStandardUp, xoff, yoff));
-   wxImagePtr down2      (OverlayImage(eDown,   eStandardDown, xoff + 1, yoff + 1));
-   wxImagePtr downHi2    (OverlayImage(eDownHi, eStandardDown, xoff + 1, yoff + 1));
-   wxImagePtr disable2   (OverlayImage(eUp,     eDisabled, xoff, yoff));
-
    wxASSERT(parent); // to justify safenew
-   AButton * button =
-      safenew AButton(parent, id, placement, size, *up2, *hilite2, *down2, *downHi2,
-            *disable2, processdownevents);
+   auto button = safenew AButton(
+      parent, id, placement, size, processdownevents);
+   MakeAlternateImages(*button, 0, eUp, eDown, eHilite, eDownHi,
+      eStandardUp, eStandardDown, eDisabled, size);
+   const auto imageSize = theTheme.ImageSize(eUp);
+   button->SetMinSize(imageSize);
+   button->SetMaxSize(imageSize);
 
    return button;
 }
@@ -916,18 +909,33 @@ void ToolBar::MakeAlternateImages(AButton &button, int idx,
                                   teBmps eDisabled,
                                   wxSize size)
 {
-   // wxMax to cater for case of image being bigger than the button.
-   int xoff = wxMax( 0, (size.GetWidth() - theTheme.Image(eStandardUp).GetWidth())/2);
-   int yoff = wxMax( 0, (size.GetHeight() - theTheme.Image(eStandardUp).GetHeight())/2);
+#ifdef __WXWASM__
+   const auto &upIcon = theTheme.Bitmap(eStandardUp);
 
-   typedef std::unique_ptr<wxImage> wxImagePtr;
-   wxImagePtr up        (OverlayImage(eUp,     eStandardUp, xoff, yoff));
-   wxImagePtr hilite    (OverlayImage(eHilite, eStandardUp, xoff, yoff));
-   wxImagePtr down      (OverlayImage(eDown,   eStandardDown, xoff + 1, yoff + 1));
-   wxImagePtr downHi    (OverlayImage(eDownHi, eStandardDown, xoff + 1, yoff + 1));
-   wxImagePtr disable   (OverlayImage(eUp,     eDisabled, xoff, yoff));
+   if (upIcon.GetScaleFactor() > 1) {
+      button.SetAlternateImages(idx,
+         theTheme.Image(eUp), theTheme.Image(eHilite), theTheme.Image(eDown),
+         theTheme.Image(eDownHi), theTheme.Image(eUp));
+      button.SetAlternateIcons(idx, upIcon, theTheme.Bitmap(eStandardDown),
+         theTheme.Bitmap(eDisabled));
+   }
+   else
+#endif
+   {
+      // wxMax to cater for case of image being bigger than the button.
+      const auto iconSize = theTheme.ImageSize(eStandardUp);
+      const int xoff = std::max(0, (size.x - iconSize.x) / 2);
+      const int yoff = std::max(0, (size.y - iconSize.y) / 2);
 
-   button.SetAlternateImages(idx, *up, *hilite, *down, *downHi, *disable);
+      typedef std::unique_ptr<wxImage> wxImagePtr;
+      wxImagePtr up        (OverlayImage(eUp,     eStandardUp, xoff, yoff));
+      wxImagePtr hilite    (OverlayImage(eHilite, eStandardUp, xoff, yoff));
+      auto down = OverlayImage(eDown, eStandardDown, xoff + 1, yoff + 1);
+      auto downHi = OverlayImage(eDownHi, eStandardDown, xoff + 1, yoff + 1);
+      wxImagePtr disable   (OverlayImage(eUp,     eDisabled, xoff, yoff));
+
+      button.SetAlternateImages(idx, *up, *hilite, *down, *downHi, *disable);
+   }
 }
 
 void ToolBar::SetButtonToolTip

@@ -197,7 +197,7 @@ AButton* SelectionBar::MakeSetupButton()
       hiliteDown, up, false);
 
    btn->SetButtonType(AButton::FrameButton);
-   btn->SetIcon(theTheme.Image(bmpCogwheel));
+   btn->SetIcon(theTheme.Bitmap(bmpCogwheel));
    btn->SetLabel({});
    btn->SetName(XO("Selection Toolbar Setup").Translation());
 

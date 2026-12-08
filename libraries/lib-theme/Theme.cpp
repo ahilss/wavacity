@@ -100,21 +100,7 @@ namespace {
 
 wxBitmap BrowserToolbarBitmap(const wxImage &image, size_t index)
 {
-   // The pairs follow the glyph order in the generated atlas.
-   static const teBmps glyphs[][2] = {
-      { bmpPause, bmpPauseDisabled },
-      { bmpPlay, bmpPlayDisabled },
-      { bmpStop, bmpStopDisabled },
-      { bmpRewind, bmpRewindDisabled },
-      { bmpFFwd, bmpFFwdDisabled },
-      { bmpRecord, bmpRecordDisabled },
-      { bmpLoop, bmpLoopDisabled },
-      { bmpZoomIn, bmpZoomInDisabled },
-      { bmpZoomOut, bmpZoomOutDisabled },
-      { bmpZoomSel, bmpZoomSelDisabled },
-      { bmpZoomFit, bmpZoomFitDisabled },
-      { bmpZoomToggle, bmpZoomToggleDisabled },
-   };
+   const auto &glyphs = ToolbarGlyphIds();
    const auto match = std::find_if(std::begin(glyphs), std::end(glyphs),
       [index](const auto &pair) {
          const auto id = static_cast<teBmps>(index);
@@ -128,11 +114,11 @@ wxBitmap BrowserToolbarBitmap(const wxImage &image, size_t index)
             ToolbarGlyphAtlas, sizeof(ToolbarGlyphAtlas));
          return wxImage(stream, wxBITMAP_TYPE_PNG);
       }();
-      constexpr int columns = 4;
-      constexpr int cell = 54;
       const auto glyph = match - std::begin(glyphs);
       const wxSize size = image.GetSize() * 2;
-      const wxPoint origin((glyph % columns) * cell, (glyph / columns) * cell);
+      const wxPoint origin(
+         (glyph % ToolbarGlyphColumns) * ToolbarGlyphWidth,
+         (glyph / ToolbarGlyphColumns) * ToolbarGlyphHeight);
       auto mask = GetSubImageWithAlpha(atlas, wxRect(origin, size));
       const auto alpha = image.GetAlpha();
       const auto opaque = std::max_element(

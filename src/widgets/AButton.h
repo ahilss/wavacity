@@ -178,6 +178,7 @@ public:
                                    const wxImage& overDown,
                                    const wxImage& dis);
 
+   void SetIcon(const wxBitmap& icon);
    void SetIcon(const wxImage& icon);
    void SetIcon(AButtonState state, const wxImage& icon);
    void SetIcons(

@@ -72,10 +72,11 @@ END_EVENT_TABLE()
 namespace
 {
 
-AButton* MakeToolsToolBarButton(wxWindow* parent,
-                                wxWindowID id,
-                                const TranslatableString& label,
-                                const wxImage& toolIcon)
+AButton* MakeToolsToolBarButton(
+   wxWindow* parent,
+   wxWindowID id,
+   const TranslatableString& label,
+   const wxBitmap& toolIcon)
 {
    auto button = safenew AButton(parent, FirstToolID + id);
    button->SetButtonType(AButton::FrameButton);
@@ -210,16 +211,32 @@ void ToolsToolBar::Populate()
    /* Tools */
    using namespace ToolCodes;
    mTool[ selectTool   ] =
-      MakeToolsToolBarButton(this, selectTool, XO("Selection Tool"), theTheme.Image(bmpIBeam));
+      MakeToolsToolBarButton(
+         this,
+         selectTool,
+         XO("Selection Tool"),
+         theTheme.Bitmap(bmpIBeam));
       //MakeTool( this, bmpIBeam, selectTool, XO("Selection Tool") );
    mTool[ envelopeTool ] =
-      MakeToolsToolBarButton(this, envelopeTool, XO("Envelope Tool"), theTheme.Image(bmpEnvelope));
+      MakeToolsToolBarButton(
+         this,
+         envelopeTool,
+         XO("Envelope Tool"),
+         theTheme.Bitmap(bmpEnvelope));
       //MakeTool( this, bmpEnvelope, envelopeTool, XO("Envelope Tool") );
    mTool[ drawTool     ] =
-      MakeToolsToolBarButton(this, drawTool, XO("Draw Tool"), theTheme.Image(bmpDraw));
+      MakeToolsToolBarButton(
+         this,
+         drawTool,
+         XO("Draw Tool"),
+         theTheme.Bitmap(bmpDraw));
       //MakeTool( this, bmpDraw, drawTool, XO("Draw Tool") );
    mTool[ multiTool    ] =
-      MakeToolsToolBarButton(this, multiTool, XO("Multi-Tool"), theTheme.Image(bmpMulti));
+      MakeToolsToolBarButton(
+         this,
+         multiTool,
+         XO("Multi-Tool"),
+         theTheme.Bitmap(bmpMulti));
       //MakeTool( this, bmpMulti, multiTool, XO("Multi-Tool") );
    mToolSizer->Add(mTool[selectTool]);
    mToolSizer->Add(mTool[envelopeTool]);
