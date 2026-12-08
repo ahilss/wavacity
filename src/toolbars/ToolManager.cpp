@@ -29,6 +29,12 @@
 
 #include "CommandContext.h"
 
+#include <vector>
+
+#ifdef __WXWASM__
+#include <emscripten.h>
+#endif
+
 // For compilers that support precompilation, includes "wx/wx.h".
 #include <wx/wxprec.h>
 
@@ -530,41 +536,66 @@ ToolManager::~ToolManager()
 // go from top to bottom.  But in practice layout may wrap this abstract
 // configuration if the window size is narrow.
 
-static struct DefaultConfigEntry {
+struct DefaultConfigEntry {
    Identifier barID;
    Identifier rightOf; // parent
    Identifier below;   // preceding sibling
-} DefaultConfigTable [] = {
-   // Top dock row, may wrap
-   { wxT("Control"),          {},                   {}             },
-   { wxT("Tools"),            wxT("Control"),       {}             },
-   { wxT("RecordMeter"),      wxT("Tools"),         {}             },
-   { wxT("PlayMeter"),        wxT("RecordMeter"),   {}             },
-   { wxT("Edit"),             {},                   wxT("Control") },
-   { wxT("CutCopyPaste"),     wxT("Edit"),          {}             },
-   { wxT("Audio Setup"),      wxT("CutCopyPaste"),  {}             },
-#ifdef HAS_AUDIOCOM_UPLOAD
-   { wxT("Share Audio"),      wxT("Audio Setup"),   {}             },
-#endif
-
-   // start another top dock row
-   { wxT("Device"),             {},                     wxT("Control")         },
-
-   // Hidden by default in top dock
-   { wxT("CombinedMeter"),     {},                     {}                },
-
-   // Bottom dock
-   { wxT("TimeSignature"),     {},                     {},               }, 
-   { wxT("Snapping"),          wxT("TimeSignature"),   {},               },
-   { wxT("Time"),              wxT("Snapping"),        {}                },
-   { wxT("Selection"),         wxT("Time"),            {}                },
-
-   { wxT("Transcription"),     wxT("Selection"),       {}                },
-
-
-   // Hidden by default in bottom dock
-   { wxT("SpectralSelection"), {},                     {}                },
 };
+
+static const auto& GetDefaultConfig()
+{
+   static const auto entries = [] {
+      std::vector<DefaultConfigEntry> config;
+
+#ifdef __WXWASM__
+      if (EM_ASM_INT({ return isMobile(); })) {
+         config = {
+            { wxT("Control"), {}, {} },
+            { wxT("Tools"), wxT("Control"), {} },
+            { wxT("RecordMeter"), wxT("Tools"), {} },
+            { wxT("PlayMeter"), wxT("RecordMeter"), {} },
+            { wxT("Edit"), {}, wxT("Control") },
+            { wxT("CutCopyPaste"), wxT("Edit"), {} },
+            { wxT("Audio Setup"), wxT("CutCopyPaste"), {} },
+#ifdef HAS_AUDIOCOM_UPLOAD
+            { wxT("Share Audio"), wxT("Audio Setup"), {} },
+#endif
+         };
+      }
+      else
+#endif
+      {
+         config = {
+            { wxT("Control"), {}, {} },
+            { wxT("Tools"), wxT("Control"), {} },
+            { wxT("Edit"), wxT("Tools"), {} },
+            { wxT("CutCopyPaste"), wxT("Edit"), {} },
+            { wxT("Audio Setup"), wxT("CutCopyPaste"), {} },
+#ifdef HAS_AUDIOCOM_UPLOAD
+            { wxT("Share Audio"), wxT("Audio Setup"), {} },
+            { wxT("RecordMeter"), wxT("Share Audio"), {} },
+            { wxT("PlayMeter"), wxT("Share Audio"), wxT("RecordMeter") },
+#else
+            { wxT("RecordMeter"), wxT("Audio Setup"), {} },
+            { wxT("PlayMeter"), wxT("Audio Setup"), wxT("RecordMeter") },
+#endif
+         };
+      }
+
+      config.insert(config.end(), {
+         { wxT("Device"), {}, wxT("Control") },
+         { wxT("CombinedMeter"), {}, {} },
+         { wxT("TimeSignature"), {}, {} },
+         { wxT("Snapping"), wxT("TimeSignature"), {} },
+         { wxT("Time"), wxT("Snapping"), {} },
+         { wxT("Selection"), wxT("Time"), {} },
+         { wxT("Transcription"), wxT("Selection"), {} },
+         { wxT("SpectralSelection"), {}, {} },
+      });
+      return config;
+   }();
+   return entries;
+}
 
 // Static member function.
 void ToolManager::OnResetToolBars(const CommandContext &context)
@@ -580,7 +611,7 @@ void ToolManager::OnResetToolBars(const CommandContext &context)
 void ToolManager::Reset()
 {
    // Disconnect all docked bars
-   for ( const auto &entry : DefaultConfigTable )
+   for ( const auto &entry : GetDefaultConfig() )
    {
       const auto &ndx = entry.barID;
       ToolBar *bar = GetToolBar(ndx);
@@ -915,7 +946,7 @@ void ToolManager::ReadConfig()
    // Setup the neighbors according to the
    // default config
 
-   for (const auto& entry : DefaultConfigTable)
+   for (const auto& entry : GetDefaultConfig())
    {
       const auto &ndx = entry.barID;
       const auto bar = GetToolBar(ndx);
