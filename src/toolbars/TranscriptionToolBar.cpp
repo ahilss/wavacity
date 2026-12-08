@@ -16,11 +16,6 @@
 
 
 #include "TranscriptionToolBar.h"
-
-#ifdef __WXWASM__
-#include "emscripten.h"
-#endif
-
 #include "ToolManager.h"
 
 // For compilers that support precompilation, includes "wx/wx.h".
@@ -117,13 +112,7 @@ TranscriptionToolBar::~TranscriptionToolBar()
 
 bool TranscriptionToolBar::ShownByDefault() const
 {
-   return
-#ifdef __WXWASM__
-      !EM_ASM_INT({ return isMobile(); })
-#else
-      true
-#endif
-   ;
+   return true;
 }
 
 ToolBar::DockID TranscriptionToolBar::DefaultDockID() const
