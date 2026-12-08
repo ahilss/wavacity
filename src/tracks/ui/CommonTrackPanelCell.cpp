@@ -10,6 +10,8 @@ Paul Licameli split from TrackPanel.cpp
 
 #include "CommonTrackPanelCell.h"
 
+#include <optional>
+#include <wx/app.h>
 #include <wx/cursor.h>
 #include <wx/event.h>
 #include <wx/menu.h>
@@ -18,12 +20,17 @@ Paul Licameli split from TrackPanel.cpp
 #include "BasicUI.h"
 #include "CommandContext.h"
 #include "CommandManager.h"
+#include "Project.h"
 #include "../../HitTestResult.h"
 #include "../../RefreshCode.h"
 #include "../../TrackPanelMouseEvent.h"
 #include "Track.h"
 #include "ViewInfo.h"
 #include "wxWidgetsWindowPlacement.h"
+
+#ifdef __WXWASM__
+extern wxMenu *wxCurrentPopupMenu;
+#endif
 
 CommonTrackPanelCell::~CommonTrackPanelCell()
 {
@@ -46,64 +53,84 @@ auto CommonTrackPanelCell::GetMenuItems(
 unsigned CommonTrackPanelCell::DoContextMenu( const wxRect &rect,
    wxWindow *pParent, const wxPoint *pPoint, AudacityProject *const pProject)
 {
-   const auto items = GetMenuItems( rect, pPoint, pProject );
+   auto items = GetMenuItems(rect, pPoint, pProject);
    if (items.empty())
       return RefreshCode::RefreshNone;
 
    auto &commandManager = CommandManager::Get(*pProject);
    commandManager.UpdateMenus();
 
-   // Set up command context with extras
-   CommandContext context{ *pProject };
-   SelectedRegion region;
-   if (pPoint) {
-      auto time = ViewInfo::Get(*pProject).PositionToTime(pPoint->x, rect.x);
-      region = { time, time };
-      context.temporarySelection.pSelectedRegion = &region;
-   }
-   context.temporarySelection.pTrack = FindTrack().get();
-
-   auto flags = commandManager.GetUpdateFlags();
-
-   // Common dispatcher for the menu items
-   auto dispatcher = [&]( wxCommandEvent &evt ){
-      auto idx = evt.GetId() - 1;
-      if (idx >= 0 && idx < items.size()) {
-         if (auto &action = items[idx].action)
-            action( context );
-         else
-            commandManager.HandleTextualCommand(
-               items[idx].symbol.Internal(), context, flags, false);
-      }
-   };
-
-   wxMenu menu;
-   int ii = 1;
-   for (const auto &item: items) {
-      if ( const auto &commandID = item.symbol.Internal();
-           commandID.empty() )
-         menu.AppendSeparator();
-      else {
-         // Generate a menu item with the same shortcut key as in the toolbar
-         // menu, and as determined by keyboard preferences
-         auto label =
-            commandManager.FormatLabelForMenu( commandID, &item.symbol.Msgid() );
-         menu.Append( ii, label );
-         menu.Bind( wxEVT_COMMAND_MENU_SELECTED, dispatcher );
-         bool enabled = item.enabled &&
-            (item.action || commandManager.GetEnabled( commandID ));
-         menu.Enable( ii, enabled );
-      }
-      ++ii;
-   }
-   
+   std::optional<SelectedRegion> region;
    BasicUI::Point point;
-   if (pPoint)
+
+   if (pPoint) {
+      const auto time =
+         ViewInfo::Get(*pProject).PositionToTime(pPoint->x, rect.x);
+      region.emplace(time, time);
       point = { pPoint->x, pPoint->y };
-   BasicMenu::Handle{ &menu }.Popup(
-      wxWidgetsWindowPlacement{ pParent },
-      point
-   );
+   }
+
+   const auto track = FindTrack();
+   const auto flags = commandManager.GetUpdateFlags();
+   auto menu = std::make_shared<wxMenu>();
+   int id = 1;
+
+   for (const auto &item : items) {
+      const auto &commandID = item.symbol.Internal();
+
+      if (commandID.empty()) {
+         menu->AppendSeparator();
+      }
+      else {
+         const auto label =
+            commandManager.FormatLabelForMenu(commandID, &item.symbol.Msgid());
+         menu->Append(id, label);
+         const bool enabled =
+            item.enabled &&
+            (item.action || commandManager.GetEnabled(commandID));
+         menu->Enable(id, enabled);
+      }
+
+      ++id;
+   }
+
+   menu->Bind(wxEVT_COMMAND_MENU_SELECTED,
+      [items = std::move(items), weakProject = pProject->weak_from_this(),
+       weakTrack = std::weak_ptr<Track>{track}, hasTrack = bool(track),
+       region, flags](wxCommandEvent &event) mutable {
+         const auto project = weakProject.lock();
+         const auto index = event.GetId() - 1;
+
+         if (project && index >= 0 && static_cast<size_t>(index) < items.size()) {
+            const auto target = TrackList::Get(*project).Lock(weakTrack);
+
+            if (target || !hasTrack) {
+               CommandContext context{ *project };
+               context.temporarySelection.pSelectedRegion =
+                  region ? &*region : nullptr;
+               context.temporarySelection.pTrack = target.get();
+               const auto &item = items[index];
+
+               if (item.action)
+                  item.action(context);
+               else
+                  CommandManager::Get(*project).HandleTextualCommand(
+                     item.symbol.Internal(), context, flags, false);
+            }
+         }
+      });
+
+#ifdef __WXWASM__
+   pParent->PopupMenu(menu.get(), { point.x, point.y }, [menu](bool) {
+      wxTheApp->CallAfter([menu] {
+         if (wxCurrentPopupMenu == menu.get())
+            wxCurrentPopupMenu = nullptr;
+      });
+   });
+#else
+   BasicMenu::Handle{ menu.get() }.Popup(
+      wxWidgetsWindowPlacement{ pParent }, point);
+#endif
 
    return RefreshCode::RefreshNone;
 }
