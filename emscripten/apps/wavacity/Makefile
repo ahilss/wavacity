@@ -20,6 +20,7 @@ APP_OBJECT=$(ENGINE_OBJECT_DIR)/AudacityApp.cpp.o \
   $(ENGINE_OBJECT_DIR)/effects/nyquist/Nyquist.cpp.o \
   $(ENGINE_OBJECT_DIR)/effects/Limiter.cpp.o \
   $(ENGINE_OBJECT_DIR)/export/ExportAudioDialog.cpp.o \
+  $(ENGINE_OBJECT_DIR)/MouseWheelHandler.cpp.o \
   $(ENGINE_OBJECT_DIR)/ProjectTempoListener.cpp.o \
   $(ENGINE_OBJECT_DIR)/ExportLabelTrack.cpp.o \
   $(LABEL_OBJECT_DIR)/LabelTrackEditing.cpp.o \
