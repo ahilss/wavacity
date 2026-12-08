@@ -18,6 +18,7 @@
 
 #include <wx/setup.h> // for wxUSE_* macros
 #include <wx/window.h> // to inherit
+#include <wx/bitmap.h>
 #include <wx/image.h>
 
 class wxImage;
@@ -179,11 +180,18 @@ public:
 
    void SetIcon(const wxImage& icon);
    void SetIcon(AButtonState state, const wxImage& icon);
-   void SetIcons(const wxImage& up, const wxImage& down, const wxImage& disabled);
+   void SetIcons(
+      const wxBitmap& up,
+      const wxBitmap& down,
+      const wxBitmap& disabled);
 
    void SetAlternateIcon(unsigned idx, const wxImage& icon);
    void SetAlternateIcon(unsigned idx, AButtonState state, const wxImage& icon);
-   void SetAlternateIcons(unsigned idx, const wxImage& up, const wxImage& down, const wxImage& disabled);
+   void SetAlternateIcons(
+      unsigned idx,
+      const wxBitmap& up,
+      const wxBitmap& down,
+      const wxBitmap& disabled);
 
    // Choose state of the button
    void SetAlternateIdx(unsigned idx);
@@ -278,7 +286,7 @@ public:
    bool mUseDisabledAsDownHiliteImage{false};
    bool mIsDoubleClicked{false};
 
-   std::vector<std::array<wxImage, AButtonStateCount>> mIcons;
+   std::vector<std::array<wxBitmap, AButtonStateCount>> mIcons;
    std::vector<std::array<wxImage, AButtonStateCount>> mImages;
 
    wxRect mFocusRect;

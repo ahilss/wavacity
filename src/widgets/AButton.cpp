@@ -249,7 +249,10 @@ void AButton::SetIcon(AButtonState state, const wxImage& icon)
    SetAlternateIcon(0, state, icon);
 }
 
-void AButton::SetIcons(const wxImage& up, const wxImage& down, const wxImage& disabled)
+void AButton::SetIcons(
+   const wxBitmap& up,
+   const wxBitmap& down,
+   const wxBitmap& disabled)
 {
    SetAlternateIcons(0, up, down, disabled);
 }
@@ -258,9 +261,9 @@ void AButton::SetAlternateIcon(unsigned idx, const wxImage& icon)
 {
    if(1 + idx > mIcons.size())
       mIcons.resize(1 + idx);
-   mIcons[idx][AButtonUp] = icon;
+   mIcons[idx][AButtonUp] = icon.IsOk() ? wxBitmap(icon) : wxNullBitmap;
    mIcons[idx][AButtonOver] = mIcons[idx][AButtonDown] =
-      mIcons[idx][AButtonDis] = mIcons[idx][AButtonOverDown] = wxNullImage;
+      mIcons[idx][AButtonDis] = mIcons[idx][AButtonOverDown] = wxNullBitmap;
    Refresh(false);
 }
 
@@ -268,11 +271,15 @@ void AButton::SetAlternateIcon(unsigned idx, AButtonState state, const wxImage& 
 {
    if(1 + idx > mIcons.size())
       mIcons.resize(1 + idx);
-   mIcons[idx][state] = icon;
+   mIcons[idx][state] = icon.IsOk() ? wxBitmap(icon) : wxNullBitmap;
    Refresh(false);
 }
 
-void AButton::SetAlternateIcons(unsigned idx, const wxImage& up, const wxImage& down, const wxImage& disabled)
+void AButton::SetAlternateIcons(
+   unsigned idx,
+   const wxBitmap& up,
+   const wxBitmap& down,
+   const wxBitmap& disabled)
 {
    if(1 + idx > mIcons.size())
       mIcons.resize(1 + idx);
@@ -369,7 +376,7 @@ void AButton::OnPaint(wxPaintEvent & WXUNUSED(event))
 
          const auto border = bitmap.GetSize() / 4;
 
-         wxImage* icon{};
+         const wxBitmap* icon{};
          if(mIcons.size() > mAlternateIdx)
             icon = &mIcons[mAlternateIdx][buttonState];
          if((icon == nullptr || !icon->IsOk()) && !mIcons.empty())

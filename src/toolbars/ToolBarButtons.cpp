@@ -73,7 +73,10 @@ AButton* ToolBarButtons::CreateButton(teBmps eEnabledUp, teBmps eEnabledDown, te
       theTheme.Image(bmpRecoloredDownSmall),
       theTheme.Image(bmpRecoloredHiliteSmall),
       theTheme.Image(bmpRecoloredUpSmall));
-   button->SetIcons(theTheme.Image(eEnabledUp), theTheme.Image(eEnabledDown), theTheme.Image(eDisabled));
+   button->SetIcons(
+      theTheme.Bitmap(eEnabledUp),
+      theTheme.Bitmap(eEnabledDown),
+      theTheme.Bitmap(eDisabled));
    button->SetFrameMid(3);
    button->SetLabel(label);
    button->SetMinSize(wxSize { 25, 25 });

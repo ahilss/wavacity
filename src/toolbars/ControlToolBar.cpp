@@ -102,12 +102,13 @@ const TranslatableString
    , sStateRecord = XO("Recording")
 ;
 
-AButton* MakeControlToolBarButton(wxWindow* parent,
-                                  wxWindowID id,
-                                  const TranslatableString& label,
-                                  const wxImage& iconUp,
-                                  const wxImage& iconDown,
-                                  const wxImage& iconDisabled)
+AButton* MakeControlToolBarButton(
+   wxWindow* parent,
+   wxWindowID id,
+   const TranslatableString& label,
+   const wxBitmap& iconUp,
+   const wxBitmap& iconDown,
+   const wxBitmap& iconDisabled)
 {
    auto button = safenew AButton(parent, id);
    button->SetButtonType(AButton::FrameButton);
@@ -183,62 +184,62 @@ void ControlToolBar::Populate()
       this,
       ID_PAUSE_BUTTON,
       XO("Pause"),
-      theTheme.Image(bmpPause),
-      wxNullImage,
-      theTheme.Image(bmpPauseDisabled));
+      theTheme.Bitmap(bmpPause),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpPauseDisabled));
    mPause->SetButtonToggles(true);
 
    mPlay = MakeControlToolBarButton(
       this,
       ID_PLAY_BUTTON,
       XO("Play"),
-      theTheme.Image(bmpPlay),
-      wxNullImage,
-      theTheme.Image(bmpPlayDisabled));
+      theTheme.Bitmap(bmpPlay),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpPlayDisabled));
    mPlay->SetButtonToggles(true);
    mPlay->FollowModifierKeys();
    // 3.1.0 abandoned distinct images for Shift
    mPlay->SetAlternateIcons(2,
-      theTheme.Image(bmpCutPreview),
-      wxNullImage,
-      theTheme.Image(bmpCutPreviewDisabled));
+      theTheme.Bitmap(bmpCutPreview),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpCutPreviewDisabled));
    mPlay->SetAlternateIcons(3,
-      theTheme.Image(bmpScrub),
-      wxNullImage,
-      theTheme.Image(bmpScrubDisabled));
+      theTheme.Bitmap(bmpScrub),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpScrubDisabled));
    mPlay->SetAlternateIcons(4,
-      theTheme.Image(bmpSeek),
-      wxNullImage,
-      theTheme.Image(bmpSeekDisabled));
+      theTheme.Bitmap(bmpSeek),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpSeekDisabled));
 
 
    mStop = MakeControlToolBarButton(this,
       ID_STOP_BUTTON,
       XO("Stop"),
-      theTheme.Image(bmpStop),
-      wxNullImage,
-      theTheme.Image(bmpStopDisabled));
+      theTheme.Bitmap(bmpStop),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpStopDisabled));
 
    mRewind = MakeControlToolBarButton(this,
       ID_REW_BUTTON,
       XO("Skip to Start"),
-      theTheme.Image(bmpRewind),
-      wxNullImage,
-      theTheme.Image(bmpRewindDisabled));
+      theTheme.Bitmap(bmpRewind),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpRewindDisabled));
 
    mFF = MakeControlToolBarButton(this,
       ID_FF_BUTTON,
       XO("Skip to End"),
-      theTheme.Image(bmpFFwd),
-      wxNullImage,
-      theTheme.Image(bmpFFwdDisabled));
+      theTheme.Bitmap(bmpFFwd),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpFFwdDisabled));
 
    mRecord = MakeControlToolBarButton(this,
       ID_RECORD_BUTTON,
       XO("Record"),
-      theTheme.Image(bmpRecord),
-      wxNullImage,
-      theTheme.Image(bmpRecordDisabled));
+      theTheme.Bitmap(bmpRecord),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpRecordDisabled));
    mRecord->FollowModifierKeys();
 
    bool bPreferNewTrack;
@@ -246,24 +247,24 @@ void ControlToolBar::Populate()
    if( !bPreferNewTrack )
    {
       mRecord->SetAlternateIcons(1,
-         theTheme.Image(bmpRecordBelow),
-         wxNullImage,
-         theTheme.Image(bmpRecordBelowDisabled));
+         theTheme.Bitmap(bmpRecordBelow),
+         wxNullBitmap,
+         theTheme.Bitmap(bmpRecordBelowDisabled));
    }
    else
    {
       mRecord->SetAlternateIcons(1,
-         theTheme.Image(bmpRecordBeside),
-         wxNullImage,
-         theTheme.Image(bmpRecordBesideDisabled));
+         theTheme.Bitmap(bmpRecordBeside),
+         wxNullBitmap,
+         theTheme.Bitmap(bmpRecordBesideDisabled));
    }
 
    mLoop = MakeControlToolBarButton(this,
       ID_LOOP_BUTTON,
       LoopToggleText.Stripped(),
-      theTheme.Image(bmpLoop),
-      wxNullImage,
-      theTheme.Image(bmpLoopDisabled));
+      theTheme.Bitmap(bmpLoop),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpLoopDisabled));
    mLoop->SetButtonToggles(true);// this makes it a toggle, like the pause button
 
 #if wxUSE_TOOLTIPS

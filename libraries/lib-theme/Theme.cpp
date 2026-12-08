@@ -57,6 +57,8 @@ and use it for toolbar and window layouts too.
 
 
 
+#include <algorithm>
+#include <iterator>
 #include <map>
 
 #include <wx/wxprec.h>
@@ -94,6 +96,64 @@ Theme::~Theme(void)
 
 namespace {
 #ifdef __WXWASM__
+#include "BrowserToolbarGlyphs.inc"
+
+wxBitmap BrowserToolbarBitmap(const wxImage &image, size_t index)
+{
+   // The pairs follow the glyph order in the generated atlas.
+   static const teBmps glyphs[][2] = {
+      { bmpPause, bmpPauseDisabled },
+      { bmpPlay, bmpPlayDisabled },
+      { bmpStop, bmpStopDisabled },
+      { bmpRewind, bmpRewindDisabled },
+      { bmpFFwd, bmpFFwdDisabled },
+      { bmpRecord, bmpRecordDisabled },
+      { bmpLoop, bmpLoopDisabled },
+      { bmpZoomIn, bmpZoomInDisabled },
+      { bmpZoomOut, bmpZoomOutDisabled },
+      { bmpZoomSel, bmpZoomSelDisabled },
+      { bmpZoomFit, bmpZoomFitDisabled },
+      { bmpZoomToggle, bmpZoomToggleDisabled },
+   };
+   const auto match = std::find_if(std::begin(glyphs), std::end(glyphs),
+      [index](const auto &pair) {
+         const auto id = static_cast<teBmps>(index);
+         return id == pair[0] || id == pair[1];
+      });
+   wxBitmap bitmap;
+
+   if (match != std::end(glyphs)) {
+      static const auto atlas = [] {
+         wxMemoryInputStream stream(
+            ToolbarGlyphAtlas, sizeof(ToolbarGlyphAtlas));
+         return wxImage(stream, wxBITMAP_TYPE_PNG);
+      }();
+      constexpr int columns = 4;
+      constexpr int cell = 54;
+      const auto glyph = match - std::begin(glyphs);
+      const wxSize size = image.GetSize() * 2;
+      const wxPoint origin((glyph % columns) * cell, (glyph / columns) * cell);
+      auto mask = GetSubImageWithAlpha(atlas, wxRect(origin, size));
+      const auto alpha = image.GetAlpha();
+      const auto opaque = std::max_element(
+         alpha, alpha + image.GetWidth() * image.GetHeight());
+      const auto colour = image.GetData() + 3 * (opaque - alpha);
+      mask.SetRGB(wxRect(wxPoint{}, size), colour[0], colour[1], colour[2]);
+
+      if (*opaque < 255) {
+         auto coverage = mask.GetAlpha();
+         const auto end = coverage + size.x * size.y;
+
+         for (; coverage != end; ++coverage)
+            *coverage = (*coverage * *opaque + 127) / 255;
+      }
+
+      bitmap = wxBitmap(mask, 32, 2.0);
+   }
+
+   return bitmap;
+}
+
 wxBitmap BrowserThemeBitmap(
    const wxImage &image,
    size_t index,
@@ -107,9 +167,10 @@ wxBitmap BrowserThemeBitmap(
    const bool thumb = modern && (index == bmpSliderThumb ||
       index == bmpSliderThumbHilited || index == bmpSliderThumbRotated ||
       index == bmpSliderThumbRotatedHilited);
-   wxBitmap bitmap;
+   auto bitmap = modern && scale > 1
+      ? BrowserToolbarBitmap(image, index) : wxNullBitmap;
 
-   if (scale > 1 && stock && (close || chevron || thumb)) {
+   if (!bitmap.IsOk() && scale > 1 && stock && (close || chevron || thumb)) {
       bitmap.CreateScaled(image.GetWidth(), image.GetHeight(), 32, scale);
       wxMemoryDC dc(bitmap);
 
@@ -139,7 +200,7 @@ wxBitmap BrowserThemeBitmap(
          }
       }
    }
-   else
+   else if (!bitmap.IsOk())
       bitmap = wxBitmap(image);
 
    return bitmap;
