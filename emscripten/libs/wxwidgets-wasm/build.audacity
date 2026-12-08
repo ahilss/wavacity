@@ -131,6 +131,11 @@ export EXTRA_CONFIGURE_ARGS="
   --disable-xlocale \
   --enable-option-checking"
 
+PatchStep() {
+  git -C "$SRC_DIR" submodule update --init --recursive --checkout
+  DefaultPatchStep
+}
+
 ConfigureStep() {
   DefaultConfigureStep
 }

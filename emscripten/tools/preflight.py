@@ -90,6 +90,12 @@ for recipe in sorted(recipes.glob("*/pkg_info")):
     info = recipe.read_text()
     url = re.search(r"^URL=(.+)$", info, re.M)
     if url:
+        git_url, _, revision = url[1].partition("@")
+        if git_url.endswith(".git"):
+            if not re.fullmatch(r"[0-9a-f]{40}", revision):
+                raise ValueError(f"Git dependency requires a full commit ID: {recipe.parent.name}")
+            print(f"{recipe.parent.name} Git pin {revision}")
+            continue
         filename = re.search(r"^URL_FILENAME=(.+)$", info, re.M)
         archive = out / "cache" / (filename[1] if filename else url[1].rsplit("/", 1)[1])
         if not archive.exists():
