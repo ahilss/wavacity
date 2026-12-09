@@ -18,6 +18,10 @@
 #include "TranscriptionToolBar.h"
 #include "ToolManager.h"
 
+#ifdef __WXWASM__
+#include <emscripten.h>
+#endif
+
 // For compilers that support precompilation, includes "wx/wx.h".
 #include <wx/wxprec.h>
 
@@ -112,7 +116,15 @@ TranscriptionToolBar::~TranscriptionToolBar()
 
 bool TranscriptionToolBar::ShownByDefault() const
 {
+#ifdef __WXWASM__
+   return !EM_ASM_INT({
+      const userAgent = navigator.userAgent;
+      return /Android|iPhone|iPad|iPod/.test(userAgent) ||
+         (userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
+   });
+#else
    return true;
+#endif
 }
 
 ToolBar::DockID TranscriptionToolBar::DefaultDockID() const
