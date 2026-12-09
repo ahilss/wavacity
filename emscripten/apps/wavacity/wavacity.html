@@ -240,6 +240,20 @@
 
       var canvas = Module.canvas;
       canvas.style.display = 'block';
+
+      if (typeof ResizeObserver === 'function') {
+        const viewportObserver = new ResizeObserver(function () {
+          window.requestAnimationFrame(function () {
+            if (canvas.clientWidth !== mainWindow.clientWidth ||
+                canvas.clientHeight !== mainWindow.clientHeight) {
+              // The viewport-sized element can finish resizing after the window event.
+              window.dispatchEvent(new Event('resize'));
+            }
+          });
+        });
+        viewportObserver.observe(mainWindow);
+      }
+
       amplitude.getInstance().logEvent('run');
     };
 
