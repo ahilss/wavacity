@@ -13,8 +13,10 @@
 #include "widgets/LinearDBFormat.h"
 #include "widgets/RulerPanel.h"
 #include "widgets/valnum.h"
+#include <algorithm>
 #include <wx/checkbox.h>
 #include <wx/dialog.h>
+#include <wx/gdicmn.h>
 #include <wx/sizer.h>
 #include <wx/slider.h>
 #include <wx/textctrl.h>
@@ -214,17 +216,30 @@ void DynamicRangeProcessorEditor::PopulateOrExchange(ShuttleGui& S)
    }
    S.EndMultiColumn();
 
+   using namespace DynamicRangeProcessorPanel;
+#ifdef __WXWASM__
+   const auto toolbarHeight = mTopLevelParent.GetSizer()->GetMinSize().y;
+   const auto titleHeight =
+      mTopLevelParent.GetSize().y - mTopLevelParent.GetClientSize().y;
+   const auto controlsHeight = S.GetSizer()->GetMinSize().y;
+   // Leave room for the host panel border, bottom spacer and viewport edge.
+   const auto margin = 5 * borderSize;
+   const auto availableHeight = wxGetClientDisplayRect().height -
+      (toolbarHeight + titleHeight + controlsHeight + margin);
+   const auto historyHeight = std::clamp(availableHeight, 96, graphMinHeight);
+#else
+   constexpr auto historyHeight = graphMinHeight;
+#endif
+
    S.SetSizerProportion(1);
    S.StartMultiColumn(5, wxEXPAND);
    {
-      using namespace DynamicRangeProcessorPanel;
-
       S.SetStretchyCol(1);
       S.SetStretchyRow(0);
       S.AddSpace(borderSize, 0);
       S.Prop(1)
          .Position(wxALIGN_LEFT | wxALIGN_TOP | wxEXPAND)
-         .MinSize({ HistPanel::minWidth, graphMinHeight })
+         .MinSize({ HistPanel::minWidth, historyHeight })
          .AddWindow(histPanel);
 
       S.AddSpace(borderSize, 0);
@@ -237,7 +252,7 @@ void DynamicRangeProcessorEditor::PopulateOrExchange(ShuttleGui& S)
       };
       S.Prop(1)
          .Position(wxALIGN_LEFT | wxALIGN_TOP | wxEXPAND)
-         .MinSize({ compressionMeterPanelWidth, graphMinHeight })
+         .MinSize({ compressionMeterPanelWidth, historyHeight })
          .AddWindow(safenew CompressionMeterPanel(
             mUIParent, compressionMeterPanelId, mCompressorInstance,
             graphMinRangeDb, onClipped))
@@ -254,7 +269,7 @@ void DynamicRangeProcessorEditor::PopulateOrExchange(ShuttleGui& S)
 
       S.Prop(1)
          .Position(wxEXPAND | wxALIGN_TOP)
-         .MinSize({ rulerWidth, graphMinHeight })
+         .MinSize({ rulerWidth, historyHeight })
          .AddWindow(rulerPanel);
    }
    S.EndMultiColumn();
