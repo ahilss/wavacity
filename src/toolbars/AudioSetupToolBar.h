@@ -36,6 +36,7 @@ class AudioSetupToolBar final : public ToolBar {
    static AudioSetupToolBar &Get( AudacityProject &project );
    static const AudioSetupToolBar &Get( const AudacityProject &project );
 
+   bool ShownByDefault() const override;
    void Create(wxWindow * parent) override;
 
    void UpdatePrefs() override;

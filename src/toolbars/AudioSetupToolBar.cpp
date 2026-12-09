@@ -105,6 +105,15 @@ const AudioSetupToolBar &AudioSetupToolBar::Get( const AudacityProject &project 
    return Get( const_cast<AudacityProject&>( project )) ;
 }
 
+bool AudioSetupToolBar::ShownByDefault() const
+{
+#ifdef __WXWASM__
+   return false;
+#else
+   return ToolBar::ShownByDefault();
+#endif
+}
+
 void AudioSetupToolBar::Create(wxWindow *parent)
 {
    ToolBar::Create(parent);

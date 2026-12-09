@@ -546,6 +546,9 @@ static struct DefaultConfigEntry {
    { wxT("RecordMeter"),       wxT("Share Audio"),     {}                },
    { wxT("PlayMeter"),         wxT("Share Audio"),     wxT("RecordMeter"),
    },
+#elif defined(__WXWASM__)
+   { wxT("RecordMeter"),       wxT("Edit"),            {}                },
+   { wxT("PlayMeter"),         wxT("Edit"),            wxT("RecordMeter") },
 #else
    { wxT("RecordMeter"),       wxT("Audio Setup"),     {}                },
    { wxT("PlayMeter"),         wxT("Audio Setup"),     wxT("RecordMeter"),
