@@ -1,4 +1,9 @@
+BUILD_DIR="${NACL_BUILD_DIR:-${DEFAULT_BUILD_DIR}-${VERSION}}"
 NACLPORTS_CFLAGS+=" -pthread"
+
+PatchStep() {
+  return
+}
 
 ConfigureStep() {
   EXTRA_CMAKE_ARGS="-DWASM=1 -DPA_BUILD_SHARED=OFF"
