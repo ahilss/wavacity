@@ -51,7 +51,11 @@ var openAudio = async function (enableMicrophone) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: false,
-        audio: true
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false
+        }
       });
 
       if (context !== audioContext) {
@@ -72,7 +76,7 @@ var openAudio = async function (enableMicrophone) {
   }
 
   try {
-    await context.audioWorklet.addModule('audioprocessor.js?v=266');
+    await context.audioWorklet.addModule('audioprocessor.js?v=267');
   } catch (e) {
     if (context === audioContext) {
       closeAudio();

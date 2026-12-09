@@ -95,6 +95,9 @@ class WASMWorkletProcessor extends AudioWorkletProcessor {
     } else if (inputChannelCount == 1) {
       this.channelData[0].set(input[0]);
       this.channelData[1].set(input[0]);
+    } else {
+      this.channelData[0].fill(0);
+      this.channelData[1].fill(0);
     }
 
     try {
