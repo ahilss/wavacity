@@ -172,7 +172,7 @@ void TrackArt::DrawNegativeOffsetTrackArrows(
 
 wxString TrackArt::TruncateText(wxDC& dc, const wxString& text, const int maxWidth)
 {
-   static const wxString ellipsis = "\u2026";
+   static const wxString ellipsis = wxT("\u2026");
 
    if (dc.GetTextExtent(text).GetWidth() <= maxWidth)
        return text;
