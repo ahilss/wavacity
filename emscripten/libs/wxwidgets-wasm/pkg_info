@@ -1,6 +1,6 @@
 NAME=wxwidgets-wasm
-VERSION=3.1.5-7
+VERSION=3.1.5-8
 ARCHIVE_ROOT=wxWidgets-3.1.5
-URL=https://github.com/ahilss/wxWidgets-wasm.git@9735b609056c971bb098b92047b695b6cafecf06
+URL=https://github.com/ahilss/wxWidgets-wasm.git@f8d8893ab6131c422892b3c6641dc2eaf5544f85
 DEPENDS=(libpng zlib)
 LICENSE=CUSTOM:docs/licence.txt
