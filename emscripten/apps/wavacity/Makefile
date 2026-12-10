@@ -87,7 +87,8 @@ UPSTREAM_NYQUIST_PLUGINS= \
   ShelfFilter.ny \
   SpectralEditMulti.ny \
   SpectralEditParametricEQ.ny \
-  SpectralEditShelves.ny
+  SpectralEditShelves.ny \
+  vocoder.ny
 UPSTREAM_NYQUIST_FILES=$(addprefix $(WAVACITY_ROOT)/plug-ins/,$(UPSTREAM_NYQUIST_PLUGINS))
 LDFLAGS += --preload-file $(EFFECT_MENU_GROUPS)@res/EffectsMenuDefaults.xml
 LDFLAGS += $(foreach plugin,$(UPSTREAM_NYQUIST_FILES),--preload-file $(plugin)@share/audacity/plug-ins/$(notdir $(plugin)))
@@ -144,7 +145,6 @@ share/audacity/plug-ins/rissetdrum.ny \
 share/audacity/plug-ins/highpass.ny \
 share/audacity/plug-ins/equalabel.ny \
 share/audacity/plug-ins/label-sounds.ny \
-share/audacity/plug-ins/vocoder.ny \
 share/audacity/plug-ins/clipfix.ny \
 share/audacity/plug-ins/nyquist-plug-in-installer.ny \
 share/audacity/plug-ins/pluck.ny \
