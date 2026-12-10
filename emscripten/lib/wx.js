@@ -214,9 +214,8 @@ if (typeof navigator !== 'undefined') {
   var raiseWindow = function (id) {
     var maxZ = 0;
 
-    for (const windowId of windowMap.keys()) {
-      var windowData = windowMap[windowId];
-      if (windowId !== id && windowData) {
+    for (const [windowId, windowData] of windowMap) {
+      if (windowId !== id && windowData.window.style.display !== 'none') {
         var style = document.defaultView.getComputedStyle(windowData.window);
         var zIndex = parseInt(style.getPropertyValue('z-index'), 10);
         if (!isNaN(zIndex)) {
@@ -231,9 +230,8 @@ if (typeof navigator !== 'undefined') {
   var lowerWindow = function (id) {
     var minZ = 0;
 
-    for (const windowId of windowMap.keys()) {
-      var windowData = windowMap[windowId];
-      if (windowId !== id && windowData) {
+    for (const [windowId, windowData] of windowMap) {
+      if (windowId !== id && windowData.window.style.display !== 'none') {
         var style = document.defaultView.getComputedStyle(windowData.window);
         var zIndex = parseInt(style.getPropertyValue('z-index'), 10);
         if (!isNaN(zIndex)) {
