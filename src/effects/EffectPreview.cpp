@@ -21,6 +21,55 @@
 #include "TransportUtilities.h"
 #include "WaveTrack.h"
 
+#ifdef __WXWASM__
+#include <algorithm>
+#include <emscripten.h>
+
+namespace
+{
+struct BrowserPreview
+{
+   TrackListHolder tracks;
+   TranslatableString title;
+   int token;
+   double start;
+   double duration;
+   std::unique_ptr<BasicUI::ProgressDialog> progress;
+};
+
+void PollBrowserPreview(void *data)
+{
+   std::unique_ptr<BrowserPreview> preview{static_cast<BrowserPreview *>(data)};
+   auto audio = AudioIO::Get();
+   bool playing = audio->IsStreamActive(preview->token);
+
+   if (playing)
+   {
+      if (!preview->progress)
+         preview->progress = BasicUI::MakeProgress(
+            preview->title, XO("Previewing"), BasicUI::ProgressShowStop);
+
+      const auto elapsed = std::clamp(
+         audio->GetStreamTime() - preview->start, 0.0, preview->duration);
+      playing = preview->progress->Poll(
+         static_cast<unsigned long long>(elapsed * 1000),
+         static_cast<unsigned long long>(preview->duration * 1000)
+      ) == BasicUI::ProgressResult::Success;
+   }
+
+   if (playing)
+      emscripten_async_call(PollBrowserPreview, preview.release(), 100);
+   else
+   {
+      preview->progress.reset();
+
+      if (audio->IsAudioTokenActive(preview->token))
+         audio->StopStream();
+   }
+}
+}
+#endif
+
 void EffectPreview(EffectBase &effect,
    EffectSettingsAccess &access, std::function<void()> updateUI, bool dryOnly)
 {
@@ -185,6 +234,13 @@ void EffectPreview(EffectBase &effect,
       int token = gAudioIO->StartStream(tracks, mT0, t1, t1, options);
 
       if (token) {
+#ifdef __WXWASM__
+         // Let Web Audio start after the browser's event loop regains control.
+         auto preview = std::make_unique<BrowserPreview>(BrowserPreview{
+            mTracks, effect.GetName(), token, mT0, t1 - mT0, nullptr
+         });
+         emscripten_async_call(PollBrowserPreview, preview.release(), 0);
+#else
          using namespace BasicUI;
          auto previewing = ProgressResult::Success;
          // The progress dialog must be deleted before stopping the stream
@@ -208,6 +264,7 @@ void EffectPreview(EffectBase &effect,
             using namespace std::chrono;
             std::this_thread::sleep_for(100ms);
          }
+#endif
       }
       else {
          using namespace BasicUI;
