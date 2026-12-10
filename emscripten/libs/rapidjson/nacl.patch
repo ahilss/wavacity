@@ -1,0 +1,7 @@
+--- a/include/rapidjson/document.h
++++ b/include/rapidjson/document.h
+@@ -319,2 +318,0 @@
+-    GenericStringRef& operator=(const GenericStringRef& rhs) { s = rhs.s; length = rhs.length; }
+-
+@@ -330,0 +329 @@
++    GenericStringRef& operator=(const GenericStringRef& rhs);

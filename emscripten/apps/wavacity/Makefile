@@ -3,8 +3,10 @@
 TOOLS_ROOT=../../tools
 
 WAVACITY_ROOT=$(abspath ../../..)
-WAVACITY_BUILD=$(WAVACITY_ROOT)/build/emscripten/out/build/wavacity/$(BUILD_SUBDIR)
-OUTBASE ?= $(WAVACITY_ROOT)/build/emscripten/out/browser
+EMSCRIPTEN_VERSION := $(shell cat $(TOOLS_ROOT)/emscripten-version.txt)
+WAVACITY_OUT ?= $(WAVACITY_ROOT)/build/emscripten/out/$(EMSCRIPTEN_VERSION)
+WAVACITY_BUILD=$(WAVACITY_OUT)/build/wavacity/$(BUILD_SUBDIR)
+OUTBASE ?= $(WAVACITY_OUT)/browser
 
 include $(TOOLS_ROOT)/common.mk
 include $(TOOLS_ROOT)/wxwasm.mk
@@ -40,6 +42,8 @@ THEME_OBJECTS=$(addprefix $(THEME_OBJECT_DIR)/, \
 
 EXPORTS='[ \
 "_main", \
+"_malloc", \
+"_emscripten_stack_set_limits", \
 "_ProcessEvents", \
 "_GetSampleBuffer", \
 "_AudioCallback", \
@@ -47,7 +51,7 @@ EXPORTS='[ \
 "_ShowJavascriptError" \
 ]'
 
-PTHREAD_FLAGS=-s USE_PTHREADS=1
+PTHREAD_FLAGS=-pthread
 
 EXTRA_INC_PATHS=-I$(WAVACITY_ROOT)/include -I$(WAVACITY_ROOT)/src -I$(WAVACITY_BUILD)/src/private
 CXXFLAGS=$(WX_CXXFLAGS) -fexceptions
@@ -79,7 +83,12 @@ wavpack \
 Audacity
 
 LIBS=$(WAVACITY_LIBS)
-LDFLAGS=$(PTHREAD_FLAGS) -s INITIAL_MEMORY=512MB $(WX_LDFLAGS) -s EXPORTED_FUNCTIONS=$(EXPORTS) -Wl,--no-check-features -fexceptions --profiling
+RUNTIME_EXPORTS=ccall,cwrap,stackRestore,HEAP8,HEAP32,HEAPU8,stringToUTF8
+LDFLAGS=$(PTHREAD_FLAGS) $(WX_LDFLAGS) -s INITIAL_MEMORY=512MB \
+  -s STACK_SIZE=5MB -s DEFAULT_PTHREAD_STACK_SIZE=2MB \
+  -s EXPORTED_FUNCTIONS=$(EXPORTS) \
+  -s EXPORTED_RUNTIME_METHODS=$(RUNTIME_EXPORTS) \
+  -Wl,--no-check-features -fexceptions
 
 EFFECT_MENU_GROUPS=$(WAVACITY_ROOT)/resources/EffectsMenuDefaults.xml
 UPSTREAM_NYQUIST_PLUGINS= \
@@ -202,7 +211,7 @@ share/audacity/nyquist/dspprims.lsp
 $(foreach asset,$(ASSETS),$(eval $(call COPY_RULE,$(asset))))
 $(eval $(call LINKER_RULE,$(OUTDIR)/$(TARGET),$(APP_OBJECT) $(THEME_OBJECTS) $(FORMAT_OBJECTS) $(SNAP_OBJECTS) $(FORMAT_ARCHIVES) $(ENGINE_ARCHIVES),$(LIBS),$(LDFLAGS),$(LIB_PATHS),$(JS_SOURCES),$(ASSETS),$(FILES)))
 
-$(OUTDIR)/$(TARGET).js: Makefile $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(UPSTREAM_NYQUIST_FILES) \
+$(OUTDIR)/$(TARGET).js: Makefile $(TOOLS_ROOT)/common.mk $(JS_SOURCES) $(FILES) $(EFFECT_MENU_GROUPS) $(UPSTREAM_NYQUIST_FILES) \
   $(wildcard $(EMSCRIPTEN)/system/local/lib/*.a)
 
 $(eval $(call AUDIO_WORKLET_RULE,js/audioprocessor.js,wavacity.js))

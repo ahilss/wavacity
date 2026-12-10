@@ -31,7 +31,7 @@ Module['instantiateWasm'] = function(info, receiveInstance) {
   // We can just use sync instantiation in the worker.
   var instance = new WebAssembly.Instance(wasmModule, info);
   // We don't need the module anymore; new threads will be spawned from the main thread.
-  receiveInstance(instance); // The second 'module' parameter is intentionally null here, we don't need to keep a ref to the Module object from here.
+  receiveInstance(instance, wasmModule);
   delete Module['wasmModule'];
   Module['wasmModule'] = null;
   return instance.exports;
@@ -42,6 +42,7 @@ var performance = {
 };
 
 var postMessage = null;
+var startWorker = function () {};
 
 var BYTES_PER_SAMPLE = Float32Array.BYTES_PER_ELEMENT;
 var MAX_CHANNEL_COUNT = 32;
@@ -61,7 +62,6 @@ class WASMWorkletProcessor extends AudioWorkletProcessor {
     Module['wasmMemory'] = wasmMemory;
     Module['buffer'] = wasmMemory.buffer;
     Module['ENVIRONMENT_IS_PTHREAD'] = true;
-    Module['__performance_now_clock_drift'] = 0.0;
 
     postMessage = this.port.postMessage.bind(this.port);
 
@@ -133,3 +133,4 @@ class WASMWorkletProcessor extends AudioWorkletProcessor {
 registerProcessor('audio-processor', WASMWorkletProcessor);
 
 var loadRuntime = function () {
+  updateMemoryViews();

@@ -325,6 +325,31 @@ Pass `-Daudacity_use_vst3sdk=system` to CMake. CMake will build the SDK during t
 
 ## Wavacity browser release checks
 
+### Building with Emscripten 4.0.5
+
+On Apple silicon macOS, install the pinned compiler and Node in the checkout,
+then build and package Wavacity.
+
+```sh
+python3 emscripten/tools/setup-sdk.py
+./build_emscripten.sh
+```
+
+On a fresh checkout, pass the recovered SDK directory as the first argument
+to `setup-sdk.py` to copy its `pepper_49` and `python` host tools. If you
+have the dependency archives, add `--archives /path/to/cache`. Webports also
+uses the host's Python 2.7, and the build needs CMake.
+
+The build preflights the compiler, Node, wxWidgets and repository paths.
+It stores dependencies and browser artifacts under
+`build/emscripten/out/4.0.5`. Only the source download cache is shared between
+Wavacity's SDK versions. The packaged editor is at
+`build/emscripten/out/4.0.5/0.1.37/web`.
+
+```sh
+python3 emscripten/tools/serve-test.py build/emscripten/out/4.0.5/0.1.37/web
+```
+
 ### Updating wxWidgets-Wasm
 
 The standalone browser build fetches wxWidgets-Wasm from
@@ -335,7 +360,7 @@ submodules at the commits recorded by that checkout.
 
 To update wxWidgets, change the commit in the recipe URL, bump the package
 version, and move the generated wx source and object directories out of
-`build/emscripten/out/build/wxwidgets-wasm/`. Keep the Git mirror and the
+`build/emscripten/out/4.0.5/build/wxwidgets-wasm/`. Keep the Git mirror and the
 isolated SDK. Run `./build_emscripten.sh` and check that the wx checkout
 and its submodules match the pin before testing the browser bundle.
 

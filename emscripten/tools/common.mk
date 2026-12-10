@@ -1,7 +1,7 @@
 WASM_ARCH ?= wasm32
 ARCH = $(WASM_ARCH)
 CONFIG ?= Release
-EMSCRIPTEN := $(WAVACITY_ROOT)/build/emscripten/sdk/3.1.12-$(ARCH)/emscripten
+EMSCRIPTEN = $(WAVACITY_ROOT)/build/emscripten/sdk/$(EMSCRIPTEN_VERSION)-$(ARCH)/emscripten
 
 HOST_CC ?= clang
 HOST_CFLAGS ?= -W
@@ -85,7 +85,7 @@ EMSCRIPTEN_LDFLAGS ?= -s ERROR_ON_UNDEFINED_SYMBOLS=0 -L$(EMSCRIPTEN)/system/loc
 ifeq ($(CONFIG),Release)
 EMSCRIPTEN_CFLAGS += -O3
 EMSCRIPTEN_CXXFLAGS += -O3
-EMSCRIPTEN_LDFLAGS += -O1
+EMSCRIPTEN_LDFLAGS += -O2 -g0 --emit-symbol-map
 else
 EMSCRIPTEN_CFLAGS += -O1 -g --profiling-funcs $(SANITIZE_FLAGS)
 EMSCRIPTEN_CXXFLAGS += -O1 -g --profiling-funcs $(SANITIZE_FLAGS)
@@ -99,7 +99,7 @@ EMSCRIPTEN_LDFLAGS += -msimd128
 endif
 
 PTHREAD_POOL_SIZE ?= 8
-PTHREAD_FLAGS = -s USE_PTHREADS=1 -s PTHREAD_POOL_SIZE=$(PTHREAD_POOL_SIZE)
+PTHREAD_FLAGS = -pthread -s PTHREAD_POOL_SIZE=$(PTHREAD_POOL_SIZE)
 
 #
 # Default Paths
@@ -209,14 +209,14 @@ endef
 # $3 = List of libs
 # $4 = List of lib dirs
 # $5 = Other Linker Args
-# $6 = List of pre-js files
+# $6 = List of post-js files
 # $7 = List of files to copy
 #
 #
 define LINKER_RULE
 all: $(1).js
 $(1).js: $(2) $(foreach file,$(7),$(OUTDIR)/$(file))
-	$(call LOG,LD   ,$$@,$(CC) -o $$@ -o $$@ $(2) $(EMSCRIPTEN_LDFLAGS) $(foreach path,$(5),-L$(path)) $(foreach lib,$(3),-l$(lib)) $(4) $(foreach js,$(6),--pre-js $(js)) $(foreach file,$(8),--preload-file $(file)))
+	$(call LOG,LD   ,$$@,$(CC) -o $$@ $(2) $(EMSCRIPTEN_LDFLAGS) $(foreach path,$(5),-L$(path)) $(foreach lib,$(3),-l$(lib)) $(4) $(foreach js,$(6),--post-js $(js)) $(foreach file,$(8),--preload-file $(file)))
 endef
 
 #
@@ -226,7 +226,7 @@ endef
 # $2 = List of Sources
 # $3 = List of LIBS
 # $4 = POSIX Linker Switches
-# $5 - List of pre-js files
+# $5 - List of post-js files
 # $6 - List of files to copy
 # $7 - Preload files
 #
@@ -239,19 +239,11 @@ endef
 
 define AUDIO_WORKLET_RULE
 all: $(OUTDIR)/$(notdir $(1))
-$(OUTDIR)/$(notdir $(1)): $(1) $(OUTDIR)/$(2)
+$(OUTDIR)/$(notdir $(1)): $(1) $(OUTDIR)/$(2) $(TOOLS_ROOT)/make_audio_worklet.py
 	@echo "  Making AudioWorklet $(OUTDIR)/$(notdir $(1))"
-	@cat $(1) > $(OUTDIR)/$(notdir $(1))
-	@cat "$(OUTDIR)/$(2)" >> $(OUTDIR)/$(notdir $(1))
-	@echo "Module.ccall=ccall;Module._malloc=_malloc;}" >> $(OUTDIR)/$(notdir $(1))
-	@sed -i '' "s/var Module *= *typeof//" $(OUTDIR)/$(notdir $(1))
-	@sed -i '' "s/ENVIRONMENT_IS_WORKER *= *typeof importScripts *=== *\"function\"/ENVIRONMENT_IS_WORKER = true;/" $(OUTDIR)/$(notdir $(1))
-	@sed -i '' "s/var ENVIRONMENT_IS_PTHREAD *= *Module//" $(OUTDIR)/$(notdir $(1))
-	@sed -i '' "s/var wasmModule;//" $(OUTDIR)/$(notdir $(1))
-	@sed -i '' "s/var wasmMemory;//" $(OUTDIR)/$(notdir $(1))
-	@sed -i '' "s/self.location.href/''/g" $(OUTDIR)/$(notdir $(1))
-	@sed -i '' "s/   loadPackage/   Module['preRun'] = []; \/\/ loadPackage/" $(OUTDIR)/$(notdir $(1))
-	@if [ "$${CONFIG}" = "Debug" ]; then sed -i '' 's/Module\["asm"\] = asm/*\/ Module\["asm"\] = asm/' $(OUTDIR)/$(notdir $(1)); fi
+	@python3 $(TOOLS_ROOT)/make_audio_worklet.py \
+		--wrapper $(1) --runtime $(OUTDIR)/$(2) \
+		--output $(OUTDIR)/$(notdir $(1))
 endef
 
 

@@ -18,7 +18,8 @@ fi
 
 readonly ROOT_DIR=$(cd "$(dirname "$BASH_SOURCE")" ; pwd)
 
-OUT_DIR="$(cd "${ROOT_DIR}/../../.." && pwd)/build/emscripten/out"
+SDK_VERSION=$(cat "${ROOT_DIR}/../../tools/emscripten-version.txt")
+OUT_DIR="${WAVACITY_OUT:-$(cd "${ROOT_DIR}/../../.." && pwd)/build/emscripten/out/$SDK_VERSION}"
 BUILD_DIR="${OUT_DIR}/browser/${ARCH}/${CONFIG}"
 DIST_DIR="${OUT_DIR}/${VERSION}"
 WEB_DIST_DIR="${DIST_DIR}/web"
@@ -36,11 +37,6 @@ AUDIO_JS_SRC_FILENAME=audioprocessor.js
 AUDIO_JS_DST_FILENAME="audioprocessor_${VERSION}.js"
 AUDIO_JS_SRC_PATH="${BUILD_DIR}/${AUDIO_JS_SRC_FILENAME}"
 AUDIO_JS_DST_PATH="${WEB_DIST_DIR}/${AUDIO_JS_DST_FILENAME}"
-
-WORKER_JS_SRC_FILENAME=${BASE_NAME}.worker.js
-WORKER_JS_DST_FILENAME="${BASE_NAME}_${VERSION}.worker.js"
-WORKER_JS_SRC_PATH="${BUILD_DIR}/${WORKER_JS_SRC_FILENAME}"
-WORKER_JS_DST_PATH="${WEB_DIST_DIR}/${WORKER_JS_DST_FILENAME}"
 
 CSS_SRC_FILENAME=${BASE_NAME}.css
 CSS_DST_FILENAME="${BASE_NAME}_${VERSION}.css"
@@ -100,18 +96,12 @@ CreateJs() {
   sed "s/APP_VERSION_STRING/${VERSION}/g" ${JS_SRC_PATH} > "${JS_DST_PATH}"
   sed -i '' "s/${WASM_SRC_FILENAME}/${WASM_DST_FILENAME}/g" "${JS_DST_PATH}"
   sed -i '' "s/${AUDIO_JS_SRC_FILENAME}/${AUDIO_JS_DST_FILENAME}/g" "${JS_DST_PATH}"
-  sed -i '' "s/${WORKER_JS_SRC_FILENAME}/${WORKER_JS_DST_FILENAME}/g" "${JS_DST_PATH}"
-  sed -i '' "s/fetch(wasmBinaryFile/fetchWithProgress(wasmBinaryFile/g" "${JS_DST_PATH}"
+  sed -i '' "s/fetch(binaryFile,/fetchWithProgress(binaryFile,/g" "${JS_DST_PATH}"
 }
 
 CreateAudioJs() {
   echo "Creating ${AUDIO_JS_DST_FILENAME}"
   cp ${AUDIO_JS_SRC_PATH} ${AUDIO_JS_DST_PATH}
-}
-
-CreateWorkerJs() {
-  echo "Creating ${WORKER_JS_DST_FILENAME}"
-  cp ${WORKER_JS_SRC_PATH} ${WORKER_JS_DST_PATH}
 }
 
 CreateCss() {
@@ -175,7 +165,6 @@ DeployAndZipFile() {
 Deploy() {
   DeployAndZipFile "${JS_DST_PATH}"
   DeployAndZipFile "${AUDIO_JS_DST_PATH}"
-  DeployAndZipFile "${WORKER_JS_DST_PATH}"
   DeployAndZipFile "${CSS_DST_PATH}"
   DeployAndZipFile "${DATA_DST_PATH}"
   DeployAndZipFile "${WASM_DST_PATH}"
@@ -197,7 +186,6 @@ CreateDistDir
 CreateHtml
 CreateJs
 CreateAudioJs
-CreateWorkerJs
 CreateCss
 CreateData
 CreateWasm

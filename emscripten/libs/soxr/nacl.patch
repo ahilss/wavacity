@@ -256,10 +256,10 @@ index d6e8637..b21a97c 100644
  
  typedef struct rate rate_t;
 diff --git a/src/fft4g32.c b/src/fft4g32.c
-index 7a31ba4..4e4912e 100644
+index 7a31ba4..cb4ada9 100644
 --- a/src/fft4g32.c
 +++ b/src/fft4g32.c
-@@ -9,28 +9,30 @@
+@@ -9,28 +9,40 @@
  
  #if WITH_CR32
  #include "rdft_t.h"
@@ -273,6 +273,16 @@ index 7a31ba4..4e4912e 100644
 -static void nothing(void) {}
 +static void nothing(void *u1) {(void)u1;}
 +static void nothing2(int u1, void *u2, void *u3, void *u4) {(void)u1; (void)u2; (void)u3; (void)u4;}
++
++static void convolve(int length, void *setup, void *data, const void *filter)
++{
++  _soxr_ordered_convolve_f(length, setup, data, filter);
++}
++
++static void convolve_portion(int length, void *data, const void *filter)
++{
++  _soxr_ordered_partial_convolve_f(length, data, filter);
++}
  static int flags(void) {return 0;}
  
 -fn_t _soxr_rdft32_cb[] = {
@@ -299,8 +309,8 @@ index 7a31ba4..4e4912e 100644
 +  forward,
 +  backward,
 +  backward,
-+  _soxr_ordered_convolve_f,
-+  _soxr_ordered_partial_convolve_f,
++  convolve,
++  convolve_portion,
 +  multiplier,
 +  nothing2,
 +  malloc,

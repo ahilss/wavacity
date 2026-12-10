@@ -1,3 +1,4 @@
+import ast
 import os
 from pathlib import Path
 import hashlib
@@ -8,12 +9,14 @@ import subprocess
 
 repo = Path(os.environ["WAVACITY_SOURCE_ROOT"]).resolve()
 build = repo / "build/emscripten"
-out = build / "out"
 tools = repo / "emscripten/tools"
+version = (tools / "emscripten-version.txt").read_text().strip()
+out = build / "out" / version
+cache = build / "out/cache"
 app = repo / "emscripten/apps/wavacity"
 recipes = repo / "emscripten/libs"
 sdk = build / "sdk"
-em = sdk / "3.1.12-wasm32/emscripten"
+em = sdk / f"{version}-wasm32/emscripten"
 prefix = em / "system/local"
 
 
@@ -35,16 +38,19 @@ for setting, path in {
     "EM_CONFIG": tools / "config.py",
     "LLVM_ROOT": em.parent / "bin",
     "BINARYEN_ROOT": em.parent,
-    "CACHE": build / "cache",
-    "PORTS": build / "ports-cache",
+    "CACHE": build / "cache" / version,
 }.items():
     verify(setting, output("em-config", setting), path)
+node, = ast.literal_eval(output("em-config", "NODE_JS"))
+verify("NODE_JS", node, sdk / "node-22.16.0/bin/node")
+verify("node", shutil.which("node"), sdk / "node-22.16.0/bin/node")
 
-if (em / "emscripten-version.txt").read_text().strip().strip('"') != "3.1.12":
-    raise ValueError("Wavacity 0.1.37 requires Emscripten 3.1.12")
+if (em / "emscripten-version.txt").read_text().strip().strip('"') != version:
+    raise ValueError(f"Wavacity requires Emscripten {version}")
 verify("ports compiler", os.environ["EMSCRIPTEN"] + "-wasm32/emscripten", em)
-verify("temporary directory", os.environ["TMPDIR"], build / "tmp")
+verify("temporary directory", os.environ["TMPDIR"], build / "tmp" / version)
 verify("Pepper SDK", os.environ["NACL_SDK_ROOT"], sdk / "pepper_49")
+verify("download cache", os.environ["WAVACITY_DOWNLOAD_CACHE"], cache)
 verify("wrapper source", app / "AudacityApp.cpp", repo / "src/AudacityApp.cpp")
 print("checkout", output("git", "-C", str(repo), "rev-parse", "HEAD"))
 
@@ -79,7 +85,7 @@ expected = [repo / "include", repo / "src", engine_build / "src/private"]
 if includes != ["-I" + str(path) for path in expected]:
     raise ValueError(f"Unexpected wrapper include paths {includes}")
 
-for tree in (sdk, app, out / "cache"):
+for tree in (sdk, app, cache):
     for directory, dirs, files in os.walk(tree):
         for name in dirs + files:
             path = Path(directory) / name
@@ -97,7 +103,7 @@ for recipe in sorted(recipes.glob("*/pkg_info")):
             print(f"{recipe.parent.name} Git pin {revision}")
             continue
         filename = re.search(r"^URL_FILENAME=(.+)$", info, re.M)
-        archive = out / "cache" / (filename[1] if filename else url[1].rsplit("/", 1)[1])
+        archive = cache / (filename[1] if filename else url[1].rsplit("/", 1)[1])
         if not archive.exists():
             subprocess.run([str(tools / "bin/webports"), "download",
                             recipe.parent.name], check=True)
