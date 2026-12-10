@@ -79,7 +79,7 @@ wavpack \
 Audacity
 
 LIBS=$(WAVACITY_LIBS)
-LDFLAGS=$(PTHREAD_FLAGS) -s INITIAL_MEMORY=384MB $(WX_LDFLAGS) -s EXPORTED_FUNCTIONS=$(EXPORTS) -Wl,--no-check-features -fexceptions --profiling
+LDFLAGS=$(PTHREAD_FLAGS) -s INITIAL_MEMORY=512MB $(WX_LDFLAGS) -s EXPORTED_FUNCTIONS=$(EXPORTS) -Wl,--no-check-features -fexceptions --profiling
 
 EFFECT_MENU_GROUPS=$(WAVACITY_ROOT)/resources/EffectsMenuDefaults.xml
 UPSTREAM_NYQUIST_PLUGINS= \
