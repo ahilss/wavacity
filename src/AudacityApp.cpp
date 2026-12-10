@@ -1482,8 +1482,11 @@ bool AudacityApp::OnInit()
 {
 #ifdef __WXWASM__
    wxApp::Palette palette;
-   palette.window = wxColour(0xF0, 0xF0, 0xF2);
+   palette.window = wxColour(0xE9, 0xE9, 0xEB);
    palette.control = palette.window;
+   palette.highlight = wxColour(0xBA, 0xB9, 0xF2);
+   palette.highlightText = *wxBLACK;
+   palette.titleBarBackground = wxColour(0xD6, 0xD6, 0xD6);
    SetPalette(palette);
 #endif
 
