@@ -1480,6 +1480,13 @@ void AudacityApp::OnInit0()
 // main frame
 bool AudacityApp::OnInit()
 {
+#ifdef __WXWASM__
+   wxApp::Palette palette;
+   palette.window = wxColour(0xF0, 0xF0, 0xF2);
+   palette.control = palette.window;
+   SetPalette(palette);
+#endif
+
    RegisterBuiltinEffects();
 
    // JKC: ANSWER-ME: Who actually added the event loop guarantor?
