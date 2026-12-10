@@ -24,8 +24,8 @@ private:
 
     static constexpr int BoundaryThreshold = 5;
 
-    static HitTestPreview HitPreviewTrim(const AudacityProject*, bool unsafe, bool isLeftBorder);
-    static HitTestPreview HitPreviewStretch(const AudacityProject*, bool unsafe, bool isLeftBorder);
+    static HitTestPreview HitPreviewTrim(const WavacityProject*, bool unsafe, bool isLeftBorder);
+    static HitTestPreview HitPreviewStretch(const WavacityProject*, bool unsafe, bool isLeftBorder);
 
     std::unique_ptr<AdjustPolicy> mAdjustPolicy{};
     std::shared_ptr<const WaveTrack> mpTrack;
@@ -45,26 +45,26 @@ public:
 
     static UIHandlePtr HitAnywhere(std::weak_ptr<WaveClipAdjustBorderHandle>& holder,
         const std::shared_ptr<WaveTrack>& waveTrack,
-        const AudacityProject* pProject,
+        const WavacityProject* pProject,
         const TrackPanelMouseState& state);
 
     static UIHandlePtr HitTest(std::weak_ptr<WaveClipAdjustBorderHandle>& holder,
-        WaveChannelView& view, const AudacityProject* pProject,
+        WaveChannelView& view, const WavacityProject* pProject,
         const TrackPanelMouseState& state);
 
-    HitTestPreview Preview(const TrackPanelMouseState& mouseState, AudacityProject* pProject) override;
+    HitTestPreview Preview(const TrackPanelMouseState& mouseState, WavacityProject* pProject) override;
 
     Result Click
-    (const TrackPanelMouseEvent& event, AudacityProject* pProject) override;
+    (const TrackPanelMouseEvent& event, WavacityProject* pProject) override;
 
     Result Drag
-    (const TrackPanelMouseEvent& event, AudacityProject* pProject) override;
+    (const TrackPanelMouseEvent& event, WavacityProject* pProject) override;
 
     Result Release
-    (const TrackPanelMouseEvent& event, AudacityProject* pProject,
+    (const TrackPanelMouseEvent& event, WavacityProject* pProject,
         wxWindow* pParent) override;
 
-    Result Cancel(AudacityProject* pProject) override;
+    Result Cancel(WavacityProject* pProject) override;
 
     // TrackPanelDrawable implementation
 

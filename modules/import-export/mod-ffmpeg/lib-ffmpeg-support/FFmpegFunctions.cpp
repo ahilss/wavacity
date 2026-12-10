@@ -36,7 +36,7 @@
 #include "impl/FFmpegAPIResolver.h"
 #include "impl/FFmpegLog.h"
 
-#ifdef AUDACITY_LINKED_FFMPEG
+#ifdef WAVACITY_LINKED_FFMPEG
 void BindLinkedFFmpeg(
    FFmpegFunctions &, AVFormatFactories &, AVCodecFactories &, AVUtilFactories &);
 #else
@@ -147,7 +147,7 @@ std::vector<wxString> BuildAVFormatPaths(int version)
 
 struct FFmpegFunctions::Private final
 {
-#ifndef AUDACITY_LINKED_FFMPEG
+#ifndef WAVACITY_LINKED_FFMPEG
    std::shared_ptr<wxDynamicLibrary> AVFormatLibrary;
    std::shared_ptr<wxDynamicLibrary> AVCodecLibrary;
    std::shared_ptr<wxDynamicLibrary> AVUtilLibrary;
@@ -159,7 +159,7 @@ struct FFmpegFunctions::Private final
    AVCodecFactories  CodecFactories;
    AVUtilFactories   UtilFactories;
 
-#ifndef AUDACITY_LINKED_FFMPEG
+#ifndef WAVACITY_LINKED_FFMPEG
    std::shared_ptr<wxDynamicLibrary> LibraryWithSymbol(const char* symbol, bool fromUserPathOnly) const
    {
       if (AVFormatLibrary->HasSymbol(symbol))
@@ -181,7 +181,7 @@ struct FFmpegFunctions::Private final
 #endif
    bool Load(FFmpegFunctions& functions, const wxString& path, bool fromUserPathOnly)
    {
-#ifdef AUDACITY_LINKED_FFMPEG
+#ifdef WAVACITY_LINKED_FFMPEG
       BindLinkedFFmpeg(functions, FormatFactories, CodecFactories, UtilFactories);
 #else
       // We start by loading AVFormat
@@ -217,7 +217,7 @@ struct FFmpegFunctions::Private final
          return false;
 
       functions.GetAVCodecID = codecResolvers.GetAVCodecID;
-      functions.GetAudacityCodecID = codecResolvers.GetAudacityCodecID;
+      functions.GetWavacityCodecID = codecResolvers.GetWavacityCodecID;
 
       if (!FFmpegAPIResolver::Get().GetAVUtilFactories(
              functions.AVUtilVersion.Major, UtilFactories))
@@ -239,7 +239,7 @@ struct FFmpegFunctions::Private final
       return true;
    }
 
-#ifndef AUDACITY_LINKED_FFMPEG
+#ifndef WAVACITY_LINKED_FFMPEG
    std::shared_ptr<wxDynamicLibrary> LoadLibrary(const wxString& libraryName, bool fromUserPathOnly) const
    {
 #if defined(__WXMAC__)
@@ -289,7 +289,7 @@ std::shared_ptr<FFmpegFunctions> FFmpegFunctions::Load(bool fromUserPathOnly)
    std::shared_ptr<FFmpegFunctions> ffmpeg =
       std::make_shared<FFmpegFunctions>();
 
-#ifdef AUDACITY_LINKED_FFMPEG
+#ifdef WAVACITY_LINKED_FFMPEG
    ffmpeg->mPrivate->Load(*ffmpeg, {}, fromUserPathOnly);
    weakFunctions = ffmpeg;
    return ffmpeg;
@@ -340,7 +340,7 @@ std::vector<wxString> FFmpegFunctions::GetSearchPaths(bool fromUserPathOnly)
       return paths;
 
 #if defined(__WXMSW__)
-   wxRegKey reg(wxT("HKEY_LOCAL_MACHINE\\Software\\FFmpeg for Audacity"));
+   wxRegKey reg(wxT("HKEY_LOCAL_MACHINE\\Software\\FFmpeg for Wavacity"));
    wxString path;
 
    if (reg.Exists())
@@ -350,8 +350,8 @@ std::vector<wxString> FFmpegFunctions::GetSearchPaths(bool fromUserPathOnly)
       paths.emplace_back(path);
 
 #elif defined(__WXMAC__)
-   paths.emplace_back(wxT("/Library/Application Support/audacity/libs"));
-   paths.emplace_back(wxT("/usr/local/lib/audacity"));
+   paths.emplace_back(wxT("/Library/Application Support/wavacity/libs"));
+   paths.emplace_back(wxT("/usr/local/lib/wavacity"));
    // x86_64 Homebrew
    paths.emplace_back(wxT("/usr/local/lib"));
    // ARM64 Homebrew

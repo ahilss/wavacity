@@ -17,7 +17,7 @@
 #include "wxPanelWrapper.h"
 
 struct TrackPanelMouseEvent;
-class AudacityProject;
+class WavacityProject;
 class ShuttleGui;
 class WaveClip;
 
@@ -32,11 +32,11 @@ class PitchAndSpeedDialog final :
     public ClientData::Base
 {
 public:
-   static PitchAndSpeedDialog& Get(AudacityProject& project);
-   static const PitchAndSpeedDialog& Get(const AudacityProject& project);
-   static void Destroy(AudacityProject& project);
+   static PitchAndSpeedDialog& Get(WavacityProject& project);
+   static const PitchAndSpeedDialog& Get(const WavacityProject& project);
+   static void Destroy(WavacityProject& project);
 
-   PitchAndSpeedDialog(AudacityProject& project);
+   PitchAndSpeedDialog(WavacityProject& project);
 
    PitchAndSpeedDialog& Retarget(
       const std::shared_ptr<WaveTrack>& track,
@@ -83,7 +83,7 @@ private:
 
    std::optional<StrongTarget> LockTarget();
 
-   AudacityProject& mProject;
+   WavacityProject& mProject;
    const wxString mTitle;
    Observer::Subscription mProjectCloseSubscription;
    Observer::Subscription mAudioIOSubscription;

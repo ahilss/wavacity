@@ -7,8 +7,8 @@ WideSampleSequence.h
 Paul Licameli split from SampleFrame.h
 
 **********************************************************************/
-#ifndef __AUDACITY_WIDE_SAMPLE_SEQUENCE_
-#define __AUDACITY_WIDE_SAMPLE_SEQUENCE_
+#ifndef __WAVACITY_WIDE_SAMPLE_SEQUENCE_
+#define __WAVACITY_WIDE_SAMPLE_SEQUENCE_
 
 #include "AudioGraphChannel.h"
 #include "SampleCount.h"

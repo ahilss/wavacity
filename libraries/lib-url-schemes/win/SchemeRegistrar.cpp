@@ -28,14 +28,14 @@
     (Default) = "URL:%schema% Protocol"
     URL Protocol = ""
     DefaultIcon
-      (Default) = "%audacity.exe%,1"
+      (Default) = "%wavacity.exe%,1"
     shell
       open
         command
-          (Default) = "%audacity.exe" -u "%1"
+          (Default) = "%wavacity.exe" -u "%1"
 
    We will update the values every time to ensure popper operation
-   for users with multiple Audacity installations
+   for users with multiple Wavacity installations
 */
 
 class RegistryKey final
@@ -140,9 +140,9 @@ auto registrar = ([]() {
          schemaKey.SetValue(L"URL Protocol", L"");
 
          RegistryKey curVerKey(schemaKey, L"CurVer");
-         curVerKey.SetValue(L"", schema + L".Url.Audacity.3");
+         curVerKey.SetValue(L"", schema + L".Url.Wavacity.3");
 
-         RegistryKey handlerKey(rootKey, schema + L".Url.Audacity.3");
+         RegistryKey handlerKey(rootKey, schema + L".Url.Wavacity.3");
 
          const std::wstring filename(filenameBuffer);
 

@@ -1,13 +1,13 @@
 //
 //  CommandFlag.h
-//  Audacity
+//  Wavacity
 //
 //  Created by Paul Licameli on 11/22/16.
 //
 //
 
-#ifndef __AUDACITY_COMMAND_FLAG__
-#define __AUDACITY_COMMAND_FLAG__
+#ifndef __WAVACITY_COMMAND_FLAG__
+#define __WAVACITY_COMMAND_FLAG__
 
 // Flags used in command handling.
 
@@ -17,7 +17,7 @@
 #include <functional>
 #include <utility>
 
-class AudacityProject;
+class WavacityProject;
 
 // Increase the template parameter as needed to allow more flags
 constexpr size_t NCommandFlags = 64;
@@ -87,7 +87,7 @@ struct CommandFlagOptions{
 class MENUS_API ReservedCommandFlag : public CommandFlag
 {
 public:
-   using Predicate = std::function< bool( const AudacityProject& ) >;
+   using Predicate = std::function< bool( const WavacityProject& ) >;
    using Predicates = std::vector< Predicate >;
 
    static const std::vector< CommandFlagOptions > &Options();
@@ -110,8 +110,8 @@ public:
 // while they may not have been initialized yet, during static initialization.
 struct MenuItemEnabler {
    using Flags = std::function< CommandFlag() >;
-   using Test = std::function< bool( const AudacityProject& ) >;
-   using Action = std::function< void( AudacityProject&, CommandFlag ) >;
+   using Test = std::function< bool( const WavacityProject& ) >;
+   using Action = std::function< void( WavacityProject&, CommandFlag ) >;
 
    const Flags actualFlags;
    const Flags possibleFlags;

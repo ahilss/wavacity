@@ -6,10 +6,10 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_SELECTION_STATE__
-#define __AUDACITY_SELECTION_STATE__
+#ifndef __WAVACITY_SELECTION_STATE__
+#define __WAVACITY_SELECTION_STATE__
 
-class AudacityProject;
+class WavacityProject;
 class Track;
 class TrackList;
 class ViewInfo;
@@ -26,8 +26,8 @@ public:
    SelectionState( const SelectionState & ) = delete;
    SelectionState &operator=( const SelectionState & ) = delete;
 
-   static SelectionState &Get( AudacityProject &project );
-   static const SelectionState &Get( const AudacityProject &project );
+   static SelectionState &Get( WavacityProject &project );
+   static const SelectionState &Get( const WavacityProject &project );
 
    /*!
     Set selection length to the length of a track -- but if sync-lock is turned

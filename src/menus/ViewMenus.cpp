@@ -25,7 +25,7 @@
 // private helper classes and functions
 namespace {
 
-double GetZoomOfSelection( const AudacityProject &project )
+double GetZoomOfSelection( const WavacityProject &project )
 {
    auto &viewInfo = ViewInfo::Get( project );
    auto &viewport = Viewport::Get(project);
@@ -52,7 +52,7 @@ double GetZoomOfSelection( const AudacityProject &project )
    return (width - 1) / denom;
 }
 
-double GetZoomOfPreset( const AudacityProject &project, int preset )
+double GetZoomOfPreset( const WavacityProject &project, int preset )
 {
 
    // Sets a limit on how far we will zoom out as a factor over zoom to fit.

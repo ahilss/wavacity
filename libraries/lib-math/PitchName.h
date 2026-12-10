@@ -15,8 +15,8 @@
 *//*******************************************************************/
 
 
-#ifndef __AUDACITY_PITCHNAME__
-#define __AUDACITY_PITCHNAME__
+#ifndef __WAVACITY_PITCHNAME__
+#define __WAVACITY_PITCHNAME__
 
 class TranslatableString;
 
@@ -61,4 +61,4 @@ double PitchToMIDInote(const unsigned int nPitchIndex, const int nPitchOctave);
 UTILITY_API
 double PitchToFreq(const unsigned int nPitchIndex, const int nPitchOctave);
 
-#endif	// __AUDACITY_PITCHNAME__
+#endif	// __WAVACITY_PITCHNAME__

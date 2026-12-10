@@ -45,7 +45,7 @@ const auto exts = { wxT("mp3"), wxT("mp2"), wxT("mpa") };
 // "(" followed by a number from the genres list (appendix A) and ended
 // with a ")" character. This is optionally followed by a refinement,
 // e.g. "(21)" or "(4)Eurodisco". Several references can be made in the
-// same frame, e.g. "(51)(39)". However, Audacity only supports one
+// same frame, e.g. "(51)(39)". However, Wavacity only supports one
 // genre, so we just skip ( a parse the number afterwards.
 wxString GetId3v2Genre(Tags& tags, const char* genre)
 {
@@ -117,7 +117,7 @@ public:
       return DESC;
    }
 
-   std::unique_ptr<ImportFileHandle> Open(const FilePath &Filename, AudacityProject*) override;
+   std::unique_ptr<ImportFileHandle> Open(const FilePath &Filename, WavacityProject*) override;
 }; // class MP3ImportPlugin
 
 class MP3ImportFileHandle final : public ImportFileHandleEx
@@ -163,7 +163,7 @@ private:
 }; // class MP3ImportFileHandle
 
 std::unique_ptr<ImportFileHandle> MP3ImportPlugin::Open(
-   const FilePath &Filename, AudacityProject *)
+   const FilePath &Filename, WavacityProject *)
 {
    auto handle = std::make_unique<MP3ImportFileHandle>(Filename);
 

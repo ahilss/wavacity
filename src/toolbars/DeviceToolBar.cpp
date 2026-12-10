@@ -47,7 +47,7 @@
 #include "ShuttleGui.h"
 #include "../widgets/Grabber.h"
 #include "DeviceManager.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 #if wxUSE_ACCESSIBILITY
 #include "WindowAccessible.h"
@@ -76,7 +76,7 @@ Identifier DeviceToolBar::ID()
 }
 
 //Standard constructor
-DeviceToolBar::DeviceToolBar( AudacityProject &project )
+DeviceToolBar::DeviceToolBar( WavacityProject &project )
 : ToolBar( project, XO("Device"), ID(), true )
 {
    mSubscription = DeviceManager::Instance()->Subscribe(
@@ -92,15 +92,15 @@ bool DeviceToolBar::ShownByDefault() const
    return false;
 }
 
-DeviceToolBar &DeviceToolBar::Get( AudacityProject &project )
+DeviceToolBar &DeviceToolBar::Get( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<DeviceToolBar*>(toolManager.GetToolBar(ID()));
 }
 
-const DeviceToolBar &DeviceToolBar::Get( const AudacityProject &project )
+const DeviceToolBar &DeviceToolBar::Get( const WavacityProject &project )
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 void DeviceToolBar::Create(wxWindow *parent)
@@ -686,7 +686,7 @@ void DeviceToolBar::OnChoice(wxCommandEvent &event)
    if (gAudioIO) {
       // We cannot have gotten here if gAudioIO->IsAudioTokenActive(),
       // per the setting of AudioIONotBusyFlag and AudioIOBusyFlag in
-      // AudacityProject::GetUpdateFlags().
+      // WavacityProject::GetUpdateFlags().
       // However, we can have an invalid audio token (so IsAudioTokenActive()
       // is false), but be monitoring.
       // If monitoring, have to stop the stream, so HandleDeviceChange() can work.
@@ -731,7 +731,7 @@ void DeviceToolBar::ShowChannelsDialog()
 void DeviceToolBar::ShowComboDialog(wxChoice *combo, const TranslatableString &title)
 {
    if (!combo || combo->GetCount() == 0) {
-      AudacityMessageBox( XO("Device information is not available.") );
+      WavacityMessageBox( XO("Device information is not available.") );
       return;
    }
 
@@ -772,7 +772,7 @@ void DeviceToolBar::ShowComboDialog(wxChoice *combo, const TranslatableString &t
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew DeviceToolBar{ project } }; }
 };
 

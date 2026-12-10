@@ -28,7 +28,7 @@
 /**
     Opt-in request and show update dialog by the scheduled time.
     Have a built-in check that allows avoiding multiplying update notifications
-    when multiple Audacity windows are shown.
+    when multiple Wavacity windows are shown.
 */
 class UpdateManager final : public wxEvtHandler, public PrefsListener
 {
@@ -71,8 +71,8 @@ private:
 
     std::unique_ptr<BasicUI::ProgressDialog> mProgressDialog;
 
-    std::string mAudacityInstallerPath;
-    std::ofstream mAudacityInstaller;
+    std::string mWavacityInstallerPath;
+    std::ofstream mWavacityInstaller;
 
     std::mutex mUpdateMutex;
     bool mOnProgress{ false };

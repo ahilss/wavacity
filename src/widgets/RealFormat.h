@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_REAL_FORMAT__
-#define __AUDACITY_REAL_FORMAT__
+#ifndef __WAVACITY_REAL_FORMAT__
+#define __WAVACITY_REAL_FORMAT__
 
 #include "RulerFormat.h"
 

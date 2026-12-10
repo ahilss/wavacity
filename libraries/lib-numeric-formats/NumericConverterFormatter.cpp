@@ -44,7 +44,7 @@ NumericField::NumericField(size_t _digits, bool zeropad)
 
 NumericField NumericField::ForRange(size_t range, bool zeropad, size_t minDigits)
 {
-   // Previously, Audacity used 5 digits by default (why?)
+   // Previously, Wavacity used 5 digits by default (why?)
    return NumericField(
       range > 1 ? std::max(minDigits, CalculateDigits(range)) : 5, zeropad);
 }

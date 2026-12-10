@@ -8,8 +8,8 @@
   Paul Licameli split from LadspaEffect.cpp
 
 **********************************************************************/
-#ifndef __AUDACITY_LADSPA_EFFECT_OPTIONS_DIALOG__
-#define __AUDACITY_LADSPA_EFFECT_OPTIONS_DIALOG__
+#ifndef __WAVACITY_LADSPA_EFFECT_OPTIONS_DIALOG__
+#define __WAVACITY_LADSPA_EFFECT_OPTIONS_DIALOG__
 
 #include "wxPanelWrapper.h"
 class EffectDefinitionInterface;

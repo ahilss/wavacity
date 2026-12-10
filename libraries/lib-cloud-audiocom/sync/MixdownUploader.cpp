@@ -65,11 +65,11 @@ int CalculateChannels(const TrackList& trackList)
              2;
 }
 
-bool HasPlayableTracks(const AudacityProject& project)
+bool HasPlayableTracks(const WavacityProject& project)
 {
    // Why Any requires non const ref???
    for (const auto& track :
-        TrackList::Get(const_cast<AudacityProject&>(project))
+        TrackList::Get(const_cast<WavacityProject&>(project))
            .Any<PlayableTrack>())
    {
       if (track->GetStartTime() != track->GetEndTime())
@@ -220,7 +220,7 @@ private:
 
 MixdownUploader::MixdownUploader(
    Tag, CancellationContextPtr cancellationContext, const ServiceConfig& config,
-   const AudacityProject& project, MixdownProgressCallback progressCallback)
+   const WavacityProject& project, MixdownProgressCallback progressCallback)
     : mServiceConfig { config }
     , mProject { project }
     , mProgressCallback { std::move(progressCallback) }
@@ -237,7 +237,7 @@ MixdownUploader::~MixdownUploader()
 
 std::shared_ptr<MixdownUploader> MixdownUploader::Upload(
    CancellationContextPtr cancellationContext, const ServiceConfig& config,
-   const AudacityProject& project, MixdownProgressCallback progressCallback)
+   const WavacityProject& project, MixdownProgressCallback progressCallback)
 {
    if (!progressCallback)
       progressCallback = [](auto...) { return true; };
@@ -386,7 +386,7 @@ void MixdownUploader::ExportProject()
       mExportedFilePath = path;
 
       mDataExporter = std::make_unique<DataExporter>(
-         *this, builder.Build(const_cast<AudacityProject&>(mProject)));
+         *this, builder.Build(const_cast<WavacityProject&>(mProject)));
 
       return;
    }

@@ -13,7 +13,7 @@
 namespace audacity::cloud::audiocom::sync
 {
 WaitForActionDialog::WaitForActionDialog(
-   const AudacityProject* project, const TranslatableString& title,
+   const WavacityProject* project, const TranslatableString& title,
    const TranslatableString& message, bool retryButton)
     : AudioComDialogBase { project }
 

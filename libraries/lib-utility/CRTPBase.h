@@ -7,8 +7,8 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_CRTP_BASE__
-#define __AUDACITY_CRTP_BASE__
+#ifndef __WAVACITY_CRTP_BASE__
+#define __WAVACITY_CRTP_BASE__
 
 #ifdef _WIN32
 /*!

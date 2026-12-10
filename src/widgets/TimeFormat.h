@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TIME_FORMAT__
-#define __AUDACITY_TIME_FORMAT__
+#ifndef __WAVACITY_TIME_FORMAT__
+#define __WAVACITY_TIME_FORMAT__
 
 #include "RulerFormat.h"
 

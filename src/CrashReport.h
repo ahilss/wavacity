@@ -5,12 +5,12 @@
  CrashReport.h
  
  Paul Licameli
- split from AudacityApp.h
+ split from WavacityApp.h
  
  **********************************************************************/
 
-#ifndef __AUDACITY_CRASH_REPORT__
-#define __AUDACITY_CRASH_REPORT__
+#ifndef __WAVACITY_CRASH_REPORT__
+#define __WAVACITY_CRASH_REPORT__
 
 #undef HAS_CRASH_REPORT
 
@@ -21,7 +21,7 @@
 
    namespace CrashReport
    {
-      AUDACITY_DLL_API
+      WAVACITY_DLL_API
       void Generate(wxDebugReport::Context ctx);
    }
 

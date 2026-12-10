@@ -13,7 +13,7 @@
 #include <vector>
 #include <wx/statusbr.h>
 
-class AUDACITY_DLL_API FreqGauge final : public wxStatusBar
+class WAVACITY_DLL_API FreqGauge final : public wxStatusBar
 {
 public:
    FreqGauge(wxWindow * parent, wxWindowID winid);

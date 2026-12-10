@@ -6,8 +6,8 @@ SampleBlock.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SAMPLE_BLOCK__
-#define __AUDACITY_SAMPLE_BLOCK__
+#ifndef __WAVACITY_SAMPLE_BLOCK__
+#define __WAVACITY_SAMPLE_BLOCK__
 
 #include "GlobalVariable.h"
 #include "SampleFormat.h"
@@ -20,7 +20,7 @@ SampleBlock.h
 #include "Observer.h"
 #include "XMLTagHandler.h"
 
-class AudacityProject;
+class WavacityProject;
 class ProjectFileIO;
 class XMLWriter;
 
@@ -116,11 +116,11 @@ class WAVE_TRACK_API SampleBlockFactory
 public:
    //! Global factory of per-project factories of sample blocks
    struct WAVE_TRACK_API Factory : GlobalHook<Factory,
-      SampleBlockFactoryPtr( AudacityProject& )
+      SampleBlockFactoryPtr( WavacityProject& )
    >{};
 
    // Invoke the installed factory (throw an exception if none was installed)
-   static SampleBlockFactoryPtr New( AudacityProject &project );
+   static SampleBlockFactoryPtr New( WavacityProject &project );
 
    virtual ~SampleBlockFactory();
 

@@ -12,8 +12,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_PORTS__
-#define __AUDACITY_LV2_PORTS__
+#ifndef __WAVACITY_LV2_PORTS__
+#define __WAVACITY_LV2_PORTS__
 
 #if USE_LV2
 

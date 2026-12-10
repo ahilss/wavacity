@@ -9,8 +9,8 @@ Paul Licameli
 **********************************************************************/
 
 
-#ifndef __AUDACITY_WAVEFORM_PREFS__
-#define __AUDACITY_WAVEFORM_PREFS__
+#ifndef __WAVACITY_WAVEFORM_PREFS__
+#define __WAVACITY_WAVEFORM_PREFS__
 
 #include "PrefsPanel.h"
 #include "WaveformSettings.h"
@@ -26,7 +26,7 @@ class WaveformPrefs final : public PrefsPanel
 {
 public:
    WaveformPrefs(wxWindow * parent, wxWindowID winid,
-      AudacityProject *pProject, WaveChannel *wc);
+      WavacityProject *pProject, WaveChannel *wc);
    virtual ~WaveformPrefs();
    ComponentInterfaceSymbol GetSymbol() const override;
    TranslatableString GetDescription() const override;
@@ -47,7 +47,7 @@ private:
 
    void EnableDisableRange();
 
-   AudacityProject *mProject{};
+   WavacityProject *mProject{};
 
    WaveChannel *const mWc;
    bool mDefaulted;

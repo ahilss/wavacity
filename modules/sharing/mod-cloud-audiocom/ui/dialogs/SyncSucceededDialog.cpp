@@ -13,7 +13,7 @@
 
 namespace audacity::cloud::audiocom::sync
 {
-SyncSucceededDialog::SyncSucceededDialog(const AudacityProject* project)
+SyncSucceededDialog::SyncSucceededDialog(const WavacityProject* project)
     : AudioComDialogBase { project }
 {
    AddTitle(XO("Success!"));

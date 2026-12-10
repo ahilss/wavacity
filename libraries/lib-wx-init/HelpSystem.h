@@ -18,8 +18,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_HELPSYSTEM__
-#define __AUDACITY_HELPSYSTEM__
+#ifndef __WAVACITY_HELPSYSTEM__
+#define __WAVACITY_HELPSYSTEM__
 
 
 
@@ -27,13 +27,13 @@
 #include "wxPanelWrapper.h" // to inherit
 #include "HelpText.h"
 
-class AudacityProject;
+class WavacityProject;
 
 /** @brief Class which contains static methods and data needed for implementing
  * help buttons
  *
  * This class should be the only place in the codebase where the location of
- * the online copy of the Audacity manual is stored, so that it can be 
+ * the online copy of the Wavacity manual is stored, so that it can be
  * changed if required
  */
 class WX_INIT_API HelpSystem
@@ -79,7 +79,7 @@ public:
                      bool bModal = false,
                      bool alwaysDefaultBrowser = false);
 
-   /// Displays a page from the Audacity manual  in your browser, if
+   /// Displays a page from the Wavacity manual  in your browser, if
    /// it's available locally, OR else links to the internet.
    /// @param parent Parent window for the dialog
    /// @param PageName The name of the manual page to display as it is in
@@ -95,8 +95,8 @@ public:
    /// online help is available
    static const wxString HelpHostname;
 
-   ///Hostname of the audacity support gitbook 
-   static const wxString AudacitySupportHostname;
+   ///Hostname of the wavacity support gitbook
+   static const wxString WavacitySupportHostname;
 
    /// URL path on the help server to the root directory of the manual.
    /// index and quick_help are here in the on-line release manual.
@@ -163,4 +163,4 @@ extern WX_INIT_API ChoiceSetting
      GUIManualLocation
 ;
 
-#endif // __AUDACITY_HELPSYSTEM__
+#endif // __WAVACITY_HELPSYSTEM__

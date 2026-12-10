@@ -13,7 +13,7 @@
 #include <cstdint>
 #include <cstring>
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 
 namespace audacity
 {

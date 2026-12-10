@@ -33,7 +33,7 @@ network_manager::Request SentryRequestBuilder::CreateRequest() const
        std::to_string(
           duration_cast<seconds>(system_clock::now().time_since_epoch())
              .count()) +
-       ",sentry_client=sentry-audacity/1.0,sentry_key=" + SENTRY_DSN_KEY;
+       ",sentry_client=sentry-wavacity/1.0,sentry_key=" + SENTRY_DSN_KEY;
 
    network_manager::Request request(mUrl);
 

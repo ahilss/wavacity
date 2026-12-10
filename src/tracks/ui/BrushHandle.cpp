@@ -190,12 +190,12 @@ namespace {
    }
 }
 
-void BrushHandle::Enter(bool, AudacityProject *project)
+void BrushHandle::Enter(bool, WavacityProject *project)
 {
 
 }
 
-bool BrushHandle::Escape(AudacityProject *project)
+bool BrushHandle::Escape(WavacityProject *project)
 {
    return false;
 }
@@ -218,7 +218,7 @@ void BrushHandle::HandleHopBinData(int hopNum, int freqBinNum) {
 }
 
 UIHandle::Result BrushHandle::Click
-      (const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+      (const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    if (mpStateSaver)
       // Clear all unless there is a modifier key down
@@ -238,7 +238,7 @@ UIHandle::Result BrushHandle::Click
 }
 
 UIHandle::Result BrushHandle::Drag
-      (const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+      (const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
 
@@ -359,7 +359,7 @@ UIHandle::Result BrushHandle::Drag
 }
 
 HitTestPreview BrushHandle::Preview
-      (const TrackPanelMouseState &st, AudacityProject *pProject)
+      (const TrackPanelMouseState &st, WavacityProject *pProject)
 {
    TranslatableString tip;
    wxCursor *pCursor = CrosshairCursor();
@@ -367,7 +367,7 @@ HitTestPreview BrushHandle::Preview
 }
 
 UIHandle::Result BrushHandle::Release
-      (const TrackPanelMouseEvent &evt, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &evt, WavacityProject *pProject,
        wxWindow *)
 {
    using namespace RefreshCode;
@@ -392,7 +392,7 @@ UIHandle::Result BrushHandle::Release
    return RefreshNone;
 }
 
-UIHandle::Result BrushHandle::Cancel(AudacityProject *pProject)
+UIHandle::Result BrushHandle::Cancel(WavacityProject *pProject)
 {
    mpStateSaver.reset();
    return RefreshCode::RefreshAll;

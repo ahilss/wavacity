@@ -352,7 +352,7 @@ bool PaulstretchBase::ProcessOne(
 
 size_t PaulstretchBase::GetBufferSize(double rate) const
 {
-   // Audacity's fft requires a power of 2
+   // Wavacity's fft requires a power of 2
    float tmp = rate * mTime_resolution / 2.0;
    tmp = log(tmp) / log(2.0);
    tmp = pow(2.0, floor(tmp + 0.5));

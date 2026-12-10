@@ -38,7 +38,7 @@ inline auto HasName( const wxString &name )
       // name as the related control.  Those windows are non-interactive so
       // don't interest us for journalling.
       !dynamic_cast<const wxStaticText *>( pWindow2 ) &&
-      // Also exclude this special window type defined in Audacity.
+      // Also exclude this special window type defined in Wavacity.
       !dynamic_cast<const auStaticText *>( pWindow2 ) &&
       pWindow2->GetName() == name; };
 }

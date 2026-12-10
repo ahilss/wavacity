@@ -8,13 +8,13 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_BACKGROUND_CELL__
-#define __AUDACITY_BACKGROUND_CELL__
+#ifndef __WAVACITY_BACKGROUND_CELL__
+#define __WAVACITY_BACKGROUND_CELL__
 
 #include "ClientData.h"
 #include "CommonTrackPanelCell.h"
 
-class AudacityProject;
+class WavacityProject;
 
 class BackgroundHandle;
 class ZoomHandle;
@@ -27,11 +27,11 @@ class BackgroundCell final
    , public ClientData::Base
 {
 public:
-   static BackgroundCell &Get( AudacityProject &project );
-   static const BackgroundCell &Get( const AudacityProject &project );
+   static BackgroundCell &Get( WavacityProject &project );
+   static const BackgroundCell &Get( const WavacityProject &project );
 
    explicit
-   BackgroundCell(AudacityProject *pProject)
+   BackgroundCell(WavacityProject *pProject)
       : mpProject(pProject)
    {}
 
@@ -40,7 +40,7 @@ public:
 protected:
    std::vector<UIHandlePtr> HitTest
       (const TrackPanelMouseState &state,
-       const AudacityProject *) override;
+       const WavacityProject *) override;
 
    std::shared_ptr<Track> DoFindTrack() override;
 
@@ -55,10 +55,10 @@ private:
       const wxRect &rect, const wxRect &panelRect, unsigned iPass ) override;
 
    std::vector<MenuItem> GetMenuItems(
-      const wxRect &rect, const wxPoint *pPosition, AudacityProject *pProject )
+      const wxRect &rect, const wxPoint *pPosition, WavacityProject *pProject )
    override;
    
-   AudacityProject *mpProject;
+   WavacityProject *mpProject;
 
    std::weak_ptr<BackgroundHandle> mHandle;
 

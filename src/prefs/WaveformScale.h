@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVEFORM_SETTINGS__
-#define __AUDACITY_WAVEFORM_SETTINGS__
+#ifndef __WAVACITY_WAVEFORM_SETTINGS__
+#define __WAVACITY_WAVEFORM_SETTINGS__
 
 #include "ClientData.h" // to inherit
 #include "Prefs.h"
@@ -19,7 +19,7 @@ class wxRect;
 class WaveChannel;
 class WaveTrack;
 
-class AUDACITY_DLL_API WaveformScale
+class WAVACITY_DLL_API WaveformScale
    : public ClientData::Cloneable<>
 {
 public:

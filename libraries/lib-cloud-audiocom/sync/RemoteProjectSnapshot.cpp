@@ -69,7 +69,7 @@ RemoteProjectSnapshot::RemoteProjectSnapshot(
 {
    auto db = CloudProjectsDatabase::Get().GetConnection();
    // RemoteProjectSnapshot always receives a path to the database
-   // that has AudacityProject schema installed, even if it's a detached
+   // that has WavacityProject schema installed, even if it's a detached
    // or was deleted from the disk before
    auto attachStmt = db->CreateStatement("ATTACH DATABASE ? AS ?");
    auto result     = attachStmt->Prepare(mPath, mSnapshotDBName).Run();
@@ -233,7 +233,7 @@ std::string RemoteProjectSnapshot::AttachOriginalDB()
 
    auto db = CloudProjectsDatabase::Get().GetConnection();
    // RemoteProjectSnapshot always receives a path to the database
-   // that has AudacityProject schema installed, even if it's a detached
+   // that has WavacityProject schema installed, even if it's a detached
    // or was deleted from the disk before
    auto attachStmt = db->CreateStatement("ATTACH DATABASE ? AS ?");
    auto result     = attachStmt->Prepare(projectData->LocalPath, dbName).Run();

@@ -8,8 +8,8 @@
    split from EffectInterface.h
 
 **********************************************************************/
-#ifndef __AUDACITY_EFFECTPLUGIN_H__
-#define __AUDACITY_EFFECTPLUGIN_H__
+#ifndef __WAVACITY_EFFECTPLUGIN_H__
+#define __WAVACITY_EFFECTPLUGIN_H__
 
 #include "EffectInterface.h"
 
@@ -75,7 +75,7 @@ public:
 
    /*!
     Will only operate on tracks that have the "selected" flag set to true,
-    which is consistent with Audacity's standard UI, and only when
+    which is consistent with Wavacity's standard UI, and only when
     finder succeeds
 
     @return true on success

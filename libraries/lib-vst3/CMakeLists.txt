@@ -5,8 +5,8 @@ VST3 effect plugin discovery and processing logic, without user interface
 if( "${${_OPT}has_vst3}" )
 
 set( SOURCES
-   AudacityVst3HostApplication.cpp
-   AudacityVst3HostApplication.h
+   WavacityVst3HostApplication.cpp
+   WavacityVst3HostApplication.h
    VST3EffectBase.cpp
    VST3EffectBase.h
    VST3EffectsModule.cpp
@@ -39,7 +39,7 @@ set( LIBRARIES
    lib-effects-interface
    lib-files-interface
 )
-audacity_library( lib-vst3 "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-vst3 "${SOURCES}" "${LIBRARIES}"
    "" ""
 )
 

@@ -591,7 +591,7 @@ void CellularPanel::OnKeyDown(wxKeyEvent & event)
       // This switch case is now redundant with the global filter
       if(HandleEscapeKey(true))
          // Don't skip the event, eat it so that
-         // AudacityApp does not also stop any playback.
+         // WavacityApp does not also stop any playback.
          return;
       else
          break;
@@ -869,25 +869,25 @@ public:
    { return nullptr; }
 
    virtual Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override
    {
       return RefreshCode::RefreshNone;
    }
 
    virtual Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override
    {
       return RefreshCode::RefreshNone;
    }
 
    virtual HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject) override
+      (const TrackPanelMouseState &state, WavacityProject *pProject) override
    {
       return {};
    }
 
    virtual Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
        wxWindow *pParent) override
    {
       if (auto pCell = mwCell.lock()) {
@@ -897,7 +897,7 @@ public:
       return RefreshCode::RefreshNone;
    }
 
-   virtual Result Cancel(AudacityProject *pProject) override
+   virtual Result Cancel(WavacityProject *pProject) override
    {
       return RefreshCode::RefreshNone;
    }

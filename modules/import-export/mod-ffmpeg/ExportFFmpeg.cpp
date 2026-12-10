@@ -597,7 +597,7 @@ public:
 
    /// Format initialization
    bool Init(const char *shortname,
-      AudacityProject *project,
+      WavacityProject *project,
       int sampleRate,
       const Tags *metadata,
       const ExportProcessor::Parameters& parameters);
@@ -609,7 +609,7 @@ public:
    bool Finalize();
 
    std::unique_ptr<Mixer> CreateMixer(
-      const AudacityProject& project, bool selectionOnly, double startTime,
+      const WavacityProject& project, bool selectionOnly, double startTime,
       double stopTime, MixerOptions::Downmix* mixerSpec);
 
 private:
@@ -675,7 +675,7 @@ class FFmpegExportProcessor final : public ExportProcessor
 public:
    FFmpegExportProcessor(std::shared_ptr<FFmpegFunctions> ffmpeg, int format);
 
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -726,7 +726,7 @@ FFmpegExporter::FFmpegExporter(std::shared_ptr<FFmpegFunctions> ffmpeg,
 }
 
 std::unique_ptr<Mixer> FFmpegExporter::CreateMixer(
-   const AudacityProject& project, bool selectionOnly, double startTime,
+   const WavacityProject& project, bool selectionOnly, double startTime,
    double stopTime, MixerOptions::Downmix* mixerSpec)
 {
    return ExportPluginHelpers::CreateMixer(
@@ -857,7 +857,7 @@ std::unique_ptr<ExportProcessor> ExportFFmpeg::CreateProcessor(int format) const
 
 
 bool FFmpegExporter::Init(const char *shortname,
-                        AudacityProject *project,
+                        WavacityProject *project,
                         int sampleRate,
                         const Tags *metadata,
                         const ExportProcessor::Parameters& parameters)
@@ -885,7 +885,7 @@ bool FFmpegExporter::Init(const char *shortname,
    mEncFormatCtx->SetOutputFormat(mFFmpeg->CreateAVOutputFormatWrapper(mEncFormatDesc->GetWrappedValue()));
    mEncFormatCtx->SetFilename(OSINPUT(path));
 
-   // At the moment Audacity can export only one audio stream
+   // At the moment Wavacity can export only one audio stream
    if ((mEncAudioStream = mEncFormatCtx->CreateStream()) == nullptr)
    {
       throw ExportException(_("FFmpeg : ERROR - Can't add audio stream to output file \"%s\"."));
@@ -907,7 +907,7 @@ bool FFmpegExporter::Init(const char *shortname,
    mEncAudioStream->SetId(0);
 
    // Open the output file.
-   if (!(mEncFormatDesc->GetFlags() & AUDACITY_AVFMT_NOFILE))
+   if (!(mEncFormatDesc->GetFlags() & WAVACITY_AVFMT_NOFILE))
    {
       AVIOContextWrapper::OpenResult result =
          mEncFormatCtx->OpenOutputContext(path);
@@ -1010,7 +1010,7 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
       q = wxClip( q, 98 * mChannels, 160 * mChannels );
       // Set bit rate to between 98 kbps and 320 kbps (if two channels)
       mEncAudioCodecCtx->SetBitRate(q * 1000);
-      mEncAudioCodecCtx->SetProfile(AUDACITY_FF_PROFILE_AAC_LOW);
+      mEncAudioCodecCtx->SetProfile(WAVACITY_FF_PROFILE_AAC_LOW);
       mEncAudioCodecCtx->SetCutoff(0);
 
       break;
@@ -1142,25 +1142,25 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
    if (mEncAudioCodecCtx->GetGlobalQuality() >= 0)
    {
       mEncAudioCodecCtx->SetFlags(
-         mEncAudioCodecCtx->GetFlags() | AUDACITY_AV_CODEC_FLAG_QSCALE);
+         mEncAudioCodecCtx->GetFlags() | WAVACITY_AV_CODEC_FLAG_QSCALE);
    }
    else
    {
       mEncAudioCodecCtx->SetGlobalQuality(0);
    }
 
-   mEncAudioCodecCtx->SetGlobalQuality(mEncAudioCodecCtx->GetGlobalQuality() * AUDACITY_FF_QP2LAMBDA);
+   mEncAudioCodecCtx->SetGlobalQuality(mEncAudioCodecCtx->GetGlobalQuality() * WAVACITY_FF_QP2LAMBDA);
    mEncAudioCodecCtx->SetSampleRate(mSampleRate);
    mEncAudioCodecCtx->SetChannelLayout(mFFmpeg->CreateDefaultChannelLayout(mChannels).get());
    mEncAudioCodecCtx->SetTimeBase({ 1, mSampleRate });
-   mEncAudioCodecCtx->SetSampleFmt(static_cast<AVSampleFormatFwd>(AUDACITY_AV_SAMPLE_FMT_S16));
+   mEncAudioCodecCtx->SetSampleFmt(static_cast<AVSampleFormatFwd>(WAVACITY_AV_SAMPLE_FMT_S16));
    mEncAudioCodecCtx->SetStrictStdCompliance(
-      AUDACITY_FF_COMPLIANCE_EXPERIMENTAL);
+      WAVACITY_FF_COMPLIANCE_EXPERIMENTAL);
 
-   if (codecID == AUDACITY_AV_CODEC_ID_AC3)
+   if (codecID == WAVACITY_AV_CODEC_ID_AC3)
    {
       // As of Jan 4, 2011, the default AC3 encoder only accept SAMPLE_FMT_FLT samples.
-      // But, currently, Audacity only supports SAMPLE_FMT_S16.  So, for now, look for the
+      // But, currently, Wavacity only supports SAMPLE_FMT_S16.  So, for now, look for the
       // "older" AC3 codec.  this is not a proper solution, but will suffice until other
       // encoders no longer support SAMPLE_FMT_S16.
       codec = mFFmpeg->CreateEncoder("ac3_fixed");
@@ -1181,26 +1181,26 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
    }
 
    if (codec->GetSampleFmts()) {
-      for (int i = 0; codec->GetSampleFmts()[i] != AUDACITY_AV_SAMPLE_FMT_NONE; i++)
+      for (int i = 0; codec->GetSampleFmts()[i] != WAVACITY_AV_SAMPLE_FMT_NONE; i++)
       {
          AVSampleFormatFwd fmt = codec->GetSampleFmts()[i];
 
          if (
-            fmt == AUDACITY_AV_SAMPLE_FMT_U8 ||
-            fmt == AUDACITY_AV_SAMPLE_FMT_U8P ||
-            fmt == AUDACITY_AV_SAMPLE_FMT_S16 ||
-            fmt == AUDACITY_AV_SAMPLE_FMT_S16P ||
-            fmt == AUDACITY_AV_SAMPLE_FMT_S32 ||
-            fmt == AUDACITY_AV_SAMPLE_FMT_S32P ||
-            fmt == AUDACITY_AV_SAMPLE_FMT_FLT ||
-            fmt == AUDACITY_AV_SAMPLE_FMT_FLTP)
+            fmt == WAVACITY_AV_SAMPLE_FMT_U8 ||
+            fmt == WAVACITY_AV_SAMPLE_FMT_U8P ||
+            fmt == WAVACITY_AV_SAMPLE_FMT_S16 ||
+            fmt == WAVACITY_AV_SAMPLE_FMT_S16P ||
+            fmt == WAVACITY_AV_SAMPLE_FMT_S32 ||
+            fmt == WAVACITY_AV_SAMPLE_FMT_S32P ||
+            fmt == WAVACITY_AV_SAMPLE_FMT_FLT ||
+            fmt == WAVACITY_AV_SAMPLE_FMT_FLTP)
          {
             mEncAudioCodecCtx->SetSampleFmt(fmt);
          }
 
          if (
-            fmt == AUDACITY_AV_SAMPLE_FMT_S16 ||
-            fmt == AUDACITY_AV_SAMPLE_FMT_S16P)
+            fmt == WAVACITY_AV_SAMPLE_FMT_S16 ||
+            fmt == WAVACITY_AV_SAMPLE_FMT_S16P)
             break;
       }
    }
@@ -1208,7 +1208,7 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
    if (codec->GetSupportedSamplerates())
    {
       // Workaround for crash in bug #2378.  Proper fix is to get a newer version of FFmpeg.
-      if (codec->GetId() == mFFmpeg->GetAVCodecID(AUDACITY_AV_CODEC_ID_AAC))
+      if (codec->GetId() == mFFmpeg->GetAVCodecID(WAVACITY_AV_CODEC_ID_AAC))
       {
          std::vector<int> rates;
          int i = 0;
@@ -1245,10 +1245,10 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
       }
    }
 
-   if (mEncFormatCtx->GetOutputFormat()->GetFlags() & AUDACITY_AVFMT_GLOBALHEADER)
+   if (mEncFormatCtx->GetOutputFormat()->GetFlags() & WAVACITY_AVFMT_GLOBALHEADER)
    {
-      mEncAudioCodecCtx->SetFlags(mEncAudioCodecCtx->GetFlags() | AUDACITY_AV_CODEC_FLAG_GLOBAL_HEADER);
-      mEncFormatCtx->SetFlags(mEncFormatCtx->GetFlags() | AUDACITY_AV_CODEC_FLAG_GLOBAL_HEADER);
+      mEncAudioCodecCtx->SetFlags(mEncAudioCodecCtx->GetFlags() | WAVACITY_AV_CODEC_FLAG_GLOBAL_HEADER);
+      mEncFormatCtx->SetFlags(mEncFormatCtx->GetFlags() | WAVACITY_AV_CODEC_FLAG_GLOBAL_HEADER);
    }
 
    // Open the codec.
@@ -1259,10 +1259,10 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
 
       switch (rc)
       {
-      case AUDACITY_AVERROR(EPERM):
+      case WAVACITY_AVERROR(EPERM):
          errmsg = XO("The codec reported a generic error (EPERM)");
          break;
-      case AUDACITY_AVERROR(EINVAL):
+      case WAVACITY_AVERROR(EINVAL):
          errmsg = XO("The codec reported an invalid parameter (EINVAL)");
          break;
       default:
@@ -1307,11 +1307,11 @@ void FFmpegExporter::WritePacket(AVPacketWrapper& pkt)
 {
    // Set presentation time of frame (currently in the codec's timebase) in the
    // stream timebase.
-   if (pkt.GetPresentationTimestamp() != AUDACITY_AV_NOPTS_VALUE)
+   if (pkt.GetPresentationTimestamp() != WAVACITY_AV_NOPTS_VALUE)
       pkt.RescalePresentationTimestamp(
          mEncAudioCodecCtx->GetTimeBase(), mEncAudioStream->GetTimeBase());
 
-   if (pkt.GetDecompressionTimestamp() != AUDACITY_AV_NOPTS_VALUE)
+   if (pkt.GetDecompressionTimestamp() != WAVACITY_AV_NOPTS_VALUE)
       pkt.RescaleDecompressionTimestamp(
          mEncAudioCodecCtx->GetTimeBase(), mEncAudioStream->GetTimeBase());
 
@@ -1341,7 +1341,7 @@ int FFmpegExporter::EncodeAudio(AVPacketWrapper& pkt, int16_t* audio_samples, in
       frame = mFFmpeg->CreateAVFrameWrapper();
 
       if (!frame)
-         return AUDACITY_AVERROR(ENOMEM);
+         return WAVACITY_AVERROR(ENOMEM);
 
       frame->SetSamplesCount(nb_samples);
       frame->SetFormat(mEncAudioCodecCtx->GetSampleFmt());
@@ -1374,31 +1374,31 @@ int FFmpegExporter::EncodeAudio(AVPacketWrapper& pkt, int16_t* audio_samples, in
       for (ch = 0; ch < mEncAudioCodecCtx->GetChannels(); ch++)
       {
          for (i = 0; i < nb_samples; i++) {
-            switch (static_cast<AudacityAVSampleFormat>(
+            switch (static_cast<WavacityAVSampleFormat>(
                mEncAudioCodecCtx->GetSampleFmt()))
             {
-            case AUDACITY_AV_SAMPLE_FMT_U8:
+            case WAVACITY_AV_SAMPLE_FMT_U8:
                ((uint8_t*)(frame->GetData(0)))[ch + i*channelsCount] = audio_samples[ch + i*channelsCount]/258 + 128;
                break;
-            case AUDACITY_AV_SAMPLE_FMT_U8P:
+            case WAVACITY_AV_SAMPLE_FMT_U8P:
                ((uint8_t*)(frame->GetData(ch)))[i] = audio_samples[ch + i*channelsCount]/258 + 128;
                break;
-            case AUDACITY_AV_SAMPLE_FMT_S16:
+            case WAVACITY_AV_SAMPLE_FMT_S16:
                ((int16_t*)(frame->GetData(0)))[ch + i*channelsCount] = audio_samples[ch + i*channelsCount];
                break;
-            case AUDACITY_AV_SAMPLE_FMT_S16P:
+            case WAVACITY_AV_SAMPLE_FMT_S16P:
                ((int16_t*)(frame->GetData(ch)))[i] = audio_samples[ch + i*channelsCount];
                break;
-            case AUDACITY_AV_SAMPLE_FMT_S32:
+            case WAVACITY_AV_SAMPLE_FMT_S32:
                ((int32_t*)(frame->GetData(0)))[ch + i*channelsCount] = audio_samples[ch + i*channelsCount]<<16;
                break;
-            case AUDACITY_AV_SAMPLE_FMT_S32P:
+            case WAVACITY_AV_SAMPLE_FMT_S32P:
                ((int32_t*)(frame->GetData(ch)))[i] = audio_samples[ch + i*channelsCount]<<16;
                break;
-            case AUDACITY_AV_SAMPLE_FMT_FLT:
+            case WAVACITY_AV_SAMPLE_FMT_FLT:
                ((float*)(frame->GetData(0)))[ch + i*channelsCount] = audio_samples[ch + i*channelsCount] / 32767.0;
                break;
-            case AUDACITY_AV_SAMPLE_FMT_FLTP:
+            case WAVACITY_AV_SAMPLE_FMT_FLTP:
                ((float*)(frame->GetData(ch)))[i] = audio_samples[ch + i*channelsCount] / 32767.;
                break;
             default:
@@ -1424,7 +1424,7 @@ int FFmpegExporter::EncodeAudio(AVPacketWrapper& pkt, int16_t* audio_samples, in
          ret = mFFmpeg->avcodec_receive_packet(
             mEncAudioCodecCtx->GetWrappedValue(), pkt.GetWrappedValue());
 
-         if (ret == AUDACITY_AVERROR(EAGAIN) || ret == AUDACITY_AVERROR_EOF)
+         if (ret == WAVACITY_AVERROR(EAGAIN) || ret == WAVACITY_AVERROR_EOF)
          {
             ret = 0;
             break;
@@ -1449,7 +1449,7 @@ int FFmpegExporter::EncodeAudio(AVPacketWrapper& pkt, int16_t* audio_samples, in
       }
    }
 
-   if (ret < 0 && ret != AUDACITY_AVERROR_EOF) {
+   if (ret < 0 && ret != WAVACITY_AVERROR_EOF) {
 
       char buf[64];
       mFFmpeg->av_strerror(ret, buf, sizeof(buf));
@@ -1493,7 +1493,7 @@ bool FFmpegExporter::Finalize()
          int frame_size = mDefaultFrameSize;
          if (
             mEncAudioCodecCtx->GetCodec()->GetCapabilities() &
-               AUDACITY_AV_CODEC_CAP_SMALL_LAST_FRAME ||
+               WAVACITY_AV_CODEC_CAP_SMALL_LAST_FRAME ||
             frame_size == 1)
          {
             frame_size = nFifoBytes /
@@ -1592,7 +1592,7 @@ FFmpegExportProcessor::FFmpegExportProcessor(std::shared_ptr<FFmpegFunctions> ff
    context.subformat = subformat;
 }
 
-bool FFmpegExportProcessor::Initialize(AudacityProject& project,
+bool FFmpegExportProcessor::Initialize(WavacityProject& project,
    const Parameters& parameters,
    const wxFileNameWrapper& fName,
    double t0, double t1, bool selectionOnly,
@@ -1705,7 +1705,7 @@ bool FFmpegExporter::AddTags(const Tags *tags)
    SetMetadata(tags, "track", TAG_TRACK);
 
    // Bug 2564: Add m4a tags
-   if (mEncFormatDesc->GetAudioCodec() == mFFmpeg->GetAVCodecID(AUDACITY_AV_CODEC_ID_AAC))
+   if (mEncFormatDesc->GetAudioCodec() == mFFmpeg->GetAVCodecID(WAVACITY_AV_CODEC_ID_AAC))
    {
       SetMetadata(tags, "artist", TAG_ARTIST);
       SetMetadata(tags, "date", TAG_YEAR);

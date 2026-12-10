@@ -8,8 +8,8 @@ Paul Licameli split from WaveChannelVZoomHandle.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SPECTRUM_VZOOM_HANDLE__
-#define __AUDACITY_SPECTRUM_VZOOM_HANDLE__
+#ifndef __WAVACITY_SPECTRUM_VZOOM_HANDLE__
+#define __WAVACITY_SPECTRUM_VZOOM_HANDLE__
 
 #include "../../../../UIHandle.h" // to inherit
 #include "WaveChannelViewConstants.h"
@@ -28,7 +28,7 @@ public:
    SpectrumVZoomHandle &operator=(const SpectrumVZoomHandle&) = default;
 
    static void DoZoom(
-      AudacityProject *pProject, WaveChannel &wc,
+      WavacityProject *pProject, WaveChannel &wc,
       WaveChannelViewConstants::ZoomActions ZoomKind,
       const wxRect &rect, int zoomStart, int zoomEnd,
       bool fixedMousePoint);
@@ -38,25 +38,25 @@ public:
    std::shared_ptr<const Track> FindTrack() const override;
    std::shared_ptr<WaveChannel> FindWaveChannel();
 
-   void Enter(bool forward, AudacityProject*) override;
+   void Enter(bool forward, WavacityProject*) override;
 
    bool HandlesRightClick() override;
 
    Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject)
+      (const TrackPanelMouseState &state, WavacityProject *pProject)
       override;
 
    Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
        wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject *pProject) override;
+   Result Cancel(WavacityProject *pProject) override;
 
 private:
 

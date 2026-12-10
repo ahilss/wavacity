@@ -15,7 +15,7 @@ set( SOURCES
 set( LIBRARIES
    lib-exceptions-interface
 )
-audacity_library( lib-transactions "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-transactions "${SOURCES}" "${LIBRARIES}"
    ""
    ""
 )

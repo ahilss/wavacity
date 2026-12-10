@@ -21,11 +21,11 @@ class WaveTrackAffordanceHandle final : public AffordanceHandle
 public:
    WaveTrackAffordanceHandle(const std::shared_ptr<Track>& track, const std::shared_ptr<ClipTimes>& target);
 
-   Result Click(const TrackPanelMouseEvent& event, AudacityProject* project) override;
+   Result Click(const TrackPanelMouseEvent& event, WavacityProject* project) override;
 
-   UIHandle::Result SelectAt(const TrackPanelMouseEvent& event, AudacityProject* project) override;
+   UIHandle::Result SelectAt(const TrackPanelMouseEvent& event, WavacityProject* project) override;
 
    bool HandlesRightClick() override;
 
-   UIHandle::Result Release(const TrackPanelMouseEvent& event, AudacityProject* pProject, wxWindow* pParent) override;
+   UIHandle::Result Release(const TrackPanelMouseEvent& event, WavacityProject* pProject, wxWindow* pParent) override;
 };

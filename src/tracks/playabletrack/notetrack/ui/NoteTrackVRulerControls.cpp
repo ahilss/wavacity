@@ -40,7 +40,7 @@ NoteTrackVRulerControls::~NoteTrackVRulerControls()
 
 std::vector<UIHandlePtr> NoteTrackVRulerControls::HitTest
 (const TrackPanelMouseState &st,
- const AudacityProject *pProject)
+ const WavacityProject *pProject)
 {
    std::vector<UIHandlePtr> results;
    UIHandlePtr result;
@@ -65,7 +65,7 @@ std::shared_ptr<NoteTrack> NoteTrackVRulerControls::FindNoteTrack()
 }
 
 unsigned NoteTrackVRulerControls::HandleWheelRotation
-(const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+(const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    const wxMouseEvent &event = evt.event;

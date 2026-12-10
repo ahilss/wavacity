@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SHUTTLE_GET_DEFINITION__
-#define __AUDACITY_SHUTTLE_GET_DEFINITION__
+#ifndef __WAVACITY_SHUTTLE_GET_DEFINITION__
+#define __WAVACITY_SHUTTLE_GET_DEFINITION__
 
 #include "SettingsVisitor.h" // to inherit
 #include "CommandTargets.h" // to inherit
@@ -17,7 +17,7 @@
 /**************************************************************************//**
 \brief SettingsVisitor that retrieves a JSON format definition of a command's parameters.
 ********************************************************************************/
-class AUDACITY_DLL_API ShuttleGetDefinition final
+class WAVACITY_DLL_API ShuttleGetDefinition final
    : public ConstSettingsVisitor, public CommandMessageTargetDecorator
 {
 public:

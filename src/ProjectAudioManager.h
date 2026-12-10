@@ -8,8 +8,8 @@ Paul Licameli split from ProjectManager.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_AUDIO_MANAGER__
-#define __AUDACITY_PROJECT_AUDIO_MANAGER__
+#ifndef __WAVACITY_PROJECT_AUDIO_MANAGER__
+#define __WAVACITY_PROJECT_AUDIO_MANAGER__
 
 #include <memory>
 #include <vector>
@@ -23,7 +23,7 @@ Paul Licameli split from ProjectManager.h
 
 constexpr int RATE_NOT_SELECTED{ -1 };
 
-class AudacityProject;
+class WavacityProject;
 struct AudioIOStartStreamOptions;
 class TrackList;
 class SelectedRegion;
@@ -57,24 +57,24 @@ struct RecordingDropoutEvent {
    const Intervals &intervals;
 };
 
-class AUDACITY_DLL_API ProjectAudioManager final
+class WAVACITY_DLL_API ProjectAudioManager final
    : public ClientData::Base
    , public AudioIOListener
    , public std::enable_shared_from_this< ProjectAudioManager >
    , public Observer::Publisher<RecordingDropoutEvent>
 {
 public:
-   static ProjectAudioManager &Get( AudacityProject &project );
-   static const ProjectAudioManager &Get( const AudacityProject &project );
+   static ProjectAudioManager &Get( WavacityProject &project );
+   static const ProjectAudioManager &Get( const WavacityProject &project );
 
    //! Find suitable tracks to record into, or return an empty array.
    static WritableSampleTrackArray ChooseExistingRecordingTracks(
-      AudacityProject &proj, bool selectedOnly,
+      WavacityProject &proj, bool selectedOnly,
       double targetRate = RATE_NOT_SELECTED);
 
    static bool UseDuplex();
 
-   explicit ProjectAudioManager( AudacityProject &project );
+   explicit ProjectAudioManager( WavacityProject &project );
    ProjectAudioManager( const ProjectAudioManager & ) = delete;
    ProjectAudioManager &operator=( const ProjectAudioManager & ) = delete;
    ~ProjectAudioManager() override;
@@ -104,7 +104,7 @@ public:
 
    void OnRecord(bool altAppearance);
 
-   bool DoRecord(AudacityProject &project,
+   bool DoRecord(WavacityProject &project,
       //! If captureSequences is empty, then tracks are created
       const TransportSequences &transportSequences,
       double t0, double t1,
@@ -159,7 +159,7 @@ private:
    void OnCheckpointFailure(ProjectFileIOMessage);
 
    Observer::Subscription mCheckpointFailureSubscription;
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    PlayMode mLastPlayMode{ PlayMode::normalPlay };
 
@@ -178,10 +178,10 @@ private:
    int mDisplayedRate{ 0 };
    static std::pair< TranslatableStrings, unsigned >
       StatusWidthFunction(
-         const AudacityProject &project, StatusBarField field);
+         const WavacityProject &project, StatusBarField field);
 };
 
-AudioIOStartStreamOptions DefaultSpeedPlayOptions( AudacityProject &project );
+AudioIOStartStreamOptions DefaultSpeedPlayOptions( WavacityProject &project );
 
 struct PropertiesOfSelected
 {
@@ -190,12 +190,12 @@ struct PropertiesOfSelected
    bool anySelected{ false };
 };
 
-AUDACITY_DLL_API
-PropertiesOfSelected GetPropertiesOfSelected(const AudacityProject &proj);
+WAVACITY_DLL_API
+PropertiesOfSelected GetPropertiesOfSelected(const WavacityProject &proj);
 
 #include "CommandFlag.h"
 
-extern AUDACITY_DLL_API const ReservedCommandFlag
+extern WAVACITY_DLL_API const ReservedCommandFlag
    &CanStopAudioStreamFlag();
 
 #endif

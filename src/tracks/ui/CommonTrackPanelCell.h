@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMON_TRACK_PANEL_CELL__
-#define __AUDACITY_COMMON_TRACK_PANEL_CELL__
+#ifndef __WAVACITY_COMMON_TRACK_PANEL_CELL__
+#define __WAVACITY_COMMON_TRACK_PANEL_CELL__
 
 #include "TrackPanelCell.h"
 #include "ChannelAttachments.h" // to inherit
@@ -29,13 +29,13 @@ class CommandContext;
 class Track;
 class XMLWriter;
 
-class AUDACITY_DLL_API CommonTrackPanelCell /* not final */
+class WAVACITY_DLL_API CommonTrackPanelCell /* not final */
    : public TrackPanelCell
 {
 public:
    // Function to dispatch mouse wheel events
-   struct AUDACITY_DLL_API MouseWheelHook : GlobalHook<MouseWheelHook,
-      unsigned(const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+   struct WAVACITY_DLL_API MouseWheelHook : GlobalHook<MouseWheelHook,
+      unsigned(const TrackPanelMouseEvent &evt, WavacityProject *pProject)
    >{};
 
    CommonTrackPanelCell()
@@ -45,7 +45,7 @@ public:
 
    // Default to the arrow cursor
    HitTestPreview DefaultPreview
-      (const TrackPanelMouseState &, const AudacityProject *) override;
+      (const TrackPanelMouseState &, const WavacityProject *) override;
 
    std::shared_ptr<Track> FindTrack() { return DoFindTrack(); }
    std::shared_ptr<const Track> FindTrack() const
@@ -82,23 +82,23 @@ public:
     conditions.
     */
    virtual std::vector<MenuItem> GetMenuItems(
-      const wxRect &rect, const wxPoint *pPosition, AudacityProject *pProject );
+      const wxRect &rect, const wxPoint *pPosition, WavacityProject *pProject );
 
 protected:
    virtual std::shared_ptr<Track> DoFindTrack() = 0;
 
    unsigned DoContextMenu(
       const wxRect &rect,
-      wxWindow *pParent, const wxPoint *pPosition, AudacityProject *pProject)
+      wxWindow *pParent, const wxPoint *pPosition, WavacityProject *pProject)
    override;
 
    unsigned HandleWheelRotation
       (const TrackPanelMouseEvent &event,
-      AudacityProject *pProject) override;
+      WavacityProject *pProject) override;
 
 };
 
-class AUDACITY_DLL_API CommonTrackCell /* not final */
+class WAVACITY_DLL_API CommonTrackCell /* not final */
    : public CommonTrackPanelCell, public TrackAttachment
 {
 public:
@@ -115,7 +115,7 @@ private:
    std::weak_ptr<Track> mwTrack;
 };
 
-class AUDACITY_DLL_API CommonChannelCell /* not final */
+class WAVACITY_DLL_API CommonChannelCell /* not final */
    : public CommonTrackPanelCell, public ChannelAttachment
 {
 public:

@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TOOLMANAGER__
-#define __AUDACITY_TOOLMANAGER__
+#ifndef __WAVACITY_TOOLMANAGER__
+#define __WAVACITY_TOOLMANAGER__
 
 #include <functional>
 
@@ -40,7 +40,7 @@ class wxTimer;
 class wxTimerEvent;
 class wxWindow;
 
-class AudacityProject;
+class WavacityProject;
 class ProjectWindow;
 class ToolFrame;
 
@@ -48,7 +48,7 @@ class ToolFrame;
 /// class ToolManager
 ////////////////////////////////////////////////////////////
 
-class AUDACITY_DLL_API ToolManager final
+class WAVACITY_DLL_API ToolManager final
    : public wxEvtHandler
    , public wxEventFilter
    , public ClientData::Base
@@ -56,14 +56,14 @@ class AUDACITY_DLL_API ToolManager final
 
  public:
    // a hook function to break dependency of ToolManager on ProjectWindow
-   struct AUDACITY_DLL_API TopPanelHook : GlobalHook<TopPanelHook,
+   struct WAVACITY_DLL_API TopPanelHook : GlobalHook<TopPanelHook,
       wxWindow*( wxWindow& )
    >{};
 
-   static ToolManager &Get( AudacityProject &project );
-   static const ToolManager &Get( const AudacityProject &project );
+   static ToolManager &Get( WavacityProject &project );
+   static const ToolManager &Get( const WavacityProject &project );
 
-   ToolManager( AudacityProject *parent );
+   ToolManager( WavacityProject *parent );
    ToolManager( const ToolManager & ) = delete;
    ToolManager &operator=( const ToolManager & ) = delete;
    ~ToolManager();
@@ -111,7 +111,7 @@ class AUDACITY_DLL_API ToolManager final
       return mBars.size();
    }
 
-   static void ModifyToolbarMenus(AudacityProject &project);
+   static void ModifyToolbarMenus(WavacityProject &project);
    // Calls ModifyToolbarMenus() on all projects
    static void ModifyAllProjectToolbarMenus();
 
@@ -136,7 +136,7 @@ class AUDACITY_DLL_API ToolManager final
    void Updated();
 
    Observer::Subscription mMenuManagerSubscription;
-   AudacityProject *mParent;
+   WavacityProject *mParent;
    wxWindowRef mLastFocus{};
 
    ToolFrame *mDragWindow;
@@ -189,7 +189,7 @@ class ToolFrame final : public wxFrame
 {
 public:
 
-   ToolFrame( AudacityProject *parent, ToolManager *manager, ToolBar *bar, wxPoint pos );
+   ToolFrame( WavacityProject *parent, ToolManager *manager, ToolBar *bar, wxPoint pos );
 
    ~ToolFrame();
 
@@ -228,7 +228,7 @@ public:
 
 private:
 
-   AudacityProject *const mParent;
+   WavacityProject *const mParent;
    ToolManager *mManager;
    ToolBar *mBar;
    wxSize mMinSize;
@@ -244,7 +244,7 @@ public:
 
 // Construct a static instance of this class to add a menu item that shows and
 // hides a toolbar
-struct AUDACITY_DLL_API AttachedToolBarMenuItem : CommandHandlerObject {
+struct WAVACITY_DLL_API AttachedToolBarMenuItem : CommandHandlerObject {
    AttachedToolBarMenuItem(
       Identifier id, const CommandID &name, const TranslatableString &label_in,
       const Registry::OrderingHint &hint = {},

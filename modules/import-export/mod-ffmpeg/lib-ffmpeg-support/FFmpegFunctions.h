@@ -88,8 +88,8 @@ struct FFMPEG_SUPPORT_API FFmpegFunctions :
 
    static std::shared_ptr<FFmpegFunctions> Load(bool fromUserPathOnly = false);
 
-   AVCodecIDFwd (*GetAVCodecID)(AudacityAVCodecID) = nullptr;
-   AudacityAVCodecID (*GetAudacityCodecID)(AVCodecIDFwd) = nullptr;
+   AVCodecIDFwd (*GetAVCodecID)(WavacityAVCodecID) = nullptr;
+   WavacityAVCodecID (*GetWavacityCodecID)(AVCodecIDFwd) = nullptr;
 
    static std::vector<wxString> GetSearchPaths(bool fromUserPathOnly);
 

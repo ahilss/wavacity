@@ -15,7 +15,7 @@
 #include "PluginManager.h"
 #include "ShuttleGetDefinition.h"
 #include "Track.h"
-#include "commands/AudacityCommand.h"
+#include "commands/WavacityCommand.h"
 
 EffectAndCommandPluginManager& EffectAndCommandPluginManager::Get()
 {
@@ -23,26 +23,26 @@ EffectAndCommandPluginManager& EffectAndCommandPluginManager::Get()
    return ecm;
 }
 
-bool EffectAndCommandPluginManager::DoAudacityCommand(
+bool EffectAndCommandPluginManager::DoWavacityCommand(
    const PluginID& ID, const CommandContext& context,
    bool shouldPrompt /* = true */)
 
 {
    EffectManager::Get().SetSkipStateFlag(false);
-   AudacityCommand* command = GetAudacityCommand(ID);
+   WavacityCommand* command = GetWavacityCommand(ID);
 
    if (!command)
    {
       return false;
    }
 
-   bool res = command->DoAudacityCommand(context, shouldPrompt);
+   bool res = command->DoWavacityCommand(context, shouldPrompt);
 
    return res;
 }
 
-AudacityCommand*
-EffectAndCommandPluginManager::GetAudacityCommand(const PluginID& ID)
+WavacityCommand*
+EffectAndCommandPluginManager::GetWavacityCommand(const PluginID& ID)
 {
    // Must have a "valid" ID
    if (ID.empty())
@@ -54,7 +54,7 @@ EffectAndCommandPluginManager::GetAudacityCommand(const PluginID& ID)
    {
       // This will instantiate the command if it hasn't already been done
       auto command =
-         dynamic_cast<AudacityCommand*>(PluginManager::Get().Load(ID));
+         dynamic_cast<WavacityCommand*>(PluginManager::Get().Load(ID));
       if (command)
       {
          command->Init();
@@ -78,7 +78,7 @@ ManualPageID EffectAndCommandPluginManager::GetCommandUrl(const PluginID& ID)
 {
    if (auto pEff = EffectManager::Get().GetEffect(ID))
       return pEff->GetDefinition().ManualPage();
-   AudacityCommand* pCom = GetAudacityCommand(ID);
+   WavacityCommand* pCom = GetWavacityCommand(ID);
    if (pCom)
       return pCom->ManualPage();
 
@@ -90,7 +90,7 @@ EffectAndCommandPluginManager::GetCommandTip(const PluginID& ID)
 {
    if (auto pEff = EffectManager::Get().GetEffect(ID))
       return pEff->GetDefinition().GetDescription();
-   AudacityCommand* pCom = GetAudacityCommand(ID);
+   WavacityCommand* pCom = GetWavacityCommand(ID);
    if (pCom)
       return pCom->GetDescription();
 
@@ -102,7 +102,7 @@ void EffectAndCommandPluginManager::GetCommandDefinition(
 {
    const EffectSettingsManager* effect = nullptr;
    const EffectSettings* settings;
-   AudacityCommand* command = nullptr;
+   WavacityCommand* command = nullptr;
 
    if (auto [edi, pSettings] =
           EffectManager::Get().GetEffectAndDefaultSettings(ID);
@@ -113,7 +113,7 @@ void EffectAndCommandPluginManager::GetCommandDefinition(
       settings = pSettings;
    }
    else
-      command = GetAudacityCommand(ID);
+      command = GetWavacityCommand(ID);
    if (!effect && !command)
       return;
 
@@ -153,7 +153,7 @@ void EffectAndCommandPluginManager::BatchProcessingOn(const PluginID& ID)
 {
    if (auto effect = EffectManager::Get().GetEffect(ID))
       effect->SetBatchProcessing();
-   else if (auto command = GetAudacityCommand(ID))
+   else if (auto command = GetWavacityCommand(ID))
       command->SetBatchProcessing(true);
 }
 
@@ -161,7 +161,7 @@ void EffectAndCommandPluginManager::BatchProcessingOff(const PluginID& ID)
 {
    if (auto effect = EffectManager::Get().GetEffect(ID))
       effect->UnsetBatchProcessing();
-   else if (auto command = GetAudacityCommand(ID))
+   else if (auto command = GetWavacityCommand(ID))
       command->SetBatchProcessing(false);
 }
 
@@ -186,7 +186,7 @@ wxString EffectAndCommandPluginManager::GetEffectParameters(const PluginID& ID)
       return parms;
    }
 
-   AudacityCommand* command = GetAudacityCommand(ID);
+   WavacityCommand* command = GetWavacityCommand(ID);
 
    if (command)
    {
@@ -227,7 +227,7 @@ bool EffectAndCommandPluginManager::SetEffectParameters(
 
       return effect->LoadSettingsFromString(params, settings).has_value();
    }
-   AudacityCommand* command = GetAudacityCommand(ID);
+   WavacityCommand* command = GetWavacityCommand(ID);
 
    if (command)
    {
@@ -251,7 +251,7 @@ bool EffectAndCommandPluginManager::SetEffectParameters(
  It is used when defining a macro.  It does not invoke the effect or command.
  */
 bool EffectAndCommandPluginManager::PromptUser(
-   const PluginID& ID, AudacityProject& project, DialogInvoker dialogInvoker)
+   const PluginID& ID, WavacityProject& project, DialogInvoker dialogInvoker)
 {
    bool result = false;
    if (auto effect = dynamic_cast<Effect*>(EffectManager::Get().GetEffect(ID)))
@@ -275,7 +275,7 @@ bool EffectAndCommandPluginManager::PromptUser(
       return result;
    }
 
-   AudacityCommand* command = GetAudacityCommand(ID);
+   WavacityCommand* command = GetWavacityCommand(ID);
 
    if (command)
    {

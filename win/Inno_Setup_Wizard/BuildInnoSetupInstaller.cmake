@@ -1,4 +1,4 @@
-# This CMake script is invoked to build the InnoSetup installer for Audacity
+# This CMake script is invoked to build the InnoSetup installer for Wavacity
 # Required parameters:
 # BUILD_DIR - should be set to CMAKE_BINARY_DIR by the caller
 # SOURCE_DIR - should be set to CMAKE_SOURCE_DIR by the caller
@@ -44,14 +44,14 @@ endif()
 # Prepare the output directory
 
 file(COPY "${SOURCE_DIR}/win/Inno_Setup_Wizard/" DESTINATION "${OUTPUT_DIR}")
-configure_file("${OUTPUT_DIR}/audacity.iss.in" "${OUTPUT_DIR}/audacity.iss")
-configure_file("${OUTPUT_DIR}/audacity_InnoWizard_InfoBefore.rtf.in" "${OUTPUT_DIR}/audacity_InnoWizard_InfoBefore.rtf")
+configure_file("${OUTPUT_DIR}/wavacity.iss.in" "${OUTPUT_DIR}/wavacity.iss")
+configure_file("${OUTPUT_DIR}/wavacity_InnoWizard_InfoBefore.rtf.in" "${OUTPUT_DIR}/wavacity_InnoWizard_InfoBefore.rtf")
 
 # Copy additional files
 
 file(COPY
         "${SOURCE_DIR}/LICENSE.txt"
-        "${SOURCE_DIR}/win/audacity.ico"
+        "${SOURCE_DIR}/win/wavacity.ico"
     DESTINATION
         "${OUTPUT_DIR}/Additional"
 )
@@ -70,7 +70,7 @@ execute_process(
 
 execute_process(
     COMMAND
-        ${INNO_SETUP_COMPILER} /Sbyparam=$p "audacity.iss"
+        ${INNO_SETUP_COMPILER} /Sbyparam=$p "wavacity.iss"
     WORKING_DIRECTORY
         ${OUTPUT_DIR}
     RESULT_VARIABLE

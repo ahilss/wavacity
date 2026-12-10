@@ -26,6 +26,6 @@ PUBLIC
    lib-file-formats-interface
 )
 
-audacity_library( lib-music-information-retrieval "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-music-information-retrieval "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -11,35 +11,35 @@
 //! Some checks for correct overlaying.
 // There is no AVDictionaryWrapper.inl, so put it here
 static_assert(
-   sizeof(AudacityAVDictionaryEntry) == sizeof(AVDictionaryEntry) &&
-   offsetof(AudacityAVDictionaryEntry, key) == offsetof(AVDictionaryEntry, key)
+   sizeof(WavacityAVDictionaryEntry) == sizeof(AVDictionaryEntry) &&
+   offsetof(WavacityAVDictionaryEntry, key) == offsetof(AVDictionaryEntry, key)
       &&
-   offsetof(AudacityAVDictionaryEntry, value) == offsetof(AVDictionaryEntry,  value),
-   "AudacityAVDictionaryEntry does not safely overlay AVDictionaryEntry"
+   offsetof(WavacityAVDictionaryEntry, value) == offsetof(AVDictionaryEntry,  value),
+   "WavacityAVDictionaryEntry does not safely overlay AVDictionaryEntry"
 );
 
 //! More sanity checks of macro constants
 static_assert(
    AV_DICT_MATCH_CASE == DICT_MATCH_CASE
    && AV_DICT_IGNORE_SUFFIX == DICT_IGNORE_SUFFIX
-   && AV_NOPTS_VALUE == AUDACITY_AV_NOPTS_VALUE
-   && AV_TIME_BASE == AUDACITY_AV_TIME_BASE
-   && FF_QP2LAMBDA == AUDACITY_FF_QP2LAMBDA
-   && AVFMT_NOFILE == AUDACITY_AVFMT_NOFILE
-   && AVFMT_GLOBALHEADER == AUDACITY_AVFMT_GLOBALHEADER
-   && FF_COMPLIANCE_EXPERIMENTAL == AUDACITY_FF_COMPLIANCE_EXPERIMENTAL
-   && AV_SAMPLE_FMT_U8 == static_cast<int>(AUDACITY_AV_SAMPLE_FMT_U8)
-   && AV_SAMPLE_FMT_U8P == static_cast<int>(AUDACITY_AV_SAMPLE_FMT_U8P)
-   && AV_SAMPLE_FMT_U8P == static_cast<int>(AUDACITY_AV_SAMPLE_FMT_U8P)
-   && AV_SAMPLE_FMT_S16P == static_cast<int>(AUDACITY_AV_SAMPLE_FMT_S16P)
-   && AV_SAMPLE_FMT_S32 == static_cast<int>(AUDACITY_AV_SAMPLE_FMT_S32)
-   && AV_SAMPLE_FMT_S32P == static_cast<int>(AUDACITY_AV_SAMPLE_FMT_S32P)
-   && AV_SAMPLE_FMT_FLT == static_cast<int>(AUDACITY_AV_SAMPLE_FMT_FLT)
-   && AV_SAMPLE_FMT_FLTP == static_cast<int>(AUDACITY_AV_SAMPLE_FMT_FLTP)
+   && AV_NOPTS_VALUE == WAVACITY_AV_NOPTS_VALUE
+   && AV_TIME_BASE == WAVACITY_AV_TIME_BASE
+   && FF_QP2LAMBDA == WAVACITY_FF_QP2LAMBDA
+   && AVFMT_NOFILE == WAVACITY_AVFMT_NOFILE
+   && AVFMT_GLOBALHEADER == WAVACITY_AVFMT_GLOBALHEADER
+   && FF_COMPLIANCE_EXPERIMENTAL == WAVACITY_FF_COMPLIANCE_EXPERIMENTAL
+   && AV_SAMPLE_FMT_U8 == static_cast<int>(WAVACITY_AV_SAMPLE_FMT_U8)
+   && AV_SAMPLE_FMT_U8P == static_cast<int>(WAVACITY_AV_SAMPLE_FMT_U8P)
+   && AV_SAMPLE_FMT_U8P == static_cast<int>(WAVACITY_AV_SAMPLE_FMT_U8P)
+   && AV_SAMPLE_FMT_S16P == static_cast<int>(WAVACITY_AV_SAMPLE_FMT_S16P)
+   && AV_SAMPLE_FMT_S32 == static_cast<int>(WAVACITY_AV_SAMPLE_FMT_S32)
+   && AV_SAMPLE_FMT_S32P == static_cast<int>(WAVACITY_AV_SAMPLE_FMT_S32P)
+   && AV_SAMPLE_FMT_FLT == static_cast<int>(WAVACITY_AV_SAMPLE_FMT_FLT)
+   && AV_SAMPLE_FMT_FLTP == static_cast<int>(WAVACITY_AV_SAMPLE_FMT_FLTP)
 #if LIBAVFORMAT_VERSION_MAJOR <= 60
-   && FF_PROFILE_AAC_LOW == AUDACITY_FF_PROFILE_AAC_LOW
+   && FF_PROFILE_AAC_LOW == WAVACITY_FF_PROFILE_AAC_LOW
 #else
-   && AV_PROFILE_AAC_LOW == AUDACITY_FF_PROFILE_AAC_LOW
+   && AV_PROFILE_AAC_LOW == WAVACITY_FF_PROFILE_AAC_LOW
 #endif
 ,
    "FFmpeg constants don't match"

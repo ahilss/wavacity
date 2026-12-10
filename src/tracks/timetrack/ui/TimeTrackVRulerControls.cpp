@@ -51,7 +51,7 @@ namespace {
 
 std::vector<UIHandlePtr> TimeTrackVRulerControls::HitTest(
    const TrackPanelMouseState &st,
-   const AudacityProject *pProject)
+   const WavacityProject *pProject)
 {
    std::vector<UIHandlePtr> results;
 

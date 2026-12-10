@@ -10,8 +10,8 @@
   @brief Various operations on WaveClip, needing only its public interface
 
 **********************************************************************/
-#ifndef __AUDACITY_WAVE_CLIP_UTILITIES__
-#define __AUDACITY_WAVE_CLIP_UTILITIES__
+#ifndef __WAVACITY_WAVE_CLIP_UTILITIES__
+#define __WAVACITY_WAVE_CLIP_UTILITIES__
 
 enum class sampleFormat : unsigned;
 

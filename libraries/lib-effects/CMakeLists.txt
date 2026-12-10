@@ -33,6 +33,6 @@ set( LIBRARIES
    lib-stretching-sequence-interface
    lib-wave-track-interface
 )
-audacity_library( lib-effects "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-effects "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT__
-#define __AUDACITY_EFFECT__
+#ifndef __WAVACITY_EFFECT__
+#define __WAVACITY_EFFECT__
 
 #include "EffectBase.h"
 

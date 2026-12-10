@@ -6,11 +6,11 @@ set -euxo pipefail
 
 packageName="audacity-dependencies-3.2.0"
 scriptLocation=$(dirname "$(readlink -f "$0")")
-audacityLocation=$(readlink -f "$scriptLocation/../..")
+wavacityLocation=$(readlink -f "$scriptLocation/../..")
 resultsLocation=$(pwd)
 packageLocation="$resultsLocation/$packageName"
 
-echo "Audacity location: $audacityLocation"
+echo "Wavacity location: $wavacityLocation"
 echo "Result location: $resultsLocation"
 
 mkdir -p $packageLocation
@@ -46,10 +46,10 @@ pushd temp
     conan config set storage.download_cache="$CONAN_USER_HOME/download_cache"
     conan profile update settings.compiler.libcxx=libstdc++11 default
 
-    # Configure Audacity so we can collect the required
+    # Configure Wavacity so we can collect the required
     # packages.
 
-    cmake ${@} $audacityLocation
+    cmake ${@} $wavacityLocation
 
     conan remove "*" --src --builds --packages --force
 popd

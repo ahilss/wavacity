@@ -16,6 +16,6 @@ set( LIBRARIES
    lib-mixer-interface
    lib-playable-track-interface
 )
-audacity_library( lib-sample-track "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-sample-track "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

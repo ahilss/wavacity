@@ -14,7 +14,7 @@
 #include "ProjectRate.h"
 
 
-FormatterContext::FormatterContext(const AudacityProject& project)
+FormatterContext::FormatterContext(const WavacityProject& project)
     : mProject(project.weak_from_this())
 {
 }
@@ -30,7 +30,7 @@ FormatterContext FormatterContext::EmptyContext()
 }
 
 FormatterContext
-FormatterContext::ProjectContext(const AudacityProject& project)
+FormatterContext::ProjectContext(const WavacityProject& project)
 {
    return FormatterContext { project };
 }
@@ -49,7 +49,7 @@ bool FormatterContext::HasProject() const
    return !mProject.expired();
 }
 
-std::shared_ptr<const AudacityProject> FormatterContext::GetProject() const
+std::shared_ptr<const WavacityProject> FormatterContext::GetProject() const
 {
    return mProject.lock();
 }

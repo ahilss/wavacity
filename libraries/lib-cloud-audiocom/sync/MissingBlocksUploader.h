@@ -30,7 +30,7 @@ namespace audacity::network_manager
 class IResponse;
 }
 
-class AudacityProject;
+class WavacityProject;
 
 namespace audacity::cloud::audiocom
 {

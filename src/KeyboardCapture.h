@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_KEYBOARD_CAPTURE__
-#define __AUDACITY_KEYBOARD_CAPTURE__
+#ifndef __WAVACITY_KEYBOARD_CAPTURE__
+#define __WAVACITY_KEYBOARD_CAPTURE__
 
 
 
@@ -26,21 +26,21 @@
 /// installed as the handler with KeyboardCapture::Capture; if it does not skip
 /// the event, it will receive further events of type wxEVT_KEY_DOWN,
 /// and then wxEVT_CHAR (if key-down was not skipped; those further events
-/// don't actually come from wxWidgets, but are simulated by Audacity, as
+/// don't actually come from wxWidgets, but are simulated by Wavacity, as
 /// translations of the EVT_CHAR_HOOK event); or, wxEVT_KEY_UP (really from
 /// wxWidgets).
-DECLARE_EXPORTED_EVENT_TYPE(AUDACITY_DLL_API, EVT_CAPTURE_KEY, -1);
+DECLARE_EXPORTED_EVENT_TYPE(WAVACITY_DLL_API, EVT_CAPTURE_KEY, -1);
 
 namespace KeyboardCapture
 {
-   AUDACITY_DLL_API bool IsHandler(const wxWindow *handler);
-   AUDACITY_DLL_API wxWindow *GetHandler();
-   AUDACITY_DLL_API void Capture(wxWindow *handler);
-   AUDACITY_DLL_API void Release(wxWindow *handler);
+   WAVACITY_DLL_API bool IsHandler(const wxWindow *handler);
+   WAVACITY_DLL_API wxWindow *GetHandler();
+   WAVACITY_DLL_API void Capture(wxWindow *handler);
+   WAVACITY_DLL_API void Release(wxWindow *handler);
 
    //! Pre-filter is called before passing the event to the captured window
    /*! If it returns false, then skip the event entirely */
-   struct AUDACITY_DLL_API PreFilter : GlobalHook<PreFilter,
+   struct WAVACITY_DLL_API PreFilter : GlobalHook<PreFilter,
       bool( wxKeyEvent& )
    >{};
    
@@ -52,7 +52,7 @@ namespace KeyboardCapture
        wxKEY_DOWN or a wxKEY_UP event; if it returns false, then the event is
        skipped
     */
-   struct AUDACITY_DLL_API PostFilter : GlobalHook<PostFilter,
+   struct WAVACITY_DLL_API PostFilter : GlobalHook<PostFilter,
       bool( wxKeyEvent& )
    >{};
 
@@ -60,7 +60,7 @@ namespace KeyboardCapture
    /// The window releases the keyboard if the event is for killing focus,
    /// otherwise the window captures the keyboard; then refresh the window
    /// and skip the event
-   AUDACITY_DLL_API
+   WAVACITY_DLL_API
    void OnFocus( wxWindow &window, wxFocusEvent &event );
 }
 

@@ -96,7 +96,7 @@ const PluginID &PluginManagerInterface::DefaultRegistrationCallback(
    return PluginManager::Get().RegisterPlugin(provider, pInterface);
 }
 
-const PluginID &PluginManagerInterface::AudacityCommandRegistrationCallback(
+const PluginID &PluginManagerInterface::WavacityCommandRegistrationCallback(
    PluginProvider *provider, ComponentInterface *pInterface )
 {
    return PluginManager::Get().RegisterPlugin(provider, pInterface);
@@ -172,7 +172,7 @@ const PluginID & PluginManager::RegisterPlugin(PluginProvider *provider)
 const PluginID & PluginManager::RegisterPlugin(
    PluginProvider *provider, ComponentInterface *command)
 {
-   PluginDescriptor & plug = CreatePlugin(GetID(command), command, (PluginType)PluginTypeAudacityCommand);
+   PluginDescriptor & plug = CreatePlugin(GetID(command), command, (PluginType)PluginTypeWavacityCommand);
 
    plug.SetProviderID(PluginManager::GetID(provider));
 
@@ -216,7 +216,7 @@ void PluginManager::FindFilesInPathList(const wxString & pattern,
       return;
    }
 
-   // TODO:  We REALLY need to figure out the "Audacity" plug-in path(s)
+   // TODO:  We REALLY need to figure out the "Wavacity" plug-in path(s)
 
    FilePaths paths;
 
@@ -226,10 +226,10 @@ void PluginManager::FindFilesInPathList(const wxString & pattern,
       paths.push_back(ff.GetFullPath());
    }
 
-   // Add the "Audacity" plug-ins directory
+   // Add the "Wavacity" plug-ins directory
    wxFileName ff = wxString { PlatformCompatibility::GetExecutablePath() };
 #if defined(__WXMAC__)
-   // Path ends for example in "Audacity.app/Contents/MacOSX"
+   // Path ends for example in "Wavacity.app/Contents/MacOSX"
    //ff.RemoveLastDir();
    //ff.RemoveLastDir();
    // just remove the MacOSX part.
@@ -542,7 +542,7 @@ void PluginManager::Load()
    if (!registry.HasGroup(REGROOT))
    {
       // Must start over
-      // This DeleteAll affects pluginregistry.cfg only, not audacity.cfg
+      // This DeleteAll affects pluginregistry.cfg only, not wavacity.cfg
       // That is, the memory of on/off states of effect (and generator,
       // analyzer, and tool) plug-ins
       registry.Clear();
@@ -601,7 +601,7 @@ void PluginManager::Load()
 
    // Now the rest
    LoadGroup(&registry, PluginTypeEffect);
-   LoadGroup(&registry, PluginTypeAudacityCommand );
+   LoadGroup(&registry, PluginTypeWavacityCommand );
    LoadGroup(&registry, PluginTypeExporter);
    LoadGroup(&registry, PluginTypeImporter);
 
@@ -613,7 +613,7 @@ void PluginManager::LoadGroup(audacity::BasicSettings *pRegistry, PluginType typ
 {
 #ifdef __WXMAC__
    // Bug 1590: On Mac, we should purge the registry of Nyquist plug-ins
-   // bundled with other versions of Audacity, assuming both versions
+   // bundled with other versions of Wavacity, assuming both versions
    // were properly installed in /Applications (or whatever it is called in
    // your locale)
 
@@ -680,13 +680,13 @@ void PluginManager::LoadGroup(audacity::BasicSettings *pRegistry, PluginType typ
       if (!AcceptPath(strVal))
          // Ignore the obsolete path in the config file, during session,
          // but don't remove it from the file.  Maybe you really want to
-         // switch back to the other version of Audacity and lose nothing.
+         // switch back to the other version of Wavacity and lose nothing.
          continue;
       plug.SetPath(strVal);
 
       /*
        // PRL: Ignore names  written in configs before 2.3.0!
-       // use Internal string only!  Let the present version of Audacity map
+       // use Internal string only!  Let the present version of Wavacity map
        // that to a user-visible string.
       // Get the name and bypass group if not found
       if (!pRegistry->Read(KEY_NAME, &strVal))
@@ -696,7 +696,7 @@ void PluginManager::LoadGroup(audacity::BasicSettings *pRegistry, PluginType typ
       plug.SetName(strVal);
        */
 
-      // Get the symbol...Audacity 2.3.0 or later requires it
+      // Get the symbol...Wavacity 2.3.0 or later requires it
       // bypass group if not found
       // Note, KEY_SYMBOL started getting written to config files in 2.1.0.
       // KEY_NAME (now ignored) was written before that, but only for VST
@@ -866,13 +866,13 @@ void PluginManager::Save()
    auto pRegistry = sFactory(FileNames::PluginRegistry());
    auto &registry = *pRegistry;
 
-   // Clear pluginregistry.cfg (not audacity.cfg)
+   // Clear pluginregistry.cfg (not wavacity.cfg)
    registry.Clear();
 
    // Save the individual groups
    SaveGroup(&registry, PluginTypeEffect);
    SaveGroup(&registry, PluginTypeExporter);
-   SaveGroup(&registry, PluginTypeAudacityCommand);
+   SaveGroup(&registry, PluginTypeWavacityCommand);
    SaveGroup(&registry, PluginTypeImporter);
    SaveGroup(&registry, PluginTypeStub);
 
@@ -939,7 +939,7 @@ void PluginManager::SaveGroup(audacity::BasicSettings *pRegistry, PluginType typ
       // See comments with the corresponding load-time call to SetSymbol().
       pRegistry->Write(KEY_SYMBOL, plug.GetSymbol().Internal());
 
-      // PRL:  Writing KEY_NAME which is no longer read, but older Audacity
+      // PRL:  Writing KEY_NAME which is no longer read, but older Wavacity
       // versions expect to find it.
       pRegistry->Write(KEY_NAME, plug.GetSymbol().Msgid().MSGID());
 
@@ -1168,7 +1168,7 @@ PluginManager::GetByCommandIdentifier(const CommandID& strTarget)
 
    // Effects OR Generic commands...
    for (auto& plug :
-        PluginsOfType(PluginTypeEffect | PluginTypeAudacityCommand))
+        PluginsOfType(PluginTypeEffect | PluginTypeWavacityCommand))
    {
       auto& ID = plug.GetID();
       if (GetCommandIdentifier(ID) == strTarget)
@@ -1317,7 +1317,7 @@ PluginID PluginManager::GetID(const PluginProvider *provider)
 PluginID PluginManager::GetID(const ComponentInterface *command)
 {
    return wxString::Format(wxT("%s_%s_%s_%s_%s"),
-                           GetPluginTypeString(PluginTypeAudacityCommand),
+                           GetPluginTypeString(PluginTypeWavacityCommand),
                            wxEmptyString,
                            command->GetVendor().Internal(),
                            command->GetSymbol().Internal(),
@@ -1354,7 +1354,7 @@ Identifier PluginManager::GetEffectNameFromID(const PluginID &ID)
 }
 
 // This string persists in configuration files
-// So config compatibility will break if it is changed across Audacity versions
+// So config compatibility will break if it is changed across Wavacity versions
 wxString PluginManager::GetPluginTypeString(PluginType type)
 {
    wxString str;
@@ -1371,7 +1371,7 @@ wxString PluginManager::GetPluginTypeString(PluginType type)
    case PluginTypeEffect:
       str = wxT("Effect");
       break;
-   case PluginTypeAudacityCommand:
+   case PluginTypeWavacityCommand:
       str = wxT("Generic");
       break;
    case PluginTypeExporter:
@@ -1527,7 +1527,7 @@ RegistryPath PluginManager::SettingsPath(
 
    // All the strings reported by PluginDescriptor and used in this function
    // persist in the plugin settings configuration file, so they should not
-   // be changed across Audacity versions, or else compatibility of the
+   // be changed across Wavacity versions, or else compatibility of the
    // configuration files will break.
 
    if (auto iter = mRegisteredPlugins.find(ID); iter == mRegisteredPlugins.end())

@@ -53,7 +53,7 @@ const std::shared_ptr<SpectralData> FindSpectralData(Channel *pChannel)
 }
 }
 
-bool SpectralDataManager::ProcessTracks(AudacityProject &project){
+bool SpectralDataManager::ProcessTracks(WavacityProject &project){
    auto &tracks = TrackList::Get(project);
    int applyCount = 0;
    Setting setting;

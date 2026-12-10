@@ -433,7 +433,7 @@ bool GetInfoCommand::SendCommands(const CommandContext &context, int flags )
    PluginManager & pm = PluginManager::Get();
    {
       for (auto &plug
-           : pm.PluginsOfType(PluginTypeEffect | PluginTypeAudacityCommand)) {
+           : pm.PluginsOfType(PluginTypeEffect | PluginTypeWavacityCommand)) {
          auto command = pm.GetCommandIdentifier(plug.GetID());
          if (!command.empty()){
             EffectAndCommandPluginManager::Get().GetCommandDefinition(
@@ -458,7 +458,7 @@ bool GetInfoCommand::SendBoxes(const CommandContext &context)
    //wxString Name = pWin->GetName();
    context.StartStruct();
    context.AddItem( 0, "depth" );
-   context.AddItem( "Audacity Window", "name" );
+   context.AddItem( "Wavacity Window", "name" );
    context.StartField( "box" );
    context.StartArray( );
    context.AddItem( R.GetLeft() );
@@ -690,7 +690,7 @@ void GetInfoCommand::ExploreMenu( const CommandContext &context, wxMenu * pMenu,
       if( !Name.empty() )
          // using GET to expose CommandID in results of GetInfoCommand...
          // PRL asks, is that all right?
-         context.AddItem( Name.GET(), "id" );// It is called Scripting ID outside Audacity.
+         context.AddItem( Name.GET(), "id" );// It is called Scripting ID outside Wavacity.
       context.EndStruct();
 
       if (item->IsSubMenu()) {
@@ -730,7 +730,7 @@ void GetInfoCommand::ExploreAdornments( const CommandContext &context,
 void GetInfoCommand::ExploreTrackPanel( const CommandContext &context,
    wxPoint P, int depth )
 {
-   AudacityProject * pProj = &context.project;
+   WavacityProject * pProj = &context.project;
    auto &tp = TrackPanel::Get( *pProj );
    wxRect panelRect{ {}, tp.GetSize() };
    for (auto pTrack : TrackList::Get(*pProj)) {
@@ -817,7 +817,7 @@ AttachedItem sAttachment{
    // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
    // you would have to use "CompareAudio" here.)
    Command( wxT("GetInfo"), XXO("Get Info..."),
-      CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+      CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
    wxT("Optional/Extra/Part2/Scriptables2")
 };
 

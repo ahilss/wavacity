@@ -17,7 +17,7 @@
   waveforms at least it needs to cache the samples that are
   currently on-screen.
 
-<b>How Audacity Redisplay Works \n
+<b>How Wavacity Redisplay Works \n
  Roger Dannenberg</b> \n
 Oct 2010 \n
 

@@ -13,7 +13,7 @@ set( SOURCES
 list(APPEND LIBRARIES
    lib-wx-wrappers-interface
    lib-musehub-interface
-   Audacity
+   Wavacity
 )
 
-audacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )
+wavacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )

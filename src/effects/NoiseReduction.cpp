@@ -22,7 +22,7 @@
 #include "ShuttleGui.h"
 #include "HelpSystem.h"
 
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "../widgets/valnum.h"
 
 #if defined(__WXMSW__) && !defined(__CYGWIN__)
@@ -561,7 +561,7 @@ void EffectNoiseReduction::Dialog::PopulateOrExchange(ShuttleGui & S)
    S.StartStatic(XO("Step 1"));
    {
       S.AddVariableText(XO(
-"Select a few seconds of just noise so Audacity knows what to filter out,\nthen click Get Noise Profile:"));
+"Select a few seconds of just noise so Wavacity knows what to filter out,\nthen click Get Noise Profile:"));
       //m_pButton_GetProfile =
       S.Id(ID_BUTTON_GETPROFILE).AddButton(XXO("&Get Noise Profile"));
    }

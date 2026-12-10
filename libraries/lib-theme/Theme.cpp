@@ -6,7 +6,7 @@
 
   James Crook
 
-  Audacity is free software.
+  Wavacity is free software.
   This file is licensed under the wxWidgets license, see License.txt
 
 ********************************************************************//**
@@ -18,7 +18,7 @@
    It maps sets of ids to the resources and to names of the resources,
    so that they can be loaded/saved from files.
 
-   Theme adds the Audacity specific images to ThemeBase.
+   Theme adds the Wavacity specific images to ThemeBase.
 
 \see \ref Themability
 
@@ -28,7 +28,7 @@
 \brief Theme management - Image loading and saving.
 
    Base for the Theme class. ThemeBase is a generic
-   non-Audacity specific class.
+   non-Wavacity specific class.
 
 \see \ref Themability
 
@@ -653,7 +653,7 @@ SourceOutputStream::~SourceOutputStream()
 }
 
 
-// Must be wide enough for bmpAudacityLogo. Use double width + 10.
+// Must be wide enough for bmpWavacityLogo. Use double width + 10.
 const int ImageCacheWidth = 440;
 
 const int ImageCacheHeight = 836;
@@ -668,7 +668,7 @@ void ThemeBase::CreateImageCache()
    BasicUI::ShowMessageBox(
 /* i18n-hint: A theme is a consistent visual style across an application's
 graphical user interface, including choices of colors, and similarity of images
-such as those on button controls.  Audacity can load and save alternative
+such as those on button controls.  Wavacity can load and save alternative
 themes. */
       XO("Themes written to:\n  %s/*/%s.")
          .Format( GetFilePath(), ImageCacheFileName ));
@@ -797,7 +797,7 @@ bool ThemeBase::CreateOneImageCache( teThemeType id, bool bBinarySave )
       if( !ImageCache.SaveFile( FileName, wxBITMAP_TYPE_PNG ))
       {
          ShowMessageBox(
-            XO("Audacity could not write file:\n  %s.")
+            XO("Wavacity could not write file:\n  %s.")
                .Format( FileName ));
          return false;
       }
@@ -815,14 +815,14 @@ bool ThemeBase::CreateOneImageCache( teThemeType id, bool bBinarySave )
       if( !OutStream.OpenFile( FileName ))
       {
          ShowMessageBox(
-            XO("Audacity could not open file:\n  %s\nfor writing.")
+            XO("Wavacity could not open file:\n  %s\nfor writing.")
                .Format( FileName ));
          return false;
       }
       if( !ImageCache.SaveFile(OutStream, wxBITMAP_TYPE_PNG ) )
       {
          ShowMessageBox(
-            XO("Audacity could not write images to file:\n  %s.")
+            XO("Wavacity could not write images to file:\n  %s.")
                .Format( FileName ));
          return false;
       }
@@ -971,7 +971,7 @@ bool ThemeBase::ReadImageCache( teThemeType type, bool bOkIfNotFound)
          if( bOkIfNotFound )
             return false; // did not load the images, so return false.
          ShowMessageBox(
-            XO("Audacity could not find file:\n  %s.\nTheme not loaded.")
+            XO("Wavacity could not find file:\n  %s.\nTheme not loaded.")
                .Format( FileName ));
          return false;
       }
@@ -979,7 +979,7 @@ bool ThemeBase::ReadImageCache( teThemeType type, bool bOkIfNotFound)
       {
          ShowMessageBox(
             /* i18n-hint: Do not translate png.  It is the name of a file format.*/
-            XO("Audacity could not load file:\n  %s.\nBad png format perhaps?")
+            XO("Wavacity could not load file:\n  %s.\nBad png format perhaps?")
                .Format( FileName ));
          return false;
       }
@@ -1015,7 +1015,7 @@ bool ThemeBase::ReadImageCache( teThemeType type, bool bOkIfNotFound)
          // Or some experiment is being tried with NEW formats for it.
          ShowMessageBox(
             XO(
-"Audacity could not read its default theme.\nPlease report the problem."));
+"Wavacity could not read its default theme.\nPlease report the problem."));
          return false;
       }
       //wxLogDebug("Read %i by %i", ImageCache.GetWidth(), ImageCache.GetHeight() );
@@ -1113,7 +1113,7 @@ void ThemeBase::LoadOneThemeComponents( teThemeType id, bool bOkIfNotFound )
                ShowMessageBox(
                   XO(
                /* i18n-hint: Do not translate png.  It is the name of a file format.*/
-"Audacity could not load file:\n  %s.\nBad png format perhaps?")
+"Wavacity could not load file:\n  %s.\nBad png format perhaps?")
                      .Format( FileName ));
                return;
             }
@@ -1264,7 +1264,7 @@ bool ThemeBase::SaveOneThemeComponents( teThemeType id )
          if( !resources.mImages[i].SaveFile( FileName, wxBITMAP_TYPE_PNG ))
          {
             ShowMessageBox(
-               XO("Audacity could not save file:\n  %s")
+               XO("Wavacity could not save file:\n  %s")
                   .Format( FileName ));
             return false;
          }

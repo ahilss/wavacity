@@ -22,7 +22,7 @@
 
 class Track;
 
-class SetTrackBase : public AudacityCommand
+class SetTrackBase : public WavacityCommand
 {
 public:
    bool Apply(const CommandContext & context) final;
@@ -43,7 +43,7 @@ public:
    bool VisitSettings( ConstSettingsVisitor & S ) override;
    void PopulateOrExchange(ShuttleGui & S) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_I#set_track_status";}
    bool ApplyInner(const CommandContext & context, Track &t) override;
 
@@ -72,7 +72,7 @@ public:
    bool VisitSettings( ConstSettingsVisitor & S ) override;
    void PopulateOrExchange(ShuttleGui & S) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_I#set_track_audio";}
    bool ApplyInner(const CommandContext & context, Track &t) override;
 
@@ -103,7 +103,7 @@ public:
    bool VisitSettings( ConstSettingsVisitor & S ) override;
    void PopulateOrExchange(ShuttleGui & S) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_I#set_track_visuals";}
    bool ApplyInner(const CommandContext & context, Track &t) override;
 
@@ -142,7 +142,7 @@ public:
    // ComponentInterface overrides
    ComponentInterfaceSymbol GetSymbol() const override {return Symbol;};
    TranslatableString GetDescription() const override {return XO("Sets various values for a track.");};
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#set_track";}
 
 public:

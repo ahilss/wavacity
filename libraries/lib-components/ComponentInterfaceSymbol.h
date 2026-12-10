@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMPONENT_INTERFACE_SYMBOL__
-#define __AUDACITY_COMPONENT_INTERFACE_SYMBOL__
+#ifndef __WAVACITY_COMPONENT_INTERFACE_SYMBOL__
+#define __WAVACITY_COMPONENT_INTERFACE_SYMBOL__
 
 #include "Identifier.h"
 #include "Internat.h"

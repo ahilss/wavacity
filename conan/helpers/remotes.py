@@ -29,7 +29,7 @@ def add_remote(name:str, url:str) -> None:
 
 
 def validate_remotes():
-    old_remotes = 'audacity', 'conan-center-cache', 'audacity-recipes', 'audacity-binaries'
+    old_remotes = 'wavacity', 'conan-center-cache', 'wavacity-recipes', 'wavacity-binaries'
 
     for remote in old_remotes:
         try:

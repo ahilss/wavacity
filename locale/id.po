@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR Audacity Team
-# This file is distributed under the same license as the audacity package.
+# This file is distributed under the same license as the wavacity package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
@@ -10,8 +10,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: audacity 3.7.9\n"
-"Report-Msgid-Bugs-To: audacity-translation@lists.sourceforge.net\n"
+"Project-Id-Version: wavacity 3.7.9\n"
+"Report-Msgid-Bugs-To: wavacity-translation@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-08-19 11:56+0300\n"
 "PO-Revision-Date: 2024-09-20 19:15+0000\n"
 "Last-Translator: Catarina Anabela, 2026\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid ""
 "This plugin could not be loaded.\n"
@@ -31,19 +31,19 @@ msgstr ""
 "Plugin ini tidak dapat dimuat.\n"
 "Plugin ini mungkin telah dihapus."
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid "Plugin Error"
 msgstr "Kesalahan Plugin"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #, c-format
 msgid "Applied effect: %s"
 msgstr "Efek diterapkan: %s"
 
 #. i18n-hint: %s will be the name of the effect which will be
 #. * repeated if this menu item is chosen
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: libraries/lib-menus/CommandManager.cpp src/BatchProcessDialog.cpp
 #: src/menus/PluginMenus.cpp
 #, c-format
@@ -221,8 +221,8 @@ msgid "Error Initializing Audio"
 msgstr "Kesalahan Menginisialisasi Audio"
 
 #: libraries/lib-audio-io/AudioIO.cpp
-msgid "Audacity Audio"
-msgstr "Audacity Audio"
+msgid "Wavacity Audio"
+msgstr "Wavacity Audio"
 
 #: libraries/lib-audio-io/AudioIO.cpp src/ProjectAudioManager.cpp
 #, c-format
@@ -334,11 +334,11 @@ msgstr "Efek Unit Audio"
 #: libraries/lib-vst3/VST3EffectsModule.cpp src/commands/LoadCommands.cpp
 #: src/effects/vamp/LoadVamp.cpp
 msgid "The Audacity Team"
-msgstr "Tim Audacity"
+msgstr "Tim Wavacity"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
-msgid "Provides Audio Unit Effects support to Audacity"
-msgstr "Berikan dukungan Efek Unit Audio ke Audacity"
+msgid "Provides Audio Unit Effects support to Wavacity"
+msgstr "Berikan dukungan Efek Unit Audio ke Wavacity"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
 msgid "Could not find component"
@@ -385,8 +385,8 @@ msgid "XML data is empty after conversion"
 msgstr "Data XML kosong setelah dikonversi"
 
 #: libraries/lib-basic-ui/BasicUI.cpp
-#: libraries/lib-exceptions/AudacityException.h
-#: libraries/lib-wx-init/AudacityMessageBox.h src/commands/MessageCommand.cpp
+#: libraries/lib-exceptions/WavacityException.h
+#: libraries/lib-wx-init/WavacityMessageBox.h src/commands/MessageCommand.cpp
 msgid "Message"
 msgstr "Pesan"
 
@@ -1573,15 +1573,15 @@ msgstr "Play it Loud"
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #: libraries/lib-preference-pages/PrefsPanel.cpp
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/CloudLocationDialog.cpp
-#: src/commands/AudacityCommand.cpp plug-ins/beat.ny
-msgid "Audacity"
-msgstr "Audacity"
+#: src/commands/WavacityCommand.cpp plug-ins/beat.ny
+msgid "Wavacity"
+msgstr "Wavacity"
 
 #: libraries/lib-effects/Effect.cpp
 msgid "Built-in"
 msgstr "Built-in"
 
-#: libraries/lib-effects/Effect.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/Effect.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid ""
 "%s: Could not load settings below. Default settings will be used.\n"
@@ -1592,13 +1592,13 @@ msgstr ""
 "\n"
 "%s"
 
-#: libraries/lib-effects/EffectBase.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/EffectBase.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid "Applying %s..."
 msgstr "Menerapkan %s..."
 
 #. i18n-hint: "Nyquist" is an embedded interpreted programming language in
-#. Audacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
+#. Wavacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
 #. In the translations of this and other strings, you may transliterate the
 #. name into another alphabet.
 #: libraries/lib-effects/EffectBase.h
@@ -1610,8 +1610,8 @@ msgid "Builtin Effects"
 msgstr "Efek Built-in"
 
 #: libraries/lib-effects/LoadEffects.cpp
-msgid "Provides builtin effects to Audacity"
-msgstr "Berikan efek built-in ke Audacity"
+msgid "Provides builtin effects to Wavacity"
+msgstr "Berikan efek built-in ke Wavacity"
 
 #: libraries/lib-effects/LoadEffects.cpp
 msgid "Unknown built-in effect name"
@@ -1629,19 +1629,19 @@ msgstr "Mixing dan Rendering Trek"
 #, c-format
 msgid ""
 "Internal error in %s at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "Kesalahan internal di %s pada %s baris %d.\n"
-"Harap lapor ke tim Audacity di https://forum.audacityteam.org/."
+"Harap lapor ke tim Wavacity di https://forum.audacityteam.org/."
 
 #: libraries/lib-exceptions/InconsistencyException.cpp
 #, c-format
 msgid ""
 "Internal error at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "Kesalahan internal pada %s baris %d.\n"
-"Harap lapor ke tim Audacity di https://forum.audacityteam.org/."
+"Harap lapor ke tim Wavacity di https://forum.audacityteam.org/."
 
 #: libraries/lib-exceptions/InconsistencyException.h
 msgid "Internal Error"
@@ -1704,26 +1704,26 @@ msgstr "Kesalahan (berkas mungkin belum ditulis): %s"
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to open a file in %s."
-msgstr "Audacity gagal membuka berkas di %s."
+msgid "Wavacity failed to open a file in %s."
+msgstr "Wavacity gagal membuka berkas di %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to read from a file in %s."
-msgstr "Audacity gagal membaca dari berkas di %s."
+msgid "Wavacity failed to read from a file in %s."
+msgstr "Wavacity gagal membaca dari berkas di %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity successfully wrote a file in %s but failed to rename it as %s."
-msgstr "Audacity sukses menulis berkas di %s namun gagal menamai ulang sebagai %s."
+msgid "Wavacity successfully wrote a file in %s but failed to rename it as %s."
+msgstr "Wavacity sukses menulis berkas di %s namun gagal menamai ulang sebagai %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
 msgid ""
-"Audacity failed to write to a file.\n"
+"Wavacity failed to write to a file.\n"
 "Perhaps %s is not writable or the disk is full."
 msgstr ""
-"Audacity gagal menulis ke berkas.\n"
+"Wavacity gagal menulis ke berkas.\n"
 "Mungkin %s tidak dapat ditulis atau disk penuh."
 
 #: libraries/lib-files/FileException.h
@@ -1735,7 +1735,7 @@ msgstr "Kesalahan Berkas"
 msgid "All files"
 msgstr "Semua Berkas"
 
-#. i18n-hint an Audacity project is the state of the program, stored as
+#. i18n-hint a Wavacity project is the state of the program, stored as
 #. files that can be reopened to resume the session later
 #: libraries/lib-files/FileNames.cpp
 msgid "AUP3 project files"
@@ -1850,11 +1850,11 @@ msgstr "Semua berkas yang didukung"
 msgid ""
 "\"%s\" \n"
 "is a not an audio file. \n"
-"Audacity cannot open this type of file."
+"Wavacity cannot open this type of file."
 msgstr ""
 "\"%s\" \n"
 "bukan merupakan berkas audio. \n"
-"Audacity tidak dapat membuka tipe berkas ini."
+"Wavacity tidak dapat membuka tipe berkas ini."
 
 #: libraries/lib-import-export/Import.cpp
 msgid "Importing files"
@@ -1871,33 +1871,33 @@ msgstr "Operasi dibatalkan oleh pengguna"
 
 #: libraries/lib-import-export/Import.cpp
 #, c-format
-msgid "This version of Audacity was not compiled with %s support."
-msgstr "Versi Audacity ini tidak di-compile dengan dukungan %s."
+msgid "This version of Wavacity was not compiled with %s support."
+msgstr "Versi Wavacity ini tidak di-compile dengan dukungan %s."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is an audio CD track. \n"
-"Audacity cannot open audio CDs directly. \n"
+"Wavacity cannot open audio CDs directly. \n"
 "Extract (rip) the CD tracks to an audio format that \n"
-"Audacity can import, such as WAV or AIFF."
+"Wavacity can import, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah trek CD audio. \n"
-"Audacity tidak dapat membuka CD audio secara langsung. \n"
+"Wavacity tidak dapat membuka CD audio secara langsung. \n"
 "Ekstrak (rip) trek CD ke format Audio yang \n"
-"Audacity dapat impor, seperti WAV atau AIFF."
+"Wavacity dapat impor, seperti WAV atau AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a playlist file. \n"
-"Audacity cannot open this file because it only contains links to other files. \n"
+"Wavacity cannot open this file because it only contains links to other files. \n"
 "You may be able to open it in a text editor and download the actual audio files."
 msgstr ""
 "\"%s\" adalah berkas daftar putar. \n"
-"Audacity tidak dapat membuka berkas karena hanya memiliki tautan ke berkas lain. \n"
+"Wavacity tidak dapat membuka berkas karena hanya memiliki tautan ke berkas lain. \n"
 "Anda dapat membuka berkas ini pada editor teks dan mengunduh berkas audio yang asli."
 
 #. i18n-hint: %s will be the filename
@@ -1905,11 +1905,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Windows Media Audio file. \n"
-"Audacity cannot open this type of file due to patent restrictions. \n"
+"Wavacity cannot open this type of file due to patent restrictions. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas Windows Media Audio. \n"
-"Audacity tidak dapat membuka tipe berkas ini karena restriksi paten. \n"
+"Wavacity tidak dapat membuka tipe berkas ini karena restriksi paten. \n"
 "Anda perlu mengubahnya ke format audio yang didukung, seperti WAV atau AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1917,11 +1917,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is an Advanced Audio Coding file.\n"
-"Without the optional FFmpeg library, Audacity cannot open this type of file.\n"
+"Without the optional FFmpeg library, Wavacity cannot open this type of file.\n"
 "Otherwise, you need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas Advanced Audio Coding. \n"
-"Tanpa pustaka FFmpeg opsional, Audacity tidak dapat membuka tipe berkas ini. \n"
+"Tanpa pustaka FFmpeg opsional, Wavacity tidak dapat membuka tipe berkas ini. \n"
 "Anda perlu mengubahnya ke format audio yang didukung, seperti WAV atau AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1930,14 +1930,14 @@ msgstr ""
 msgid ""
 "\"%s\" is an encrypted audio file. \n"
 "These typically are from an online music store. \n"
-"Audacity cannot open this type of file due to the encryption. \n"
-"Try recording the file into Audacity, or burn it to audio CD then \n"
+"Wavacity cannot open this type of file due to the encryption. \n"
+"Try recording the file into Wavacity, or burn it to audio CD then \n"
 "extract the CD track to a supported audio format such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas audio terenkripsi. \n"
 "Ini biasanya berasal dari toko musik online. \n"
-"Audacity tidak dapat membuka tipe berkas ini karena enkripsi. \n"
-"Coba rekam berkas ke dalam Audacity, atau bakar ke CD audio kemudian \n"
+"Wavacity tidak dapat membuka tipe berkas ini karena enkripsi. \n"
+"Coba rekam berkas ke dalam Wavacity, atau bakar ke CD audio kemudian \n"
 "ekstrak trek CD ke format audio yang didukung seperti WAV atau AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1945,11 +1945,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a RealPlayer media file. \n"
-"Audacity cannot open this proprietary format. \n"
+"Wavacity cannot open this proprietary format. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas media RealPlayer. \n"
-"Audacity tidak dapat membuka format propietari ini. \n"
+"Wavacity tidak dapat membuka format propietari ini. \n"
 "Anda perlu mengubahnya ke format audio yang didukung, seperti WAV atau AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1957,27 +1957,27 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a notes-based file, not an audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "Try converting it to an audio file such as WAV or AIFF and \n"
-"then import it, or record it into Audacity."
+"then import it, or record it into Wavacity."
 msgstr ""
 "\"%s\" adalah berkas berbasis nada, bukan berkas audio. \n"
-"Audacity tidak dapat membuka tipe berkas ini. \n"
+"Wavacity tidak dapat membuka tipe berkas ini. \n"
 "Coba ubah ke format audio seperti WAV atau AIFF dan \n"
-"kemudian imporkan, atau rekam ke dalam Audacity."
+"kemudian imporkan, atau rekam ke dalam Wavacity."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a Musepack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "If you think it might be an mp3 file, rename it to end with \".mp3\" \n"
 "and try importing it again. Otherwise you need to convert it to a supported audio \n"
 "format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas audio Musepack. \n"
-"Audacity tidak dapat membuka tipe berkas ini. \n"
+"Wavacity tidak dapat membuka tipe berkas ini. \n"
 "Jika Anda berpikir ini adalah berkas mp3, namai ulang ekstensi berkas Anda ke \".mp3\" \n"
 "dan coba impor lagi. Atau Anda perlu mengubahnya ke format audio yang didukung, \n"
 "seperti WAV atau AIFF."
@@ -1987,11 +1987,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Wavpack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas audio Wavpack. \n"
-"Audacity tidak dapat membuka tipe berkas ini. \n"
+"Wavacity tidak dapat membuka tipe berkas ini. \n"
 "Anda perlu mengubahnya ke format audio yang didukung, seperti WAV atau AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1999,11 +1999,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Dolby Digital audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas audio Dolby Digital. \n"
-"Audacity belum dapat membuka tipe berkas ini. \n"
+"Wavacity belum dapat membuka tipe berkas ini. \n"
 "Anda perlu mengubahnya ke format audio yang didukung, seperti WAV atau AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -2011,11 +2011,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is an Ogg Speex audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas audio Ogg Speex. \n"
-"Audacity belum dapat membuka tipe berkas ini. \n"
+"Wavacity belum dapat membuka tipe berkas ini. \n"
 "Anda perlu mengubahnya ke format audio yang didukung, seperti WAV atau AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -2023,11 +2023,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a video file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to extract the audio to a supported format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" adalah berkas video. \n"
-"Audacity belum dapat membuka tipe berkas ini. \n"
+"Wavacity belum dapat membuka tipe berkas ini. \n"
 "Anda perlu mengubahnya ke format audio yang didukung, seperti WAV atau AIFF."
 
 #: libraries/lib-import-export/Import.cpp
@@ -2039,11 +2039,11 @@ msgstr "Berkas \"%s\" tidak ditemukan."
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity did not recognize the type of the file '%s'.\n"
+"Wavacity did not recognize the type of the file '%s'.\n"
 "\n"
 "%sFor uncompressed files, also try File > Import > Raw Data."
 msgstr ""
-"Audacity tidak mengenali tipe berkas '%s'.\n"
+"Wavacity tidak mengenali tipe berkas '%s'.\n"
 "\\v\n"
 "%sUntuk berkas yang tidak terkompresi, coba Berkas > Impor > Data Raw."
 
@@ -2056,12 +2056,12 @@ msgstr "%s, %s"
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity recognized the type of the file '%s'.\n"
+"Wavacity recognized the type of the file '%s'.\n"
 "Importers supposedly supporting such files are:\n"
 "%s,\n"
 "but none of them understood this file format."
 msgstr ""
-"Audacity mendeteksi tipe berkas '%s'.\n"
+"Wavacity mendeteksi tipe berkas '%s'.\n"
 "Pengimpor yang mendukung berkas ini adalah:\n"
 "%s,\n"
 "tapi tidak ada yang mengenali format ini."
@@ -2134,8 +2134,8 @@ msgid "Provides LADSPA Effects"
 msgstr "Berikan Efek LADSPA"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp
-msgid "Audacity no longer uses vst-bridge"
-msgstr "Audacity tidak lagi menggunakan vst-bridge"
+msgid "Wavacity no longer uses vst-bridge"
+msgstr "Wavacity tidak lagi menggunakan vst-bridge"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp libraries/lib-lv2/LoadLV2.cpp
 #: libraries/lib-vst/VSTEffectsModule.cpp src/effects/vamp/LoadVamp.cpp
@@ -2158,8 +2158,8 @@ msgid "LV2 Effects"
 msgstr "Efek LV2"
 
 #: libraries/lib-lv2/LoadLV2.cpp
-msgid "Provides LV2 Effects support to Audacity"
-msgstr "Berikan dukungan efek LV2 ke Audacity"
+msgid "Provides LV2 Effects support to Wavacity"
+msgstr "Berikan dukungan efek LV2 ke Wavacity"
 
 #: libraries/lib-math/Dither.cpp src/effects/EffectPresetDialog.cpp
 #: src/effects/EffectUI.cpp plug-ins/equalabel.ny
@@ -2398,11 +2398,11 @@ msgstr ""
 #: libraries/lib-module-manager/ModuleManager.cpp
 #, c-format
 msgid ""
-"The module \"%s\" is matched with Audacity version \"%s\".\n"
+"The module \"%s\" is matched with Wavacity version \"%s\".\n"
 "\n"
 "It will not be loaded."
 msgstr ""
-"Modul \"%s\" cocok dengan versi Audacity %s.\n"
+"Modul \"%s\" cocok dengan versi Wavacity %s.\n"
 "\\v\n"
 "Modul ini tidak akan dimuat."
 
@@ -2444,8 +2444,8 @@ msgid "No"
 msgstr "Tidak"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
-msgid "Audacity Module Loader"
-msgstr "Pemuat Modul Audacity"
+msgid "Wavacity Module Loader"
+msgstr "Pemuat Modul Wavacity"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
 msgid "Try and load this module?"
@@ -2972,8 +2972,8 @@ msgid "Nyquist Effects"
 msgstr "Efek Nyquist"
 
 #: libraries/lib-nyquist-effects/LoadNyquist.cpp
-msgid "Provides Nyquist Effects support to Audacity"
-msgstr "Memberikan dukungan Efek Nyquist untuk Audacity"
+msgid "Provides Nyquist Effects support to Wavacity"
+msgstr "Memberikan dukungan Efek Nyquist untuk Wavacity"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Applying Nyquist Effect..."
@@ -3076,8 +3076,8 @@ msgstr "[Peringatan: Nyquist mengembalikan string UTF-8 yang tidak valid, dikonv
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #, c-format
-msgid "This version of Audacity does not support Nyquist plug-in version %ld"
-msgstr "Versi Audacity ini tidak mendukung versi plug-in Nyquist %ld"
+msgid "This version of Wavacity does not support Nyquist plug-in version %ld"
+msgstr "Versi Wavacity ini tidak mendukung versi plug-in Nyquist %ld"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Could not open file"
@@ -3264,23 +3264,23 @@ msgstr ""
 "(Tidak dapat membuat berkas sementara yang diperlukan}"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
-msgid "This is not an Audacity project file"
-msgstr "Ini bukan berkas proyek Audacity"
+msgid "This is not a Wavacity project file"
+msgstr "Ini bukan berkas proyek Wavacity"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid ""
-"This project was created with a newer version of Audacity.\n"
+"This project was created with a newer version of Wavacity.\n"
 "\n"
 "You will need to upgrade to open it."
 msgstr ""
-"Proyek ini dibuat dengan versi Audacity yang lebih baru.\n"
+"Proyek ini dibuat dengan versi Wavacity yang lebih baru.\n"
 "\\v\n"
 "Anda perlu melakukan upgrade untuk membukanya."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "This project was created using an older Audacity version. Once saved, the project can only be opened with Audacity version %s or newer."
-msgstr "Proyek ini dibuat menggunakan versi Audacity yang lebih lama. Setelah disimpan, proyek hanya dapat dibuka dengan Audacity versi %s atau yang lebih baru."
+msgid "This project was created using an older Wavacity version. Once saved, the project can only be opened with Wavacity version %s or newer."
+msgstr "Proyek ini dibuat menggunakan versi Wavacity yang lebih lama. Setelah disimpan, proyek hanya dapat dibuka dengan Wavacity versi %s atau yang lebih baru."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid "Project update required"
@@ -3431,11 +3431,11 @@ msgstr "Kesalahan Menulis ke berkas"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"Audacity failed to write file %s.\n"
+"Wavacity failed to write file %s.\n"
 "Perhaps disk is full or not writable.\n"
 "For tips on freeing up space, click the help button."
 msgstr ""
-"Audacity gagal menulis berkas %s.\n"
+"Wavacity gagal menulis berkas %s.\n"
 "Mungkin disk penuh atau tidak dapat ditulis.\n"
 "Untuk tips tentang mengosongkan ruang, klik tombol bantuan."
 
@@ -3446,8 +3446,8 @@ msgstr "Mengkompres proyek"
 #. i18n-hint: The %02i is the project number, the %s is the project name.
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "[Project %02i] Audacity \"%s\""
-msgstr "[Proyek %02i] Audacity \"%s\""
+msgid "[Project %02i] Wavacity \"%s\""
+msgstr "[Proyek %02i] Wavacity \"%s\""
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp src/ProjectFileManager.cpp
 msgid "<untitled>"
@@ -3462,11 +3462,11 @@ msgstr "(Dipulihkan)"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"This file was saved using Audacity %s.\n"
-"You are using Audacity %s. You may need to upgrade to a newer version to open this file."
+"This file was saved using Wavacity %s.\n"
+"You are using Wavacity %s. You may need to upgrade to a newer version to open this file."
 msgstr ""
-"Berkas ini disimpan dengan Audacity %s.\n"
-"Anda menggunakan Audacity %s. Anda mungkin perlu mengupgrade\n"
+"Berkas ini disimpan dengan Wavacity %s.\n"
+"Anda menggunakan Wavacity %s. Anda mungkin perlu mengupgrade\n"
 "ke versi yang lebih baru untuk membuka berkas ini."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
@@ -3541,11 +3541,11 @@ msgstr "Pencadangan database otomatis gagal."
 
 #: libraries/lib-project-file-io/ProjectSerializer.cpp
 msgid ""
-"This recovery file was saved by Audacity 2.3.0 or before.\n"
-"You need to run that version of Audacity to recover the project."
+"This recovery file was saved by Wavacity 2.3.0 or before.\n"
+"You need to run that version of Wavacity to recover the project."
 msgstr ""
-"Berkas pemulihan ini disimpan oleh Audacity 2.3.0 atau sebelumnya.\n"
-"Anda perlu menjalankan versi Audacity tersebut untuk memulihkan proyek."
+"Berkas pemulihan ini disimpan oleh Wavacity 2.3.0 atau sebelumnya.\n"
+"Anda perlu menjalankan versi Wavacity tersebut untuk memulihkan proyek."
 
 #: libraries/lib-project-file-io/SqliteSampleBlock.cpp
 msgid "Connection to project file is null"
@@ -3597,7 +3597,7 @@ msgstr "&Tutup"
 
 #: libraries/lib-shuttlegui/ShuttleGui.cpp
 #: libraries/lib-wx-init/ErrorReportDialog.cpp
-#: libraries/lib-wx-init/MultiDialog.cpp src/AudacityFileConfig.cpp
+#: libraries/lib-wx-init/MultiDialog.cpp src/WavacityFileConfig.cpp
 #: src/commands/HelpCommand.cpp src/effects/EqualizationCurvesDialog.cpp
 #: src/menus/HelpMenus.cpp
 msgid "Help"
@@ -3915,7 +3915,7 @@ msgid "System"
 msgstr "Sistem"
 
 #. i18n-hint: describing the "classic" or traditional
-#. appearance of older versions of Audacity
+#. appearance of older versions of Wavacity
 #: libraries/lib-theme-resources/ClassicThemeAsCeeCode.cpp
 msgid "Classic"
 msgstr "Klasik"
@@ -3937,7 +3937,7 @@ msgstr "Terang"
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: libraries/lib-theme/Theme.cpp
 #, c-format
@@ -3951,40 +3951,40 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write file:\n"
+"Wavacity could not write file:\n"
 "  %s."
 msgstr ""
-"Audacity tidak dapat menulis berkas:\n"
+"Wavacity tidak dapat menulis berkas:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not open file:\n"
+"Wavacity could not open file:\n"
 "  %s\n"
 "for writing."
 msgstr ""
-"Audacity tidak dapat membuka berkas:\n"
+"Wavacity tidak dapat membuka berkas:\n"
 "  %s\n"
 "untuk ditulis."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write images to file:\n"
+"Wavacity could not write images to file:\n"
 "  %s."
 msgstr ""
-"Audacity tidak dapat menulis gambar ke berkas:\n"
+"Wavacity tidak dapat menulis gambar ke berkas:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not find file:\n"
+"Wavacity could not find file:\n"
 "  %s.\n"
 "Theme not loaded."
 msgstr ""
-"Audacity tidak dapat menemukan berkas:\n"
+"Wavacity tidak dapat menemukan berkas:\n"
 "  %s.\n"
 "Tema tidak diambil."
 
@@ -3992,20 +3992,20 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not load file:\n"
+"Wavacity could not load file:\n"
 "  %s.\n"
 "Bad png format perhaps?"
 msgstr ""
-"Audacity tidak dapat mengambil berkas:\n"
+"Wavacity tidak dapat mengambil berkas:\n"
 "  %s.\n"
 "Format png yang buruk mungkin?"
 
 #: libraries/lib-theme/Theme.cpp
 msgid ""
-"Audacity could not read its default theme.\n"
+"Wavacity could not read its default theme.\n"
 "Please report the problem."
 msgstr ""
-"Audacity tidak dapat membaca tema default.\n"
+"Wavacity tidak dapat membaca tema default.\n"
 "Tolong segera laporkan masalah ini."
 
 #: libraries/lib-theme/Theme.cpp
@@ -4056,10 +4056,10 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not save file:\n"
+"Wavacity could not save file:\n"
 "  %s"
 msgstr ""
-"Audacity tidak dapat menyimpan berkas:\n"
+"Wavacity tidak dapat menyimpan berkas:\n"
 "  %s"
 
 #: libraries/lib-theme/Theme.cpp src/FreqWindow.cpp src/LabelDialog.cpp
@@ -4117,8 +4117,8 @@ msgid "VST Effects"
 msgstr "Efek VST"
 
 #: libraries/lib-vst/VSTEffectsModule.cpp
-msgid "Adds the ability to use VST effects in Audacity."
-msgstr "Tambahkan kemampuan untuk menggunakan efek VST di Audacity."
+msgid "Adds the ability to use VST effects in Wavacity."
+msgstr "Tambahkan kemampuan untuk menggunakan efek VST di Wavacity."
 
 #: libraries/lib-vst/VSTWrapper.cpp
 msgid "Unable to allocate memory when loading presets file."
@@ -4177,8 +4177,8 @@ msgid "VST3 Effects"
 msgstr "Efek VST3"
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
-msgid "Adds the ability to use VST3 effects in Audacity."
-msgstr "Tambahkan kemampuan untuk menggunakan efek VST3 di Audacity."
+msgid "Adds the ability to use VST3 effects in Wavacity."
+msgstr "Tambahkan kemampuan untuk menggunakan efek VST3 di Wavacity."
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
 #, c-format
@@ -4513,8 +4513,8 @@ msgstr "Mengekspor Berkas Audio"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Saving an Audacity Project"
-msgstr "Menyimpan Proyek Audacity"
+msgid "Saving a Wavacity Project"
+msgstr "Menyimpan Proyek Wavacity"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
@@ -4531,8 +4531,8 @@ msgid "No Local Help"
 msgstr "Tidak Ada Bantuan Lokal"
 
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Audacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
-msgstr "Audacity dapat mengimpor berkas yang tidak diproteksi dalam banyak format lain (seperti M4A dan WMA, berkas WAV terkompresi dari perekam portabel, dan audio dari berkas video) jika Anda mengunduh dan memasang [[https://support.audacityteam.org/basics/installing-ffmpeg| Pustaka FFmpeg]] opsional ke komputer Anda."
+msgid "Wavacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
+msgstr "Wavacity dapat mengimpor berkas yang tidak diproteksi dalam banyak format lain (seperti M4A dan WMA, berkas WAV terkompresi dari perekam portabel, dan audio dari berkas video) jika Anda mengunduh dan memasang [[https://support.audacityteam.org/basics/installing-ffmpeg| Pustaka FFmpeg]] opsional ke komputer Anda."
 
 #: libraries/lib-wx-init/HelpText.cpp
 msgid "You can also read our help on importing [[https://manual.audacityteam.org/man/playing_and_recording.html#midi|MIDI files]] and tracks from [[https://manual.audacityteam.org/man/faq_opening_and_saving_files.html#fromcd| audio CDs]]."
@@ -4543,8 +4543,8 @@ msgid "The Manual does not appear to be installed. Please [[*URL*|view the Manua
 msgstr "Nampaknya Manual belum terpasang. Silakan [[*URL*|lihat Manual secara online]] atau [[https://manual.audacityteam.org/man/unzipping_the_manual.html| download Manual]].<br><br>Untuk selalu melihat Manual secara online, ubah \"Lokasi Manual\" dalam Pustaka Antarmuka menjadi \"Dari Internet\"."
 
 #: libraries/lib-wx-init/LogWindow.cpp
-msgid "Audacity Log"
-msgstr "Log Audacity"
+msgid "Wavacity Log"
+msgstr "Log Wavacity"
 
 #: libraries/lib-wx-init/LogWindow.cpp src/TagsEditor.cpp
 msgid "&Save..."
@@ -4643,7 +4643,7 @@ msgstr "Nama berkas yang dipilih tidak dapat diubah karena penggunaan karakter U
 msgid "Specify New Filename:"
 msgstr "Tentukan Nama Berkas Baru:"
 
-#: libraries/lib-wx-wrappers/AudacityDontAskAgainMessageDialog.cpp
+#: libraries/lib-wx-wrappers/WavacityDontAskAgainMessageDialog.cpp
 msgid "Don't ask me again"
 msgstr "Jangan tanya lagi"
 
@@ -4744,28 +4744,28 @@ msgstr ""
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 "%s\n"
-"Fitur ini tidak didukung di versi Audacity setelah 3.3.3.\n"
+"Fitur ini tidak didukung di versi Wavacity setelah 3.3.3.\n"
 "Trek stereo ini telah dipisah menjadi trek mono.\n"
 "Pastikan semuanya berfungsi dengan baik sebelum menyimpan."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid ""
-"This project was saved by Audacity version 1.0 or earlier. The format has\n"
-"changed and this version of Audacity is unable to import the project.\n"
+"This project was saved by Wavacity version 1.0 or earlier. The format has\n"
+"changed and this version of Wavacity is unable to import the project.\n"
 "\n"
-"Use a version of Audacity prior to v3.0.0 to upgrade the project and then\n"
-"you may import it with this version of Audacity."
+"Use a version of Wavacity prior to v3.0.0 to upgrade the project and then\n"
+"you may import it with this version of Wavacity."
 msgstr ""
-"Proyek ini disimpan dengan Audacity versi 1.0 atau sebelumnya. Formatnya telah\n"
-"berubah dan versi Audacity ini tidak dapat mengimpor proyek tersebut.\n"
+"Proyek ini disimpan dengan Wavacity versi 1.0 atau sebelumnya. Formatnya telah\n"
+"berubah dan versi Wavacity ini tidak dapat mengimpor proyek tersebut.\n"
 "\n"
-"Upgrade proyek menggunakan versi Audacity sebelum v3.0.0, lalu\n"
-"impor dengan versi Audacity ini."
+"Upgrade proyek menggunakan versi Wavacity sebelum v3.0.0, lalu\n"
+"impor dengan versi Wavacity ini."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid "Internal error in importer...tag not recognized"
@@ -4809,8 +4809,8 @@ msgid "Invalid project 'rate' attribute."
 msgstr "Atribut 'rate' proyek tidak valid."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
-msgid "MIDI tracks found in project file, but this build of Audacity does not include MIDI support, bypassing track."
-msgstr "Trek MIDI ditemukan dalam berkas proyek, tetapi versi Audacity ini tidak mendukung MIDI, mengabaikan trek."
+msgid "MIDI tracks found in project file, but this build of Wavacity does not include MIDI support, bypassing track."
+msgstr "Trek MIDI ditemukan dalam berkas proyek, tetapi versi Wavacity ini tidak mendukung MIDI, mengabaikan trek."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid "The active project already has a time track and one was encountered in the project being imported, bypassing imported time track."
@@ -5744,12 +5744,12 @@ msgstr "Gagal menemukan codec"
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
 "FFmpeg was configured in Preferences and successfully loaded before, \n"
-"but this time Audacity failed to load it at startup. \n"
+"but this time Wavacity failed to load it at startup. \n"
 "\n"
 "You may want to go back to Preferences > Libraries and re-configure it."
 msgstr ""
 "FFmpeg terkonfigurasi di Pustaka dan berhasil dimuat sebelumnya\n"
-"tetapi kali ini Audacity gagal memuatnya saat startup.\n"
+"tetapi kali ini Wavacity gagal memuatnya saat startup.\n"
 "\n"
 "Coba kembali ke Pustaka > Pustaka dan konfigurasi ulang."
 
@@ -5767,8 +5767,8 @@ msgstr "Temukan FFmpeg"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
-msgid "Audacity needs the file '%s' to import and export audio via FFmpeg."
-msgstr "Audacity memerlukan berkas %s untuk mengekspor dan mengimpor melalui FFmpeg.."
+msgid "Wavacity needs the file '%s' to import and export audio via FFmpeg."
+msgstr "Wavacity memerlukan berkas %s untuk mengekspor dan mengimpor melalui FFmpeg.."
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
@@ -5816,13 +5816,13 @@ msgstr "FFmpeg tidak ditemukan"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
-"Audacity attempted to use FFmpeg to import an audio file,\n"
+"Wavacity attempted to use FFmpeg to import an audio file,\n"
 "but the libraries were not found.\n"
 "\n"
 "To use FFmpeg import, go to Edit > Preferences > Libraries\n"
 "to download or locate the FFmpeg libraries."
 msgstr ""
-"Audacity mencoba menggunakan FFmpeg untuk mengimpor berkas audio,\n"
+"Wavacity mencoba menggunakan FFmpeg untuk mengimpor berkas audio,\n"
 "tetapi pustaka tidak ditemukan.\n"
 "\n"
 "Untuk menggunakan impor FFmpeg, silakan ke Edit > Pustaka > Pustaka\n"
@@ -5858,10 +5858,10 @@ msgstr "U&nduh"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
 msgid ""
-"Audacity has automatically detected valid FFmpeg libraries.\n"
+"Wavacity has automatically detected valid FFmpeg libraries.\n"
 "Do you still want to locate them manually?"
 msgstr ""
-"Audacity secara otomatis mendeteksi pustaka FFmpeg yang valid.\n"
+"Wavacity secara otomatis mendeteksi pustaka FFmpeg yang valid.\n"
 "Apakah Anda tetap ingin menemukannya sendiri?"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
@@ -6170,8 +6170,8 @@ msgstr "Temukan LAME"
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
-msgid "Audacity needs the file %s to create MP3s."
-msgstr "Audacity memerlukan berkas %s untuk membuat MP3."
+msgid "Wavacity needs the file %s to create MP3s."
+msgstr "Wavacity memerlukan berkas %s untuk membuat MP3."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
@@ -6200,11 +6200,11 @@ msgstr "Dimana %s?"
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
 msgid ""
-"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Audacity %d.%d.%d.\n"
-"Please download the latest version of 'LAME for Audacity'."
+"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Wavacity %d.%d.%d.\n"
+"Please download the latest version of 'LAME for Wavacity'."
 msgstr ""
-"Anda menghubungkan ke lame_enc.dll v%d.%d. Versi ini tidak kompatibel dengan Audacity %d.%d.%d.\n"
-"Silakan unduh versi terbaru dari 'LAME untuk Audacity'."
+"Anda menghubungkan ke lame_enc.dll v%d.%d. Versi ini tidak kompatibel dengan Wavacity %d.%d.%d.\n"
+"Silakan unduh versi terbaru dari 'LAME untuk Wavacity'."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 msgid "Only lame_enc.dll"
@@ -6586,10 +6586,10 @@ msgstr "Tidak dapat mengekspor audio pada format ini."
 #: modules/import-export/mod-pcm/ExportPCM.cpp
 msgid ""
 "You have attempted to Export a WAV or AIFF file which would be greater than 4GB.\n"
-"Audacity cannot do this, the Export was abandoned."
+"Wavacity cannot do this, the Export was abandoned."
 msgstr ""
 "Percobaan mengekspor berkas WAV atau AIFF yang berukuran lebih besar dari 4GB.\n"
-"Audacity tidak dapat melakukan ini, Ekspor dibatalkan."
+"Wavacity tidak dapat melakukan ini, Ekspor dibatalkan."
 
 #: modules/import-export/mod-pcm/ExportPCM.cpp
 #, c-format
@@ -7000,8 +7000,8 @@ msgid "(C) 2009 by Leland Lucius"
 msgstr "(C) 2009 dari Leland Lucius"
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
-msgid "External Audacity module which provides a simple IDE for writing effects."
-msgstr "Modul Audacity eksternal yang menyediakan IDE sederhana untuk menulis efek."
+msgid "External Wavacity module which provides a simple IDE for writing effects."
+msgstr "Modul Wavacity eksternal yang menyediakan IDE sederhana untuk menulis efek."
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
 msgid "Nyquist Effect Workbench"
@@ -7732,8 +7732,8 @@ msgid "Project version conflict detected"
 msgstr "Konflik versi proyek terdeteksi"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "There's a newer version of this Audacity project on Audio.com. Saving this project will replace it as the newest version instead."
-msgstr "Ada versi terbaru dari proyek Audacity ini di Audio.com. Menyimpan proyek ini akan menggantikannya sebagai versi terbaru."
+msgid "There's a newer version of this Wavacity project on Audio.com. Saving this project will replace it as the newest version instead."
+msgstr "Ada versi terbaru dari proyek Wavacity ini di Audio.com. Menyimpan proyek ini akan menggantikannya sebagai versi terbaru."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
 msgid "Save this project"
@@ -7744,8 +7744,8 @@ msgid "Discard and open latest version"
 msgstr "Buang dan buka versi terbaru"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "Project contains unsaved changes. There's a newer version of this Audacity project on Audio.com. Discarding changes will open the latest version instead."
-msgstr "Proyek berisi perubahan yang belum disimpan. Ada versi yang lebih baru dari proyek Audacity ini di Audio.com. Membuang perubahan akan membuka versi terbaru."
+msgid "Project contains unsaved changes. There's a newer version of this Wavacity project on Audio.com. Discarding changes will open the latest version instead."
+msgstr "Proyek berisi perubahan yang belum disimpan. Ada versi yang lebih baru dari proyek Wavacity ini di Audio.com. Membuang perubahan akan membuka versi terbaru."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
 msgid "Open local project"
@@ -7847,8 +7847,8 @@ msgid "You tried to access a project that has expired."
 msgstr "Anda mencoba untuk mengakses proyek kadaluarsa."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity had trouble connecting to the server."
-msgstr "Audacity mengalami masalah saat menyambung ke server."
+msgid "Wavacity had trouble connecting to the server."
+msgstr "Wavacity mengalami masalah saat menyambung ke server."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "The project is too large to upload. Please save it to your computer instead."
@@ -7863,20 +7863,20 @@ msgid "The project could not be found."
 msgstr "Proyek tidak ditemukan."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "The server responded with something Audacity could not understand."
-msgstr "Server merespons dengan hal yang tidak dapat dipahami Audacity."
+msgid "The server responded with something Wavacity could not understand."
+msgstr "Server merespons dengan hal yang tidak dapat dipahami Wavacity."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an internal error."
-msgstr "Audacity mengalami kesalahan internal."
+msgid "Wavacity encountered an internal error."
+msgstr "Wavacity mengalami kesalahan internal."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Audio.com encountered an internal error."
 msgstr "Audio.com mengalami kesalahan internal."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an unknown error."
-msgstr "Audacity mengalami kesalahan tidak diketahui."
+msgid "Wavacity encountered an unknown error."
+msgstr "Wavacity mengalami kesalahan tidak diketahui."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Sync failed"
@@ -7896,8 +7896,8 @@ msgid "Syncing your project"
 msgstr "Menyinkronkan proyek Anda"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncInBackroundDialog.cpp
-msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Audacity at any time"
-msgstr "Proyek akan disinkronkan di latar belakang sementara Anda bekerja. Anda dapat memeriksa status sinkronisasi di sudut kanan bawah Audacity kapan saja"
+msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Wavacity at any time"
+msgstr "Proyek akan disinkronkan di latar belakang sementara Anda bekerja. Anda dapat memeriksa status sinkronisasi di sudut kanan bawah Wavacity kapan saja"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncSucceededDialog.cpp
 msgid "Success!"
@@ -7952,8 +7952,8 @@ msgid "Connection error"
 msgstr "Kesalahan sambungan"
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
-msgid "Audacity is unable to connect to MuseHub.com. Please check your connection and try again."
-msgstr "Audacity tidak dapat terhubung ke MuseHub.com. Periksa koneksi Anda dan coba lagi."
+msgid "Wavacity is unable to connect to MuseHub.com. Please check your connection and try again."
+msgstr "Wavacity tidak dapat terhubung ke MuseHub.com. Periksa koneksi Anda dan coba lagi."
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
 msgid "Try again"
@@ -8063,103 +8063,103 @@ msgstr "&MIDI..."
 msgid "No revision identifier was provided"
 msgstr "ID revisi tidak tersedia"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, system administration"
 msgstr "%s, administrasi sistem"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, co-founder and developer"
 msgstr "%s, co-founder dan pengembang"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, designer"
 msgstr "%s, desainer"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer"
 msgstr "%s, pengembang"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer and support"
 msgstr "%s, pengembang dan pendukungnya"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support"
 msgstr "%s, dokumentasi dan pendukungnya"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, QA tester, documentation and support"
 msgstr "%s, penguji QA, dokumentasi dan pendukungnya"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support, French"
 msgstr "%s, dokumentasi dan pendukungnya, Prancis"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, quality assurance"
 msgstr "%s, penjaminan kualitas (QA)"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, accessibility advisor"
 msgstr "%s, penasihat aksebilitas"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphic artist"
 msgstr "%s, seniman grafis"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, composer"
 msgstr "%s, komposer"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, tester"
 msgstr "%s, penguji"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, Nyquist plug-ins"
 msgstr "%s, plug-in Nyquist"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, web developer"
 msgstr "%s, pengembang web"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphics"
 msgstr "%s, grafik"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, effects presets"
@@ -8177,7 +8177,7 @@ msgid "About %s"
 msgstr "Tentang %s"
 
 #. i18n-hint: The translation of "translator_credits" will appear
-#. *  in the credits in the About Audacity window.  Use this to add
+#. *  in the credits in the About Wavacity window.  Use this to add
 #. *  your own name(s) to the credits.
 #. *
 #. *  For example:  "English translation by Dominic Mazzoni."
@@ -8243,14 +8243,14 @@ msgstr "Terima kasih untuk:"
 msgid "%s website: "
 msgstr "situs web %s: "
 
-#. i18n-hint Audacity's name substitutes for first and third %s,
+#. i18n-hint Wavacity's name substitutes for first and third %s,
 #. and a "copyright" symbol for the second
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s software is copyright %s 1999-2026 %s Team."
 msgstr ""
 
-#. i18n-hint Audacity's name substitutes for %s
+#. i18n-hint Wavacity's name substitutes for %s
 #: src/AboutDialog.cpp
 #, c-format
 msgid "The name %s is a registered trademark."
@@ -8265,7 +8265,7 @@ msgstr "Informasi Build"
 msgid "Enabled"
 msgstr "Aktif"
 
-#. i18n-hint: Information about when audacity was compiled follows
+#. i18n-hint: Information about when wavacity was compiled follows
 #: src/AboutDialog.cpp
 msgid "The Build"
 msgstr "Build"
@@ -8306,7 +8306,7 @@ msgstr "Tipe build:"
 msgid "Compiler:"
 msgstr "Kompilator:"
 
-#. i18n-hint: The directory audacity is installed into (on *nix systems)
+#. i18n-hint: The directory wavacity is installed into (on *nix systems)
 #: src/AboutDialog.cpp
 msgid "Installation Prefix:"
 msgstr "Prefiks Pemasangan:"
@@ -8327,7 +8327,7 @@ msgstr "Folder data:"
 msgid "State folder:"
 msgstr "Folder status:"
 
-#. i18n-hint: Libraries that are essential to audacity
+#. i18n-hint: Libraries that are essential to wavacity
 #: src/AboutDialog.cpp
 msgid "Core Libraries"
 msgstr "Pustaka Utama"
@@ -8420,7 +8420,7 @@ msgstr "Informasi Hukum"
 msgid "GPL License"
 msgstr "Lisensi GPL"
 
-#. i18n-hint: For "About Audacity...": Title for Privacy Policy section
+#. i18n-hint: For "About Wavacity...": Title for Privacy Policy section
 #: src/AboutDialog.cpp
 msgctxt "about dialog"
 msgid "PRIVACY POLICY"
@@ -8553,16 +8553,16 @@ msgstr "Gulir tampilan ke playhead"
 msgid "Continuous scrolling"
 msgstr "Gulir terus-menerus"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid "Failed to remove %s"
 msgstr "Gagal membuang %s"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Failed!"
 msgstr "Gagal!"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "%s could not be found.\n"
@@ -8573,109 +8573,109 @@ msgstr ""
 "\n"
 "Item sudah dibuang dari daftar berkas terkini."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is starting up..."
-msgstr "Audacity sedang memulai..."
+#: src/WavacityApp.cpp
+msgid "Wavacity is starting up..."
+msgstr "Wavacity sedang memulai..."
 
-#: src/AudacityApp.cpp
-msgid "SQLite library failed to initialize.  Audacity cannot continue."
-msgstr "Pustaka SQLite gagal diinisialisasi.  Audacity tidak bisa dilanjutkan."
+#: src/WavacityApp.cpp
+msgid "SQLite library failed to initialize.  Wavacity cannot continue."
+msgstr "Pustaka SQLite gagal diinisialisasi.  Wavacity tidak bisa dilanjutkan."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Block size must be within 256 to 100000000\n"
 msgstr "Ukuran blok harus berukuran 256 hingga 100000000\n"
 
 #. i18n-hint: "New" is an action (verb) to create a NEW project
-#: src/AudacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
 msgid "&New"
 msgstr "&Baru"
 
 #. i18n-hint: (verb)
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&Open..."
 msgstr "&Buka..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Open &Recent..."
 msgstr "Buka yang &Sebelumnya..."
 
-#: src/AudacityApp.cpp
-msgid "&About Audacity..."
-msgstr "&Tentang Audacity..."
+#: src/WavacityApp.cpp
+msgid "&About Wavacity..."
+msgstr "&Tentang Wavacity..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "&Preferences..."
 msgstr "&Preferensi..."
 
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&File"
 msgstr "&Berkas"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a safe place to store temporary files.\n"
-"Audacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
+"Wavacity could not find a safe place to store temporary files.\n"
+"Wavacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
-"Audacity tidak dapat menemukan lokasi aman untuk berkas sementara.\n"
-"Audacity membutuhkan tempat di mana program pembersih otomatis tidak akan menghapus berkas sementara.\n"
+"Wavacity tidak dapat menemukan lokasi aman untuk berkas sementara.\n"
+"Wavacity membutuhkan tempat di mana program pembersih otomatis tidak akan menghapus berkas sementara.\n"
 "Silakan masukkan direktori yang sesuai ke dalam dialog preferensi."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a place to store temporary files.\n"
+"Wavacity could not find a place to store temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
-"Audacity tidak dapat menemukan lokasi untuk berkas sementara.\n"
+"Wavacity tidak dapat menemukan lokasi untuk berkas sementara.\n"
 "Tolong masukkan direktori yang sesuai ke dalam dialog pustaka."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is now going to exit. Please launch Audacity again to use the new temporary directory."
-msgstr "Audacity akan keluar sekarang. Silakan aktifkan Audacity kembali untuk menggunakan direktori berkas sementara yang baru."
+#: src/WavacityApp.cpp
+msgid "Wavacity is now going to exit. Please launch Wavacity again to use the new temporary directory."
+msgstr "Wavacity akan keluar sekarang. Silakan aktifkan Wavacity kembali untuk menggunakan direktori berkas sementara yang baru."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Running two copies of Audacity simultaneously may cause\n"
+"Running two copies of Wavacity simultaneously may cause\n"
 "data loss or cause your system to crash.\n"
 "\n"
 msgstr ""
-"Menjalankan dua salinan Audacity secara bersamaan dapat menyebabkan\n"
+"Menjalankan dua salinan Wavacity secara bersamaan dapat menyebabkan\n"
 "hilangnya data atau mengalami crash pada sistem.\n"
 "\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity was not able to lock the temporary files directory.\n"
-"This folder may be in use by another copy of Audacity.\n"
+"Wavacity was not able to lock the temporary files directory.\n"
+"This folder may be in use by another copy of Wavacity.\n"
 msgstr ""
-"Audacity tidak dapat mengunci direktori berkas sementara.\n"
-"Folder ini mungkin digunakan oleh program Audacity yang lain.\n"
+"Wavacity tidak dapat mengunci direktori berkas sementara.\n"
+"Folder ini mungkin digunakan oleh program Wavacity yang lain.\n"
 
-#: src/AudacityApp.cpp
-msgid "Do you still want to start Audacity?"
-msgstr "Tetap ingin menjalankan Audacity?"
+#: src/WavacityApp.cpp
+msgid "Do you still want to start Wavacity?"
+msgstr "Tetap ingin menjalankan Wavacity?"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Error Locking Temporary Folder"
 msgstr "Kesalahan Mengunci Folder Sementara"
 
-#: src/AudacityApp.cpp
-msgid "The system has detected that another copy of Audacity is running.\n"
-msgstr "Sistem telah mendeteksi bahwa salinan lain dari Audacity sedang berjalan.\n"
+#: src/WavacityApp.cpp
+msgid "The system has detected that another copy of Wavacity is running.\n"
+msgstr "Sistem telah mendeteksi bahwa salinan lain dari Wavacity sedang berjalan.\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Use the New or Open commands in the currently running Audacity\n"
+"Use the New or Open commands in the currently running Wavacity\n"
 "process to open multiple projects simultaneously.\n"
 msgstr ""
-"Gunakan perintah Baru atau Buka pada Audacity\n"
+"Gunakan perintah Baru atau Buka pada Wavacity\n"
 "yang sedang berjalan untuk membuka beberapa proyek sekaligus.\n"
 
-#: src/AudacityApp.cpp
-msgid "Audacity is already running"
-msgstr "Audacity sudah berjalan"
+#: src/WavacityApp.cpp
+msgid "Wavacity is already running"
+msgstr "Wavacity sudah berjalan"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "Unable to create shared memory segment.\n"
@@ -8686,11 +8686,11 @@ msgstr ""
 "\n"
 "kode kesalahan=%d : \"%s\"."
 
-#: src/AudacityApp.cpp
-msgid "Audacity Startup Failure"
-msgstr "Kegagalan Startup Audacity"
+#: src/WavacityApp.cpp
+msgid "Wavacity Startup Failure"
+msgstr "Kegagalan Startup Wavacity"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire semaphores.\n"
 "\n"
@@ -8702,7 +8702,7 @@ msgstr ""
 "Kemungkinan disebabkan oleh kekurangan sumber.\n"
 "dan mungkin memerlukan reboot."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to create semaphores.\n"
 "\n"
@@ -8714,7 +8714,7 @@ msgstr ""
 "Kemungkinan disebabkan oleh kekurangan sumber.\n"
 "dan mungkin memerlukan reboot."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire lock semaphore.\n"
 "\n"
@@ -8726,7 +8726,7 @@ msgstr ""
 "Kemungkinan disebabkan oleh kekurangan sumber.\n"
 "dan mungkin memerlukan reboot."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire server semaphore.\n"
 "\n"
@@ -8738,82 +8738,82 @@ msgstr ""
 "Kemungkinan disebabkan oleh kekurangan sumber.\n"
 "dan mungkin memerlukan reboot."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"The Audacity IPC server failed to initialize.\n"
+"The Wavacity IPC server failed to initialize.\n"
 "\n"
 "This is likely due to a resource shortage\n"
 "and a reboot may be required."
 msgstr ""
-"Server IPC Audacity gagal diinisiasi.\n"
+"Server IPC Wavacity gagal diinisiasi.\n"
 "\n"
 "Kemungkinan disebabkan oleh kekurangan sumber.\n"
 "dan mungkin memerlukan reboot."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "An unrecoverable error has occurred during startup"
 msgstr "Kesalahan yang tidak dapat dipulihkan terjadi selama pengaktifan"
 
-#. i18n-hint: This controls the number of bytes that Audacity will
+#. i18n-hint: This controls the number of bytes that Wavacity will
 #. *           use when writing files to the disk
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "set max disk block size in bytes"
 msgstr "atur ukuran maksimum disk block dalam bytes"
 
-#. i18n-hint: brief help message for Audacity's command-line options
+#. i18n-hint: brief help message for Wavacity's command-line options
 #. A journal contains a sequence of user interface interactions to be repeated
 #. "log," "trail," "trace" have somewhat similar meanings
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "replay a journal file"
 msgstr "mainkan kembali berkas jurnal"
 
 #. i18n-hint: This displays a list of available options
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "this help message"
 msgstr "ini pesan bantuan"
 
-#. i18n-hint: This runs a set of automatic tests on Audacity itself
-#: src/AudacityApp.cpp
+#. i18n-hint: This runs a set of automatic tests on Wavacity itself
+#: src/WavacityApp.cpp
 msgid "run self diagnostics"
 msgstr "jalankan diagnosa otomatis"
 
-#. i18n-hint: This displays the Audacity version
-#: src/AudacityApp.cpp
-msgid "display Audacity version"
-msgstr "tampilkan versi Audacity"
+#. i18n-hint: This displays the Wavacity version
+#: src/WavacityApp.cpp
+msgid "display Wavacity version"
+msgstr "tampilkan versi Wavacity"
 
-#. i18n-hint: This is a list of one or more files that Audacity
+#. i18n-hint: This is a list of one or more files that Wavacity
 #. *           should open upon startup
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "audio or project file name"
 msgstr "nama berkas audio atau proyek"
 
-#. i18n-hint: This option is used to handle custom URLs in Audacity
-#: src/AudacityApp.cpp
+#. i18n-hint: This option is used to handle custom URLs in Wavacity
+#: src/WavacityApp.cpp
 msgid "Handle 'audacity://' url"
 msgstr "Handle 'audacity://' url"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity project (.aup3) files are not currently \n"
-"associated with Audacity. \n"
+"Wavacity project (.aup3) files are not currently \n"
+"associated with Wavacity. \n"
 "\n"
 "Associate them, so they open on double-click?"
 msgstr ""
-"Berkas proyek Audacity (.AUP) saat ini tidak\n"
-"terkait dengan Audacity.\n"
+"Berkas proyek Wavacity (.AUP) saat ini tidak\n"
+"terkait dengan Wavacity.\n"
 "\n"
 "Ingin mengaitkan, sehingga dapat dibuka dengan klik dua kali?"
 
-#: src/AudacityApp.cpp
-msgid "Audacity Project Files"
-msgstr "Berkas Proyek Audacity"
+#: src/WavacityApp.cpp
+msgid "Wavacity Project Files"
+msgstr "Berkas Proyek Wavacity"
 
-#: src/AudacityFileConfig.cpp
-msgid "Audacity Configuration Error"
-msgstr "Kesalahan konfigurasi Audacity"
+#: src/WavacityFileConfig.cpp
+msgid "Wavacity Configuration Error"
+msgstr "Kesalahan konfigurasi Wavacity"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 #, c-format
 msgid ""
 "The following configuration file could not be accessed:\n"
@@ -8824,7 +8824,7 @@ msgid ""
 "\n"
 "You can attempt to correct the issue and then click \"Retry\" to continue.\n"
 "\n"
-"If you choose to \"Quit Audacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
+"If you choose to \"Quit Wavacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
 msgstr ""
 "Konfigurasi berikut tidak dapat diakses.\n"
 "\n"
@@ -8833,42 +8833,42 @@ msgstr ""
 "Dapat disebabkan oleh berbagai hal, kemungkinan besar penyimpanan penuh atau Anda tidak memiliki izin mengubah berkas."
 
 #. i18n-hint: (verb) It's item on a menu.
-#: src/AudacityFileConfig.cpp src/AutoRecoveryDialog.cpp
+#: src/WavacityFileConfig.cpp src/AutoRecoveryDialog.cpp
 #: src/menus/FileMenus.cpp
-msgid "&Quit Audacity"
-msgstr "&Keluar dari Audacity"
+msgid "&Quit Wavacity"
+msgstr "&Keluar dari Wavacity"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 msgid "&Retry"
 msgstr "&Coba lagi"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Configure Project from Music File"
 msgstr "Konfigurasi Proyek dari Berkas Musik"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Automatic Music Configuration"
 msgstr "Konfigurasi Musik Otomatis"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected this file to be %s bpm.\n"
+"Wavacity detected this file to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
-"Audacity mendeteksi berkas ini memiliki %s bpm.\n"
+"Wavacity mendeteksi berkas ini memiliki %s bpm.\n"
 "Apakah Anda ingin mengaktifkan tampilan musik dan mengatur tempo proyek ke %s?"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected one or more files to be %s bpm.\n"
+"Wavacity detected one or more files to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
-"Audacity mendeteksi satu atau beberapa berkas memiliki %s bpm.\n"
+"Wavacity mendeteksi satu atau beberapa berkas memiliki %s bpm.\n"
 "Apakah Anda ingin mengaktifkan tampilan musik dan mengatur tempo proyek ke %s?"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Music Import"
 msgstr "Impor Musik"
 
@@ -8914,11 +8914,11 @@ msgstr "Pemulihan Crash Otomatis"
 
 #: src/AutoRecoveryDialog.cpp
 msgid ""
-"The following projects were not saved properly the last time Audacity was run and can be automatically recovered.\n"
+"The following projects were not saved properly the last time Wavacity was run and can be automatically recovered.\n"
 "\n"
 "After recovery, save the projects to ensure changes are written to disk."
 msgstr ""
-"Beberapa proyek berikut tidak disimpan dengan benar saat Audacity terakhir dijalankan.\n"
+"Beberapa proyek berikut tidak disimpan dengan benar saat Wavacity terakhir dijalankan.\n"
 "\n"
 "Simpan proyek setelah pemulihan selesai, untuk memastikan perubahan telah dicatat dalam disk."
 
@@ -9513,8 +9513,8 @@ msgstr ""
 "[TJenis trek lain tidak akan bekerja]"
 
 #: src/CrashReport.cpp
-msgid "Audacity Support Data"
-msgstr "Data Dukungan Audacity"
+msgid "Wavacity Support Data"
+msgstr "Data Dukungan Wavacity"
 
 #: src/CrashReport.cpp
 msgid "Report generated to:"
@@ -9588,20 +9588,20 @@ msgstr "Salin Semua Audio (Lebih Aman)"
 msgid "Whenever a project depends on other files:"
 msgstr "Ketika proyek bergantung pada berkas lainnya:"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Ask me"
 msgstr "Tanya saya"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Always copy all files (safest)"
 msgstr "Selalu salin semua berkas (paling aman)"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Never copy any files"
 msgstr "Jangan menyalin berkas apapun"
@@ -9632,13 +9632,13 @@ msgstr "Proyek tidak akan tersimpan apabila Anda melanjutkan ini. Yakin?"
 msgid ""
 "Your project is self-contained; it does not depend on any external audio files. \n"
 "\n"
-"Some older Audacity projects may not be self-contained, and care \n"
+"Some older Wavacity projects may not be self-contained, and care \n"
 "is needed to keep their external dependencies in the right place.\n"
 "New projects will be self-contained and are less risky."
 msgstr ""
 "Proyek Anda merupakan berkas mandiri; tidak bergantung pada berkas audio eksternal.\n"
 "\n"
-"Beberapa berkas proyek Audacity lama mungkin bukan berkas mandiri, dan \n"
+"Beberapa berkas proyek Wavacity lama mungkin bukan berkas mandiri, dan \n"
 "bergantung pada berkas eksternal yang harus berada pada lokasi penyimpanan yang tepat.\n"
 "Proyek baru akan berjenis berkas mandiri dan berisiko rendah."
 
@@ -9659,13 +9659,13 @@ msgstr "Dropouts"
 msgid ""
 "Recorded audio was lost at the labeled locations. Possible causes:\n"
 "\n"
-"Other applications are competing with Audacity for processor time\n"
+"Other applications are competing with Wavacity for processor time\n"
 "\n"
 "You are saving directly to a slow external storage device\n"
 msgstr ""
 "Audio yang direkam hilang di lokasi yang ditandai. Kemungkinan penyebab:\n"
 "\n"
-"Aplikasi lain bekerja bersamaan dengan Audacity sehingga mengganggu waktu proses\n"
+"Aplikasi lain bekerja bersamaan dengan Wavacity sehingga mengganggu waktu proses\n"
 "\n"
 "Anda langsung menyimpan ke perangkat penyimpanan eksternal yang lambat\n"
 
@@ -9928,13 +9928,13 @@ msgstr "Kelola Plugin"
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
-msgstr "Audacity telah menemukan %d plugin yang tidak kompatibel dan tidak dapat dimuat. Kami telah menonaktifkan plugin ini untuk menghindari masalah berhenti atau crash. Jika Anda masih ingin mencoba menggunakan plugin ini, Anda dapat mengaktifkannya menggunakan \"Kelola Plugin\". Jika tidak, pilih \"Lanjutkan\"."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
+msgstr "Wavacity telah menemukan %d plugin yang tidak kompatibel dan tidak dapat dimuat. Kami telah menonaktifkan plugin ini untuk menghindari masalah berhenti atau crash. Jika Anda masih ingin mencoba menggunakan plugin ini, Anda dapat mengaktifkannya menggunakan \"Kelola Plugin\". Jika tidak, pilih \"Lanjutkan\"."
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
-msgstr "Audacity telah menemukan %d plugin yang tidak kompatibel dan tidak dapat dimuat. Kami telah menonaktifkan plugin ini untuk menghindari masalah berhenti atau crash."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
+msgstr "Wavacity telah menemukan %d plugin yang tidak kompatibel dan tidak dapat dimuat. Kami telah menonaktifkan plugin ini untuk menghindari masalah berhenti atau crash."
 
 #: src/JournalEvents.cpp
 msgid "Journal recording failed"
@@ -10010,14 +10010,14 @@ msgid "Enter track name"
 msgstr "Masukkan nama trek"
 
 #. i18n-hint: Title on a dialog indicating that this is the first
-#. * time Audacity has been run.
+#. * time Wavacity has been run.
 #: src/LangChoice.cpp
-msgid "Audacity First Run"
-msgstr "Pengoperasian Pertama Audacity"
+msgid "Wavacity First Run"
+msgstr "Pengoperasian Pertama Wavacity"
 
 #: src/LangChoice.cpp
-msgid "Choose Language for Audacity to use:"
-msgstr "Pilih Bahasa untuk digunakan pada Audacity:"
+msgid "Choose Language for Wavacity to use:"
+msgstr "Pilih Bahasa untuk digunakan pada Wavacity:"
 
 #. i18n-hint: The %s's are replaced by translated and untranslated
 #. * versions of language names.
@@ -10040,8 +10040,8 @@ msgstr ""
 "Berkas lama telah disimpan sebagai '%s'"
 
 #: src/Legacy.cpp
-msgid "Opening Audacity Project"
-msgstr "Membuka Proyek Audacity"
+msgid "Opening Wavacity Project"
+msgstr "Membuka Proyek Wavacity"
 
 #: src/MenuCreator.cpp
 msgid "The following commands have had their shortcuts removed, because their default shortcut is new or changed, and is the same shortcut that you have assigned to another command."
@@ -10053,8 +10053,8 @@ msgstr "Pintasan telah dihapus"
 
 #: src/MixerBoard.cpp
 #, c-format
-msgid "Audacity Mixer%s"
-msgstr "Mixer Audacity%s"
+msgid "Wavacity Mixer%s"
+msgstr "Mixer Wavacity%s"
 
 #. i18n-hint: title of the Volume slider, used to adjust the volume
 #. i18n-hint: Title of the Volume slider, used to adjust the volume
@@ -10166,8 +10166,8 @@ msgid "Manage Plugins"
 msgstr "Kelola Plugin"
 
 #: src/PluginRegistrationDialog.cpp
-msgid "Native Audacity"
-msgstr "Bawaan Audacity"
+msgid "Native Wavacity"
+msgstr "Bawaan Wavacity"
 
 #: src/PluginRegistrationDialog.cpp
 msgid "&Show:"
@@ -10227,11 +10227,11 @@ msgstr "Sampling Laju Tidak Cocok"
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
 msgid ""
 "Too few tracks are selected for recording at this sample rate.\n"
-"(Audacity requires two channels at the same sample rate for\n"
+"(Wavacity requires two channels at the same sample rate for\n"
 "each stereo track)"
 msgstr ""
 "Terlalu sedikit trek yang dipilih untuk direkam pada sample laju ini.\n"
-"(Audacity memerlukan dua saluran pada sample laju yang sama untuk\n"
+"(Wavacity memerlukan dua saluran pada sample laju yang sama untuk\n"
 "setiap trek stereo)"
 
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
@@ -10253,7 +10253,7 @@ msgstr "Rekaman Audio"
 msgid "Record"
 msgstr "Rekam"
 
-#. i18n-hint: The audacity project file is XML and has 'tags' in it,
+#. i18n-hint: The wavacity project file is XML and has 'tags' in it,
 #. rather like html tags <something>some stuff</something>.
 #. This error message is about the tags that hold the sequence information.
 #. The error message is confusing to users in English, and could just say
@@ -10283,7 +10283,7 @@ msgstr "Memeriksa data berkas proyek"
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing external audio file(s) \n"
-"('aliased files'). There is no way for Audacity \n"
+"('aliased files'). There is no way for Wavacity \n"
 "to recover these files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10299,7 +10299,7 @@ msgid ""
 msgstr ""
 "Pemeriksaan proyek folder \"%s\"\n"
 "mendeteksi %lld berkas audio eksternal yang hilang\n"
-"('berkas dengan nama alias'). Tidak ada cara bagi Audacity\n"
+"('berkas dengan nama alias'). Tidak ada cara bagi Wavacity\n"
 "untuk memulihkan berkas-berkas ini secara otomatis.\n"
 "\n"
 "Jika Anda memilih opsi pertama atau kedua di bawah ini,\n"
@@ -10330,12 +10330,12 @@ msgstr "Peringatan - Berkas(s) Alias Hilang"
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing alias (.auf) blockfile(s). \n"
-"Audacity can fully regenerate these files \n"
+"Wavacity can fully regenerate these files \n"
 "from the current audio in the project."
 msgstr ""
 "Pemeriksaan proyek folder \"%s\"\n"
 "mendeteksi %lld blockberkas alias (.auf) yang hilang.\n"
-"Audacity dapat sepenuhnya membuat ulang berkas-berkas ini\n"
+"Wavacity dapat sepenuhnya membuat ulang berkas-berkas ini\n"
 "dari audio di dalam proyek saat ini."
 
 #: src/ProjectFSCK.cpp
@@ -10360,7 +10360,7 @@ msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing audio data (.au) blockfile(s), \n"
 "probably due to a bug, system crash, or accidental \n"
-"deletion. There is no way for Audacity to recover \n"
+"deletion. There is no way for Wavacity to recover \n"
 "these missing files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10373,7 +10373,7 @@ msgstr ""
 "Pemeriksaan proyek folder \"%s\"\n"
 "mendeteksi %lld data audio (.au) blockfile(s) yang hilang,\n"
 "mungkin karena bug, kerusakan sistem, atau penghapusan yang\n"
-"tidak disengaja. Tidak ada cara bagi Audacity untuk memulihkan\n"
+"tidak disengaja. Tidak ada cara bagi Wavacity untuk memulihkan\n"
 "berkas yang hilang ini secara otomatis.\n"
 "\n"
 "Jika Anda memilih opsi pertama atau kedua di bawah ini,\n"
@@ -10435,42 +10435,42 @@ msgid "Warning: Problems in Automatic Recovery"
 msgstr "Peringatan: Masalah pada Pemulihan Otomatis"
 
 #. i18n-hint: Text of the message dialog that may appear on attempt
-#. to open a project created by Audacity version prior to 3.4.
+#. to open a project created by Wavacity version prior to 3.4.
 #. %s will be replaced with an explanation of the actual reason of
 #. project modification.
 #: src/ProjectFileManager.cpp
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "As a result, some realtime effects may be missing.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 "%s\n"
-"Fitur ini tidak didukung versi Audacity di atas 3.3.3.\n"
+"Fitur ini tidak didukung versi Wavacity di atas 3.3.3.\n"
 "Trek stereo ini telah dipisah menjadi trek mono.\n"
 "Akibatnya, beberapa efek realtime mungkin hilang.\n"
 "Harap pastikan bahwa semuanya berfungsi sebagaimana mestinya sebelum menyimpan."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot."
 msgstr ""
-"Proyek ini tidak tersimpan dengan benar saat terakhir kali Audacity dijalankan.\n"
+"Proyek ini tidak tersimpan dengan benar saat terakhir kali Wavacity dijalankan.\n"
 "\n"
 "Proyek ini telah dipulihkan ke snapshot terakhir."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot, but you must save it\n"
 "to preserve its contents."
 msgstr ""
-"Proyek ini tidak tersimpan dengan benar saat terakhir kali Audacity dijalankan.\n"
+"Proyek ini tidak tersimpan dengan benar saat terakhir kali Wavacity dijalankan.\n"
 "\n"
 "Proyek ini telah dipulihkan ke snapshot terakhir, namun Anda harus menyimpannya\n"
 "untuk mempertahankan isinya."
@@ -10586,12 +10586,12 @@ msgid ""
 "You are trying to open an automatically created backup file.\n"
 "Doing this may result in severe data loss.\n"
 "\n"
-"Please open the actual Audacity project file instead."
+"Please open the actual Wavacity project file instead."
 msgstr ""
 "Anda mencoba membuka berkas backup yang dibuat otomatis.\n"
 "Melakukannya memungkinkan beberapa data hilang.\n"
 "\n"
-"Silakan buka berkas proyek Audacity yang sesungguhnya."
+"Silakan buka berkas proyek Wavacity yang sesungguhnya."
 
 #: src/ProjectFileManager.cpp
 msgid "Warning - Backup File Detected"
@@ -10736,8 +10736,8 @@ msgstr "[Proyek %02i] "
 
 #: src/ProjectManager.cpp
 #, c-format
-msgid "Welcome to Audacity version %s"
-msgstr "Selamat datang di Audacity versi %s"
+msgid "Welcome to Wavacity version %s"
+msgstr "Selamat datang di Wavacity versi %s"
 
 #. i18n-hint: The first %s numbers the project, the second %s is the project name.
 #: src/ProjectManager.cpp
@@ -11128,8 +11128,8 @@ msgid "Duration"
 msgstr "Durasi"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record"
-msgstr "Pengatur Waktu Rekaman Audacity"
+msgid "Wavacity Timer Record"
+msgstr "Pengatur Waktu Rekaman Wavacity"
 
 #: src/TimerRecordDialog.cpp
 msgid "Save Timer Recording As"
@@ -11224,8 +11224,8 @@ msgid "Action after Timer Recording:"
 msgstr "Tindakan setelah Pengatur Waktu Perekaman:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record Progress"
-msgstr "Perkembangan Pengatur Waktu Perekaman Audacity"
+msgid "Wavacity Timer Record Progress"
+msgstr "Perkembangan Pengatur Waktu Perekaman Wavacity"
 
 #: src/TimerRecordDialog.cpp src/export/ExportAudioDialog.cpp
 #: src/menus/FileMenus.cpp
@@ -11384,8 +11384,8 @@ msgid "Do nothing"
 msgstr "Tidak melakukan apa pun"
 
 #: src/TimerRecordDialog.cpp
-msgid "Exit Audacity"
-msgstr "Keluar dari Audacity"
+msgid "Exit Wavacity"
+msgstr "Keluar dari Wavacity"
 
 #: src/TimerRecordDialog.cpp
 msgid "Restart system"
@@ -11408,8 +11408,8 @@ msgid "Scheduled to stop at:"
 msgstr "Dijadwalkan untuk berhenti di:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting for Start"
-msgstr "Pengatur Waktu Rekaman Audacity - Menunggu untuk mulai"
+msgid "Wavacity Timer Record - Waiting for Start"
+msgstr "Pengatur Waktu Rekaman Wavacity - Menunggu untuk mulai"
 
 #. i18n-hint: "in" means after a duration of time,
 #. which is shown below this string
@@ -11417,7 +11417,7 @@ msgstr "Pengatur Waktu Rekaman Audacity - Menunggu untuk mulai"
 msgid "Recording will commence in:"
 msgstr "Perekaman akan dimulai pada:"
 
-#. i18n-hint: %s is one of "Do nothing", "Exit Audacity", "Restart system",
+#. i18n-hint: %s is one of "Do nothing", "Exit Wavacity", "Restart system",
 #. or "Shutdown system", and
 #. "in" means after a duration of time, shown below this string
 #: src/TimerRecordDialog.cpp
@@ -11434,8 +11434,8 @@ msgid "Recording Exported:"
 msgstr "Rekaman Diekspor:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting"
-msgstr "Pengatur Waktu Perekaman Audacity - Menunggu"
+msgid "Wavacity Timer Record - Waiting"
+msgstr "Pengatur Waktu Perekaman Wavacity - Menunggu"
 
 #: src/TimerRecordDialog.cpp
 msgid ""
@@ -11599,14 +11599,14 @@ msgstr "Pindahkan Trek ke Atas"
 msgid "Move Track Down"
 msgstr "Pindahkan Trek ke bawah"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/toolbars/ControlToolBar.cpp
 msgid "Playing"
 msgstr "Memutar"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/prefs/MidiIOPrefs.cpp
@@ -11648,12 +11648,12 @@ msgid "Calibration Complete"
 msgstr "Kalibrasi Selesai"
 
 #: src/WhatsNewDialog.cpp
-msgid "Welcome to Audacity!"
-msgstr "Selamat datang di Audacity!"
+msgid "Welcome to Wavacity!"
+msgstr "Selamat datang di Wavacity!"
 
 #: src/WhatsNewDialog.cpp
-msgid "Complete your Audacity cloud setup with audio.com"
-msgstr "Selesaikan pengaturan cloud Audacity Anda dengan audio.com"
+msgid "Complete your Wavacity cloud setup with audio.com"
+msgstr "Selesaikan pengaturan cloud Wavacity Anda dengan audio.com"
 
 #: src/WhatsNewDialog.cpp
 msgid "Soap Voice Cleaner: studio-quality voice-over sound"
@@ -11668,8 +11668,8 @@ msgid "View free plugins"
 msgstr ""
 
 #: src/WhatsNewDialog.cpp
-msgid "Help us decide the future of Audacity"
-msgstr "Bantu kami menentukan masa depan Audacity"
+msgid "Help us decide the future of Wavacity"
+msgstr "Bantu kami menentukan masa depan Wavacity"
 
 #: src/WhatsNewDialog.cpp
 msgid "Take part in survey"
@@ -11688,7 +11688,7 @@ msgid "&Don't show this again at start up"
 msgstr "&Jangan tampilkan lagi waktu mulai"
 
 #. i18n-hint: An item name followed by a value, with appropriate separating punctuation
-#: src/commands/AudacityCommand.cpp src/effects/EffectUIServices.cpp
+#: src/commands/WavacityCommand.cpp src/effects/EffectUIServices.cpp
 #: src/effects/EqualizationCurvesDialog.cpp src/effects/vamp/VampEffect.cpp
 #: src/import/ImportRaw.cpp src/menus/MenuHelper.cpp
 #: src/tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
@@ -11698,7 +11698,7 @@ msgstr "&Jangan tampilkan lagi waktu mulai"
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: src/commands/AudacityCommand.h
+#: src/commands/WavacityCommand.h
 msgid "FAIL"
 msgstr "GAGAL"
 
@@ -11934,8 +11934,8 @@ msgid "Builtin Commands"
 msgstr "Perintah Bawaan"
 
 #: src/commands/LoadCommands.cpp
-msgid "Provides builtin commands to Audacity"
-msgstr "Menyediakan perintah bawaan untuk Audacity"
+msgid "Provides builtin commands to Wavacity"
+msgstr "Menyediakan perintah bawaan untuk Wavacity"
 
 #: src/commands/LoadCommands.cpp
 msgid "Unknown built-in command name"
@@ -13812,10 +13812,10 @@ msgstr "Langkah 1"
 
 #: src/effects/NoiseReduction.cpp
 msgid ""
-"Select a few seconds of just noise so Audacity knows what to filter out,\n"
+"Select a few seconds of just noise so Wavacity knows what to filter out,\n"
 "then click Get Noise Profile:"
 msgstr ""
-"Seleksi beberapa detik derau agar Audacity tahu apa yang harus dibuang,\n"
+"Seleksi beberapa detik derau agar Wavacity tahu apa yang harus dibuang,\n"
 "kemudian klik Ambil Profil Derau:"
 
 #: src/effects/NoiseReduction.cpp
@@ -14341,8 +14341,8 @@ msgid "Standard VST program file"
 msgstr "Berkas program VST standar"
 
 #: src/effects/VST/VSTEffect.cpp
-msgid "Audacity VST preset file"
-msgstr "Berkas preset Audacity VST"
+msgid "Wavacity VST preset file"
+msgstr "Berkas preset Wavacity VST"
 
 #: src/effects/VST/VSTEffect.cpp
 msgid "Unrecognized file extension."
@@ -14391,8 +14391,8 @@ msgid "Latency Compensation"
 msgstr "Kompensasi Latensi"
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
-msgid "As part of their processing, some VST effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
-msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek VST harus menunda pengembalian audio ke Audacity. Ketika tidak mengompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah dimasukkan ke dalam audio. Mengaktifkan opsi ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek VST."
+msgid "As part of their processing, some VST effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
+msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek VST harus menunda pengembalian audio ke Wavacity. Ketika tidak mengompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah dimasukkan ke dalam audio. Mengaktifkan opsi ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek VST."
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
 #: src/effects/VST3/VST3OptionsDialog.cpp
@@ -14431,8 +14431,8 @@ msgid "Load VST3 preset:"
 msgstr "Memuat preset VST3:"
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
-msgid "As part of their processing, some VST3 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
-msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek VST3 harus menunda pengembalian audio ke Audacity. Ketika tidak mengkompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah disisipkan ke dalam audio. Mengaktifkan opsi ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek VST3."
+msgid "As part of their processing, some VST3 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
+msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek VST3 harus menunda pengembalian audio ke Wavacity. Ketika tidak mengkompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah disisipkan ke dalam audio. Mengaktifkan opsi ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek VST3."
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
 msgid "Most VST3 effects have a graphical interface for setting parameter values. A basic text-only method is also available.  Reopen the effect for this to take effect."
@@ -14507,8 +14507,8 @@ msgid "Audio Unit Effect Options"
 msgstr "Opsi Efek Unit Audio"
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
-msgid "As part of their processing, some Audio Unit effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
-msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek Audio Unit harus menunda pengembalian audio ke Audacity. Ketika tidak mengkompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah disisipkan ke dalam audio. Mengaktifkan opsi ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek Audio Unit."
+msgid "As part of their processing, some Audio Unit effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
+msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek Audio Unit harus menunda pengembalian audio ke Wavacity. Ketika tidak mengkompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah disisipkan ke dalam audio. Mengaktifkan opsi ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek Audio Unit."
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
 msgid "User Interface"
@@ -14553,8 +14553,8 @@ msgid "LADSPA Effect Options"
 msgstr "Opsi Efek LADSPA"
 
 #: src/effects/ladspa/LadspaEffectOptionsDialog.cpp
-msgid "As part of their processing, some LADSPA effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
-msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek LADSPA harus menunda pengembalian audio ke Audacity. Apabila tidak mengkompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah disisipkan ke dalam audio. Mengaktifkan opsi ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek LADSPA."
+msgid "As part of their processing, some LADSPA effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
+msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek LADSPA harus menunda pengembalian audio ke Wavacity. Apabila tidak mengkompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah disisipkan ke dalam audio. Mengaktifkan opsi ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek LADSPA."
 
 #: src/effects/lv2/LV2Effect.cpp
 msgid "Couldn't instantiate effect"
@@ -14570,8 +14570,8 @@ msgid "&Buffer Size (8 to %d) samples:"
 msgstr "&Ukuran Buffer (8 hingga %d) sampel:"
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
-msgid "As part of their processing, some LV2 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
-msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek LV2 harus menunda pengembalian audio ke Audacity. Apabila tidak mengkompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah disisipkan ke dalam audio. Mengaktifkan pengaturan ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek LV2."
+msgid "As part of their processing, some LV2 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
+msgstr "Sebagai bagian dari pemrosesan mereka, beberapa efek LV2 harus menunda pengembalian audio ke Wavacity. Apabila tidak mengkompensasi penundaan ini, Anda akan melihat bahwa keheningan kecil telah disisipkan ke dalam audio. Mengaktifkan pengaturan ini akan memberikan kompensasi tersebut, tetapi mungkin tidak berfungsi untuk semua efek LV2."
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
 msgid "LV2 effects can have a graphical interface for setting parameter values. A basic text-only method is also available.  Reopen the effect for this to take effect."
@@ -14656,8 +14656,8 @@ msgid "Vamp Effects"
 msgstr "Efek Vamp"
 
 #: src/effects/vamp/LoadVamp.cpp
-msgid "Provides Vamp Effects support to Audacity"
-msgstr "Menyediakan dukungan Efek Vamp untuk Audacity"
+msgid "Provides Vamp Effects support to Wavacity"
+msgstr "Menyediakan dukungan Efek Vamp untuk Wavacity"
 
 #: src/effects/vamp/VampEffect.cpp
 msgid "Sorry, failed to load Vamp Plug-in."
@@ -15471,8 +15471,8 @@ msgid "&Manual"
 msgstr "&Manual"
 
 #: src/menus/HelpMenus.cpp
-msgid "Audacity &Support"
-msgstr "&Dukungan Audacity"
+msgid "Wavacity &Support"
+msgstr "&Dukungan Wavacity"
 
 #: src/menus/HelpMenus.cpp
 msgid "&Diagnostics"
@@ -15491,8 +15491,8 @@ msgid "&Check for Updates..."
 msgstr "&Periksa Pembaruan..."
 
 #: src/menus/HelpMenus.cpp
-msgid "&About Audacity"
-msgstr "&Tentang Audacity"
+msgid "&About Wavacity"
+msgstr "&Tentang Wavacity"
 
 #: src/menus/LabelMenus.cpp src/toolbars/TranscriptionToolBar.cpp
 #: src/tracks/labeltrack/ui/LabelTrackView.cpp
@@ -15503,7 +15503,7 @@ msgstr "Label telah dibuat"
 msgid "Paste Text to New Label"
 msgstr "Sisipkan Teks ke Label Baru"
 
-#. i18n-hint: (verb) past tense.  Audacity has just cut the labeled audio
+#. i18n-hint: (verb) past tense.  Wavacity has just cut the labeled audio
 #. regions.
 #: src/menus/LabelMenus.cpp
 msgid "Cut labeled audio regions to clipboard"
@@ -15514,7 +15514,7 @@ msgstr "Memotong wilayah audio berlabel ke papan klip"
 msgid "Cut Labeled Audio"
 msgstr "Potong Audio Berlabel"
 
-#. i18n-hint: (verb) Audacity has just deleted the labeled audio regions
+#. i18n-hint: (verb) Wavacity has just deleted the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Deleted labeled audio regions"
 msgstr "Menghapus wilayah audio berlabel"
@@ -15532,7 +15532,7 @@ msgstr "Potong area audio berlabel ke clipboard dan beri celah"
 msgid "Cut labeled audio and leave gap"
 msgstr "Potong audio berlabel dan beri celah"
 
-#. i18n-hint: (verb) Audacity has just done a special kind of DELETE on
+#. i18n-hint: (verb) Wavacity has just done a special kind of DELETE on
 #. the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Split Deleted labeled audio regions"
@@ -15563,7 +15563,7 @@ msgstr "Menyalin wilayah audio berlabel ke papan klip"
 msgid "Copy Labeled Audio"
 msgstr "Salin Audio Berlabel"
 
-#. i18n-hint: (verb) past tense.  Audacity has just split the labeled
+#. i18n-hint: (verb) past tense.  Wavacity has just split the labeled
 #. audio (a point or a region)
 #: src/menus/LabelMenus.cpp
 msgid "Split labeled audio (points or regions)"
@@ -15574,7 +15574,7 @@ msgstr "Pisah audio berlabel (titik atau wilayah)"
 msgid "Split Labeled Audio"
 msgstr "Pisah Audio Berlabel"
 
-#. i18n-hint: (verb) Audacity has just joined the labeled audio (points or
+#. i18n-hint: (verb) Wavacity has just joined the labeled audio (points or
 #. regions)
 #: src/menus/LabelMenus.cpp
 msgid "Joined labeled audio (points or regions)"
@@ -15585,9 +15585,9 @@ msgstr "Audio berlabel digabungkan (titik atau wilayah)"
 msgid "Join Labeled Audio"
 msgstr "Gabung Audio Berlabel"
 
-#. i18n-hint: (verb) Audacity has just detached the labeled audio regions.
+#. i18n-hint: (verb) Wavacity has just detached the labeled audio regions.
 #. This message appears in history and tells you about something
-#. Audacity has done.
+#. Wavacity has done.
 #: src/menus/LabelMenus.cpp
 msgid "Detached labeled audio regions"
 msgstr "Melepaskan wilayah audio berlabel"
@@ -15762,14 +15762,14 @@ msgstr "Toggle Trek Terfok&us"
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "A journal will be recorded after Audacity restarts."
-msgstr "Jurnal akan direkam setelah Audacity dimulai ulang."
+msgid "A journal will be recorded after Wavacity restarts."
+msgstr "Jurnal akan direkam setelah Wavacity dimulai ulang."
 
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "No journal will be recorded after Audacity restarts."
-msgstr "Tidak ada jurnal yang akan direkam setelah Audacity dimulai ulang."
+msgid "No journal will be recorded after Wavacity restarts."
+msgstr "Tidak ada jurnal yang akan direkam setelah Wavacity dimulai ulang."
 
 #: src/menus/PluginMenus.cpp
 msgid "Plugin Manager"
@@ -16797,8 +16797,8 @@ msgid "&Check for updates"
 msgstr "&Periksa pembaruan"
 
 #: src/prefs/ApplicationPrefs.cpp
-msgid "App update checking requires network access. In order to protect your privacy, Audacity does not store any personal information."
-msgstr "Pemeriksaan pembaruan aplikasi memerlukan akses jaringan. Untuk melindungi privasi Anda, Audacity tidak menyimpan informasi pribadi apa pun."
+msgid "App update checking requires network access. In order to protect your privacy, Wavacity does not store any personal information."
+msgstr "Pemeriksaan pembaruan aplikasi memerlukan akses jaringan. Untuk melindungi privasi Anda, Wavacity tidak menyimpan informasi pribadi apa pun."
 
 #: src/prefs/ApplicationPrefs.cpp
 msgid "UUID"
@@ -16812,8 +16812,8 @@ msgstr "Info &penggunaan (UUID)"
 
 #. i18n-hint: The second paragraph of app update notice dialog
 #: src/prefs/ApplicationPrefs.cpp src/update/UpdateNoticeDialog.cpp
-msgid "To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
-msgstr "Untuk membantu kami memahami seberapa sering orang menggunakan Audacity, kami membuat ID acak (UUID) untuk setiap instalasi. Hal ini membantu kami meningkatkan fitur dan merencanakan pembaruan di masa mendatang. ID ini tidak mengandung informasi yang dapat diidentifikasi secara pribadi."
+msgid "To help us understand how often people use Wavacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
+msgstr "Untuk membantu kami memahami seberapa sering orang menggunakan Wavacity, kami membuat ID acak (UUID) untuk setiap instalasi. Hal ini membantu kami meningkatkan fitur dan merencanakan pembaruan di masa mendatang. ID ini tidak mengandung informasi yang dapat diidentifikasi secara pribadi."
 
 #: src/prefs/BatchPrefs.cpp src/prefs/BatchPrefs.h
 msgid "Batch"
@@ -17050,8 +17050,8 @@ msgid "Directory %s is not writable"
 msgstr "Direktori %s tidak dapat ditulis"
 
 #: src/prefs/DirectoriesPrefs.cpp
-msgid "Changes to temporary directory will not take effect until Audacity is restarted"
-msgstr "Pengubahan direktori temporer tidak berefek sampai Audacity dihidupkan ulang"
+msgid "Changes to temporary directory will not take effect until Wavacity is restarted"
+msgstr "Pengubahan direktori temporer tidak berefek sampai Wavacity dihidupkan ulang"
 
 #: src/prefs/DirectoriesPrefs.cpp
 msgid "Temp Directory Update"
@@ -17214,8 +17214,8 @@ msgid "Unused filters:"
 msgstr "Filter yang tidak digunakan:"
 
 #: src/prefs/ExtImportPrefs.cpp
-msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Audacity to trim spaces for you?"
-msgstr "Terdapat karakter spasi (spasi, baris baru, tab, atau linefeed) di salah satu item. Karakter-karakter tersebut cenderung merusak pencocokan pola. Kecuali jika Anda tahu apa yang Anda lakukan, disarankan untuk menggunting spasi. Apakah Anda ingin Audacity menggunting spasi untuk Anda?"
+msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Wavacity to trim spaces for you?"
+msgstr "Terdapat karakter spasi (spasi, baris baru, tab, atau linefeed) di salah satu item. Karakter-karakter tersebut cenderung merusak pencocokan pola. Kecuali jika Anda tahu apa yang Anda lakukan, disarankan untuk menggunting spasi. Apakah Anda ingin Wavacity menggunting spasi untuk Anda?"
 
 #: src/prefs/ExtImportPrefs.cpp
 msgid "Spaces detected"
@@ -17233,7 +17233,7 @@ msgstr "Konfirmasi penghapusan aturan"
 msgid "Ext Import"
 msgstr "Impor Ekstensi"
 
-#. i18n-hint: refers to Audacity's user interface settings
+#. i18n-hint: refers to Wavacity's user interface settings
 #: src/prefs/GUIPrefs.cpp
 msgctxt "GUI"
 msgid "Interface"
@@ -17334,12 +17334,12 @@ msgid "Music Imports"
 msgstr "Impor Musik"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an empty project, Audacity will:"
-msgstr "Saat mengimpor pengulangan musik ke dalam proyek kosong, Audacity akan:"
+msgid "When importing a music loop into an empty project, Wavacity will:"
+msgstr "Saat mengimpor pengulangan musik ke dalam proyek kosong, Wavacity akan:"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an existing (non-empty) project, Audacity will:"
-msgstr "Saat mengimpor pengulangan musik ke dalam proyek yang sudah ada (tidak kosong), Audacity akan:"
+msgid "When importing a music loop into an existing (non-empty) project, Wavacity will:"
+msgstr "Saat mengimpor pengulangan musik ke dalam proyek yang sudah ada (tidak kosong), Wavacity akan:"
 
 #: src/prefs/ImportExportPrefs.h
 msgid "IMPORT EXPORT"
@@ -17432,8 +17432,8 @@ msgstr ""
 "   *   \"%s\" (karena pintasan '%s' digunakan oleh \"%s\")\n"
 
 #: src/prefs/KeyConfigPrefs.cpp
-msgid "Select an XML file containing Audacity keyboard shortcuts..."
-msgstr "Pilih berkas XML yang mengandung jalan pintas papan ketik Audacity..."
+msgid "Select an XML file containing Wavacity keyboard shortcuts..."
+msgstr "Pilih berkas XML yang mengandung jalan pintas papan ketik Wavacity..."
 
 #: src/prefs/KeyConfigPrefs.cpp
 msgid "Error Importing Keyboard Shortcuts"
@@ -17559,7 +17559,7 @@ msgstr "Latensi MIDI Synth harus berupa bilangan bulat"
 msgid "Midi IO"
 msgstr "Midi IO"
 
-#. i18n-hint: Modules are optional extensions to Audacity that add NEW features.
+#. i18n-hint: Modules are optional extensions to Wavacity that add NEW features.
 #: src/prefs/ModulePrefs.cpp
 msgid "Modules"
 msgstr "Modul"
@@ -17570,15 +17570,15 @@ msgstr "Preferensi untuk Modul"
 
 #: src/prefs/ModulePrefs.cpp
 msgid ""
-"Modules are optional components of Audacity that enable some functionality, such as importing and exporting. \n"
+"Modules are optional components of Wavacity that enable some functionality, such as importing and exporting. \n"
 "It is generally not necessary to change these settings."
 msgstr ""
-"Modul adalah komponen opsional Audacity yang memungkinkan beberapa fungsi, seperti mengimpor dan mengekspor.\n"
+"Modul adalah komponen opsional Wavacity yang memungkinkan beberapa fungsi, seperti mengimpor dan mengekspor.\n"
 "Umumnya tidak perlu mengubah pengaturan ini."
 
 #: src/prefs/ModulePrefs.cpp
-msgid "Changes to these settings only take effect when restarting Audacity.\n"
-msgstr "Perubahan pada pengaturan ini hanya berlaku saat memulai ulang Audacity.\n"
+msgid "Changes to these settings only take effect when restarting Wavacity.\n"
+msgstr "Perubahan pada pengaturan ini hanya berlaku saat memulai ulang Wavacity.\n"
 
 #: src/prefs/ModulePrefs.cpp
 msgid "Always ask"
@@ -17646,8 +17646,8 @@ msgid "Always scrub un&pinned"
 msgstr "Selalu scrub yang tak terse&mat"
 
 #: src/prefs/PrefsDialog.cpp
-msgid "Audacity Preferences"
-msgstr "Pustaka Audacity"
+msgid "Wavacity Preferences"
+msgstr "Pustaka Wavacity"
 
 #: src/prefs/PrefsDialog.cpp
 msgid "Category"
@@ -17955,7 +17955,7 @@ msgstr "Jumlah Nada Maksimum harus berupa angka dan di antara 1..128"
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: src/prefs/ThemePrefs.cpp src/prefs/ThemePrefs.h
 msgid "Theme"
@@ -17976,14 +17976,14 @@ msgid ""
 "To try it out, click \"Save Theme Cache\" then find and modify the images and colors in\n"
 "ImageCacheVxx.png using an image editor such as the Gimp.\n"
 "\n"
-"Click \"Load Theme Cache\" to load the changed images and colors back into Audacity."
+"Click \"Load Theme Cache\" to load the changed images and colors back into Wavacity."
 msgstr ""
 "Temabilitas adalah fitur eksperimental.\n"
 "\n"
 "Untuk mencobanya, klik \"Simpan Cache Tema\" kemudian telusur dan modifikasi gambar dan warna di\n"
 "ImageCacheVxx.png menggunakan editor gambar seperti Gimp.\n"
 "\n"
-"Klik \"Muat Cache Tema\" untuk memuat gambar dan warna yang telah diubah kembali ke Audacity."
+"Klik \"Muat Cache Tema\" untuk memuat gambar dan warna yang telah diubah kembali ke Wavacity."
 
 #: src/prefs/ThemePrefs.cpp
 msgid ""
@@ -18074,8 +18074,8 @@ msgid "Pasted audio"
 msgstr "Audio yang ditempelkan"
 
 #: src/prefs/TracksBehaviorsPrefs.cpp
-msgid "Paste audio from other Audacity project as"
-msgstr "Sisipkan audio dari proyek Audacity lain sebagai"
+msgid "Paste audio from other Wavacity project as"
+msgstr "Sisipkan audio dari proyek Wavacity lain sebagai"
 
 #: src/prefs/TracksPrefs.cpp src/prefs/WaveformPrefs.h
 msgid "Waveform"
@@ -18251,7 +18251,7 @@ msgstr "2 (Stereo) Saluran Perekaman"
 msgid "&Audio Setup Toolbar"
 msgstr "&Toolbar Pengaturan Audio"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/toolbars/ControlToolBar.cpp
@@ -18298,7 +18298,7 @@ msgstr "Seleksi sampai Akhir"
 msgid "Select to Start"
 msgstr "Seleksi sampai Awal"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused.
 #: src/toolbars/ControlToolBar.cpp src/tracks/ui/Scrubbing.cpp
 #, c-format
@@ -18659,8 +18659,8 @@ msgstr "Toolbar &Waktu"
 #. i18n-hint: %s will be replaced by the name of the kind of toolbar.
 #: src/toolbars/ToolBar.cpp
 #, c-format
-msgid "Audacity %s Toolbar"
-msgstr "Toolbar %s Audacity"
+msgid "Wavacity %s Toolbar"
+msgstr "Toolbar %s Wavacity"
 
 #: src/toolbars/ToolBar.cpp
 msgid "Click and drag to resize toolbar"
@@ -19604,7 +19604,7 @@ msgstr "Klik dan seret untuk membelokkan waktu pemutaran"
 msgid "Click and drag to edit the amplitude envelope"
 msgstr "Klik dan dorong untuk mengedit penyarungan amplitudo"
 
-#. i18n-hint: (verb) Audacity has just adjusted the envelope .
+#. i18n-hint: (verb) Wavacity has just adjusted the envelope .
 #: src/tracks/ui/EnvelopeHandle.cpp
 msgid "Adjusted envelope."
 msgstr "Sarung suara disesuaikan."
@@ -19807,7 +19807,7 @@ msgid ""
 msgstr ""
 
 #: src/update/Audacity40PromoDialog.cpp
-msgid "Installation does not affect Audacity 3, so your existing setup remains untouched."
+msgid "Installation does not affect Wavacity 3, so your existing setup remains untouched."
 msgstr ""
 
 #: src/update/Audacity40PromoDialog.cpp
@@ -19839,8 +19839,8 @@ msgid "Unable to create installer file. Please check write permissions."
 msgstr ""
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
-msgid "Audacity update"
-msgstr "Pembaruan Audacity"
+msgid "Wavacity update"
+msgstr "Pembaruan Wavacity"
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
 #, c-format
@@ -19883,8 +19883,8 @@ msgstr "Gagal memeriksa pembaruan"
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Unable to connect to Audacity update server."
-msgstr "Tidak dapat terhubung ke server pembaruan Audacity."
+msgid "Unable to connect to Wavacity update server."
+msgstr "Tidak dapat terhubung ke server pembaruan Wavacity."
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
@@ -19898,8 +19898,8 @@ msgstr "Kesalahan mengunduh update"
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Can't open the Audacity download link."
-msgstr "Tidak dapat membuka tautan unduhan Audacity."
+msgid "Can't open the Wavacity download link."
+msgstr "Tidak dapat membuka tautan unduhan Wavacity."
 
 #. i18n-hint: Window title of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19913,8 +19913,8 @@ msgstr "Pembaruan aplikasi"
 
 #. i18n-hint: The first paragraph of app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
-msgid "Audacity notifies you in-app when a new version is available to download."
-msgstr "Ketika versi baru tersedia untuk diunduh, Audacity akan memberi tahu Anda intra-aplikasi."
+msgid "Wavacity notifies you in-app when a new version is available to download."
+msgstr "Ketika versi baru tersedia untuk diunduh, Wavacity akan memberi tahu Anda intra-aplikasi."
 
 #. i18n-hint: Subtitle of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19955,8 +19955,8 @@ msgstr ""
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
-msgid "Update Audacity"
-msgstr "Perbarui Audacity"
+msgid "Update Wavacity"
+msgstr "Perbarui Wavacity"
 
 #: src/update/UpdatePopupDialog.cpp
 msgid "Don't show this again at start up"
@@ -19976,8 +19976,8 @@ msgstr "&Pasang pembaruan"
 #: src/update/UpdatePopupDialog.cpp
 #, c-format
 msgctxt "update dialog"
-msgid "Audacity %s is available!"
-msgstr "Audacity %s tersedia!"
+msgid "Wavacity %s is available!"
+msgstr "Wavacity %s tersedia!"
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
@@ -21561,11 +21561,11 @@ msgstr "Kanan (dB)"
 #, lisp-format
 msgid ""
 "Produced with <span>Sample Data Export</span> for\n"
-"<a href=\"~a\">Audacity</a> by Steve\n"
+"<a href=\"~a\">Wavacity</a> by Steve\n"
 "Daulton"
 msgstr ""
 "Diproduksi dengan <span>Sampel Ekspor Data</span> untuk\n"
-"<a href=\"~a\">Audacity</a> oleh Steve\n"
+"<a href=\"~a\">Wavacity</a> oleh Steve\n"
 "Daulton"
 
 #: plug-ins/sample-data-export.ny

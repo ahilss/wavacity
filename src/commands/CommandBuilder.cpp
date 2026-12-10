@@ -31,13 +31,13 @@ system by constructing BatchCommandEval objects.
 #include "SettingsVisitor.h"
 
 CommandBuilder::CommandBuilder(
-   AudacityProject &project, const wxString &cmdString)
+   WavacityProject &project, const wxString &cmdString)
    : mValid(false)
 {
    BuildCommand(project, cmdString);
 }
 
-CommandBuilder::CommandBuilder(AudacityProject &project,
+CommandBuilder::CommandBuilder(WavacityProject &project,
    const wxString &cmdName, const wxString &params)
    : mValid(false)
 {
@@ -136,7 +136,7 @@ bool ShuttleCli::TransferString(const wxString & Name, wxString & strValue)
 }
 }
 
-void CommandBuilder::BuildCommand(AudacityProject &project,
+void CommandBuilder::BuildCommand(WavacityProject &project,
                                   const wxString &cmdName,
                                   const wxString &cmdParamsArg)
 {
@@ -241,7 +241,7 @@ void CommandBuilder::BuildCommand(AudacityProject &project,
 }
 
 void CommandBuilder::BuildCommand(
-   AudacityProject &project, const wxString &cmdStringArg)
+   WavacityProject &project, const wxString &cmdStringArg)
 {
    wxString cmdString(cmdStringArg);
 

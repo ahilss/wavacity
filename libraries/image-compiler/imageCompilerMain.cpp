@@ -11,7 +11,7 @@
  @par
  The generated source file headers provide the initial data for static arrays
  of bytes.  They compile sets of images for each of the built-in themes directly
- into a library linked by Audacity.
+ into a library linked by Wavacity.
  
  Platform-specific provision of image resources as separate files is avoided.
  Those files exist in the source tree in .png format, and can be easily

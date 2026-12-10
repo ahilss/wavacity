@@ -41,7 +41,7 @@ STRINGS_API const wxString& GetCustomSubstitution(const wxString& str1)
    return str1 ;
 }
 
-// In any translated string, we can replace the name 'Audacity' with fork names
+// In any translated string, we can replace the name 'Wavacity' with fork names
 // without requiring translators to see extra strings for the two versions.
 STRINGS_API const wxString& GetCustomTranslation(const wxString& str1)
 {

@@ -25,7 +25,7 @@ WaveTrackAffordanceHandle::WaveTrackAffordanceHandle(const std::shared_ptr<Track
    : AffordanceHandle(track), mTarget(target)
 { }
 
-UIHandle::Result WaveTrackAffordanceHandle::Click(const TrackPanelMouseEvent& event, AudacityProject* project)
+UIHandle::Result WaveTrackAffordanceHandle::Click(const TrackPanelMouseEvent& event, WavacityProject* project)
 {
    // We only care about left clicks here,
    // however we need to intercept Release events for right clicks later
@@ -49,7 +49,7 @@ UIHandle::Result WaveTrackAffordanceHandle::Click(const TrackPanelMouseEvent& ev
    return result | AffordanceHandle::Click(event, project);
 }
 
-UIHandle::Result WaveTrackAffordanceHandle::SelectAt(const TrackPanelMouseEvent& event, AudacityProject* project)
+UIHandle::Result WaveTrackAffordanceHandle::SelectAt(const TrackPanelMouseEvent& event, WavacityProject* project)
 {
    auto& viewInfo = ViewInfo::Get(*project);
    viewInfo.selectedRegion.setTimes(mTarget->GetPlayStartTime(), mTarget->GetPlayEndTime());
@@ -64,7 +64,7 @@ bool WaveTrackAffordanceHandle::HandlesRightClick()
    return true;
 }
 
-UIHandle::Result WaveTrackAffordanceHandle::Release(const TrackPanelMouseEvent& event, AudacityProject* pProject, wxWindow* pParent)
+UIHandle::Result WaveTrackAffordanceHandle::Release(const TrackPanelMouseEvent& event, WavacityProject* pProject, wxWindow* pParent)
 {
     auto result = AffordanceHandle::Release(event, pProject, pParent);
     PitchAndSpeedDialog::Get(*pProject).TryRetarget(event);

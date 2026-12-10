@@ -29,7 +29,7 @@ Paul Licameli split from class TrackView (now called ChannelView)
 
 std::vector<UIHandlePtr> CommonChannelView::HitTest
 (const TrackPanelMouseState &st,
- const AudacityProject *pProject)
+ const WavacityProject *pProject)
 {
    UIHandlePtr result;
    using namespace ToolCodes;

@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_AUTODUCK__
-#define __AUDACITY_EFFECT_AUTODUCK__
+#ifndef __WAVACITY_EFFECT_AUTODUCK__
+#define __WAVACITY_EFFECT_AUTODUCK__
 
 #include "AutoDuckBase.h"
 #include "StatefulEffectUIServices.h"

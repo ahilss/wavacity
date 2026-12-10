@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TOOLS_TOOLBAR__
-#define __AUDACITY_TOOLS_TOOLBAR__
+#ifndef __WAVACITY_TOOLS_TOOLBAR__
+#define __WAVACITY_TOOLS_TOOLBAR__
 
 #include <wx/defs.h>
 
@@ -26,7 +26,7 @@ class wxImage;
 class wxWindow;
 
 class AButton;
-class AudacityProject;
+class WavacityProject;
 struct ProjectSettingsEvent;
 
 // Code duplication warning: these apparently need to be in the
@@ -39,11 +39,11 @@ class ToolsToolBar final : public ToolBar {
  public:
    static Identifier ID();
 
-   ToolsToolBar( AudacityProject &project );
+   ToolsToolBar( WavacityProject &project );
    virtual ~ToolsToolBar();
 
-   static ToolsToolBar &Get( AudacityProject &project );
-   static const ToolsToolBar &Get( const AudacityProject &project );
+   static ToolsToolBar &Get( WavacityProject &project );
+   static const ToolsToolBar &Get( const WavacityProject &project );
 
    void UpdatePrefs() override;
 

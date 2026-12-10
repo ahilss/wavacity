@@ -46,7 +46,7 @@ TimeTrackView::~TimeTrackView()
 
 std::vector<UIHandlePtr> TimeTrackView::DetailedHitTest
 (const TrackPanelMouseState &st,
- const AudacityProject *pProject, int, bool)
+ const WavacityProject *pProject, int, bool)
 {
    std::vector<UIHandlePtr> results;
    auto result = EnvelopeHandle::TimeTrackHitTest(

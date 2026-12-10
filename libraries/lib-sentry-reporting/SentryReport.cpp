@@ -145,10 +145,10 @@ rapidjson::Document CreateSentryDocument()
    document["platform"].SetString(
       platform, sizeof(platform) - 1, document.GetAllocator());
 
-   const std::string release = std::string("audacity@") +
-                               std::to_string(AUDACITY_VERSION) + "." +
-                               std::to_string(AUDACITY_RELEASE) + "." +
-                               std::to_string(AUDACITY_REVISION);
+   const std::string release = std::string("wavacity@") +
+                               std::to_string(WAVACITY_VERSION) + "." +
+                               std::to_string(WAVACITY_RELEASE) + "." +
+                               std::to_string(WAVACITY_REVISION);
 
    document.AddMember(
       "release",

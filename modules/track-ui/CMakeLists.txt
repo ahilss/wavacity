@@ -10,4 +10,4 @@ set( MODULES
    mod-midi-import-export
 )
 
-audacity_module_subdirectory("${MODULES}")
+wavacity_module_subdirectory("${MODULES}")

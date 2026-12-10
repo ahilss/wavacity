@@ -27,6 +27,6 @@ set( LIBRARIES
    lib-utility
    lib-strings
 )
-audacity_library( lib-dynamic-range-processor "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-dynamic-range-processor "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_QUALITY_SETTINGS__
-#define __AUDACITY_QUALITY_SETTINGS__
+#ifndef __WAVACITY_QUALITY_SETTINGS__
+#define __WAVACITY_QUALITY_SETTINGS__
 
 #include "Prefs.h" // for EnumSetting
 #include "SampleFormat.h"

@@ -22,7 +22,7 @@ class wxRect;
 class wxPoint;
 class Channel;
 class TrackPanelMouseEvent;
-class AudacityProject;
+class WavacityProject;
 class wxWindow;
 class AffordanceHandle;
 
@@ -33,38 +33,38 @@ public:
       ClipButtonId id, std::shared_ptr<WaveTrack> track,
       std::shared_ptr<WaveTrack::Interval> clip);
 
-   void Enter(bool forward, AudacityProject* pProject) override;
+   void Enter(bool forward, WavacityProject* pProject) override;
 
    void Draw(
       TrackPanelDrawingContext& context, const wxRect& rect,
       unsigned iPass) override;
 
    Result
-   Click(const TrackPanelMouseEvent& event, AudacityProject* pProject) override;
+   Click(const TrackPanelMouseEvent& event, WavacityProject* pProject) override;
 
    Result
-   Drag(const TrackPanelMouseEvent& event, AudacityProject* pProject) override;
+   Drag(const TrackPanelMouseEvent& event, WavacityProject* pProject) override;
 
-   Result Cancel(AudacityProject* pProject) override;
+   Result Cancel(WavacityProject* pProject) override;
 
    std::shared_ptr<const Track> FindTrack() const override;
 
    Result Release(
-      const TrackPanelMouseEvent& event, AudacityProject* pProject,
+      const TrackPanelMouseEvent& event, WavacityProject* pProject,
       wxWindow* pParent) override;
 
    virtual void DoDraw(const wxRect& args, wxDC& dc) = 0;
 
 protected:
    virtual Result DoRelease(
-      const TrackPanelMouseEvent& event, AudacityProject* pProject,
+      const TrackPanelMouseEvent& event, WavacityProject* pProject,
       wxWindow* pParent) = 0;
 
    UIHandle::Result UpdateTrackSelection(
-      const TrackPanelMouseEvent& event, AudacityProject* pProject);
+      const TrackPanelMouseEvent& event, WavacityProject* pProject);
 
    UIHandle::Result
-   SelectAt(const TrackPanelMouseEvent& event, AudacityProject* project);
+   SelectAt(const TrackPanelMouseEvent& event, WavacityProject* project);
 
    ClipButtonId mButtonId;
    std::shared_ptr<WaveTrack> mTrack;

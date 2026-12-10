@@ -13,24 +13,24 @@
 #include <functional>
 #include <string_view>
 
-class AudacityProject;
+class WavacityProject;
 
 enum class AudiocomTrace;
 
 namespace audacity::cloud::audiocom::sync
 {
-AudacityProject* GetPotentialTarget();
-AudacityProject* GetOpenedProject(std::string_view projectId);
+WavacityProject* GetPotentialTarget();
+WavacityProject* GetOpenedProject(std::string_view projectId);
 
-AudacityProject* OpenProjectFromCloud(
-   AudacityProject* potentialTarget, std::string_view projectId,
+WavacityProject* OpenProjectFromCloud(
+   WavacityProject* potentialTarget, std::string_view projectId,
    std::string_view snapshotId, bool forceNew);
 
 bool SyncCloudProject(
-   AudacityProject& project, std::string_view path, AudiocomTrace,
+   WavacityProject& project, std::string_view path, AudiocomTrace,
    bool force = false);
 
 bool HandleProjectLink(std::string_view link);
 
-void ReopenProject(AudacityProject& project);
+void ReopenProject(WavacityProject& project);
 } // namespace audacity::cloud::audiocom::sync

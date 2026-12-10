@@ -45,7 +45,7 @@ namespace {
    class ViewDeviceSettingsDialog final : public PrefsDialog
    {
    public:
-      ViewDeviceSettingsDialog(wxWindow* parent, AudacityProject& project,
+      ViewDeviceSettingsDialog(wxWindow* parent, WavacityProject& project,
          const TranslatableString& title, PrefsPanel::Factories& factories,
          int page)
          : PrefsDialog(parent, &project, title, factories)
@@ -83,7 +83,7 @@ Identifier AudioSetupToolBar::ID()
 }
 
 //Standard constructor
-AudioSetupToolBar::AudioSetupToolBar( AudacityProject &project )
+AudioSetupToolBar::AudioSetupToolBar( WavacityProject &project )
 : ToolBar( project, XO("Audio Setup"), ID() )
 {
    mSubscription = DeviceManager::Instance()->Subscribe(
@@ -94,15 +94,15 @@ AudioSetupToolBar::~AudioSetupToolBar()
 {
 }
 
-AudioSetupToolBar &AudioSetupToolBar::Get( AudacityProject &project )
+AudioSetupToolBar &AudioSetupToolBar::Get( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<AudioSetupToolBar*>(toolManager.GetToolBar(ID()));
 }
 
-const AudioSetupToolBar &AudioSetupToolBar::Get( const AudacityProject &project )
+const AudioSetupToolBar &AudioSetupToolBar::Get( const WavacityProject &project )
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 bool AudioSetupToolBar::ShownByDefault() const
@@ -753,7 +753,7 @@ void AudioSetupToolBar::CommonMenuItemSteps(bool audioSettingsChosen)
    if (gAudioIO) {
       // We cannot have gotten here if gAudioIO->IsAudioTokenActive(),
       // per the setting of AudioIONotBusyFlag and AudioIOBusyFlag in
-      // AudacityProject::GetUpdateFlags().
+      // WavacityProject::GetUpdateFlags().
       // However, we can have an invalid audio token (so IsAudioTokenActive()
       // is false), but be monitoring.
       // If monitoring, have to stop the stream, so HandleDeviceChange() can work.
@@ -802,7 +802,7 @@ void AudioSetupToolBar::CommonMenuItemSteps(bool audioSettingsChosen)
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew AudioSetupToolBar{ project } };
    }
 };

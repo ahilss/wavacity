@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VST_EFFECTS_MODULE__
-#define __AUDACITY_VST_EFFECTS_MODULE__
+#ifndef __WAVACITY_VST_EFFECTS_MODULE__
+#define __WAVACITY_VST_EFFECTS_MODULE__
 
 #include "Callable.h"
 #include "GlobalVariable.h"

@@ -22,7 +22,7 @@ class RealtimeEffectState;
 class EffectUIHost;
 class EffectInstance;
 
-class AudacityProject;
+class WavacityProject;
 
 //! UI state for realtime effect
 class RealtimeEffectStateUI final
@@ -35,10 +35,10 @@ public:
 
    [[nodiscard]] bool IsShown() const noexcept;
 
-   void Show(AudacityProject& project);
+   void Show(WavacityProject& project);
    // Pass non-null to cause autosave
-   void Hide(AudacityProject* project = nullptr);
-   void Toggle(AudacityProject& project);
+   void Hide(WavacityProject* project = nullptr);
+   void Toggle(WavacityProject& project);
 
    //! Sets the display name of the target, that will help
    //! distinguish effect UI among others.
@@ -48,7 +48,7 @@ public:
    static const RealtimeEffectStateUI &Get(const RealtimeEffectState &state);
 
    // Cause immediate or delayed autosave at a time when transport is stopped
-   void AutoSave(AudacityProject &project);
+   void AutoSave(WavacityProject &project);
 
 private:
    void UpdateTitle();
@@ -59,7 +59,7 @@ private:
 
    TranslatableString mEffectName;
    wxString mTargetName;
-   AudacityProject *mpProject{};
+   WavacityProject *mpProject{};
 
    Observer::Subscription mProjectWindowDestroyedSubscription;
    Observer::Subscription mParameterChangedSubscription;

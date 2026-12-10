@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SPECTRUM__
-#define __AUDACITY_SPECTRUM__
+#ifndef __WAVACITY_SPECTRUM__
+#define __WAVACITY_SPECTRUM__
 
 #include "FFT.h"
 

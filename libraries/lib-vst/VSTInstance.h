@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VST_INSTANCE__
-#define __AUDACITY_VST_INSTANCE__
+#ifndef __WAVACITY_VST_INSTANCE__
+#define __WAVACITY_VST_INSTANCE__
 
 #include "PerTrackEffect.h"
 #include "VSTWrapper.h"

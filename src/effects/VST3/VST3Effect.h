@@ -6,7 +6,7 @@
 
   @author Vitaly Sverchinsky
 
-  @brief Part of Audacity VST3 module
+  @brief Part of Wavacity VST3 module
 
 **********************************************************************/
 
@@ -32,7 +32,7 @@ class VST3Instance;
 class VST3ParametersWindow;
 
 /**
- * \brief Objects of this class connect Audacity with VST3 effects
+ * \brief Objects of this class connect Wavacity with VST3 effects
  */
 class VST3Effect final
    : public StatelessEffectUIServices

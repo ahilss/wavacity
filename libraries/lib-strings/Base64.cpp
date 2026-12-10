@@ -4,7 +4,7 @@
  
  @file Base64.cpp
  
- @brief Base64 encode/decode (extracted from Audacity sources)
+ @brief Base64 encode/decode (extracted from Wavacity sources)
  
  **********************************************************************/
 

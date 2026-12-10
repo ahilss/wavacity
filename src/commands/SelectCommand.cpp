@@ -116,7 +116,7 @@ bool SelectTimeCommand::Apply(const CommandContext & context){
    if( !bHasRelativeSpec )
       mRelativeTo = 0;
 
-   AudacityProject * p = &context.project;
+   WavacityProject * p = &context.project;
    double end = TrackList::Get(*p).GetEndTime();
    double t0;
    double t1;
@@ -319,11 +319,11 @@ AttachedItem sAttachment1{
       // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
       // you would have to use "CompareAudio" here.)
       Command( wxT("SelectTime"), XXO("Select Time..."),
-         CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+         CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
       Command( wxT("SelectFrequencies"), XXO("Select Frequencies..."),
-         CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+         CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
       Command( wxT("SelectTracks"), XXO("Select Tracks..."),
-         CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() )
+         CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() )
    ),
    wxT("Optional/Extra/Part2/Scriptables1")
 };
@@ -334,7 +334,7 @@ AttachedItem sAttachment2{
    // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
    // you would have to use "CompareAudio" here.)
    Command( wxT("Select"), XXO("Select..."),
-      CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+      CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
    wxT("Optional/Extra/Part2/Scriptables2")
 };
 }

@@ -8,8 +8,8 @@
   Dominic Mazzoni
 
 **********************************************************************/
-#ifndef __AUDACITY_TRACK__
-#define __AUDACITY_TRACK__
+#ifndef __WAVACITY_TRACK__
+#define __WAVACITY_TRACK__
 
 #include <algorithm>
 #include <atomic>
@@ -34,7 +34,7 @@
 
 class wxTextFile;
 class Track;
-class AudacityProject;
+class WavacityProject;
 
 using TrackArray = std::vector< Track* >;
 
@@ -208,7 +208,7 @@ private:
        if an existing track is found in the project instead
     @return A smart pointer to a track
     */
-   virtual Holder PasteInto(AudacityProject &project, TrackList &list)
+   virtual Holder PasteInto(WavacityProject &project, TrackList &list)
       const = 0;
 
 public:
@@ -865,15 +865,15 @@ class TRACK_API TrackList final
    void clear() = delete;
 
  public:
-   static TrackList &Get( AudacityProject &project );
-   static const TrackList &Get( const AudacityProject &project );
+   static TrackList &Get( WavacityProject &project );
+   static const TrackList &Get( const WavacityProject &project );
 
    // Create an empty TrackList
    // Don't call directly -- use Create() instead
-   explicit TrackList( AudacityProject *pOwner );
+   explicit TrackList( WavacityProject *pOwner );
 
    // Create an empty TrackList
-   static TrackListHolder Create(AudacityProject *pOwner);
+   static TrackListHolder Create(WavacityProject *pOwner);
 
    /*!
     @pre `!GetOwner() && !that.GetOwner()`
@@ -884,8 +884,8 @@ class TRACK_API TrackList final
    virtual ~TrackList();
 
    // Find the owning project, which may be null
-   AudacityProject *GetOwner() { return mOwner; }
-   const AudacityProject *GetOwner() const { return mOwner; }
+   WavacityProject *GetOwner() { return mOwner; }
+   const WavacityProject *GetOwner() const { return mOwner; }
 
    /**
     * \brief Returns string that contains baseTrackName,
@@ -1101,7 +1101,7 @@ public:
    /*!
     @pre `pTrack == nullptr || pTrack->GetOwner() == nullptr`
     */
-   static TrackListHolder Temporary(AudacityProject *pProject,
+   static TrackListHolder Temporary(WavacityProject *pProject,
       const Track::Holder &pTrack = {});
 
    //! Assigns a new unique non-persistent id to a track
@@ -1219,7 +1219,7 @@ private:
    // Used to assign ids to added tracks.
    static long sCounter;
 
-   AudacityProject *mOwner;
+   WavacityProject *mOwner;
 
    //! Whether the list assigns unique ids to added tracks;
    //! false for temporaries

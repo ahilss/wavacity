@@ -16,26 +16,26 @@ Paul Licameli split from Track.cpp
 #include "Project.h"
 #include "Track.h"
 
-static const AudacityProject::AttachedObjects::RegisteredFactory
+static const WavacityProject::AttachedObjects::RegisteredFactory
 sSyncLockStateKey{
-  []( AudacityProject &project ){
+  []( WavacityProject &project ){
      auto result = std::make_shared< SyncLockState >( project );
      return result;
    }
 };
 
-SyncLockState &SyncLockState::Get( AudacityProject &project )
+SyncLockState &SyncLockState::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< SyncLockState >(
       sSyncLockStateKey );
 }
 
-const SyncLockState &SyncLockState::Get( const AudacityProject &project )
+const SyncLockState &SyncLockState::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-SyncLockState::SyncLockState(AudacityProject &project)
+SyncLockState::SyncLockState(WavacityProject &project)
    : mProject{project}
    , mIsSyncLocked(SyncLockTracks.Read())
 {

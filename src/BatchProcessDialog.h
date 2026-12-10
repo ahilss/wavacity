@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MACROS_WINDOW__
-#define __AUDACITY_MACROS_WINDOW__
+#ifndef __WAVACITY_MACROS_WINDOW__
+#define __WAVACITY_MACROS_WINDOW__
 
 #include <wx/defs.h>
 
@@ -24,14 +24,14 @@ class wxListCtrl;
 class wxListEvent;
 class wxButton;
 class wxTextCtrl;
-class AudacityProject;
+class WavacityProject;
 class ShuttleGui;
 
 class ApplyMacroDialog : public wxDialogWrapper {
  public:
    // constructors and destructors
    ApplyMacroDialog(
-      wxWindow * parent, AudacityProject &project, bool bInherited=false);
+      wxWindow * parent, WavacityProject &project, bool bInherited=false);
    virtual ~ApplyMacroDialog();
  public:
    // Populate methods NOT virtual.
@@ -64,7 +64,7 @@ class ApplyMacroDialog : public wxDialogWrapper {
    wxString mMacroBeingRenamed;
 
 protected:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    const MacroCommandsCatalog mCatalog;
 
    DECLARE_EVENT_TABLE()
@@ -75,7 +75,7 @@ class MacrosWindow final : public ApplyMacroDialog,
 {
 public:
    MacrosWindow(
-      wxWindow * parent, AudacityProject &project, bool bExpanded=true);
+      wxWindow * parent, WavacityProject &project, bool bExpanded=true);
    ~MacrosWindow();
    void UpdateDisplay( bool bExpanded );
 
@@ -132,7 +132,7 @@ private:
    // PrefsListener implementation
    void UpdatePrefs() override;
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    wxButton *mRemove;
    wxButton *mRename;

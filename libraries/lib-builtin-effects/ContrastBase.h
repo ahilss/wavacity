@@ -7,7 +7,7 @@
 **********************************************************************/
 #pragma once
 
-class AudacityProject;
+class WavacityProject;
 
 class BUILTIN_EFFECTS_API ContrastBase
 {
@@ -35,5 +35,5 @@ protected:
    double length;
 
 private:
-   virtual AudacityProject& GetProject() = 0;
+   virtual WavacityProject& GetProject() = 0;
 };

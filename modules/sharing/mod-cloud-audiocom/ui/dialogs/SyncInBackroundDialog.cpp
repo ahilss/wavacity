@@ -13,14 +13,14 @@
 
 namespace audacity::cloud::audiocom::sync
 {
-SyncInBackroundDialog::SyncInBackroundDialog(const AudacityProject* project)
+SyncInBackroundDialog::SyncInBackroundDialog(const WavacityProject* project)
     : AudioComDialogBase { project,
                            DialogIdentifier { "SyncInBackroundDialog" } }
 {
    AddTitle(XO("Syncing your project"));
 
    AddParagraph(XO(
-      "The project will sync in background while you work. You can check the sync status on the bottom right corner of Audacity at any time"));
+      "The project will sync in background while you work. You can check the sync status on the bottom right corner of Wavacity at any time"));
 
    AddButton(OkIdentifier(), XO("Continue"), DefaultButton | EscButton);
 }

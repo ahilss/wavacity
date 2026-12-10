@@ -9,8 +9,8 @@
  Paul Licameli split from MemoryX.h
  
  **********************************************************************/
-#ifndef __AUDACITY_VARIANT__
-#define __AUDACITY_VARIANT__
+#ifndef __WAVACITY_VARIANT__
+#define __WAVACITY_VARIANT__
 
 #include <algorithm>
 #include <array>

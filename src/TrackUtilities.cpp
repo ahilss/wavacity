@@ -16,7 +16,7 @@
 #include "TrackPanel.h"
 #include "Viewport.h"
 
-void TrackUtilities::DoRemoveTracks(AudacityProject &project) {
+void TrackUtilities::DoRemoveTracks(WavacityProject &project) {
    auto &tracks = TrackList::Get(project);
    auto &trackPanel = TrackPanel::Get(project);
 
@@ -57,7 +57,7 @@ void TrackUtilities::DoRemoveTracks(AudacityProject &project) {
 }
 
 void TrackUtilities::DoTrackMute(
-   AudacityProject &project, Track &track, bool exclusive)
+   WavacityProject &project, Track &track, bool exclusive)
 {
    auto &tracks = TrackList::Get(project);
 
@@ -99,7 +99,7 @@ void TrackUtilities::DoTrackMute(
 }
 
 void  TrackUtilities::DoTrackSolo(
-   AudacityProject &project, Track &track, bool exclusive)
+   WavacityProject &project, Track &track, bool exclusive)
 {
    auto &tracks = TrackList::Get( project );
    
@@ -140,7 +140,7 @@ void  TrackUtilities::DoTrackSolo(
    TrackFocus::Get( project ).UpdateAccessibility();
 }
 
-void TrackUtilities::DoRemoveTrack(AudacityProject &project, Track &toRemove)
+void TrackUtilities::DoRemoveTrack(WavacityProject &project, Track &toRemove)
 {
    auto &tracks = TrackList::Get(project);
    auto &trackFocus = TrackFocus::Get(project);
@@ -173,7 +173,7 @@ void TrackUtilities::DoRemoveTrack(AudacityProject &project, Track &toRemove)
 }
 
 void TrackUtilities::DoMoveTrack(
-   AudacityProject &project, Track& target, MoveChoice choice)
+   WavacityProject &project, Track& target, MoveChoice choice)
 {
    auto &tracks = TrackList::Get( project );
 

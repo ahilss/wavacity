@@ -26,6 +26,6 @@ set( SOURCES
 set( LIBRARIES
    lib-registries-interface
 )
-audacity_library( lib-channel "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-channel "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

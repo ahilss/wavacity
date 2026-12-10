@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TIME_TRACK_VRULER_CONTROLS__
-#define __AUDACITY_TIME_TRACK_VRULER_CONTROLS__
+#ifndef __WAVACITY_TIME_TRACK_VRULER_CONTROLS__
+#define __WAVACITY_TIME_TRACK_VRULER_CONTROLS__
 
 #include "../../ui/ChannelVRulerControls.h"
 
@@ -33,7 +33,7 @@ public:
 
    std::vector<UIHandlePtr> HitTest(
       const TrackPanelMouseState &state,
-      const AudacityProject *) override;
+      const WavacityProject *) override;
 
 private:
 

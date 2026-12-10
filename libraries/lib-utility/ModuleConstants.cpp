@@ -10,5 +10,5 @@
 
 #include "ModuleConstants.h"
 
-// We want Audacity with a capital 'A'
-const std::wstring AppName = L"Audacity";
+// We want Wavacity with a capital 'A'
+const std::wstring AppName = L"Wavacity";

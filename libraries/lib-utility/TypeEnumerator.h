@@ -11,8 +11,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPE_ENUMERATOR__
-#define __AUDACITY_TYPE_ENUMERATOR__
+#ifndef __WAVACITY_TYPE_ENUMERATOR__
+#define __WAVACITY_TYPE_ENUMERATOR__
 
 #include "TypeList.h"
 

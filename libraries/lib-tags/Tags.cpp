@@ -21,7 +21,7 @@
   It can present the user with a dialog for editing this information.
 
   Use of this functionality requires that libid3tag be compiled in
-  with Audacity.
+  with Wavacity.
 
 *//****************************************************************//**
 
@@ -204,24 +204,24 @@ static const wxChar *DefaultGenres[] =
 
 static ProjectFileIORegistry::ObjectReaderEntry readerEntry{
    "tags",
-   []( AudacityProject &project ){ return &Tags::Get( project ); }
+   []( WavacityProject &project ){ return &Tags::Get( project ); }
 };
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-  [](AudacityProject &){ return std::make_shared< Tags >(); }
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+  [](WavacityProject &){ return std::make_shared< Tags >(); }
 };
 
-Tags &Tags::Get( AudacityProject &project )
+Tags &Tags::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< Tags >( key );
 }
 
-const Tags &Tags::Get( const AudacityProject &project )
+const Tags &Tags::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-Tags &Tags::Set( AudacityProject &project, const std::shared_ptr< Tags > &tags )
+Tags &Tags::Set( WavacityProject &project, const std::shared_ptr< Tags > &tags )
 {
    auto &result = *tags;
    project.AttachedObjects::Assign( key, tags );
@@ -554,19 +554,19 @@ void Tags::WriteXML(XMLWriter &xmlFile) const
 }
 
 static ProjectFileIORegistry::ObjectWriterEntry entry {
-[](const AudacityProject &project, XMLWriter &xmlFile){
+[](const WavacityProject &project, XMLWriter &xmlFile){
    Tags::Get(project).WriteXML(xmlFile);
 }
 };
 
 // Undo/redo handling
 static UndoRedoExtensionRegistry::Entry sEntry {
-   [](AudacityProject &project) -> std::shared_ptr<UndoStateExtension> {
+   [](WavacityProject &project) -> std::shared_ptr<UndoStateExtension> {
       return Tags::Get(project).shared_from_this();
    }
 };
 
-void Tags::RestoreUndoRedoState(AudacityProject &project)
+void Tags::RestoreUndoRedoState(WavacityProject &project)
 {
    // Restore tags
    Tags::Set( project, shared_from_this() );

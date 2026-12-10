@@ -29,7 +29,7 @@ Paul Licameli split from TrackPanel.cpp
 #include "WaveClip.h"
 #include "WaveTrack.h"
 #include "../../../../../images/Cursors.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "prefs/WaveformScale.h"
 
 
@@ -43,7 +43,7 @@ SampleHandle::SampleHandle(const std::shared_ptr<WaveChannel> &pTrack)
 {
 }
 
-void SampleHandle::Enter(bool, AudacityProject *)
+void SampleHandle::Enter(bool, WavacityProject *)
 {
 #ifdef EXPERIMENTAL_TRACK_PANEL_HIGHLIGHTING
    mChangeHighlight = RefreshCode::RefreshCell;
@@ -51,7 +51,7 @@ void SampleHandle::Enter(bool, AudacityProject *)
 }
 
 HitTestPreview SampleHandle::HitPreview
-(const wxMouseState &state, const AudacityProject *WXUNUSED(pProject), bool unsafe)
+(const wxMouseState &state, const WavacityProject *WXUNUSED(pProject), bool unsafe)
 {
    static auto disabledCursor =
       ::MakeCursor(wxCURSOR_NO_ENTRY, DisabledCursorXpm, 16, 16);
@@ -117,7 +117,7 @@ namespace {
 
 UIHandlePtr SampleHandle::HitTest(std::weak_ptr<SampleHandle> &holder,
  const wxMouseState &state, const wxRect &rect,
- const AudacityProject *pProject, const std::shared_ptr<WaveChannel> &pChannel)
+ const WavacityProject *pProject, const std::shared_ptr<WaveChannel> &pChannel)
 {
    using namespace WaveChannelUtilities;
    const auto &viewInfo = ViewInfo::Get( *pProject );
@@ -184,7 +184,7 @@ std::shared_ptr<const Track> SampleHandle::FindTrack() const
 }
 
 UIHandle::Result SampleHandle::Click
-(const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+(const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    using namespace WaveChannelUtilities;
@@ -206,7 +206,7 @@ UIHandle::Result SampleHandle::Click
    /// Someone has just clicked the mouse.  What do we do?
    if (!SampleResolutionTest(viewInfo, *mClickedClip, intervals))
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("To use Draw, zoom in further until you can see the individual samples."),
          XO("Draw Tool"));
       return Cancelled;
@@ -349,7 +349,7 @@ size_t GetLastEditableClipStartingFromNthClip(size_t n, bool forward,
 } // namespace
 
 UIHandle::Result SampleHandle::Drag
-(const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+(const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    using namespace WaveChannelUtilities;
@@ -429,14 +429,14 @@ UIHandle::Result SampleHandle::Drag
 }
 
 HitTestPreview SampleHandle::Preview
-(const TrackPanelMouseState &st, AudacityProject *pProject)
+(const TrackPanelMouseState &st, WavacityProject *pProject)
 {
    const bool unsafe = ProjectAudioIO::Get( *pProject ).IsAudioActive();
    return HitPreview(st.state, pProject, unsafe);
 }
 
 UIHandle::Result SampleHandle::Release
-(const TrackPanelMouseEvent &, AudacityProject *pProject,
+(const TrackPanelMouseEvent &, WavacityProject *pProject,
  wxWindow *)
 {
    const bool unsafe = ProjectAudioIO::Get( *pProject ).IsAudioActive();
@@ -457,7 +457,7 @@ UIHandle::Result SampleHandle::Release
    return RefreshCode::RefreshNone;
 }
 
-UIHandle::Result SampleHandle::Cancel(AudacityProject *pProject)
+UIHandle::Result SampleHandle::Cancel(WavacityProject *pProject)
 {
    mClickedTrack.reset();
    ProjectHistory::Get( *pProject ).RollbackState();

@@ -33,7 +33,7 @@ UndoManager
 
 UndoStateExtension::~UndoStateExtension() = default;
 
-bool UndoStateExtension::CanUndoOrRedo(const AudacityProject &)
+bool UndoStateExtension::CanUndoOrRedo(const WavacityProject &)
 {
    return true;
 }
@@ -46,7 +46,7 @@ namespace {
       return theSavers;
    }
 
-   UndoState::Extensions GetExtensions(AudacityProject &project)
+   UndoState::Extensions GetExtensions(WavacityProject &project)
    {
       UndoState::Extensions result;
       for (auto &saver : GetSavers())
@@ -63,22 +63,22 @@ UndoRedoExtensionRegistry::Entry::Entry(const Saver &saver)
 
 using SampleBlockID = long long;
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-   [](AudacityProject &project)
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+   [](WavacityProject &project)
       { return std::make_unique<UndoManager>( project ); }
 };
 
-UndoManager &UndoManager::Get( AudacityProject &project )
+UndoManager &UndoManager::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< UndoManager >( key );
 }
 
-const UndoManager &UndoManager::Get( const AudacityProject &project )
+const UndoManager &UndoManager::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-UndoManager::UndoManager( AudacityProject &project )
+UndoManager::UndoManager( WavacityProject &project )
    : mProject{ project }
 {
    current = -1;

@@ -7,8 +7,8 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_GLOBAL_VARIABLE__
-#define __AUDACITY_GLOBAL_VARIABLE__
+#ifndef __WAVACITY_GLOBAL_VARIABLE__
+#define __WAVACITY_GLOBAL_VARIABLE__
 
 #include <functional>
 #include <memory>

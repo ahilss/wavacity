@@ -9,8 +9,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TUPLE__
-#define __AUDACITY_TUPLE__
+#ifndef __WAVACITY_TUPLE__
+#define __WAVACITY_TUPLE__
 
 #include <cstddef>
 #include <tuple>

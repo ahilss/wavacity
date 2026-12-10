@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_PANEL_RESIZER_CELL__
-#define __AUDACITY_TRACK_PANEL_RESIZER_CELL__
+#ifndef __WAVACITY_TRACK_PANEL_RESIZER_CELL__
+#define __WAVACITY_TRACK_PANEL_RESIZER_CELL__
 
 #include "ClientData.h" // to inherit
 #include "tracks/ui/CommonTrackPanelCell.h" // to inherit
@@ -32,7 +32,7 @@ public:
    static const TrackPanelResizerCell &Get(const Channel &channel);
 
    std::vector<UIHandlePtr> HitTest
-      (const TrackPanelMouseState &, const AudacityProject *) override;
+      (const TrackPanelMouseState &, const WavacityProject *) override;
 
    explicit TrackPanelResizerCell(const std::shared_ptr<Channel> &channel);
 

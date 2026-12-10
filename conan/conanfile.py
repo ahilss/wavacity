@@ -38,7 +38,7 @@ def global_copy_files(conanfile, dependency_info):
         if len(dependency_info.cpp_info.libdirs) == 0:
             return
 
-        copied_files = copy(conanfile, "*.dylib*", dependency_info.cpp_info.libdirs[0], f"{conanfile.build_folder}/Audacity.app/Contents/Frameworks")
+        copied_files = copy(conanfile, "*.dylib*", dependency_info.cpp_info.libdirs[0], f"{conanfile.build_folder}/Wavacity.app/Contents/Frameworks")
 
         for file in copied_files:
             if not os.path.islink(file):
@@ -52,7 +52,7 @@ def global_copy_files(conanfile, dependency_info):
         # On Linux we also set the correct rpath for the copied libraries
         patchelf_path = os.path.join(conanfile.dependencies.build["patchelf"].cpp_info.bindirs[0], "patchelf")
 
-        lib_dir = conanfile.options.lib_dir if conanfile.options.lib_dir else "lib/audacity"
+        lib_dir = conanfile.options.lib_dir if conanfile.options.lib_dir else "lib/wavacity"
 
         conanfile.output.info(f"Copying files from {dependency_info.cpp_info.libdirs[0]} to {conanfile.build_folder}/{lib_dir}")
 
@@ -63,7 +63,7 @@ def global_copy_files(conanfile, dependency_info):
 
 # Dataclass that holds the information about a dependency
 @dataclass
-class AudacityDependency:
+class WavacityDependency:
     name: str
     version: str
     channel: str = None
@@ -85,7 +85,7 @@ class AudacityDependency:
 
 # Dataclass that holds the information about the wxWidgets dependency
 @dataclass
-class wxWidgetsAudacityDependency:
+class wxWidgetsWavacityDependency:
     name: str = "wxwidgets"
     default_enabled: bool = False
     override: bool = False
@@ -117,7 +117,7 @@ class wxWidgetsAudacityDependency:
             global_copy_files(conanfile, dependency_info)
 
 @dataclass
-class CrashpadDependency(AudacityDependency):
+class CrashpadDependency(WavacityDependency):
     def __init__(self, version: str, package_options: dict = None):
         super().__init__(name="crashpad", version=version, package_options=package_options)
 
@@ -130,7 +130,7 @@ class CrashpadDependency(AudacityDependency):
         if conanfile.settings.os == "Windows":
             dst_path += f"/{conanfile.settings.build_type}"
         elif conanfile.settings.os == "Macos":
-            dst_path += "/Audacity.app/Contents/MacOS"
+            dst_path += "/Wavacity.app/Contents/MacOS"
         else:
             dst_path += "/bin"
 
@@ -139,7 +139,7 @@ class CrashpadDependency(AudacityDependency):
 
 # PortAudio has addittional options that need to be set
 @dataclass
-class PortAudioDependency(AudacityDependency):
+class PortAudioDependency(WavacityDependency):
     def __init__(self, package_options: dict = None):
         super().__init__("portaudio", "19.7.0", package_options=package_options)
 
@@ -156,7 +156,7 @@ class PortAudioDependency(AudacityDependency):
 
 # Curl needs the propper TLS backend set
 @dataclass
-class CurlDependency(AudacityDependency):
+class CurlDependency(WavacityDependency):
     def __init__(self, package_options: dict = None):
         super().__init__("libcurl", "8.17.0", package_options=package_options)
 
@@ -172,49 +172,49 @@ class CurlDependency(AudacityDependency):
 
 
 
-class AudacityConan(ConanFile):
+class WavacityConan(ConanFile):
     settings = "os", "compiler", "build_type", "arch"
     generators = "CMakeDeps"
     options = { "use_asio": [True, False], "use_jack": [True, False], "lib_dir": [None, "ANY"]}
     default_options = { "use_asio": True, "use_jack": False, "lib_dir": None }
 
-    # List of Audacity dependencies
+    # List of Wavacity dependencies
     _dependencies = [
-        AudacityDependency("zlib", "1.3.1"),
-        AudacityDependency("libpng", "1.6.50"),
-        AudacityDependency("expat", "2.5.0"),
-        AudacityDependency("libjpeg-turbo", "2.1.5"),
-        wxWidgetsAudacityDependency(),
+        WavacityDependency("zlib", "1.3.1"),
+        WavacityDependency("libpng", "1.6.50"),
+        WavacityDependency("expat", "2.5.0"),
+        WavacityDependency("libjpeg-turbo", "2.1.5"),
+        wxWidgetsWavacityDependency(),
 
-        AudacityDependency("libmp3lame", "3.100"),
-        AudacityDependency("mpg123", "1.31.2", package_options={ "network": False }),
-        AudacityDependency("libid3tag", "0.15.2b", package_options={ "shared": False }),
-        AudacityDependency("wavpack", "5.7.0"),
-        AudacityDependency("ogg", "1.3.5"),
-        AudacityDependency("flac", "1.4.2"),
-        AudacityDependency("opus", "1.5.2", override=True),
-        AudacityDependency("opusfile", "0.12", package_options={ "shared": False, "http": False }),
-        AudacityDependency("vorbis", "1.3.7"),
-        AudacityDependency("libsndfile", "1.0.31", package_options={ "programs": False }),
+        WavacityDependency("libmp3lame", "3.100"),
+        WavacityDependency("mpg123", "1.31.2", package_options={ "network": False }),
+        WavacityDependency("libid3tag", "0.15.2b", package_options={ "shared": False }),
+        WavacityDependency("wavpack", "5.7.0"),
+        WavacityDependency("ogg", "1.3.5"),
+        WavacityDependency("flac", "1.4.2"),
+        WavacityDependency("opus", "1.5.2", override=True),
+        WavacityDependency("opusfile", "0.12", package_options={ "shared": False, "http": False }),
+        WavacityDependency("vorbis", "1.3.7"),
+        WavacityDependency("libsndfile", "1.0.31", package_options={ "programs": False }),
 
-        AudacityDependency("vst3sdk", "3.7.7"),
+        WavacityDependency("vst3sdk", "3.7.7"),
 
-        AudacityDependency("libuuid", "1.0.3"),
+        WavacityDependency("libuuid", "1.0.3"),
 
         PortAudioDependency(),
 
-        AudacityDependency("portmidi", "r234"),
+        WavacityDependency("portmidi", "r234"),
 
-        AudacityDependency("threadpool", "20140926"),
+        WavacityDependency("threadpool", "20140926"),
         CurlDependency(),
 
-        AudacityDependency("rapidjson", "1.1.0"),
+        WavacityDependency("rapidjson", "1.1.0"),
 
-        AudacityDependency("breakpad", "2023.01.27"),
+        WavacityDependency("breakpad", "2023.01.27"),
 
-        CrashpadDependency("cci.20220219-audacity"),
+        CrashpadDependency("cci.20220219-wavacity"),
 
-        AudacityDependency("catch2", "2.13.8")
+        WavacityDependency("catch2", "2.13.8")
     ]
 
     options.update({f"use_{dependency.name}": [True, False] for dependency in _dependencies})

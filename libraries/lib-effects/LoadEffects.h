@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LOAD_EFFECTS__
-#define __AUDACITY_LOAD_EFFECTS__
+#ifndef __WAVACITY_LOAD_EFFECTS__
+#define __WAVACITY_LOAD_EFFECTS__
 
 #include "PluginProvider.h"
 

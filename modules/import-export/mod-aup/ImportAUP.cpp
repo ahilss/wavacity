@@ -75,7 +75,7 @@ public:
    TranslatableString GetPluginFormatDescription() override;
 
    ImportHandle Open(const FilePath &fileName,
-                     AudacityProject *project) override;
+                     WavacityProject *project) override;
 };
 
 class AUPImportFileHandle final : public ImportFileHandleEx,
@@ -83,7 +83,7 @@ class AUPImportFileHandle final : public ImportFileHandleEx,
 {
 public:
    AUPImportFileHandle(const FilePath &name,
-                       AudacityProject *project);
+                       WavacityProject *project);
    ~AUPImportFileHandle();
 
    TranslatableString GetErrorMessage() const override;
@@ -157,7 +157,7 @@ private:
    bool SetWarning(const TranslatableString &msg);
 
 private:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    Tags *mTags;
 
    // project tag values that will be set in the actual project if the
@@ -257,7 +257,7 @@ TranslatableString AUPImportPlugin::GetPluginFormatDescription()
 }
 
 ImportHandle AUPImportPlugin::Open(const FilePath &fileName,
-                                   AudacityProject *project)
+                                   WavacityProject *project)
 {
    auto handle = std::make_unique<AUPImportFileHandle>(fileName, project);
 
@@ -278,7 +278,7 @@ static Importer::RegisteredImportPlugin registered
 void RegisterAUPImportPlugin() {}
 
 AUPImportFileHandle::AUPImportFileHandle(const FilePath &fileName,
-                                         AudacityProject *project)
+                                         WavacityProject *project)
 :  ImportFileHandleEx(fileName),
    mProject(*project)
 {
@@ -402,7 +402,7 @@ void AUPImportFileHandle::Import(
 //%s will be replaced with an explanation of the actual reason of
 //project modification.
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "Please verify that everything works as intended before saving.")
                      .Format(unlinkReason));
@@ -527,10 +527,10 @@ bool AUPImportFileHandle::Open()
       if (!wxStrncmp(buf, wxT("AudacityProject"), 15))
       {
          ImportUtils::ShowMessageBox(
-            XO("This project was saved by Audacity version 1.0 or earlier. The format has\n"
-               "changed and this version of Audacity is unable to import the project.\n\n"
-               "Use a version of Audacity prior to v3.0.0 to upgrade the project and then\n"
-               "you may import it with this version of Audacity."));
+            XO("This project was saved by Wavacity version 1.0 or earlier. The format has\n"
+               "changed and this version of Wavacity is unable to import the project.\n\n"
+               "Use a version of Wavacity prior to v3.0.0 to upgrade the project and then\n"
+               "you may import it with this version of Wavacity."));
          return false;
       }
 
@@ -879,7 +879,7 @@ bool AUPImportFileHandle::HandleNoteTrack(XMLTagHandler *&handler)
    return true;
 #else
    ImportUtils::ShowMessageBox(
-      XO("MIDI tracks found in project file, but this build of Audacity does not include MIDI support, bypassing track."));
+      XO("MIDI tracks found in project file, but this build of Wavacity does not include MIDI support, bypassing track."));
    return false;
 #endif
 }
@@ -909,7 +909,7 @@ bool AUPImportFileHandle::HandleWaveTrack(XMLTagHandler *&handler)
    handler = mWaveTrack =
       TrackList::Get(mProject).Add(trackFactory.Create());
 
-   // No active clip.  In early versions of Audacity, there was a single
+   // No active clip.  In early versions of Wavacity, there was a single
    // implied clip so we'll create a clip when the first "sequence" is
    // found.
    mClip = nullptr;
@@ -1045,7 +1045,7 @@ bool AUPImportFileHandle::HandleEnvelope(XMLTagHandler *&handler)
          handler = timetrack->GetEnvelope();
       }
    }
-   // Earlier versions of Audacity had a single implied waveclip, so for
+   // Earlier versions of Wavacity had a single implied waveclip, so for
    // these versions, we get or create the only clip in the track.
    else if (mParentTag == WaveTrack::WaveTrack_tag)
    {
@@ -1088,7 +1088,7 @@ bool AUPImportFileHandle::HandleSequence(XMLTagHandler *&handler)
 
    WaveClip *waveclip = static_cast<WaveClip *>(node.handler);
 
-   // Earlier versions of Audacity had a single implied waveclip, so for
+   // Earlier versions of Wavacity had a single implied waveclip, so for
    // these versions, we get or create the only clip in the track.
    if (mParentTag == WaveTrack::WaveTrack_tag)
    {
@@ -1363,7 +1363,7 @@ bool AUPImportFileHandle::HandleImport(XMLTagHandler *&handler)
    // the expat library
    GuardedCall(
       [&] { ProjectFileManager::Get(mProject).Import(strAttr, false); },
-      [&](AudacityException*) {});
+      [&](WavacityException*) {});
 
    if (oldNumTracks == tracks.Size())
       return false;

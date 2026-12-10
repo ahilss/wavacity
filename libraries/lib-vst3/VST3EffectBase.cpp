@@ -8,7 +8,7 @@
 
   Paul Licameli split from VST3Effect.cpp
 
-  @brief Part of Audacity VST3 module
+  @brief Part of Wavacity VST3 module
 
 **********************************************************************/
 

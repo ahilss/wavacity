@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_IO__
-#define __AUDACITY_AUDIO_IO__
+#ifndef __WAVACITY_AUDIO_IO__
+#define __WAVACITY_AUDIO_IO__
 
 #include "AudioIOBase.h" // to inherit
 #include "AudioIOSequences.h"
@@ -39,7 +39,7 @@ class OtherPlayableSequence;
 class RealtimeEffectState;
 class Resample;
 
-class AudacityProject;
+class WavacityProject;
 
 struct PaStreamCallbackTimeInfo;
 typedef unsigned long PaStreamCallbackFlags;
@@ -58,7 +58,7 @@ enum class Acknowledge { eNone = 0, eStart, eStop };
  starts or stops
 */
 struct AudioIOEvent {
-   AudacityProject *pProject;
+   WavacityProject *pProject;
    enum Type {
       PLAYBACK,
       CAPTURE,
@@ -97,10 +97,10 @@ struct AUDIO_IO_API TransportSequences final {
  * structure, which tells us how long we have been playing / recording
  * @param statusFlags PortAudio stream status flags
  * @param userData pointer to user-defined data structure. Provided for
- * flexibility by PortAudio, but not used by Audacity - the data is stored in
+ * flexibility by PortAudio, but not used by Wavacity - the data is stored in
  * the AudioIO class instead.
  */
-int audacityAudioCallback(
+int wavacityAudioCallback(
    const void *inputBuffer, void *outputBuffer,
    unsigned long framesPerBuffer,
    const PaStreamCallbackTimeInfo *timeInfo,
@@ -387,7 +387,7 @@ public:
    // Used only for testing purposes in alpha builds
    bool mSimulateRecordingErrors{ false };
 
-   // Whether to check the error code passed to audacityAudioCallback to
+   // Whether to check the error code passed to wavacityAudioCallback to
    // detect more dropouts
    std::atomic<bool> mDetectUpstreamDropouts{ true };
 
@@ -428,7 +428,7 @@ public:
     @post result: `!result || result->GetEffect() != nullptr`
     */
    std::shared_ptr<RealtimeEffectState>
-   AddState(AudacityProject &project,
+   AddState(WavacityProject &project,
       ChannelGroup *pGroup, const PluginID & id);
 
    //! Forwards to RealtimeEffectManager::ReplaceState with proper init scope
@@ -436,11 +436,11 @@ public:
     @post result: `!result || result->GetEffect() != nullptr`
     */
    std::shared_ptr<RealtimeEffectState>
-   ReplaceState(AudacityProject &project,
+   ReplaceState(WavacityProject &project,
       ChannelGroup *pGroup, size_t index, const PluginID & id);
 
    //! Forwards to RealtimeEffectManager::RemoveState with proper init scope
-   void RemoveState(AudacityProject &project,
+   void RemoveState(WavacityProject &project,
       ChannelGroup *pGroup,
       std::shared_ptr<RealtimeEffectState> pState);
 
@@ -491,7 +491,7 @@ public:
    wxString LastPaErrorString();
 
    wxLongLong GetLastPlaybackTime() const { return mLastPlaybackTimeMillis; }
-   std::shared_ptr<AudacityProject> GetOwningProject() const
+   std::shared_ptr<WavacityProject> GetOwningProject() const
    { return mOwningProject.lock(); }
 
    /** \brief Pause and un-pause playback and recording */
@@ -545,13 +545,13 @@ public:
       double AILAGetLastDecisionTime();
    #endif
 
-   bool IsAvailable(AudacityProject &project) const;
+   bool IsAvailable(WavacityProject &project) const;
 
    /** \brief Return a valid sample rate that is supported by the current I/O
    * device(s).
    *
    * The return from this function is used to determine the sample rate that
-   * audacity actually runs the audio I/O stream at. if there is no suitable
+   * wavacity actually runs the audio I/O stream at. if there is no suitable
    * rate available from the hardware, it returns 0.
    * The sampleRate argument gives the desired sample rate (the rate of the
    * audio to be handled, i.e. the currently Project Rate).
@@ -597,7 +597,7 @@ private:
    bool StartPortAudioStream(const AudioIOStartStreamOptions &options,
       unsigned int numPlaybackChannels, unsigned int numCaptureChannels);
 
-   void SetOwningProject( const std::shared_ptr<AudacityProject> &pProject );
+   void SetOwningProject( const std::shared_ptr<WavacityProject> &pProject );
    void ResetOwningProject();
 
    /*!

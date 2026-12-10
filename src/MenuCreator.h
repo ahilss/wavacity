@@ -9,20 +9,20 @@
   Paul Licameli split from Menus.h
 
 **********************************************************************/
-#ifndef __AUDACITY_MENU_CREATOR__
-#define __AUDACITY_MENU_CREATOR__
+#ifndef __WAVACITY_MENU_CREATOR__
+#define __WAVACITY_MENU_CREATOR__
 
 #include "Callable.h"
 #include "CommandManager.h"
 
-class AUDACITY_DLL_API MenuCreator final : public CommandManager
+class WAVACITY_DLL_API MenuCreator final : public CommandManager
 {
 public:
    // For manipulating the enclosing menu or sub-menu directly,
    // adding any number of items, not using the CommandManager
    struct SpecialItem final : MenuRegistry::SpecialItem
    {
-      using Appender = std::function<void(AudacityProject&, wxMenu&)>;
+      using Appender = std::function<void(WavacityProject&, wxMenu&)>;
 
       explicit SpecialItem(const Identifier &internalName, const Appender &fn_)
       : MenuRegistry::SpecialItem{ internalName }
@@ -38,13 +38,13 @@ public:
    // "permit" allows filtering even if the active window isn't a child of the
    // project.
    // Lyrics and MixerTrackCluster classes use it.
-   static bool FilterKeyEvent(AudacityProject &project,
+   static bool FilterKeyEvent(WavacityProject &project,
       const wxKeyEvent & evt, bool permit = false);
 
-   static MenuCreator &Get(AudacityProject &project);
-   static const MenuCreator &Get(const AudacityProject &project);
+   static MenuCreator &Get(WavacityProject &project);
+   static const MenuCreator &Get(const WavacityProject &project);
 
-   MenuCreator(AudacityProject &project);
+   MenuCreator(WavacityProject &project);
    ~MenuCreator() override;
    void CreateMenusAndCommands();
    void RebuildMenuBar();
@@ -63,7 +63,7 @@ private:
 
 struct NormalizedKeyString;
 
-AUDACITY_DLL_API
+WAVACITY_DLL_API
 NormalizedKeyString KeyEventToKeyString(const wxKeyEvent & keyEvent);
 
 #endif

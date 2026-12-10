@@ -8,13 +8,13 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PLAYABLE_TRACK_BUTTON_HANDLES__
-#define __AUDACITY_PLAYABLE_TRACK_BUTTON_HANDLES__
+#ifndef __WAVACITY_PLAYABLE_TRACK_BUTTON_HANDLES__
+#define __WAVACITY_PLAYABLE_TRACK_BUTTON_HANDLES__
 
 #include "../../ui/ButtonHandle.h"
 class wxMouseState;
 
-class AUDACITY_DLL_API MuteButtonHandle final : public ButtonHandle
+class WAVACITY_DLL_API MuteButtonHandle final : public ButtonHandle
 {
    MuteButtonHandle(const MuteButtonHandle&) = delete;
 
@@ -28,11 +28,11 @@ public:
 
 protected:
    Result CommitChanges
-      (const wxMouseEvent &event, AudacityProject *pProject, wxWindow *pParent)
+      (const wxMouseEvent &event, WavacityProject *pProject, wxWindow *pParent)
       override;
 
    TranslatableString Tip(
-      const wxMouseState &state, AudacityProject &) const override;
+      const wxMouseState &state, WavacityProject &) const override;
 
    bool StopsOnKeystroke () override { return true; }
 
@@ -40,12 +40,12 @@ public:
    static UIHandlePtr HitTest
       (std::weak_ptr<MuteButtonHandle> &holder,
        const wxMouseState &state, const wxRect &rect,
-       const AudacityProject *pProject, const std::shared_ptr<Track> &pTrack);
+       const WavacityProject *pProject, const std::shared_ptr<Track> &pTrack);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
 
-class AUDACITY_DLL_API SoloButtonHandle final : public ButtonHandle
+class WAVACITY_DLL_API SoloButtonHandle final : public ButtonHandle
 {
    SoloButtonHandle(const SoloButtonHandle&) = delete;
 
@@ -59,11 +59,11 @@ public:
 
 protected:
    Result CommitChanges
-      (const wxMouseEvent &event, AudacityProject *pProject, wxWindow *pParent)
+      (const wxMouseEvent &event, WavacityProject *pProject, wxWindow *pParent)
       override;
 
    TranslatableString Tip(
-      const wxMouseState &state, AudacityProject &) const override;
+      const wxMouseState &state, WavacityProject &) const override;
 
    bool StopsOnKeystroke () override { return true; }
 
@@ -71,7 +71,7 @@ public:
    static UIHandlePtr HitTest
       (std::weak_ptr<SoloButtonHandle> &holder,
        const wxMouseState &state, const wxRect &rect,
-       const AudacityProject *pProject, const std::shared_ptr<Track> &pTrack);
+       const WavacityProject *pProject, const std::shared_ptr<Track> &pTrack);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -90,11 +90,11 @@ public:
 
 protected:
    Result CommitChanges
-      (const wxMouseEvent &event, AudacityProject *pProject, wxWindow *pParent)
+      (const wxMouseEvent &event, WavacityProject *pProject, wxWindow *pParent)
       override;
 
    TranslatableString Tip(
-      const wxMouseState &state, AudacityProject &) const override;
+      const wxMouseState &state, WavacityProject &) const override;
 
    bool StopsOnKeystroke () override { return true; }
 
@@ -102,7 +102,7 @@ public:
    static UIHandlePtr HitTest
       (std::weak_ptr<EffectsButtonHandle> &holder,
        const wxMouseState &state, const wxRect &rect,
-       const AudacityProject *pProject, const std::shared_ptr<Track> &pTrack);
+       const WavacityProject *pProject, const std::shared_ptr<Track> &pTrack);
 };
 
 #endif

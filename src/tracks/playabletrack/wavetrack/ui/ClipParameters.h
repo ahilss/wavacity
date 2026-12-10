@@ -15,7 +15,7 @@ Matthieu Hodgkinson split from class WaveChannelView.h
 class ZoomInfo;
 class ClipTimes;
 
-struct AUDACITY_DLL_API ClipParameters
+struct WAVACITY_DLL_API ClipParameters
 {
    // Do a bunch of calculations common to waveform and spectrum drawing.
    ClipParameters(

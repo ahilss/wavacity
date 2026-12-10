@@ -541,7 +541,7 @@ bool IsBundledPlugin(const PluginDescriptor* plug)
    auto pluginPath = wxFileName(plug->GetPath());
    pluginPath.MakeAbsolute();
 #ifdef __WXWASM__
-   return pluginPath.GetPath() == wxT("/share/audacity/plug-ins");
+   return pluginPath.GetPath() == wxT("/share/wavacity/plug-ins");
 #else
    auto applicationResourcePath = wxFileName(FileNames::ResourcesDir());
    return pluginPath.GetPath().StartsWith(applicationResourcePath.GetPath());

@@ -7,8 +7,8 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_STATELESS_PER_TRACK_EFFECT__
-#define __AUDACITY_STATELESS_PER_TRACK_EFFECT__
+#ifndef __WAVACITY_STATELESS_PER_TRACK_EFFECT__
+#define __WAVACITY_STATELESS_PER_TRACK_EFFECT__
 
 #include "PerTrackEffect.h"
 #include "BasicEffectUIServices.h"

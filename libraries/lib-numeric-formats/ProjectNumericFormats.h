@@ -7,15 +7,15 @@
  Paul Licameli split from ProjectSettings.cpp
  
  **********************************************************************/
-#ifndef __AUDACITY_PROJECT_NUMERIC_FORMATS__
-#define __AUDACITY_PROJECT_NUMERIC_FORMATS__
+#ifndef __WAVACITY_PROJECT_NUMERIC_FORMATS__
+#define __WAVACITY_PROJECT_NUMERIC_FORMATS__
 
 #include "ClientData.h"
 #include "ComponentInterfaceSymbol.h"
 #include "NumericConverterType.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 
 struct ProjectNumericFormatsEvent {
    const enum Type : int {
@@ -33,10 +33,10 @@ class NUMERIC_FORMATS_API ProjectNumericFormats final
    , public Observer::Publisher<ProjectNumericFormatsEvent>
 {
 public:
-   static ProjectNumericFormats &Get(AudacityProject &project);
-   static const ProjectNumericFormats &Get(const AudacityProject &project);
+   static ProjectNumericFormats &Get(WavacityProject &project);
+   static const ProjectNumericFormats &Get(const WavacityProject &project);
 
-   explicit ProjectNumericFormats(const AudacityProject& project);
+   explicit ProjectNumericFormats(const WavacityProject& project);
    ~ProjectNumericFormats() override;
 
    // Selection Format
@@ -57,7 +57,7 @@ public:
    NumericFormatSymbol LookupFormat(const NumericConverterType& type, const wxString& identifier);
 
 private:
-   const AudacityProject& mProject;
+   const WavacityProject& mProject;
    
    NumericFormatID mSelectionFormat;
    NumericFormatID mFrequencySelectionFormatName;

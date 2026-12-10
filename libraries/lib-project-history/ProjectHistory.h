@@ -8,13 +8,13 @@ Paul Licameli split from ProjectManager.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_HISTORY__
-#define __AUDACITY_PROJECT_HISTORY__
+#ifndef __WAVACITY_PROJECT_HISTORY__
+#define __WAVACITY_PROJECT_HISTORY__
 
 #include "ClientData.h"
 #include "GlobalVariable.h"
 
-class AudacityProject;
+class WavacityProject;
 struct UndoState;
 enum class UndoPush : unsigned char;
 
@@ -29,13 +29,13 @@ public:
     current state changes because of undo or redo
     */
    struct PROJECT_HISTORY_API AutoSave : GlobalHook<AutoSave,
-      void(AudacityProject &)
+      void(WavacityProject &)
    > {};
 
-   static ProjectHistory &Get( AudacityProject &project );
-   static const ProjectHistory &Get( const AudacityProject &project );
+   static ProjectHistory &Get( WavacityProject &project );
+   static const ProjectHistory &Get( const WavacityProject &project );
 
-   explicit ProjectHistory( AudacityProject &project )
+   explicit ProjectHistory( WavacityProject &project )
       : mProject{ project }
    {}
    ProjectHistory( const ProjectHistory & ) = delete;
@@ -64,7 +64,7 @@ public:
    void SetDirty( bool value ) { mDirty = value; }
 
 private:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    bool mDirty{ false };
 };

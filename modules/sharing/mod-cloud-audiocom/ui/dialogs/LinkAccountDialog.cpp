@@ -25,7 +25,7 @@ namespace audacity::cloud::audiocom::sync
 {
 
 LinkAccountDialog::LinkAccountDialog(
-   const AudacityProject* project, const TranslatableString& alternativeButtonText)
+   const WavacityProject* project, const TranslatableString& alternativeButtonText)
     : AudioComDialogBase { project }
 {
    AddTitle(XO("You are not signed in"));

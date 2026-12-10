@@ -1,13 +1,13 @@
 //
 //  wxPanelWrapper.h
-//  Audacity
+//  Wavacity
 //
 //  Created by Paul Licameli on 6/25/16.
 //
 //
 
-#ifndef __AUDACITY_WXPANEL_WRAPPER__
-#define __AUDACITY_WXPANEL_WRAPPER__
+#ifndef __WAVACITY_WXPANEL_WRAPPER__
+#define __WAVACITY_WXPANEL_WRAPPER__
 
 #include <wx/panel.h> // to inherit
 #include <wx/dialog.h> // to inherit
@@ -212,11 +212,11 @@ public:
 
 \brief Wrap wxMessageDialog so that caption IS translatable.
 ********************************************************************************/
-class WX_WRAPPERS_API AudacityMessageDialog
+class WX_WRAPPERS_API WavacityMessageDialog
    : public wxTabTraversalWrapper< wxMessageDialog >
 {
 public:
-    AudacityMessageDialog(
+    WavacityMessageDialog(
          wxWindow *parent,
          const TranslatableString &message,
          const TranslatableString &caption, // don't use = wxMessageBoxCaptionStr,
@@ -225,7 +225,7 @@ public:
    : wxTabTraversalWrapper< wxMessageDialog>
       ( parent, message.Translation(), caption.Translation(), style, pos )
    {}
-   ~AudacityMessageDialog();
+   ~WavacityMessageDialog();
 };
 
 #endif

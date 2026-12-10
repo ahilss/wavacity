@@ -8,26 +8,26 @@ Paul Licameli split from Menus.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMON_COMMAND_FLAGS__
-#define __AUDACITY_COMMON_COMMAND_FLAGS__
+#ifndef __WAVACITY_COMMON_COMMAND_FLAGS__
+#define __WAVACITY_COMMON_COMMAND_FLAGS__
 
 
 
 #include "CommandFlag.h"
 
-AUDACITY_DLL_API
-bool EditableTracksSelectedPred( const AudacityProject &project );
+WAVACITY_DLL_API
+bool EditableTracksSelectedPred( const WavacityProject &project );
 
-AUDACITY_DLL_API
-bool AudioIOBusyPred( const AudacityProject &project );
+WAVACITY_DLL_API
+bool AudioIOBusyPred( const WavacityProject &project );
 
-AUDACITY_DLL_API
-bool TimeSelectedPred( const AudacityProject &project );
+WAVACITY_DLL_API
+bool TimeSelectedPred( const WavacityProject &project );
 
-AUDACITY_DLL_API
+WAVACITY_DLL_API
 const CommandFlagOptions &cutCopyOptions();
 
-extern AUDACITY_DLL_API const ReservedCommandFlag
+extern WAVACITY_DLL_API const ReservedCommandFlag
    &AudioIONotBusyFlag(),
    &StereoRequiredFlag(),  //lda
    &NoiseReductionTimeSelectedFlag(),
@@ -38,11 +38,11 @@ extern AUDACITY_DLL_API const ReservedCommandFlag
    &AnyTracksSelectedFlag(),
    &TrackPanelHasFocus();  //lll
 
-extern AUDACITY_DLL_API const ReservedCommandFlag
+extern WAVACITY_DLL_API const ReservedCommandFlag
    &AudioIOBusyFlag(), // lll
    &CaptureNotBusyFlag();
 
-extern AUDACITY_DLL_API const ReservedCommandFlag
+extern WAVACITY_DLL_API const ReservedCommandFlag
    &LabelTracksExistFlag(),
    &UndoAvailableFlag(),
    &RedoAvailableFlag(),

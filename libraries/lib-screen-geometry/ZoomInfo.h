@@ -8,13 +8,13 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ZOOM_INFO__
-#define __AUDACITY_ZOOM_INFO__
+#ifndef __WAVACITY_ZOOM_INFO__
+#define __WAVACITY_ZOOM_INFO__
 
 #include <cstdint>
 #include <vector>
 
-class AudacityProject;
+class WavacityProject;
 
 // See big pictorial comment in TrackPanel.cpp for explanation of these numbers
 enum : int {

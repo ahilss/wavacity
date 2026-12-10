@@ -9,7 +9,7 @@
 *******************************************************************//**
 
 \class DemoCommand
-\brief An AudacityCommand that does nothing but provide 
+\brief A WavacityCommand that does nothing but provide
 parameters.  It is for development purposes.
 
 *//****************************************************************//**
@@ -27,7 +27,7 @@ parameters.  It is for development purposes.
 
 #include "SettingsVisitor.h"
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "../widgets/valnum.h"
 #include "CommandContext.h"
 

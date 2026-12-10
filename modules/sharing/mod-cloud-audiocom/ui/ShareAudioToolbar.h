@@ -12,7 +12,7 @@
 
 #include "toolbars/ToolBar.h"
 
-class AudacityProject;
+class WavacityProject;
 
 namespace audacity::cloud
 {
@@ -21,11 +21,11 @@ class ShareAudioToolbar final : public ToolBar
 public:
    static Identifier ID();
 
-   explicit ShareAudioToolbar(AudacityProject& project);
+   explicit ShareAudioToolbar(WavacityProject& project);
    ~ShareAudioToolbar() override;
 
-   static ShareAudioToolbar& Get(AudacityProject& project);
-   static const ShareAudioToolbar& Get(const AudacityProject& project);
+   static ShareAudioToolbar& Get(WavacityProject& project);
+   static const ShareAudioToolbar& Get(const WavacityProject& project);
 
 private:
    void Create(wxWindow* parent) override;

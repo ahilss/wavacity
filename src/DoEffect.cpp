@@ -9,9 +9,9 @@
 
 **********************************************************************/
 #include "DoEffect.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "Effect.h"
-#include "AudacityApplicationLogic.h"
+#include "WavacityApplicationLogic.h"
 #include "ProjectAudioManager.h"
 #include "ProjectWindows.h"
 #include "SelectUtilities.h"
@@ -21,14 +21,14 @@
 
 namespace
 {
-AudacityApplicationLogic::StopPlaybackCb StopPlaybackCb(AudacityProject& project)
+WavacityApplicationLogic::StopPlaybackCb StopPlaybackCb(WavacityProject& project)
 {
    return [&]() { ProjectAudioManager::Get(project).Stop(); };
 }
 } // namespace
 
 bool EffectUI::DoEffect(
-   const PluginID& ID, AudacityProject& project, unsigned flags)
+   const PluginID& ID, WavacityProject& project, unsigned flags)
 {
    auto getShowEffectHostInterfaceCb =
       [window = &GetProjectFrame(project)](
@@ -39,7 +39,7 @@ bool EffectUI::DoEffect(
                                 effect, *window, EffectUI::DialogFactory,
                                 pInstance, access, true);
       };
-   AudacityApplicationLogic::ShowEffectHostInterfaceAsyncCb showAsync;
+   WavacityApplicationLogic::ShowEffectHostInterfaceAsyncCb showAsync;
 #ifdef __WXWASM__
    showAsync = [window = &GetProjectFrame(project)](
       Effect& effect,
@@ -55,7 +55,7 @@ bool EffectUI::DoEffect(
    auto selectAllIfNoneCb = [&]() {
       SelectUtilities::SelectAllIfNone(project);
    };
-   return AudacityApplicationLogic::DoEffect(
+   return WavacityApplicationLogic::DoEffect(
       ID, project, flags, std::move(getShowEffectHostInterfaceCb),
       StopPlaybackCb(project), std::move(selectAllIfNoneCb), std::move(showAsync));
 }

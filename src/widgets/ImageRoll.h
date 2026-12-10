@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_IMAGE_ROLL__
-#define __AUDACITY_IMAGE_ROLL__
+#ifndef __WAVACITY_IMAGE_ROLL__
+#define __WAVACITY_IMAGE_ROLL__
 
 #include <vector>
 // #include <wx/dc.h> // for enum wxRasterOperationMode
@@ -24,7 +24,7 @@
 // wxImage copies cheaply with reference counting
 using ImageArray = std::vector<wxImage>;
 
-class AUDACITY_DLL_API ImageRoll
+class WAVACITY_DLL_API ImageRoll
 {
  public:
    enum RollType {
@@ -69,4 +69,4 @@ class AUDACITY_DLL_API ImageRoll
    wxSize       mMaxSize;
 };
 
-#endif // __AUDACITY_IMAGE_ROLL__
+#endif // __WAVACITY_IMAGE_ROLL__

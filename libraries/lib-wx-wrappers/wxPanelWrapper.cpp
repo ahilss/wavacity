@@ -1,6 +1,6 @@
 //
 //  wxPanelWrapper.cpp
-//  Audacity
+//  Wavacity
 //
 //  Created by Paul Licameli on 6/25/16.
 //
@@ -84,4 +84,4 @@ void wxDialogWrapper::SetName()
    wxDialog::SetName( wxDialog::GetTitle() );
 }
 
-AudacityMessageDialog::~AudacityMessageDialog() = default;
+WavacityMessageDialog::~WavacityMessageDialog() = default;

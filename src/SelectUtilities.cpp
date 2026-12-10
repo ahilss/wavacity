@@ -12,7 +12,7 @@
 
 #include <wx/frame.h>
 
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "AudioIO.h"
 #include "CommonCommandFlags.h"
 #include "Project.h"
@@ -36,7 +36,7 @@ namespace {
 // Temporal selection (not TimeTrack selection)
 // potentially for all wave tracks.
 void DoSelectTimeAndAudioTracks(
-   AudacityProject &project, bool bAllTime, bool bAllTracks)
+   WavacityProject &project, bool bAllTime, bool bAllTracks)
 {
    auto &tracks = TrackList::Get(project);
    auto &selectedRegion = ViewInfo::Get(project).selectedRegion;
@@ -58,7 +58,7 @@ void DoSelectTimeAndAudioTracks(
 namespace SelectUtilities {
 
 void DoSelectTimeAndTracks
-(AudacityProject &project, bool bAllTime, bool bAllTracks)
+(WavacityProject &project, bool bAllTime, bool bAllTracks)
 {
    auto &tracks = TrackList::Get( project );
    auto &selectedRegion = ViewInfo::Get( project ).selectedRegion;
@@ -74,7 +74,7 @@ void DoSelectTimeAndTracks
    }
 }
 
-void SelectNone( AudacityProject &project )
+void SelectNone( WavacityProject &project )
 {
    auto &tracks = TrackList::Get( project );
    for (auto t : tracks)
@@ -86,7 +86,7 @@ void SelectNone( AudacityProject &project )
 
 // Select the full time range, if no
 // time range is selected.
-void SelectAllIfNone( AudacityProject &project )
+void SelectAllIfNone( WavacityProject &project )
 {
    auto &viewInfo = ViewInfo::Get( project );
    auto flags = CommandManager::Get( project ).GetUpdateFlags();
@@ -97,7 +97,7 @@ void SelectAllIfNone( AudacityProject &project )
 
 // Select the full time range, if no time range is selected and
 // selecting is allowed. Returns "false" selecting not allowed.
-bool SelectAllIfNoneAndAllowed( AudacityProject &project )
+bool SelectAllIfNoneAndAllowed( WavacityProject &project )
 {
    auto allowed = gPrefs->ReadBool(wxT("/GUI/SelectAllOnNone"), false);
    auto &viewInfo = ViewInfo::Get( project );
@@ -114,7 +114,7 @@ bool SelectAllIfNoneAndAllowed( AudacityProject &project )
 }
 
 void DoListSelection(
-   AudacityProject &project, Track &t, bool shift, bool ctrl, bool modifyState)
+   WavacityProject &project, Track &t, bool shift, bool ctrl, bool modifyState)
 {
    auto &tracks = TrackList::Get(project);
    auto &selectionState = SelectionState::Get(project);
@@ -134,12 +134,12 @@ void DoListSelection(
       ProjectHistory::Get(project).ModifyState(true);
 }
 
-void DoSelectAll(AudacityProject &project)
+void DoSelectAll(WavacityProject &project)
 {
    DoSelectTimeAndTracks( project, true, true );
 }
 
-void DoSelectAllAudio(AudacityProject &project)
+void DoSelectAllAudio(WavacityProject &project)
 {
    DoSelectTimeAndAudioTracks( project, true, true );
 }
@@ -149,7 +149,7 @@ void DoSelectAllAudio(AudacityProject &project)
 // There is an argument for making it just count wave tracks,
 // However you could then not select a label and cut it,
 // without this function selecting all tracks.
-void DoSelectSomething(AudacityProject &project)
+void DoSelectSomething(WavacityProject &project)
 {
    auto &tracks = TrackList::Get( project );
    auto &selectedRegion = ViewInfo::Get( project ).selectedRegion;
@@ -161,7 +161,7 @@ void DoSelectSomething(AudacityProject &project)
       DoSelectTimeAndTracks(project, bTime, bTracks);
 }
 
-void ActivatePlayRegion(AudacityProject &project)
+void ActivatePlayRegion(WavacityProject &project)
 {
    auto &viewInfo = ViewInfo::Get( project );
    auto &playRegion = viewInfo.playRegion;
@@ -179,7 +179,7 @@ void ActivatePlayRegion(AudacityProject &project)
    CommandManager::Get(project).UpdateCheckmarks();
 }
 
-void InactivatePlayRegion(AudacityProject &project)
+void InactivatePlayRegion(WavacityProject &project)
 {
    auto &viewInfo = ViewInfo::Get( project );
    auto &playRegion = viewInfo.playRegion;
@@ -193,7 +193,7 @@ void InactivatePlayRegion(AudacityProject &project)
    CommandManager::Get(project).UpdateCheckmarks();
 }
 
-void TogglePlayRegion(AudacityProject &project)
+void TogglePlayRegion(WavacityProject &project)
 {
    auto &viewInfo = ViewInfo::Get( project );
    auto &playRegion = viewInfo.playRegion;
@@ -203,7 +203,7 @@ void TogglePlayRegion(AudacityProject &project)
       ActivatePlayRegion(project);
 }
 
-void ClearPlayRegion(AudacityProject &project)
+void ClearPlayRegion(WavacityProject &project)
 {
    auto &viewInfo = ViewInfo::Get( project );
    auto &playRegion = viewInfo.playRegion;
@@ -213,7 +213,7 @@ void ClearPlayRegion(AudacityProject &project)
       InactivatePlayRegion(project);
 }
 
-void SetPlayRegionToSelection(AudacityProject &project)
+void SetPlayRegionToSelection(WavacityProject &project)
 {
    auto &viewInfo = ViewInfo::Get( project );
    auto &playRegion = viewInfo.playRegion;
@@ -223,7 +223,7 @@ void SetPlayRegionToSelection(AudacityProject &project)
       ActivatePlayRegion(project);
 }
 
-void OnSetRegion(AudacityProject &project,
+void OnSetRegion(WavacityProject &project,
    bool left, bool selection, const TranslatableString &dialogTitle)
 {
    auto token = ProjectAudioIO::Get( project ).GetAudioIOToken();

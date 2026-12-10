@@ -27,14 +27,14 @@
 //
 // Module registration entry point
 //
-// This is the symbol that Audacity looks for when the module is built as a
+// This is the symbol that Wavacity looks for when the module is built as a
 // dynamic library.
 //
-// When the module is builtin to Audacity, we use the same function, but it is
+// When the module is builtin to Wavacity, we use the same function, but it is
 // declared static so as not to clash with other builtin modules.
 //
 // ============================================================================
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(WavacityModule)
 {
    // Create our effects module and register
    // Trust the module manager not to leak this
@@ -46,7 +46,7 @@ DECLARE_PROVIDER_ENTRY(AudacityModule)
 // Register this as a builtin module
 //
 // We also take advantage of the fact that wxModules are initialized before
-// the wxApp::OnInit() method is called.  We check to see if Audacity was
+// the wxApp::OnInit() method is called.  We check to see if Wavacity was
 // executed to scan a VST effect in a different process.
 //
 // ============================================================================
@@ -89,12 +89,12 @@ VendorSymbol VSTEffectsModule::GetVendor() const
 wxString VSTEffectsModule::GetVersion() const
 {
    // This "may" be different if this were to be maintained as a separate DLL
-   return AUDACITY_VERSION_STRING;
+   return WAVACITY_VERSION_STRING;
 }
 
 TranslatableString VSTEffectsModule::GetDescription() const
 {
-   return XO("Adds the ability to use VST effects in Audacity.");
+   return XO("Adds the ability to use VST effects in Wavacity.");
 }
 
 // ============================================================================
@@ -278,7 +278,7 @@ unsigned VSTEffectsModule::DiscoverPluginsAtPath(
    {
       auto effectIDs = effect.GetEffectIDs();
       if(effectIDs.empty())
-         //Each VST plugin path in Audacity should have id(index) part in it
+         //Each VST plugin path in Wavacity should have id(index) part in it
          effectIDs.push_back(0);
 
       for(auto id : effectIDs)

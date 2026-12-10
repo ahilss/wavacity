@@ -15,7 +15,7 @@ modelled on BuiltinEffectsModule
 
 
 #include "LoadCommands.h"
-#include "AudacityCommand.h"
+#include "WavacityCommand.h"
 #include "ModuleManager.h"
 #include "PluginInterface.h"
 
@@ -47,13 +47,13 @@ void BuiltinCommandsModule::DoRegistration(
 // ============================================================================
 // Module registration entry point
 //
-// This is the symbol that Audacity looks for when the module is built as a
+// This is the symbol that Wavacity looks for when the module is built as a
 // dynamic library.
 //
-// When the module is builtin to Audacity, we use the same function, but it is
+// When the module is builtin to Wavacity, we use the same function, but it is
 // declared static so as not to clash with other builtin modules.
 // ============================================================================
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(WavacityModule)
 {
    // Create and register the importer
    // Trust the module manager not to leak this
@@ -101,12 +101,12 @@ VendorSymbol BuiltinCommandsModule::GetVendor() const
 wxString BuiltinCommandsModule::GetVersion() const
 {
    // This "may" be different if this were to be maintained as a separate DLL
-   return AUDACITY_VERSION_STRING;
+   return WAVACITY_VERSION_STRING;
 }
 
 TranslatableString BuiltinCommandsModule::GetDescription() const
 {
-   return XO("Provides builtin commands to Audacity");
+   return XO("Provides builtin commands to Wavacity");
 }
 
 // ============================================================================
@@ -154,7 +154,7 @@ void BuiltinCommandsModule::AutoRegisterPlugins(PluginManagerInterface & pm)
          // Uses Generic Registration, not Default.
          // Registers as TypeGeneric, not TypeEffect.
          DiscoverPluginsAtPath(path, ignoredErrMsg,
-            PluginManagerInterface::AudacityCommandRegistrationCallback);
+            PluginManagerInterface::WavacityCommandRegistrationCallback);
       }
    }
 }
@@ -203,7 +203,7 @@ bool BuiltinCommandsModule::CheckPluginExist(const PluginPath& path) const
 // BuiltinCommandsModule implementation
 // ============================================================================
 
-std::unique_ptr<AudacityCommand> BuiltinCommandsModule::Instantiate(const PluginPath & path)
+std::unique_ptr<WavacityCommand> BuiltinCommandsModule::Instantiate(const PluginPath & path)
 {
    wxASSERT(path.StartsWith(BUILTIN_GENERIC_COMMAND_PREFIX));
    auto iter = mCommands.find( path );

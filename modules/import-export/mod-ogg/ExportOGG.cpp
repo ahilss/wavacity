@@ -126,7 +126,7 @@ class OGGExportProcessor final : public ExportProcessor
 public:
    ~OGGExportProcessor() override;
 
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -137,7 +137,7 @@ public:
    ExportResult Process(ExportProcessorDelegate& delegate) override;
 
 private:
-   static void FillComment(AudacityProject *project, vorbis_comment *comment, const Tags *metadata);
+   static void FillComment(WavacityProject *project, vorbis_comment *comment, const Tags *metadata);
 };
 
 class ExportOGG final : public ExportPlugin
@@ -185,7 +185,7 @@ OGGExportProcessor::~OGGExportProcessor()
 }
 
 
-bool OGGExportProcessor::Initialize(AudacityProject& project,
+bool OGGExportProcessor::Initialize(WavacityProject& project,
    const Parameters& parameters,
    const wxFileNameWrapper& fName,
    double t0, double t1, bool selectionOnly,
@@ -376,7 +376,7 @@ std::unique_ptr<ExportProcessor> ExportOGG::CreateProcessor(int format) const
 }
 
 
-void OGGExportProcessor::FillComment(AudacityProject *project, vorbis_comment *comment, const Tags *metadata)
+void OGGExportProcessor::FillComment(WavacityProject *project, vorbis_comment *comment, const Tags *metadata)
 {
    // Retrieve tags from project if not over-ridden
    if (metadata == NULL)

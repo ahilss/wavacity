@@ -13,7 +13,7 @@
 #include "ProjectWindows.h"
 #include "SelectFile.h"
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "widgets/Grid.h"
 #include "HelpSystem.h"
 #include "XMLFileReader.h"
@@ -617,7 +617,7 @@ void TagsEditorDialog::OnEdit(wxCommandEvent & WXUNUSED(event))
    wxFileName fn(FileNames::DataDir(), wxT("genres.txt"));
    wxFile f(fn.GetFullPath(), wxFile::write);
    if (!f.IsOpened() || !f.Write(tc->GetValue())) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Unable to save genre file."),
          XO("Reset Genres") );
       return;
@@ -630,7 +630,7 @@ void TagsEditorDialog::OnEdit(wxCommandEvent & WXUNUSED(event))
 
 void TagsEditorDialog::OnReset(wxCommandEvent & WXUNUSED(event))
 {
-   int id = AudacityMessageBox(
+   int id = WavacityMessageBox(
       XO("Are you sure you want to reset the genre list to defaults?"),
       XO("Reset Genres"),
       wxYES_NO);
@@ -649,7 +649,7 @@ void TagsEditorDialog::OnReset(wxCommandEvent & WXUNUSED(event))
                (!tf.Exists() && tf.Create());
 
    if (!open) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Unable to open genre file."),
          XO("Reset Genres") );
       local.LoadGenres();
@@ -663,7 +663,7 @@ void TagsEditorDialog::OnReset(wxCommandEvent & WXUNUSED(event))
    }
 
    if (!tf.Write()) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Unable to save genre file."),
          XO("Reset Genres") );
       local.LoadGenres();
@@ -708,7 +708,7 @@ void TagsEditorDialog::OnLoad(wxCommandEvent & WXUNUSED(event))
    XMLFileReader reader;
    if (!reader.Parse(&temp, fn)) {
       // Inform user of load failure
-      AudacityMessageBox(
+      WavacityMessageBox(
          reader.GetErrorStr(),
          XO("Error Loading Metadata"),
          wxOK | wxCENTRE,
@@ -1017,7 +1017,7 @@ bool TagsEditorDialog::IsWindowRectValid(const wxRect *windowRect) const
 #include "ProjectHistory.h"
 #include <wx/frame.h>
 
-bool TagsEditorDialog::EditProjectMetadata(AudacityProject &project,
+bool TagsEditorDialog::EditProjectMetadata(WavacityProject &project,
    const TranslatableString &title,
    const TranslatableString &shortUndoDescription)
 {

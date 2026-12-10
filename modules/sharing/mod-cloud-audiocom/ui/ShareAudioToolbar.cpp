@@ -49,7 +49,7 @@ Identifier ShareAudioToolbar::ID()
    return wxT("Share Audio");
 }
 
-ShareAudioToolbar::ShareAudioToolbar(AudacityProject& project)
+ShareAudioToolbar::ShareAudioToolbar(WavacityProject& project)
     : ToolBar(project, XO("Share Audio"), ID())
 {
 }
@@ -58,16 +58,16 @@ ShareAudioToolbar::~ShareAudioToolbar()
 {
 }
 
-ShareAudioToolbar& ShareAudioToolbar::Get(AudacityProject& project)
+ShareAudioToolbar& ShareAudioToolbar::Get(WavacityProject& project)
 {
    auto& toolManager = ToolManager::Get(project);
    return *static_cast<ShareAudioToolbar*>(
       toolManager.GetToolBar(ID()));
 }
 
-const ShareAudioToolbar& ShareAudioToolbar::Get(const AudacityProject& project)
+const ShareAudioToolbar& ShareAudioToolbar::Get(const WavacityProject& project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
 void ShareAudioToolbar::Create(wxWindow* parent)
@@ -242,7 +242,7 @@ void ShareAudioToolbar::ArrangeButtons()
 }
 
 static RegisteredToolbarFactory factory {
-   [](AudacityProject& project)
+   [](WavacityProject& project)
    { return ToolBar::Holder { safenew ShareAudioToolbar { project } }; }
 };
 

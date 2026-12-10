@@ -233,7 +233,7 @@ private:
 
 PrefsPanel::Registration sAttachment {
    "AudioComPrefsPanel",
-   [](wxWindow* parent, wxWindowID winid, AudacityProject*) -> PrefsPanel*
+   [](wxWindow* parent, wxWindowID winid, WavacityProject*) -> PrefsPanel*
    {
       assert(parent != nullptr);
       return parent != nullptr ? safenew AudioComPrefsPanel(parent, winid) :

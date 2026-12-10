@@ -31,7 +31,7 @@
 #include "Prefs.h"
 #include "ShuttleGui.h"
 #include "TempDirectory.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "ReadOnlyText.h"
 #include "FileNames.h"
 
@@ -297,7 +297,7 @@ void DirectoriesPrefs::OnTempBrowse(wxCommandEvent &evt)
          return;
       }
 
-      // Append an "audacity_temp" directory to this path if necessary (the
+      // Append an "wavacity_temp" directory to this path if necessary (the
       // default, the existing pref (as stored in the control), and any path
       // ending in a directory with the same name as what we'd add should be OK
       // already)
@@ -308,7 +308,7 @@ void DirectoriesPrefs::OnTempBrowse(wxCommandEvent &evt)
       // Clearing Bug 1271 residual issue.  Let's NOT have temp in the name.
       newDirName = wxT("SessionData");
 #else
-      newDirName = wxT(".audacity_temp");
+      newDirName = wxT(".wavacity_temp");
 #endif
       auto dirsInPath = tmpDirPath.GetDirs();
 
@@ -386,7 +386,7 @@ void DirectoriesPrefs::OnBrowse(wxCommandEvent &evt)
 // message is the explanation given to the user to show for which case is the directory creation is prompted.
 bool CreateDirectory(const wxString pathString, const TranslatableString & message) {
    const wxFileName path { pathString };
-   int ans = AudacityMessageBox(
+   int ans = WavacityMessageBox(
       message +
       XO("\nDirectory %s does not exist. Create it?")
          .Format( pathString ),
@@ -420,7 +420,7 @@ bool DirectoriesPrefs::Validate()
 
    wxString path{Temp.GetPath()};
    if( !IsTempDirectoryNameOK( path ) ) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Directory %s is not suitable (at risk of being cleaned out)")
             .Format( path ),
          XO("Error"),
@@ -443,7 +443,7 @@ bool DirectoriesPrefs::Validate()
       Temp.AppendDir(wxT("canicreate"));
       path =  Temp.GetPath();
       if (!Temp.Mkdir(0755)) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("Directory %s is not writable")
                .Format( path ),
             XO("Error"),
@@ -457,9 +457,9 @@ bool DirectoriesPrefs::Validate()
    wxFileName oldDir;
    oldDir.SetPath(TempDir());
    if (Temp != oldDir) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO(
-"Changes to temporary directory will not take effect until Audacity is restarted"),
+"Changes to temporary directory will not take effect until Wavacity is restarted"),
          XO("Temp Directory Update"),
          wxOK | wxCENTRE | wxICON_INFORMATION);
    }
@@ -515,7 +515,7 @@ bool DirectoriesPrefs::Commit()
 PrefsPanel::Factory
 DirectoriesPrefsFactory()
 {
-   return [](wxWindow *parent, wxWindowID winid, AudacityProject *)
+   return [](wxWindow *parent, wxWindowID winid, WavacityProject *)
    {
       wxASSERT(parent); // to justify safenew
       return safenew DirectoriesPrefs(parent, winid);

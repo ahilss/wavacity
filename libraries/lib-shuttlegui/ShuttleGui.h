@@ -6,7 +6,7 @@
 
   James Crook
 
-  Audacity is free software.
+  Wavacity is free software.
   This file is licensed under the wxWidgets license, see License.txt
 
 **********************************************************************/
@@ -637,7 +637,7 @@ SHUTTLEGUI_API std::unique_ptr<wxSizer> CreateStdButtonSizer( wxWindow *parent,
                                long buttons = eOkButton | eCancelButton,
                                wxWindow *extra = NULL );
 
-// ShuttleGui extends ShuttleGuiBase with Audacity specific extensions.
+// ShuttleGui extends ShuttleGuiBase with Wavacity specific extensions.
 class SHUTTLEGUI_API ShuttleGui /* not final */ : public ShuttleGuiBase
 {
 public:

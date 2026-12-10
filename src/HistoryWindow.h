@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_HISTORY_WINDOW__
-#define __AUDACITY_HISTORY_WINDOW__
+#ifndef __WAVACITY_HISTORY_WINDOW__
+#define __WAVACITY_HISTORY_WINDOW__
 
 #include "Observer.h"
 #include "Prefs.h"
@@ -21,7 +21,7 @@ class wxListEvent;
 class wxSpinCtrl;
 class wxTextCtrl;
 struct AudioIOEvent;
-class AudacityProject;
+class WavacityProject;
 class ShuttleGui;
 class UndoManager;
 
@@ -30,7 +30,7 @@ class HistoryDialog final : public wxDialogWrapper,
 {
 
  public:
-   HistoryDialog(AudacityProject * parent, UndoManager *manager);
+   HistoryDialog(WavacityProject * parent, UndoManager *manager);
 
    void UpdateDisplayForClipboard(struct ClipboardChangeMessage);
    void UpdateDisplay(struct UndoRedoMessage);
@@ -63,7 +63,7 @@ class HistoryDialog final : public wxDialogWrapper,
       , mClipboardSubscription
    ;
 
-   AudacityProject   *mProject;
+   WavacityProject   *mProject;
    UndoManager       *mManager;
    wxListCtrl        *mList;
    wxTextCtrl        *mTotal;

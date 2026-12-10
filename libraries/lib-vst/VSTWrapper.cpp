@@ -80,14 +80,14 @@ intptr_t VSTWrapper::AudioMaster(AEffect * effect,
          return 1;
 
       case audioMasterGetProductString:
-         strcpy((char *) ptr, "Audacity");         // Do not translate, max 64 + 1 for null terminator
+         strcpy((char *) ptr, "Wavacity");         // Do not translate, max 64 + 1 for null terminator
          return 1;
 
       case audioMasterGetVendorVersion:
-         return (intptr_t) (AUDACITY_VERSION << 24 |
-                            AUDACITY_RELEASE << 16 |
-                            AUDACITY_REVISION << 8 |
-                            AUDACITY_MODLEVEL);
+         return (intptr_t) (WAVACITY_VERSION << 24 |
+                            WAVACITY_RELEASE << 16 |
+                            WAVACITY_REVISION << 8 |
+                            WAVACITY_MODLEVEL);
 
       // Some (older) effects depend on an effIdle call when requested.  An
       // example is the Antress Modern plugins which uses the call to update
@@ -414,8 +414,8 @@ bool VSTWrapper::Load()
    // Attempt to load it
    //
    // Spent a few days trying to figure out why some VSTs where running okay and
-   // others were hit or miss.  The cause was that we export all of Audacity's
-   // symbols and some of the loaded libraries were picking up Audacity's and
+   // others were hit or miss.  The cause was that we export all of Wavacity's
+   // symbols and some of the loaded libraries were picking up Wavacity's and
    // not their own.
    //
    // So far, I've only seen this issue on Linux, but we might just be getting
@@ -423,7 +423,7 @@ bool VSTWrapper::Load()
    // the better.
    //
    // To get around the problem, I just added the RTLD_DEEPBIND flag to the load
-   // and that "basically" puts Audacity last when the loader needs to resolve
+   // and that "basically" puts Wavacity last when the loader needs to resolve
    // symbols.
    //
    // Once we define a proper external API, the flags can be removed.
@@ -550,7 +550,7 @@ bool VSTWrapper::Load()
 
          // Make sure we start out with a valid program selection
          // I've found one plugin (SoundHack +morphfilter) that will
-         // crash Audacity when saving the initial default parameters
+         // crash Wavacity when saving the initial default parameters
          // with this.
          callSetProgram(0);
 
@@ -1700,7 +1700,7 @@ void VSTWrapper::ForEachParameter(ParameterVisitor visitor) const
           after normalizing.  A question is whether the normalizing was ever
           really needed for saving in a wxConfigFile.  Maybe not.  But then
           redefinition of the keys stored in the file may introduce versioning
-          difficulties if there is an attempt to fix this in future Audacity.
+          difficulties if there is an attempt to fix this in future Wavacity.
           */
          name = CommandParameters::NormalizeName(name);
 

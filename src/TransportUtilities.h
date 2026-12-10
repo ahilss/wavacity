@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRANSPORT_UTILITIES__
-#define __AUDACITY_TRANSPORT_UTILITIES__
+#ifndef __WAVACITY_TRANSPORT_UTILITIES__
+#define __WAVACITY_TRANSPORT_UTILITIES__
 
 struct AudioIOStartStreamOptions;
 class CommandContext;
@@ -19,7 +19,7 @@ class TrackList;
 class TransportSequences;
 enum class PlayMode : int;
 
-struct AUDACITY_DLL_API TransportUtilities
+struct WAVACITY_DLL_API TransportUtilities
 {
    static void PlayCurrentRegionAndWait(
       const CommandContext &context,

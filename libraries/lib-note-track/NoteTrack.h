@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_NOTETRACK__
-#define __AUDACITY_NOTETRACK__
+#ifndef __WAVACITY_NOTETRACK__
+#define __WAVACITY_NOTETRACK__
 
 #include <utility>
 #include "AudioIOSequences.h"
@@ -81,7 +81,7 @@ public:
    static EnumSetting<bool> AllegroStyleSetting;
 
    // Construct and also build all attachments
-   static NoteTrack *New(AudacityProject &project);
+   static NoteTrack *New(WavacityProject &project);
 
    NoteTrack();
    //! Copy construction hasn't been necessary yet
@@ -176,7 +176,7 @@ public:
    const TypeInfo &GetTypeInfo() const override;
    static const TypeInfo &ClassTypeInfo();
 
-   Track::Holder PasteInto(AudacityProject &project, TrackList &list)
+   Track::Holder PasteInto(WavacityProject &project, TrackList &list)
       const override;
 
    size_t NIntervals() const override;
@@ -224,7 +224,7 @@ extern NOTE_TRACK_API IntSetting MIDISynthLatency_ms;
 ENUMERATE_TRACK_TYPE(NoteTrack);
 
 #else
-class AUDACITY_DLL_API NoteTrack final
+class WAVACITY_DLL_API NoteTrack final
 {
 public:
    NoteTrack() {}

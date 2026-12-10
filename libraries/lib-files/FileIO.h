@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_FILEIO__
-#define __AUDACITY_FILEIO__
+#ifndef __WAVACITY_FILEIO__
+#define __WAVACITY_FILEIO__
 
 #include <memory>
 

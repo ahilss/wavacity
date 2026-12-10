@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WXTEXTCTRLWRAPPER__
-#define __AUDACITY_WXTEXTCTRLWRAPPER__
+#ifndef __WAVACITY_WXTEXTCTRLWRAPPER__
+#define __WAVACITY_WXTEXTCTRLWRAPPER__
 
 #include <wx/textctrl.h>
 
@@ -70,4 +70,4 @@ private:
    bool mReadOnly;
 };
 
-#endif // __AUDACITY_WXTEXTCTRLWRAPPER__
+#endif // __WAVACITY_WXTEXTCTRLWRAPPER__

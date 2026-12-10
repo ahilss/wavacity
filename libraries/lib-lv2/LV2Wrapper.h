@@ -13,8 +13,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_WRAPPER__
-#define __AUDACITY_LV2_WRAPPER__
+#ifndef __WAVACITY_LV2_WRAPPER__
+#define __WAVACITY_LV2_WRAPPER__
 
 #if USE_LV2
 

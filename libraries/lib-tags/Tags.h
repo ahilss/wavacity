@@ -22,12 +22,12 @@
   useful for streaming.
 
   Use of this functionality requires that libid3tag be compiled in
-  with Audacity.
+  with Wavacity.
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TAGS__
-#define __AUDACITY_TAGS__
+#ifndef __WAVACITY_TAGS__
+#define __WAVACITY_TAGS__
 
 
 
@@ -48,7 +48,7 @@ class wxGridCellStringRenderer;
 class wxGridEvent;
 class wxTextCtrl;
 
-class AudacityProject;
+class WavacityProject;
 class Grid;
 class ShuttleGui;
 class ComboEditor;
@@ -74,11 +74,11 @@ class TAGS_API Tags final
 
  public:
 
-   static Tags &Get( AudacityProject &project );
-   static const Tags &Get( const AudacityProject &project );
+   static Tags &Get( WavacityProject &project );
+   static const Tags &Get( const WavacityProject &project );
    // Returns reference to *tags
    static Tags &Set(
-      AudacityProject &project, const std::shared_ptr<Tags> &tags );
+      WavacityProject &project, const std::shared_ptr<Tags> &tags );
 
    Tags();  // constructor
    Tags( const Tags& ) = default;
@@ -121,7 +121,7 @@ class TAGS_API Tags final
    size_t Count() const;
 
    // UndoStateExtension implementation
-   void RestoreUndoRedoState(AudacityProject &) override;
+   void RestoreUndoRedoState(WavacityProject &) override;
 
    friend TAGS_API bool operator == (const Tags &lhs, const Tags &rhs);
 

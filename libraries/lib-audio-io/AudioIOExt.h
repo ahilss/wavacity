@@ -9,8 +9,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_IO_EXT__
-#define __AUDACITY_AUDIO_IO_EXT__
+#ifndef __WAVACITY_AUDIO_IO_EXT__
+#define __WAVACITY_AUDIO_IO_EXT__
 
 #include <functional>
 #include <memory>

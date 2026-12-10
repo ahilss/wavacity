@@ -1,5 +1,5 @@
 #[[
-A library responsible for custom rendering in Audacity
+A library responsible for custom rendering in Wavacity
 ]]
 
 set( SOURCES
@@ -29,6 +29,6 @@ set( LIBRARIES
       lib-graphics-interface
       lib-wave-track-interface
 )
-audacity_library( lib-wave-track-paint "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-wave-track-paint "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

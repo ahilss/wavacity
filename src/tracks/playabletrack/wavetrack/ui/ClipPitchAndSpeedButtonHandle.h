@@ -27,11 +27,11 @@ public:
 
 private:
    Result DoRelease(
-      const TrackPanelMouseEvent& event, AudacityProject* pProject,
+      const TrackPanelMouseEvent& event, WavacityProject* pProject,
       wxWindow* pParent) override;
 
    HitTestPreview Preview(
-      const TrackPanelMouseState& state, AudacityProject* pProject) override;
+      const TrackPanelMouseState& state, WavacityProject* pProject) override;
 
    void DoDraw(const wxRect& rect, wxDC& dc) override;
 

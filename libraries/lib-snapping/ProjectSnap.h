@@ -14,7 +14,7 @@
 #include "Observer.h"
 #include "SnapUtils.h"
 
-class AudacityProject;
+class WavacityProject;
 
 struct SnapChangedMessage final
 {
@@ -28,10 +28,10 @@ class SNAPPING_API ProjectSnap final :
     public Observer::Publisher<SnapChangedMessage>
 {
 public:
-   static ProjectSnap& Get(AudacityProject& project);
-   static const ProjectSnap& Get(const AudacityProject& project);
+   static ProjectSnap& Get(WavacityProject& project);
+   static const ProjectSnap& Get(const WavacityProject& project);
 
-   explicit ProjectSnap(const AudacityProject& project);
+   explicit ProjectSnap(const WavacityProject& project);
    ProjectSnap(const ProjectSnap&) = delete;
    ProjectSnap& operator=(const ProjectSnap&) = delete;
 
@@ -45,7 +45,7 @@ public:
    SnapResult SingleStep(double time, bool upwards) const;
 
 private:
-   const AudacityProject& mProject;
+   const WavacityProject& mProject;
    
    SnapMode mSnapMode { ReadSnapMode() };
    Identifier mSnapTo { ReadSnapTo() };

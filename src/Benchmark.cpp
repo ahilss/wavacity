@@ -41,7 +41,7 @@ of sample block storage.
 
 #include "FileNames.h"
 #include "SelectFile.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "wxPanelWrapper.h"
 
 // Change these to the desired format...should probably make the
@@ -53,7 +53,7 @@ class BenchmarkDialog final : public wxDialogWrapper
 {
 public:
    // constructors and destructors
-   BenchmarkDialog( wxWindow *parent, AudacityProject &project );
+   BenchmarkDialog( wxWindow *parent, WavacityProject &project );
 
    void MakeBenchmarkDialog();
 
@@ -68,7 +68,7 @@ private:
    void HoldPrint(bool hold);
    void FlushPrint();
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    const ProjectRate &mRate;
 
    bool      mHoldPrint;
@@ -88,11 +88,11 @@ private:
    DECLARE_EVENT_TABLE()
 };
 
-void RunBenchmark( wxWindow *parent, AudacityProject &project )
+void RunBenchmark( wxWindow *parent, WavacityProject &project )
 {
    /*
-   int action = AudacityMessageBox(
-XO("This will close all project windows (without saving)\nand open the Audacity Benchmark dialog.\n\nAre you sure you want to do this?"),
+   int action = WavacityMessageBox(
+XO("This will close all project windows (without saving)\nand open the Wavacity Benchmark dialog.\n\nAre you sure you want to do this?"),
       XO("Benchmark"),
       wxYES_NO | wxICON_EXCLAMATION,
       NULL);
@@ -134,7 +134,7 @@ BEGIN_EVENT_TABLE(BenchmarkDialog, wxDialogWrapper)
 END_EVENT_TABLE()
 
 BenchmarkDialog::BenchmarkDialog(
-   wxWindow *parent, AudacityProject &project)
+   wxWindow *parent, WavacityProject &project)
    :
       /* i18n-hint: Benchmark means a software speed test */
       wxDialogWrapper( parent, 0, XO("Benchmark"),
@@ -323,7 +323,7 @@ void BenchmarkDialog::OnRun( wxCommandEvent & WXUNUSED(event))
    if (!Validate())
       return;
 
-   // This code will become part of libaudacity,
+   // This code will become part of libwavacity,
    // and this class will be phased out.
    long blockSize, numEdits, dataSize, randSeed;
 
@@ -333,19 +333,19 @@ void BenchmarkDialog::OnRun( wxCommandEvent & WXUNUSED(event))
    mRandSeedStr.ToLong(&randSeed);
 
    if (blockSize < 1 || blockSize > 1024) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Block size should be in the range 1 - 1024 KB.") );
       return;
    }
 
    if (numEdits < 1 || numEdits > 10000) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Number of edits should be in the range 1 - 10000.") );
       return;
    }
 
    if (dataSize < 1 || dataSize > 2000) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Test data size should be in the range 1 - 2000 MB.") );
       return;
    }
@@ -458,7 +458,7 @@ void BenchmarkDialog::OnRun( wxCommandEvent & WXUNUSED(event))
          tmp =
             t->Cut(double (x0 * chunkSize), double ((x0 + xlen) * chunkSize));
       }
-      catch (const AudacityException&) {
+      catch (const WavacityException&) {
          Printf( XO("Trial %d\n").Format( z ) );
          Printf( XO("Cut (%lld, %lld) failed.\n")
             .Format( (x0 * chunkSize), (x0 + xlen) * chunkSize) );
@@ -480,7 +480,7 @@ void BenchmarkDialog::OnRun( wxCommandEvent & WXUNUSED(event))
       try {
          t->Paste((double)(y0 * chunkSize), *tmp);
       }
-      catch (const AudacityException&) {
+      catch (const WavacityException&) {
          Printf( XO("Trial %d\nFailed on Paste.\n").Format( z ) );
          goto fail;
       }
@@ -519,7 +519,7 @@ void BenchmarkDialog::OnRun( wxCommandEvent & WXUNUSED(event))
    Printf( XO("Checking file pointer leaks:\n") );
    Printf( XO("Track # blocks: %ld\n").Format( t->GetBlockArray()->size() ) );
    Printf( XO("Disk # blocks: \n") );
-   system("ls .audacity_temp/* | wc --lines");
+   system("ls .wavacity_temp/* | wc --lines");
 #endif
 
    Printf( XO("Doing correctness check...\n") );

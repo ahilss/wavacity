@@ -16,8 +16,8 @@
 
 #include <wx/listctrl.h>
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
-#include "AudacityTextEntryDialog.h"
+#include "WavacityMessageBox.h"
+#include "WavacityTextEntryDialog.h"
 
 BEGIN_EVENT_TABLE(EqualizationCurvesDialog, wxDialogWrapper)
    EVT_BUTTON(UpButtonID, EqualizationCurvesDialog::OnUp)
@@ -130,7 +130,7 @@ int DoMessageBox(
 {
    // Compare with EffectUIServices::DoMessageBox
    auto title = titleStr.empty() ? name : XO("%s: %s").Format(name, titleStr);
-   return AudacityMessageBox(msg, title, style, nullptr);
+   return WavacityMessageBox(msg, title, style, nullptr);
 }
 } // namespace
 
@@ -242,7 +242,7 @@ void EqualizationCurvesDialog::OnRename(wxCommandEvent & WXUNUSED(event))
       {   // Show the dialog and bail if the user cancels
          bad = false;
          // build the dialog
-         AudacityTextEntryDialog dlg( this,
+         WavacityTextEntryDialog dlg( this,
             XO("Rename '%s' to...").Format( mEditCurves[ item ].Name ),
             XO("Rename...") );
          dlg.SetTextValidator( wxFILTER_EXCLUDE_CHAR_LIST );

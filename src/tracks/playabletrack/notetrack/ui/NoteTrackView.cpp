@@ -42,7 +42,7 @@ NoteTrackView::~NoteTrackView()
 }
 
 std::vector<UIHandlePtr> NoteTrackView::DetailedHitTest(
-   const TrackPanelMouseState &state, const AudacityProject *pProject,
+   const TrackPanelMouseState &state, const WavacityProject *pProject,
    int, bool )
 {
    // Eligible for stretch?

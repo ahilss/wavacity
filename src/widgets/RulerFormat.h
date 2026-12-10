@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_RULER_FORMAT__
-#define __AUDACITY_RULER_FORMAT__
+#ifndef __WAVACITY_RULER_FORMAT__
+#define __WAVACITY_RULER_FORMAT__
 
 #include <wx/string.h>
 #include <cmath>

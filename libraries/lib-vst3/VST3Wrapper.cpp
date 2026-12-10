@@ -5,14 +5,14 @@
 
 #include "EffectInterface.h"
 
-#include "AudacityVst3HostApplication.h"
+#include "WavacityVst3HostApplication.h"
 
 #include <pluginterfaces/vst/ivsteditcontroller.h>
 #include <pluginterfaces/vst/ivstparameterchanges.h>
 #include <wx/dir.h>
 #include <wx/tokenzr.h>
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 #include "ConfigInterface.h"
 #include "FileException.h"
 #include "memorystream.h"
@@ -415,7 +415,7 @@ VST3Wrapper::VST3Wrapper(VST3::Hosting::Module& module, const VST3::Hosting::Cla
    auto effectComponent = pluginFactory.createInstance<Vst::IComponent>(effectClassInfo.ID());
    if(!effectComponent)
       throw std::runtime_error("Cannot create VST3 effect component");
-   if(effectComponent->initialize(&AudacityVst3HostApplication::Get()) != kResultOk)
+   if(effectComponent->initialize(&WavacityVst3HostApplication::Get()) != kResultOk)
       throw std::runtime_error("Cannot initialize VST3 effect component");
 
    auto audioProcessor = FUnknownPtr<Vst::IAudioProcessor>(effectComponent);
@@ -443,7 +443,7 @@ VST3Wrapper::VST3Wrapper(VST3::Hosting::Module& module, const VST3::Hosting::Cla
    
    mEditController = editController;
 
-   mEditController->initialize(&AudacityVst3HostApplication::Get());
+   mEditController->initialize(&WavacityVst3HostApplication::Get());
 
    mComponentHandler = owned(safenew ComponentHandler(*this));
    mEditController->setComponentHandler(mComponentHandler);

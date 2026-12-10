@@ -8,8 +8,8 @@ Paul Licameli split from CommandManager.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_REGISTRY__
-#define __AUDACITY_REGISTRY__
+#ifndef __WAVACITY_REGISTRY__
+#define __WAVACITY_REGISTRY__
 
 #include "Prefs.h"
 #include "Composite.h"

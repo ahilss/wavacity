@@ -15,7 +15,7 @@
 
 #include "wxPanelWrapper.h"
 
-class AudacityProject;
+class WavacityProject;
 
 class wxButton;
 class wxGrid;
@@ -33,7 +33,7 @@ namespace audacity::cloud::audiocom::sync
 class AudioListDialog final : public wxDialogWrapper
 {
 public:
-   AudioListDialog(wxWindow* parent, AudacityProject* project);
+   AudioListDialog(wxWindow* parent, WavacityProject* project);
    ~AudioListDialog() override;
 
 private:
@@ -57,7 +57,7 @@ private:
    void OnSearchTextChanged();
    void OnSearchTextSubmitted();
 
-   AudacityProject* mProject { nullptr };
+   WavacityProject* mProject { nullptr };
 
    wxTextCtrl* mSearchCtrl { nullptr };
 

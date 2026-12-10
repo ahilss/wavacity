@@ -8,8 +8,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPE_SWITCH__
-#define __AUDACITY_TYPE_SWITCH__
+#ifndef __WAVACITY_TYPE_SWITCH__
+#define __WAVACITY_TYPE_SWITCH__
 
 #include "Callable.h"
 #include "Tuple.h"

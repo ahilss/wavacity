@@ -24,8 +24,8 @@ class wxStaticText;
 class wxControl;
 
 // For a file suffix change from the options.
-wxDECLARE_EXPORTED_EVENT(AUDACITY_DLL_API,
-   AUDACITY_FILE_SUFFIX_EVENT, wxCommandEvent);
+wxDECLARE_EXPORTED_EVENT(WAVACITY_DLL_API,
+   WAVACITY_FILE_SUFFIX_EVENT, wxCommandEvent);
 
 struct ExportOptionsHandlerEvent
 {

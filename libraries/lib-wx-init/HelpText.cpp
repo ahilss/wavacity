@@ -169,7 +169,7 @@ TranslatableString TitleText( const wxString & Key )
    if(Key ==wxT("save") )
    {
       /* i18n-hint: Title for a topic.*/
-      return XO("Saving an Audacity Project");
+      return XO("Saving a Wavacity Project");
    }
    if(Key ==wxT("wma-proprietary") )
    {
@@ -198,7 +198,7 @@ static wxString HelpTextBuiltIn( const wxString & Key )
       s
          << wxT("<p>")
          << XO(
-"Audacity can import unprotected files in many other formats (such as M4A and WMA, \
+"Wavacity can import unprotected files in many other formats (such as M4A and WMA, \
 compressed WAV files from portable recorders and audio from video files) if you download and install \
 the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| \
 FFmpeg library]] to your computer.")

@@ -7,8 +7,8 @@
   Paul Licameli split from EffectPlugin.h
 
 **********************************************************************/
-#ifndef __AUDACITY_EFFECT_UI_SERVICES__
-#define __AUDACITY_EFFECT_UI_SERVICES__
+#ifndef __WAVACITY_EFFECT_UI_SERVICES__
+#define __WAVACITY_EFFECT_UI_SERVICES__
 
 #include "EffectPlugin.h"
 #include <memory>
@@ -43,7 +43,7 @@ using EffectDialogFactory = std::function< DialogFactoryResults(
 
 //! Abstract base class to populate a UI and validate UI values.
 //! It can import and export presets.
-class AUDACITY_DLL_API EffectUIServices /* not final */
+class WAVACITY_DLL_API EffectUIServices /* not final */
 {
 public:
    // Display a message box, using effect's (translated) name as the prefix

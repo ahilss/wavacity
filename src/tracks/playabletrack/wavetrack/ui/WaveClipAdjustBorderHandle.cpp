@@ -60,8 +60,8 @@ namespace {
     virtual ~AdjustPolicy();
 
     virtual bool Init(const TrackPanelMouseEvent& event) = 0;
-    virtual UIHandle::Result Drag(const TrackPanelMouseEvent& event, AudacityProject& project) = 0;
-    virtual void Finish(AudacityProject& project) = 0;
+    virtual UIHandle::Result Drag(const TrackPanelMouseEvent& event, WavacityProject& project) = 0;
+    virtual void Finish(WavacityProject& project) = 0;
     virtual void Cancel() = 0;
 
     virtual void Draw(
@@ -224,7 +224,7 @@ public:
       return false;
    }
 
-   UIHandle::Result Drag(const TrackPanelMouseEvent& event, AudacityProject& project) override
+   UIHandle::Result Drag(const TrackPanelMouseEvent& event, WavacityProject& project) override
    {
       const auto eventX = event.event.GetX();
       const auto dx = eventX - mDragStartX;
@@ -258,7 +258,7 @@ public:
       return wasSnapped ? RefreshCode::RefreshAll : RefreshCode::RefreshCell;
    }
 
-   void Finish(AudacityProject& project) override
+   void Finish(WavacityProject& project) override
    {
       const auto dt = std::abs(mInitialBorderPosition - mBorderPosition);
       if (dt != 0)
@@ -307,7 +307,7 @@ public:
    }
 };
 
-HitTestPreview WaveClipAdjustBorderHandle::HitPreviewTrim(const AudacityProject*, bool unsafe, bool isLeftBorder)
+HitTestPreview WaveClipAdjustBorderHandle::HitPreviewTrim(const WavacityProject*, bool unsafe, bool isLeftBorder)
 {
    static auto disabledCursor =
       MakeCursor(wxCURSOR_NO_ENTRY, DisabledCursorXpm, 16, 16);
@@ -325,7 +325,7 @@ HitTestPreview WaveClipAdjustBorderHandle::HitPreviewTrim(const AudacityProject*
    };
 }
 
-HitTestPreview WaveClipAdjustBorderHandle::HitPreviewStretch(const AudacityProject*, bool unsafe, bool isLeftBorder)
+HitTestPreview WaveClipAdjustBorderHandle::HitPreviewStretch(const WavacityProject*, bool unsafe, bool isLeftBorder)
 {
    static auto disabledCursor =
       MakeCursor(wxCURSOR_NO_ENTRY, DisabledCursorXpm, 16, 16);
@@ -377,7 +377,7 @@ wxRect WaveClipAdjustBorderHandle::AdjustPolicy::DrawingArea(TrackPanelDrawingCo
 UIHandlePtr WaveClipAdjustBorderHandle::HitAnywhere(
    std::weak_ptr<WaveClipAdjustBorderHandle>& holder,
    const std::shared_ptr<WaveTrack>& waveTrack,
-   const AudacityProject* pProject,
+   const WavacityProject* pProject,
    const TrackPanelMouseState& state)
 {
    const auto rect = state.rect;
@@ -460,7 +460,7 @@ UIHandlePtr WaveClipAdjustBorderHandle::HitAnywhere(
 }
 
 UIHandlePtr WaveClipAdjustBorderHandle::HitTest(std::weak_ptr<WaveClipAdjustBorderHandle>& holder,
-    WaveChannelView& view, const AudacityProject* pProject,
+    WaveChannelView& view, const WavacityProject* pProject,
     const TrackPanelMouseState& state)
 {
     auto waveChannel = view.FindWaveChannel();
@@ -487,7 +487,7 @@ UIHandlePtr WaveClipAdjustBorderHandle::HitTest(std::weak_ptr<WaveClipAdjustBord
 
 
 
-HitTestPreview WaveClipAdjustBorderHandle::Preview(const TrackPanelMouseState& mouseState, AudacityProject* pProject)
+HitTestPreview WaveClipAdjustBorderHandle::Preview(const TrackPanelMouseState& mouseState, WavacityProject* pProject)
 {
    const bool unsafe = ProjectAudioIO::Get(*pProject).IsAudioActive();
    return mIsStretchMode
@@ -496,7 +496,7 @@ HitTestPreview WaveClipAdjustBorderHandle::Preview(const TrackPanelMouseState& m
 }
 
 UIHandle::Result WaveClipAdjustBorderHandle::Click
-(const TrackPanelMouseEvent& event, AudacityProject* pProject)
+(const TrackPanelMouseEvent& event, WavacityProject* pProject)
 {
    if (!ProjectAudioIO::Get(*pProject).IsAudioActive())
    {
@@ -507,20 +507,20 @@ UIHandle::Result WaveClipAdjustBorderHandle::Click
 }
 
 UIHandle::Result WaveClipAdjustBorderHandle::Drag
-(const TrackPanelMouseEvent& event, AudacityProject* project)
+(const TrackPanelMouseEvent& event, WavacityProject* project)
 {
    return mAdjustPolicy->Drag(event, *project);
 }
 
 UIHandle::Result WaveClipAdjustBorderHandle::Release
-(const TrackPanelMouseEvent& event, AudacityProject* project,
+(const TrackPanelMouseEvent& event, WavacityProject* project,
     wxWindow* pParent)
 {
    mAdjustPolicy->Finish(*project);
    return RefreshCode::RefreshAll;
 }
 
-UIHandle::Result WaveClipAdjustBorderHandle::Cancel(AudacityProject* pProject)
+UIHandle::Result WaveClipAdjustBorderHandle::Cancel(WavacityProject* pProject)
 {
    mAdjustPolicy->Cancel();
    return RefreshCode::RefreshAll;

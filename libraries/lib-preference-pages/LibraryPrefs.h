@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_FILE_FORMAT_PREFS__
-#define __AUDACITY_FILE_FORMAT_PREFS__
+#ifndef __WAVACITY_FILE_FORMAT_PREFS__
+#define __WAVACITY_FILE_FORMAT_PREFS__
 
 #include <functional>
 #include <wx/defs.h>

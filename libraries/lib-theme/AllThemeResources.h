@@ -6,7 +6,7 @@
 
   James Crook
 
-  Audacity is free software.
+  Wavacity is free software.
   License: GPL v2 or later - see LICENSE.txt
 
 ********************************************************************//**
@@ -14,7 +14,7 @@
 \file AllThemeResources.h
 
 This file contains definitions of all images, cursors, colours, fonts
-and grids used by Audacity.
+and grids used by Wavacity.
 
 This will be split up into separate include files to reduce the amount
 of recompilation on a change.
@@ -30,7 +30,7 @@ To add an image, you give its size and name like so:
 
 If you do this and run the program the image will be black to start
 with, but you can go into ThemePrefs and load it (load components)
-from there.  Audacity will look for a file called "Pause.png".
+from there.  Wavacity will look for a file called "Pause.png".
 
  - Now save into ImageCache.
  - From here on you can get the image by loading ImageCache.
@@ -262,7 +262,7 @@ from there.  Audacity will look for a file called "Pause.png".
 #define LOGOWITHNAME_HEIGHT 134
 
    SET_THEME_FLAGS( resFlagNewLine );
-   DEFINE_IMAGE( bmpAudacityLogo48x48, wxImage( 48, 48 ), wxT("AudacityLogo48x48"));
+   DEFINE_IMAGE( bmpWavacityLogo48x48, wxImage( 48, 48 ), wxT("WavacityLogo48x48"));
 
    SET_THEME_FLAGS(resFlagNewLine);
    DEFINE_IMAGE(bmpAnonymousUser, wxImage(20, 20), wxT("AnonymousUser"));

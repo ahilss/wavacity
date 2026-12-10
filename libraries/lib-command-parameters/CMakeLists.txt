@@ -14,7 +14,7 @@ set( SOURCES
 set( LIBRARIES
    lib-preferences-interface
 )
-audacity_library( lib-command-parameters "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-command-parameters "${SOURCES}" "${LIBRARIES}"
    "" ""
 )
 

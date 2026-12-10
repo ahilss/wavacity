@@ -7,8 +7,8 @@
   James Crook
 
 **********************************************************************/
-#ifndef __AUDACITY_SETTINGS_VISITOR__
-#define __AUDACITY_SETTINGS_VISITOR__
+#ifndef __WAVACITY_SETTINGS_VISITOR__
+#define __WAVACITY_SETTINGS_VISITOR__
 
 #include <type_traits>
 

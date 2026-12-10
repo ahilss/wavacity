@@ -8,8 +8,8 @@
 
 *******************************************************************/
 
-#ifndef __AUDACITY_WAVECLIP_SPECTRUM_CACHE__
-#define __AUDACITY_WAVECLIP_SPECTRUM_CACHE__
+#ifndef __WAVACITY_WAVECLIP_SPECTRUM_CACHE__
+#define __WAVACITY_WAVECLIP_SPECTRUM_CACHE__
 
 class sampleCount;
 class SpectrogramSettings;
@@ -23,7 +23,7 @@ class WideSampleSequence;
 
 using Floats = ArrayOf<float>;
 
-class AUDACITY_DLL_API SpecCache {
+class WAVACITY_DLL_API SpecCache {
 public:
 
    // Make invalid cache

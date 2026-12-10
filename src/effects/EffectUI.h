@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECTUI_H__
-#define __AUDACITY_EFFECTUI_H__
+#ifndef __WAVACITY_EFFECTUI_H__
+#define __WAVACITY_EFFECTUI_H__
 
 #include <optional>
 
@@ -31,8 +31,8 @@ struct AudioIOEvent;
 
 #include "SelectedRegion.h"
 
-class AudacityCommand;
-class AudacityProject;
+class WavacityCommand;
+class WavacityProject;
 class EffectBase;
 class RealtimeEffectState;
 
@@ -50,7 +50,7 @@ public:
     @param[out] pInstance may construct
     (and then must call Init() with success), or leave null for failure
     */
-   EffectUIHost(wxWindow *parent, AudacityProject &project,
+   EffectUIHost(wxWindow *parent, WavacityProject &project,
       EffectBase &effect, EffectUIServices &client,
       std::shared_ptr<EffectInstance> &pInstance,
       EffectSettingsAccess &access,
@@ -113,7 +113,7 @@ private:
 private:
    Observer::Subscription mAudioIOSubscription, mEffectStateSubscription;
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    wxWindow *const mParent;
    EffectBase &mEffectUIHost;
    EffectUIServices &mClient;
@@ -163,7 +163,7 @@ class CommandContext;
 
 namespace  EffectUI {
 
-   AUDACITY_DLL_API
+   WAVACITY_DLL_API
    DialogFactoryResults DialogFactory(wxWindow &parent, EffectBase &host,
       EffectUIServices &client, EffectSettingsAccess &access);
 }
@@ -171,7 +171,7 @@ namespace  EffectUI {
 class ShuttleGui;
 
 // Obsolescent dialog still used only in Noise Reduction/Removal
-class AUDACITY_DLL_API EffectDialog /* not final */ : public wxDialogWrapper
+class WAVACITY_DLL_API EffectDialog /* not final */ : public wxDialogWrapper
 {
 public:
    // constructors and destructors
@@ -204,4 +204,4 @@ private:
 void MacMakeWindowFloating(NSView *handle);
 #endif
 
-#endif // __AUDACITY_EFFECTUI_H__
+#endif // __WAVACITY_EFFECTUI_H__

@@ -19,7 +19,7 @@
 
 class wxTextFile;
 
-class AudacityProject;
+class WavacityProject;
 class TimeWarper;
 
 class LabelTrack;
@@ -101,7 +101,7 @@ class LABEL_TRACK_API LabelTrack final
    static wxString GetDefaultName();
 
    // Construct and also build all attachments
-   static LabelTrack *New(AudacityProject &project);
+   static LabelTrack *New(WavacityProject &project);
 
    /**
     * \brief Create a new LabelTrack with specified @p name and append it to the @p trackList
@@ -197,7 +197,7 @@ public:
    const TypeInfo &GetTypeInfo() const override;
    static const TypeInfo &ClassTypeInfo();
 
-   Track::Holder PasteInto(AudacityProject &project, TrackList &list)
+   Track::Holder PasteInto(WavacityProject &project, TrackList &list)
       const override;
 
    struct Interval final : WideChannelGroupInterval {

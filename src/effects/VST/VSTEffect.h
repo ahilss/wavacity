@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VST_EFFECT__
-#define __AUDACITY_VST_EFFECT__
+#ifndef __WAVACITY_VST_EFFECT__
+#define __WAVACITY_VST_EFFECT__
 
 #include "VSTEffectBase.h"
 #include "../StatelessPerTrackEffect.h"

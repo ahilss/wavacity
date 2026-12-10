@@ -4,7 +4,7 @@ Audacity: A Digital Audio Editor
 
 ProjectAudioIO.cpp
 
-Paul Licameli split from AudacityProject.cpp
+Paul Licameli split from WavacityProject.cpp
 
 **********************************************************************/
 
@@ -16,7 +16,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "ProjectRate.h"
 
 AudioIOStartStreamOptions
-ProjectAudioIO::DefaultOptionsFactory(AudacityProject &project, bool)
+ProjectAudioIO::DefaultOptionsFactory(WavacityProject &project, bool)
 {
    auto &projectAudioIO = Get(project);
    AudioIOStartStreamOptions options{
@@ -32,28 +32,28 @@ ProjectAudioIO::DefaultOptionsFactory(AudacityProject &project, bool)
 }
 
 AudioIOStartStreamOptions ProjectAudioIO::GetDefaultOptions(
-   AudacityProject &project, bool newDefaults)
+   WavacityProject &project, bool newDefaults)
 {
    return DefaultOptions::Call(project, newDefaults);
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sAudioIOKey{
-  []( AudacityProject &parent ){
+static const WavacityProject::AttachedObjects::RegisteredFactory sAudioIOKey{
+  []( WavacityProject &parent ){
      return std::make_shared< ProjectAudioIO >( parent );
    }
 };
 
-ProjectAudioIO &ProjectAudioIO::Get( AudacityProject &project )
+ProjectAudioIO &ProjectAudioIO::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectAudioIO >( sAudioIOKey );
 }
 
-const ProjectAudioIO &ProjectAudioIO::Get( const AudacityProject &project )
+const ProjectAudioIO &ProjectAudioIO::Get( const WavacityProject &project )
 {
-   return Get( const_cast<AudacityProject &>(project) );
+   return Get( const_cast<WavacityProject &>(project) );
 }
 
-ProjectAudioIO::ProjectAudioIO( AudacityProject &project )
+ProjectAudioIO::ProjectAudioIO( WavacityProject &project )
 : mProject{ project }
 {
 }

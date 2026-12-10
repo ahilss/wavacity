@@ -13,7 +13,7 @@
 #include "SampleCount.h"
 #include "ViewInfo.h"
 
-DefaultPlaybackPolicy::DefaultPlaybackPolicy( AudacityProject &project,
+DefaultPlaybackPolicy::DefaultPlaybackPolicy( WavacityProject &project,
    double trackEndTime, double loopEndTime, std::optional<double> pStartTime,
    bool loopEnabled, bool variableSpeed )
    : mProject{ project }

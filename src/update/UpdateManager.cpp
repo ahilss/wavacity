@@ -135,7 +135,7 @@ void UpdateManager::GetUpdates(bool ignoreNetworkErrors, bool configurableNotifi
            {
               gAudioIO->CallAfterRecording([] {ShowErrorDialog( {},
                  XC("Error checking for update", "update dialog"),
-                 XC("Unable to connect to Audacity update server.", "update dialog"),
+                 XC("Unable to connect to Wavacity update server.", "update dialog"),
                  wxString(),
                  ErrorDialogOptions{ ErrorDialogType::ModalErrorReport });
               });
@@ -179,8 +179,8 @@ void UpdateManager::GetUpdates(bool ignoreNetworkErrors, bool configurableNotifi
                         // First - close all opened resources.
                         wxTheApp->CallAfter([this]{ mProgressDialog.reset(); });
 
-                        if (mAudacityInstaller.is_open())
-                            mAudacityInstaller.close();
+                        if (mWavacityInstaller.is_open())
+                            mWavacityInstaller.close();
 
                         if (downloadResponse->getError() != audacity::network_manager::NetworkError::NoError)
                         {
@@ -188,7 +188,7 @@ void UpdateManager::GetUpdates(bool ignoreNetworkErrors, bool configurableNotifi
                             {
                                 wxTheApp->CallAfter([] {ShowErrorDialog( {},
                                   XC("Error downloading update", "update dialog"),
-                                  XC("Can't open the Audacity download link.", "update dialog"),
+                                  XC("Can't open the Wavacity download link.", "update dialog"),
                                   wxString(),
                                   ErrorDialogOptions{ ErrorDialogType::ModalErrorReport });
                                });
@@ -202,9 +202,9 @@ void UpdateManager::GetUpdates(bool ignoreNetworkErrors, bool configurableNotifi
                         if ((info.GetOperatingSystemId() & wxOS_WINDOWS) ||
                             info.GetOperatingSystemId() & wxOS_MAC)
                         {
-                            if (wxFileName(mAudacityInstallerPath).Exists())
+                            if (wxFileName(mWavacityInstallerPath).Exists())
                             {
-                                std::string cmd = info.GetOperatingSystemId() & wxOS_MAC ? "Open " + mAudacityInstallerPath : mAudacityInstallerPath;
+                                std::string cmd = info.GetOperatingSystemId() & wxOS_MAC ? "Open " + mWavacityInstallerPath : mWavacityInstallerPath;
                                 wxTheApp->CallAfter([cmd] { wxExecute(cmd, wxEXEC_ASYNC); });
                             }
                         }
@@ -213,9 +213,9 @@ void UpdateManager::GetUpdates(bool ignoreNetworkErrors, bool configurableNotifi
                         }
                     );
 
-                    auto audacityPatchFilename = wxFileName(mUpdateDataFeed.versionPatch.download).GetName();
+                    auto wavacityPatchFilename = wxFileName(mUpdateDataFeed.versionPatch.download).GetName();
 
-                    mProgressDialog = BasicUI::MakeProgress(XO("Audacity update"), XO("Downloading %s").Format(audacityPatchFilename));
+                    mProgressDialog = BasicUI::MakeProgress(XO("Wavacity update"), XO("Downloading %s").Format(wavacityPatchFilename));
                     wxASSERT(mProgressDialog);
 
                     wxString installerExtension;
@@ -225,12 +225,12 @@ void UpdateManager::GetUpdates(bool ignoreNetworkErrors, bool configurableNotifi
                     else if(info.GetOperatingSystemId() & wxOS_MAC)
                         installerExtension = "dmg";
 
-                    mAudacityInstallerPath = wxFileName(
-                        wxStandardPaths::Get().GetUserDir(wxStandardPaths::Dir_Downloads), audacityPatchFilename, installerExtension)
+                    mWavacityInstallerPath = wxFileName(
+                        wxStandardPaths::Get().GetUserDir(wxStandardPaths::Dir_Downloads), wavacityPatchFilename, installerExtension)
                         .GetFullPath()
                         .ToStdString();
 
-                    mAudacityInstaller.open(mAudacityInstallerPath, std::ios::binary);
+                    mWavacityInstaller.open(mWavacityInstallerPath, std::ios::binary);
 
                     // Called each time, since downloading for update progress status.
                     downloadResponse->setDownloadProgressCallback(
@@ -251,8 +251,8 @@ void UpdateManager::GetUpdates(bool ignoreNetworkErrors, bool configurableNotifi
 
                             size_t bytes = downloadResponse->readData(buffer.data(), buffer.size());
 
-                            if (mAudacityInstaller.is_open())
-                                mAudacityInstaller.write(buffer.data(), buffer.size());
+                            if (mWavacityInstaller.is_open())
+                                mWavacityInstaller.write(buffer.data(), buffer.size());
                         }
                         }
                     );
@@ -352,9 +352,9 @@ bool UpdateManager::IsTimeForUpdatesChecking()
 
 std::string UpdateManager::GetUpdatesUrl() const
 {
-   #if AUDACITY_BUILD_LEVEL == 0
+   #if WAVACITY_BUILD_LEVEL == 0
       std::string url = "https://updates.audacityteam.org/builds/alpha.xml";
-   #elif AUDACITY_BUILD_LEVEL == 1
+   #elif WAVACITY_BUILD_LEVEL == 1
       std::string url = "https://updates.audacityteam.org/builds/beta.xml";
    #else
       std::string url = "https://updates.audacityteam.org/feed/latest.xml";
@@ -362,7 +362,7 @@ std::string UpdateManager::GetUpdatesUrl() const
 
    if (SendAnonymousUsageInfo->Read())
    {
-      url += "?audacity-instance-id=" + InstanceId->Read().ToStdString();
+      url += "?wavacity-instance-id=" + InstanceId->Read().ToStdString();
 
       if (!perfAudioComUserId.Read().IsEmpty())
       {

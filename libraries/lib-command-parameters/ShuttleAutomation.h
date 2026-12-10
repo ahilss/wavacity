@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SHUTTLE_AUTOMATION__
-#define __AUDACITY_SHUTTLE_AUTOMATION__
+#ifndef __WAVACITY_SHUTTLE_AUTOMATION__
+#define __WAVACITY_SHUTTLE_AUTOMATION__
 
 #include <type_traits>
 #include "EffectInterface.h"

@@ -11,10 +11,10 @@
 ******************************************************************//**
 
 \class OpenProjectCommand
-\brief Command for opening an Audacity project
+\brief Command for opening a Wavacity project
 
 \class SaveProjectCommand
-\brief Command for saving an Audacity project
+\brief Command for saving a Wavacity project
 
 \class SaveCopyCommand
 \brief Command for saving a copy of currently project
@@ -27,7 +27,7 @@
 #include "Command.h"
 #include "CommandType.h"
 
-class OpenProjectCommand : public AudacityCommand
+class OpenProjectCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -41,7 +41,7 @@ public:
    void PopulateOrExchange(ShuttleGui & S) override;
    bool Apply(const CommandContext & context) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#open_project";}
 public:
    wxString mFileName;
@@ -49,7 +49,7 @@ public:
    bool bHasAddToHistory;
 };
 
-class SaveProjectCommand : public AudacityCommand
+class SaveProjectCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -63,7 +63,7 @@ public:
    void PopulateOrExchange(ShuttleGui & S) override;
    bool Apply(const CommandContext & context) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#save_project";}
 public:
    wxString mFileName;
@@ -71,7 +71,7 @@ public:
    bool bHasAddToHistory;
 };
 
-class SaveCopyCommand : public AudacityCommand
+class SaveCopyCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -85,13 +85,13 @@ public:
    void PopulateOrExchange(ShuttleGui & S) override;
    bool Apply(const CommandContext & context) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#save_copy";}
 public:
    wxString mFileName;
 };
 
-class SaveLogCommand : public AudacityCommand
+class SaveLogCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -105,13 +105,13 @@ public:
    void PopulateOrExchange(ShuttleGui & S) override;
    bool Apply(const CommandContext & context) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#save_log";}
 public:
    wxString mFileName;
 };
 
-class ClearLogCommand : public AudacityCommand
+class ClearLogCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -122,10 +122,10 @@ public:
    template<bool Const> bool VisitSettings( SettingsVisitorBase<Const> &S );
    bool VisitSettings( SettingsVisitor & S ) override;
    bool VisitSettings( ConstSettingsVisitor & S ) override;
-   bool PromptUser(AudacityProject& project, std::function<void (bool)> callback = nullptr) override;
+   bool PromptUser(WavacityProject& project, std::function<void (bool)> callback = nullptr) override;
    bool Apply(const CommandContext & context) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#Clear_log";}
 public:
    wxString mFileName;

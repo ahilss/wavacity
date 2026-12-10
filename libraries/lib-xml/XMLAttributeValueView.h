@@ -20,7 +20,7 @@
 
 /*! \brief A view into an attribute value. The class does not take the ownership of the data.
  *
- * Audacity internally uses regular XML and an internal binary XML-like format.
+ * Wavacity internally uses regular XML and an internal binary XML-like format.
  * Binary format extends the possible XML types to support integers and floating point values,
  * not just the string values.
  *

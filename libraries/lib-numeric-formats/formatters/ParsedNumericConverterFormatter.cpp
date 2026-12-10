@@ -26,7 +26,7 @@ namespace
 NumericConverter
 \class NumericConverter
 \brief NumericConverter provides the advanced formatting control used
-in the selection bar of Audacity.
+in the selection bar of Wavacity.
 
   Any negative value given to the converter is considered invalid and
   all digit positions of the resulting string will be filled with hyphens.

@@ -7,8 +7,8 @@
   Leland Lucius
 
 **********************************************************************/
-#ifndef AUDACITY_AUCONTROL_H
-#define AUDACITY_AUCONTROL_H
+#ifndef WAVACITY_AUCONTROL_H
+#define WAVACITY_AUCONTROL_H
 
 #if !defined(_LP64)
 #include <Carbon/Carbon.h>

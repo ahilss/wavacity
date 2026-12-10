@@ -4,7 +4,7 @@ Audacity: A Digital Audio Editor
 
 ProjectManager.cpp
 
-Paul Licameli split from AudacityProject.cpp
+Paul Licameli split from WavacityProject.cpp
 
 **********************************************************************/
 #include "ProjectManager.h"
@@ -40,7 +40,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "QualitySettings.h"
 #include "toolbars/MeterToolBar.h"
 #include "toolbars/ToolManager.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "widgets/FileHistory.h"
 #include "WindowAccessible.h"
 
@@ -50,7 +50,7 @@ Paul Licameli split from AudacityProject.cpp
 #include <wx/splitter.h>
 
 #if defined(__WXGTK__) || defined(__WXWASM__)
-#include "../images/AudacityLogoAlpha.xpm"
+#include "../images/WavacityLogoAlpha.xpm"
 #endif
 
 namespace {
@@ -69,27 +69,27 @@ namespace {
    }
 }
 
-const int AudacityProjectTimerID = 5200;
+const int WavacityProjectTimerID = 5200;
 
-static AudacityProject::AttachedObjects::RegisteredFactory sProjectManagerKey {
-   []( AudacityProject &project ) {
+static WavacityProject::AttachedObjects::RegisteredFactory sProjectManagerKey {
+   []( WavacityProject &project ) {
       return std::make_shared< ProjectManager >( project );
    }
 };
 
-ProjectManager &ProjectManager::Get( AudacityProject &project )
+ProjectManager &ProjectManager::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectManager >( sProjectManagerKey );
 }
 
-const ProjectManager &ProjectManager::Get( const AudacityProject &project )
+const ProjectManager &ProjectManager::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-ProjectManager::ProjectManager( AudacityProject &project )
+ProjectManager::ProjectManager( WavacityProject &project )
    : mProject{ project }
-   , mTimer{ std::make_unique<wxTimer>(this, AudacityProjectTimerID) }
+   , mTimer{ std::make_unique<wxTimer>(this, WavacityProjectTimerID) }
 {
    auto &window = ProjectWindow::Get( mProject );
    window.Bind( wxEVT_CLOSE_WINDOW, &ProjectManager::OnCloseWindow, this );
@@ -102,7 +102,7 @@ ProjectManager::ProjectManager( AudacityProject &project )
 ProjectManager::~ProjectManager() = default;
 
 BEGIN_EVENT_TABLE( ProjectManager, wxEvtHandler )
-   EVT_TIMER(AudacityProjectTimerID, ProjectManager::OnTimer)
+   EVT_TIMER(WavacityProjectTimerID, ProjectManager::OnTimer)
 END_EVENT_TABLE()
 
 bool ProjectManager::sbWindowRectAlreadySaved = false;
@@ -150,7 +150,7 @@ void ProjectManager::SaveWindowSize()
       }
       else {
          // this would be a very strange case that might possibly occur on the Mac
-         // Audacity would have to be running with no projects open
+         // Wavacity would have to be running with no projects open
          // in this case we are going to write only the default values
          wxRect defWndRect;
          GetDefaultWindowRect(&defWndRect);
@@ -214,7 +214,7 @@ void InitProjectWindow( ProjectWindow &window )
 
    auto &trackPanel = TrackPanel::Get( project );
 
-   // LLL: When Audacity starts or becomes active after returning from
+   // LLL: When Wavacity starts or becomes active after returning from
    //      another application, the first window that can accept focus
    //      will be given the focus even if we try to SetFocus().  By
    //      making the TrackPanel that first window, we resolve several
@@ -284,24 +284,24 @@ void InitProjectWindow( ProjectWindow &window )
 #if !defined(__WXMAC__) && !defined(__WXX11__)
    {
 #if defined(__WXMSW__)
-      wxIcon ic{ wxICON(AudacityLogo) };
+      wxIcon ic{ wxICON(WavacityLogo) };
 #elif defined(__WXGTK__) || defined(__WXWASM__)
-      wxIcon ic{wxICON(AudacityLogoAlpha)};
+      wxIcon ic{wxICON(WavacityLogoAlpha)};
 #else
       wxIcon ic{};
-      ic.CopyFromBitmap(theTheme.Bitmap(bmpAudacityLogo48x48));
+      ic.CopyFromBitmap(theTheme.Bitmap(bmpWavacityLogo48x48));
 #endif
       window.SetIcon(ic);
    }
 #endif
 
    window.UpdateStatusWidths();
-   auto msg = XO("Welcome to Audacity version %s")
-      .Format( AUDACITY_VERSION_STRING );
+   auto msg = XO("Welcome to Wavacity version %s")
+      .Format( WAVACITY_VERSION_STRING );
    ProjectManager::Get( project ).SetStatusText( msg, MainStatusBarField() );
 }
 
-AudacityProject *ProjectManager::New()
+WavacityProject *ProjectManager::New()
 {
    wxRect wndRect;
    bool bMaximized = false;
@@ -310,7 +310,7 @@ AudacityProject *ProjectManager::New()
 
    // Create and show a NEW project
    // Use a non-default deleter in the smart pointer!
-   auto sp = AudacityProject::Create();
+   auto sp = WavacityProject::Create();
    AllProjects{}.Add( sp );
    auto p = sp.get();
    auto &project = *p;
@@ -419,7 +419,7 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
    // and flush the tracks once we've completely finished
    // recording NEW state.
    // This code is derived from similar code in
-   // AudacityProject::~AudacityProject() and TrackPanel::OnTimer().
+   // WavacityProject::~WavacityProject() and TrackPanel::OnTimer().
    if (projectAudioIO.GetAudioIOToken()>0 &&
        gAudioIO->IsStreamActive(projectAudioIO.GetAudioIOToken())) {
 
@@ -448,7 +448,7 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
             .Format( Restorer.sProjNumber, Restorer.sProjName );
          auto Message = XO("Save project before closing?");
 
-         int result = AudacityMessageBox(
+         int result = WavacityMessageBox(
             Message,
             Title,
             wxYES_NO | wxCANCEL | wxICON_QUESTION,
@@ -561,7 +561,7 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
    tracks.Clear();
 
    // Some of the AdornedRulerPanel functions refer to the TrackPanel, so destroy this
-   // before the TrackPanel is destroyed. This change was needed to stop Audacity
+   // before the TrackPanel is destroyed. This change was needed to stop Wavacity
    // crashing when running with Jaws on Windows 10 1703.
    AdornedRulerPanel::Destroy( project );
 
@@ -633,7 +633,7 @@ void ProjectManager::OnCloseWindow(wxCloseEvent & event)
 }
 
 // static method, can be called outside of a project
-void ProjectManager::OpenFiles(AudacityProject *proj)
+void ProjectManager::OpenFiles(WavacityProject *proj)
 {
    const FileNames::FileType extraType = {};
 
@@ -669,7 +669,7 @@ void ProjectManager::OpenFiles(AudacityProject *proj)
       });
 }
 
-bool ProjectManager::SafeToOpenProjectInto(AudacityProject &proj)
+bool ProjectManager::SafeToOpenProjectInto(WavacityProject &proj)
 {
    // DMM: If the project is dirty, that means it's been touched at
    // all, and it's not safe to open a fresh project directly in its
@@ -706,7 +706,7 @@ ProjectManager::ProjectChooser::~ProjectChooser()
    }
 }
 
-AudacityProject &
+WavacityProject &
 ProjectManager::ProjectChooser::operator() ( bool openingProjectFile )
 {
    if (mpGivenProject) {
@@ -726,8 +726,8 @@ void ProjectManager::ProjectChooser::Commit()
    mpUsedProject = nullptr;
 }
 
-AudacityProject *ProjectManager::OpenProject(
-   AudacityProject *pGivenProject, const FilePath &fileNameArg,
+WavacityProject *ProjectManager::OpenProject(
+   WavacityProject *pGivenProject, const FilePath &fileNameArg,
    bool addtohistory, bool reuseNonemptyProject)
 {
    ProjectManager::ProjectChooser chooser{ pGivenProject, reuseNonemptyProject };

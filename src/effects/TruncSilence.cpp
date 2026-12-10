@@ -19,7 +19,7 @@
 
 #include "ShuttleGui.h"
 #include "../widgets/valnum.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 namespace{ BuiltinEffectsModule::Registration< EffectTruncSilence > reg; }
 
@@ -156,7 +156,7 @@ bool EffectTruncSilence::TransferDataFromWindow(EffectSettings &)
    
    if (!anyLocationSelected)
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("At least one location option must be selected.\n\nPlease select at least one of:\n* Remove silence from beginning\n* Remove silence from middle\n* Remove silence from end"),
          XO("Truncate Silence"),
          wxOK | wxICON_INFORMATION);

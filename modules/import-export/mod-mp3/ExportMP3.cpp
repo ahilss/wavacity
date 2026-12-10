@@ -501,7 +501,7 @@ public:
       S.StartVerticalLay(true);
       {
          S.AddTitle(
-            XO("Audacity needs the file %s to create MP3s.")
+            XO("Wavacity needs the file %s to create MP3s.")
                .Format( mName ) );
 
          S.SetBorder(3);
@@ -651,7 +651,7 @@ typedef void lame_mp3_tags_fid_t(lame_global_flags *, FILE *);
 #if defined(__WXMSW__)
 // An alternative solution to give Windows an additional chance of writing the tag before
 // falling bato to lame_mp3_tag_fid().  The latter can have DLL sharing issues when mixing
-// Debug/Release builds of Audacity and the lame DLL.
+// Debug/Release builds of Wavacity and the lame DLL.
 typedef unsigned long beWriteInfoTag_t(lame_global_flags *, char *);
 
 // We use this to determine if the user has selected an older, Blade API only, lame_enc.dll
@@ -1117,13 +1117,13 @@ bool MP3Exporter::InitLibraryExternal(wxString libpath)
          beVersion(&v);
 
          mBladeVersion = XO(
-"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Audacity %d.%d.%d.\nPlease download the latest version of 'LAME for Audacity'.")
+"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Wavacity %d.%d.%d.\nPlease download the latest version of 'LAME for Wavacity'.")
             .Format(
                v.byMajorVersion,
                v.byMinorVersion,
-               AUDACITY_VERSION,
-               AUDACITY_RELEASE,
-               AUDACITY_REVISION);
+               WAVACITY_VERSION,
+               WAVACITY_RELEASE,
+               WAVACITY_REVISION);
       }
 #endif
 
@@ -1374,7 +1374,7 @@ bool MP3Exporter::PutInfoTag(wxFFile & f, wxFileOffset off)
 
 wxString MP3Exporter::GetLibraryPath()
 {
-   wxRegKey reg(wxT("HKEY_LOCAL_MACHINE\\Software\\Lame for Audacity"));
+   wxRegKey reg(wxT("HKEY_LOCAL_MACHINE\\Software\\Lame for Wavacity"));
    wxString path;
 
    if (reg.Exists()) {
@@ -1411,19 +1411,19 @@ wxString MP3Exporter::GetLibraryPath()
 {
    wxString path;
 
-   path = wxT("/Library/Application Support/audacity/libs");
+   path = wxT("/Library/Application Support/wavacity/libs");
    if (wxFileExists(path + wxT("/") + GetLibraryName()))
    {
         return path;
    }
 
-   path = wxT("/usr/local/lib/audacity");
+   path = wxT("/usr/local/lib/wavacity");
    if (wxFileExists(path + wxT("/") + GetLibraryName()))
    {
         return path;
    }
 
-   return wxT("/Library/Application Support/audacity/libs");
+   return wxT("/Library/Application Support/wavacity/libs");
 }
 
 wxString MP3Exporter::GetLibraryName()
@@ -1624,7 +1624,7 @@ class MP3ExportProcessor final : public ExportProcessor
    } context;
 
 public:
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -1789,7 +1789,7 @@ bool ExportMP3::CheckFileName(wxFileName & WXUNUSED(filename), int WXUNUSED(form
    return true;
 }
 
-bool MP3ExportProcessor::Initialize(AudacityProject& project,
+bool MP3ExportProcessor::Initialize(WavacityProject& project,
    const Parameters& parameters,
    const wxFileNameWrapper& fName,
    double t0, double t1, bool selectionOnly,

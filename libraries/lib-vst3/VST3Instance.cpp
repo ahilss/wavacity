@@ -2,7 +2,7 @@
 
 #include <public.sdk/source/vst/utility/uid.h>
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 #include "VST3Wrapper.h"
 #include "ConfigInterface.h"
 #include "VST3Utils.h"

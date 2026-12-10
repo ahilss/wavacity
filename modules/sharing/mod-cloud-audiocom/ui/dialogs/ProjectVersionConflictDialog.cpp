@@ -26,10 +26,10 @@ struct DialogProperties final
 
 const DialogProperties dialogProperties[] = {
    { XO("Project version conflict detected"),
-     XO("There's a newer version of this Audacity project on Audio.com. Saving this project will replace it as the newest version instead."),
+     XO("There's a newer version of this Wavacity project on Audio.com. Saving this project will replace it as the newest version instead."),
      XO("Save this project"), XO("Discard and open latest version"), false },
    { XO("Project version conflict detected"),
-     XO("Project contains unsaved changes. There's a newer version of this Audacity project on Audio.com. Discarding changes will open the latest version instead."),
+     XO("Project contains unsaved changes. There's a newer version of this Wavacity project on Audio.com. Discarding changes will open the latest version instead."),
      XO("Open local project"), XO("Discard and open latest version"), true },
    { XO("Cloud project conflict"),
      XO("You are attempting to open a new active version of this project when there is already one open. Please select which version you wish to remain open."),
@@ -38,7 +38,7 @@ const DialogProperties dialogProperties[] = {
 } // namespace
 
 ProjectVersionConflictDialog::ProjectVersionConflictDialog(
-   const AudacityProject* project, ProjectVersionConflictDialogMode openMode)
+   const WavacityProject* project, ProjectVersionConflictDialogMode openMode)
     : AudioComDialogBase { project }
 {
    const auto& properties = dialogProperties[static_cast<int>(openMode)];

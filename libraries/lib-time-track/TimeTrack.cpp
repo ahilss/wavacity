@@ -36,7 +36,7 @@ wxString TimeTrack::GetDefaultName()
    return _("Time Track");
 }
 
-TimeTrack *TimeTrack::New( AudacityProject &project )
+TimeTrack *TimeTrack::New( WavacityProject &project )
 {
    auto &tracks = TrackList::Get( project );
    auto result = tracks.Add(std::make_shared<TimeTrack>());
@@ -139,7 +139,7 @@ bool TimeTrack::SupportsBasicEditing() const
    return false;
 }
 
-Track::Holder TimeTrack::PasteInto(AudacityProject &project, TrackList &list)
+Track::Holder TimeTrack::PasteInto(WavacityProject &project, TrackList &list)
    const
 {
    // Maintain uniqueness of the time track!
@@ -359,7 +359,7 @@ void TimeTrack::testMe()
 
 //! Installer of the time warper
 static Mixer::WarpOptions::DefaultWarp::Scope installer{
-[](const AudacityProject *pProject) -> const BoundedEnvelope*
+[](const WavacityProject *pProject) -> const BoundedEnvelope*
 {
    if (pProject) {
       auto &list = TrackList::Get(*pProject);

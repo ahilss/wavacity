@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMAND_DISPATCH
-#define __AUDACITY_COMMAND_DISPATCH
+#ifndef __WAVACITY_COMMAND_DISPATCH
+#define __WAVACITY_COMMAND_DISPATCH
 
 #include "CommandFlag.h"
 #include "Identifier.h" // for CommandID
@@ -20,14 +20,14 @@ class CommandContext;
 using PluginID = wxString;
 
 namespace CommandDispatch {
-AUDACITY_DLL_API bool HandleTextualCommand(
+WAVACITY_DLL_API bool HandleTextualCommand(
    const CommandID & Str,
    const CommandContext & context, CommandFlag flags, bool alwaysEnabled);
 
-AUDACITY_DLL_API bool DoAudacityCommand(
+WAVACITY_DLL_API bool DoWavacityCommand(
    const PluginID & ID, const CommandContext & context, unsigned flags );
 
-AUDACITY_DLL_API void OnAudacityCommand(const CommandContext & ctx);
+WAVACITY_DLL_API void OnWavacityCommand(const CommandContext & ctx);
 }
 
 #endif

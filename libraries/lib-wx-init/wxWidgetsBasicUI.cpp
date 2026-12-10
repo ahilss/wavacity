@@ -14,7 +14,7 @@ Paul Licameli
 #ifdef HAS_SENTRY_REPORTING
 #include "ErrorReportDialog.h"
 #endif
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "ProgressDialog.h"
 #include "MultiDialog.h"
 #include <wx/app.h>
@@ -138,14 +138,14 @@ wxWidgetsBasicUI::DoMessageBox(
    if (options.centered)
       style |= wxCENTER;
 
-   // Preserving the default style AudacityMessageBox had,
+   // Preserving the default style WavacityMessageBox had,
    // when none of the above were explicitly specified
    if (!style)
       style = wxOK | wxCENTRE;
 
    // This calls through to ::wxMessageBox:
    auto wxResult =
-      ::AudacityMessageBox(message, options.caption, style,
+      ::WavacityMessageBox(message, options.caption, style,
          options.parent
            ? wxWidgetsWindowPlacement::GetParent(*options.parent)
            : nullptr);

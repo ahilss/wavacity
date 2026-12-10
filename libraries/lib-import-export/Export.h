@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EXPORT__
-#define __AUDACITY_EXPORT__
+#ifndef __WAVACITY_EXPORT__
+#define __WAVACITY_EXPORT__
 
 #include <functional>
 #include <vector>
@@ -20,7 +20,7 @@
 #include "Registry.h"
 #include "ExportPlugin.h"
 
-class AudacityProject;
+class WavacityProject;
 class WaveTrack;
 class ExportProcessorDelegate;
 namespace MixerOptions{ class Downmix; }
@@ -45,7 +45,7 @@ public:
    ExportTaskBuilder& SetSampleRate(double sampleRate) noexcept;
    ExportTaskBuilder& SetMixerSpec(MixerOptions::Downmix* mixerSpec) noexcept;
    
-   ExportTask Build(AudacityProject& project);
+   ExportTask Build(WavacityProject& project);
    
 private:
    wxFileName mFileName;

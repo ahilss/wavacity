@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VST_EDITOR__
-#define __AUDACITY_VST_EDITOR__
+#ifndef __WAVACITY_VST_EDITOR__
+#define __WAVACITY_VST_EDITOR__
 
 #include "VSTWrapper.h"
 #include "../EffectEditor.h"

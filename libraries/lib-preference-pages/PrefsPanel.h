@@ -24,8 +24,8 @@ MousePrefs, QualityPrefs, SpectrumPrefs and ThemePrefs.
 
 *//*******************************************************************/
 
-#ifndef __AUDACITY_PREFS_PANEL__
-#define __AUDACITY_PREFS_PANEL__
+#ifndef __WAVACITY_PREFS_PANEL__
+#define __WAVACITY_PREFS_PANEL__
 
 #include <functional>
 #include "wxPanelWrapper.h" // to inherit
@@ -43,7 +43,7 @@ MousePrefs, QualityPrefs, SpectrumPrefs and ThemePrefs.
 #define TOP_LEVEL_BORDER       5
 #define GENERIC_CONTROL_BORDER 5
 
-class AudacityProject;
+class WavacityProject;
 class ShuttleGui;
 
 class PREFERENCE_PAGES_API PrefsPanel /* not final */
@@ -56,7 +56,7 @@ class PREFERENCE_PAGES_API PrefsPanel /* not final */
     struct PrefsNode {
        using Factory =
          std::function< PrefsPanel * (
-            wxWindow *parent, wxWindowID winid, AudacityProject *) >;
+            wxWindow *parent, wxWindowID winid, WavacityProject *) >;
        Factory factory;
        size_t nChildren{ 0 };
        bool expanded{ false };
@@ -79,7 +79,7 @@ class PREFERENCE_PAGES_API PrefsPanel /* not final */
    // preview the preference changes for spectrograms.
    using Factory =
       std::function< PrefsPanel * (
-         wxWindow *parent, wxWindowID winid, AudacityProject *) >;
+         wxWindow *parent, wxWindowID winid, WavacityProject *) >;
 
    // Typically you make a static object of this type in the .cpp file that
    // also implements the PrefsPanel subclass.

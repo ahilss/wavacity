@@ -86,7 +86,7 @@ void OnShareAudio(const CommandContext& context)
 const ReservedCommandFlag& IsCloudProjectFlag()
 {
    static ReservedCommandFlag flag {
-      [](const AudacityProject& project)
+      [](const WavacityProject& project)
       { return ProjectCloudExtension::Get(project).IsCloudProject(); },
       CommandFlagOptions { [](const TranslatableString&) {
          return XO("Previews can be updated only for Cloud projects");

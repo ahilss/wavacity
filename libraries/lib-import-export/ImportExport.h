@@ -13,15 +13,15 @@
 
 #include "ClientData.h"
 
-class AudacityProject;
+class WavacityProject;
 
 class IMPORT_EXPORT_API ImportExport final : public ClientData::Base
 {
 public:
    static constexpr double InvalidRate = 0;
 
-   static ImportExport& Get(AudacityProject& project);
-   static const ImportExport& Get( const AudacityProject &project );
+   static ImportExport& Get(WavacityProject& project);
+   static const ImportExport& Get( const WavacityProject &project );
 
    ImportExport();
    ImportExport( const ImportExport & ) = delete;

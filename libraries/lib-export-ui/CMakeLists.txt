@@ -9,6 +9,6 @@ set( SOURCES
 set( LIBRARIES
    lib-shuttlegui-interface
 )
-audacity_library( lib-export-ui "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-export-ui "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

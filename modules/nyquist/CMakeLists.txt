@@ -15,4 +15,4 @@ if( NOT CMAKE_SYSTEM_NAME MATCHES "Windows" )
    )
 endif()
 
-audacity_module_subdirectory("${MODULES}")
+wavacity_module_subdirectory("${MODULES}")

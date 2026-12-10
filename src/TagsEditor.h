@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_TAGS_EDITOR__
-#define __AUDACITY_TAGS_EDITOR__
+#ifndef __WAVACITY_TAGS_EDITOR__
+#define __WAVACITY_TAGS_EDITOR__
 
 #include "Tags.h" // member variable
 #include "wxPanelWrapper.h" // to inherit
@@ -37,12 +37,12 @@ class TagsEditorDialog final : public wxDialogWrapper
       const TranslatableString &title,
       std::function<void(bool)> done);
 
-   AUDACITY_DLL_API static bool ShowEditDialog( Tags &tags,
+   WAVACITY_DLL_API static bool ShowEditDialog( Tags &tags,
       wxWindow *parent, const TranslatableString &title );
 
    //! Invoke ShowEditDialog on project's tags;  commit change in undo history,
    //! return true if not cancelled
-   AUDACITY_DLL_API static bool EditProjectMetadata(AudacityProject &project,
+   WAVACITY_DLL_API static bool EditProjectMetadata(WavacityProject &project,
       const TranslatableString &title,
       const TranslatableString &shortUndoDescription);
 

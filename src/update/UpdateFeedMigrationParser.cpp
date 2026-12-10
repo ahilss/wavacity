@@ -58,8 +58,8 @@ bool UpdateFeedMigrationParser::ParseRelease(const std::string& jsonData, Releas
     std::string tagName = GetString(document, "tag_name");
     releaseInfo.tagName = tagName;
 
-    // Remove 'Audacity-' prefix if present
-    if (tagName.find("Audacity-") == 0)
+    // Remove 'Wavacity-' prefix if present
+    if (tagName.find("Wavacity-") == 0)
         tagName = tagName.substr(9);
 
     releaseInfo.version = tagName;

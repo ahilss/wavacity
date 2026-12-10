@@ -10,8 +10,8 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_CALLABLE__
-#define __AUDACITY_CALLABLE__
+#ifndef __WAVACITY_CALLABLE__
+#define __WAVACITY_CALLABLE__
 
 #include <functional>
 #include <memory>

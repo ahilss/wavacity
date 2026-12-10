@@ -12,7 +12,7 @@
 #include <numeric>
 #include <unordered_map>
 
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "EffectInterface.h"
 #include "HelpSystem.h"
 #include "IncompatiblePluginsDialog.h"
@@ -116,7 +116,7 @@ void PluginRegistrationDialog::PopulateOrExchange(ShuttleGui &S)
    constexpr int Margin = 12;
 
    static const std::unordered_map<TranslatableString, TranslatableString> extraProviders = {
-      { XO("Builtin Effects"), XO("Native Audacity") }
+      { XO("Builtin Effects"), XO("Native Wavacity") }
    };
 
    TranslatableStrings pluginProviderNames;
@@ -400,7 +400,7 @@ void PluginRegistrationDialog::OnOK(wxCommandEvent & WXUNUSED(evt))
          return result == ProgressResult::Success;
       };
       auto onError = [](const TranslatableString& error) {
-         AudacityMessageBox(error);
+         WavacityMessageBox(error);
       };
 
       mPluginsModel->ApplyChanges(updateProgress, onError);

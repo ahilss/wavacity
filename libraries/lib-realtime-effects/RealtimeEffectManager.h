@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_REALTIME_EFFECT_MANAGER__
-#define __AUDACITY_REALTIME_EFFECT_MANAGER__
+#ifndef __WAVACITY_REALTIME_EFFECT_MANAGER__
+#define __WAVACITY_REALTIME_EFFECT_MANAGER__
 
 #include <atomic>
 #include <chrono>
@@ -56,11 +56,11 @@ public:
 
    using Latency = std::chrono::microseconds;
 
-   RealtimeEffectManager(AudacityProject &project);
+   RealtimeEffectManager(WavacityProject &project);
    ~RealtimeEffectManager();
 
-   static RealtimeEffectManager & Get(AudacityProject &project);
-   static const RealtimeEffectManager & Get(const AudacityProject &project);
+   static RealtimeEffectManager & Get(WavacityProject &project);
+   static const RealtimeEffectManager & Get(const WavacityProject &project);
 
    // Realtime effect processing
 
@@ -193,7 +193,7 @@ private:
          RealtimeEffectList::Get(*group).Visit(func);
    }
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    //Latency mLatency{ 0 };
 
    std::atomic<bool> mSuspended{ true };
@@ -213,7 +213,7 @@ class InitializationScope {
 public:
    InitializationScope() {}
    explicit InitializationScope(
-      std::weak_ptr<AudacityProject> wProject, double sampleRate,
+      std::weak_ptr<WavacityProject> wProject, double sampleRate,
       unsigned numPlaybackChannels
    )  : mSampleRate{ sampleRate }
       , mwProject{ move(wProject) }
@@ -249,7 +249,7 @@ public:
    unsigned mNumPlaybackChannels;
 
 private:
-   std::weak_ptr<AudacityProject> mwProject;
+   std::weak_ptr<WavacityProject> mwProject;
 };
 
 //! Brackets one block of processing in one thread
@@ -257,7 +257,7 @@ class ProcessingScope {
 public:
    //! Require a prior InializationScope to ensure correct nesting
    explicit ProcessingScope(InitializationScope &,
-      std::weak_ptr<AudacityProject> wProject)
+      std::weak_ptr<WavacityProject> wProject)
       : mwProject{ move(wProject) }
    {
       if (auto pProject = mwProject.lock())
@@ -290,7 +290,7 @@ public:
    }
 
 private:
-   std::weak_ptr<AudacityProject> mwProject;
+   std::weak_ptr<WavacityProject> mwProject;
    bool mSuspended{};
 };
 }

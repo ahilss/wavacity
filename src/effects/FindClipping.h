@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_FINDCLIPPING__
-#define __AUDACITY_EFFECT_FINDCLIPPING__
+#ifndef __WAVACITY_EFFECT_FINDCLIPPING__
+#define __WAVACITY_EFFECT_FINDCLIPPING__
 
 class wxString;
 
@@ -36,4 +36,4 @@ private:
    EffectSettingsAccessPtr mpAccess;
 };
 
-#endif // __AUDACITY_EFFECT_FINDCLIPPING__
+#endif // __WAVACITY_EFFECT_FINDCLIPPING__

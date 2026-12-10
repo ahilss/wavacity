@@ -8,8 +8,8 @@ Paul Licameli split from TrackControls.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMON_TRACK_CONTROLS__
-#define __AUDACITY_COMMON_TRACK_CONTROLS__
+#ifndef __WAVACITY_COMMON_TRACK_CONTROLS__
+#define __WAVACITY_COMMON_TRACK_CONTROLS__
 
 #include "TrackControls.h" // to inherit
 
@@ -22,7 +22,7 @@ class TrackSelectHandle;
 namespace TrackInfo{ struct TCPLine; }
 using TCPLines = std::vector< TrackInfo::TCPLine >;
 
-class AUDACITY_DLL_API CommonTrackControls /* not final */ : public TrackControls
+class WAVACITY_DLL_API CommonTrackControls /* not final */ : public TrackControls
 {
 public:
    using TrackControls::TrackControls;
@@ -32,7 +32,7 @@ public:
    struct InitMenuData
    {
    public:
-      AudacityProject &project;
+      WavacityProject &project;
       Track &track;
       wxWindow *pParent;
       unsigned result;
@@ -45,11 +45,11 @@ protected:
    // still marked pure virtual
    virtual std::vector<UIHandlePtr> HitTest
       (const TrackPanelMouseState &state,
-       const AudacityProject *) override = 0;
+       const WavacityProject *) override = 0;
 
    unsigned DoContextMenu
       (const wxRect &rect, wxWindow *pParent, const wxPoint *pPosition,
-       AudacityProject *pProject) override;
+       WavacityProject *pProject) override;
    virtual PopupMenuTable *GetMenuExtension(Track *pTrack) = 0;
 
    // TrackPanelDrawable implementation

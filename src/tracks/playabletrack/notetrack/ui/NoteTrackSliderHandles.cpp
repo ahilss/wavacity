@@ -42,7 +42,7 @@ float VelocitySliderHandle::GetValue()
 }
 
 UIHandle::Result VelocitySliderHandle::SetValue
-(AudacityProject *pProject, float newValue)
+(WavacityProject *pProject, float newValue)
 {
    (void)pProject;//Compiler food
    auto pTrack = GetNoteTrack();
@@ -55,7 +55,7 @@ UIHandle::Result VelocitySliderHandle::SetValue
 }
 
 UIHandle::Result VelocitySliderHandle::CommitChanges
-(const wxMouseEvent &, AudacityProject *pProject)
+(const wxMouseEvent &, WavacityProject *pProject)
 {
    ProjectHistory::Get( *pProject )
       .PushState(XO("Moved velocity slider"), XO("Velocity"),
@@ -64,7 +64,7 @@ UIHandle::Result VelocitySliderHandle::CommitChanges
 }
 
 TranslatableString VelocitySliderHandle::Tip(
-   const wxMouseState &, AudacityProject &project) const
+   const wxMouseState &, WavacityProject &project) const
 {
    TranslatableString val;
    float value = 0;
@@ -101,7 +101,7 @@ UIHandlePtr VelocitySliderHandle::HitTest
       return {};
    if (sliderRect.Contains(state.m_x, state.m_y)) {
       auto sliderFn =
-      []( AudacityProject *pProject, const wxRect &sliderRect, Track *pTrack ) {
+      []( WavacityProject *pProject, const wxRect &sliderRect, Track *pTrack ) {
          return NoteTrackControls::VelocitySlider
             (sliderRect, static_cast<NoteTrack*>( pTrack ), true,
              &TrackPanel::Get( *pProject ));

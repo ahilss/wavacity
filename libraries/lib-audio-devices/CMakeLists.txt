@@ -27,8 +27,8 @@ set( LIBRARIES
 )
 set( DEFINES
    PRIVATE
-      $<$<BOOL:${audacity_has_asio_support}>:USE_ASIO>
+      $<$<BOOL:${wavacity_has_asio_support}>:USE_ASIO>
 )
-audacity_library( lib-audio-devices "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-audio-devices "${SOURCES}" "${LIBRARIES}"
    "${DEFINES}" ""
 )

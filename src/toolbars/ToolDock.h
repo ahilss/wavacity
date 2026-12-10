@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TOOLDOCK__
-#define __AUDACITY_TOOLDOCK__
+#ifndef __WAVACITY_TOOLDOCK__
+#define __WAVACITY_TOOLDOCK__
 
 #include <map>
 #include <vector>

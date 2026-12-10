@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SCRUBBING__
-#define __AUDACITY_SCRUBBING__
+#ifndef __WAVACITY_SCRUBBING__
+#define __WAVACITY_SCRUBBING__
 
 #include <thread>
 #include <vector>
@@ -23,7 +23,7 @@ Paul Licameli split from TrackPanel.cpp
 #include "CommandContext.h"
 #include "Identifier.h"
 
-class AudacityProject;
+class WavacityProject;
 class TranslatableString;
 
 // Conditionally compile either a separate thead, or else use a timer in the main
@@ -36,18 +36,18 @@ class TranslatableString;
 #endif
 
 // Scrub state object
-class AUDACITY_DLL_API Scrubber final
+class WAVACITY_DLL_API Scrubber final
    : public wxEvtHandler
    , public ClientData::Base
    , private PrefsListener
    , public std::enable_shared_from_this< Scrubber >
 {
 public:
-   static Scrubber &Get( AudacityProject &project );
-   static const Scrubber &Get( const AudacityProject &project );
+   static Scrubber &Get( WavacityProject &project );
+   static const Scrubber &Get( const WavacityProject &project );
 
    explicit
-   Scrubber(AudacityProject *project);
+   Scrubber(WavacityProject *project);
    Scrubber( const Scrubber & ) = delete;
    Scrubber &operator=( const Scrubber & ) = delete;
    ~Scrubber();
@@ -176,7 +176,7 @@ private:
 
    int mLogMaxScrubSpeed;
 
-   AudacityProject *mProject;
+   WavacityProject *mProject;
 
    DECLARE_EVENT_TABLE()
 

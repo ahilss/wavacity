@@ -8,15 +8,15 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AU_STATIC_TEXT__
-#define __AUDACITY_AU_STATIC_TEXT__
+#ifndef __WAVACITY_AU_STATIC_TEXT__
+#define __WAVACITY_AU_STATIC_TEXT__
 
 #include <wx/window.h> // to inherit
 
 class wxString;
 class wxPaintEvent;
 
-class AUDACITY_DLL_API auStaticText : public wxWindow
+class WAVACITY_DLL_API auStaticText : public wxWindow
 {
 public:
    auStaticText(wxWindow* parent, wxString text);

@@ -213,7 +213,7 @@ Importer::GetFileTypes( const FileNames::FileType &extraType )
       FileNames::AllFiles,
       // Will fill in the list of extensions later:
       { XO("All supported files"), {} },
-      FileNames::AudacityProjects
+      FileNames::WavacityProjects
    };
 
    if ( !extraType.extensions.empty() )
@@ -226,13 +226,13 @@ Importer::GetFileTypes( const FileNames::FileType &extraType )
                                importPlugin->GetSupportedExtensions());
    }
 
-   FileExtensions extraExtensions = FileNames::AudacityProjects.extensions;
+   FileExtensions extraExtensions = FileNames::WavacityProjects.extensions;
    extraExtensions.insert(extraExtensions.end(),
                           extraType.extensions.begin(),
                           extraType.extensions.end());
 
    using ExtensionSet = std::unordered_set< FileExtension >;
-   FileExtensions allList = FileNames::AudacityProjects.extensions, newList;
+   FileExtensions allList = FileNames::WavacityProjects.extensions, newList;
    allList.insert(allList.end(), extraType.extensions.begin(), extraType.extensions.end());
    ExtensionSet allSet{ allList.begin(), allList.end() }, newSet;
    for ( const auto &format : l ) {
@@ -485,13 +485,13 @@ std::unique_ptr<ExtImportItem> Importer::CreateDefaultImportItem()
 
 // returns number of tracks imported
 bool Importer::Import(
-   AudacityProject& project, const FilePath& fName,
+   WavacityProject& project, const FilePath& fName,
    ImportProgressListener* importProgressListener,
    WaveTrackFactory* trackFactory, TrackHolders& tracks, Tags* tags,
    std::optional<LibFileFormats::AcidizerTags>& outAcidTags,
    TranslatableString& errorMessage)
 {
-   AudacityProject *pProj = &project;
+   WavacityProject *pProj = &project;
    auto cleanup = valueRestorer( pProj->mbBusyImporting, true );
 
    const FileExtension extension{ fName.AfterLast(wxT('.')) };
@@ -499,7 +499,7 @@ bool Importer::Import(
    // Bug #2647: Peter has a Word 2000 .doc file that is recognized and imported by FFmpeg.
    if (wxFileName(fName).GetExt() == wxT("doc")) {
       errorMessage =
-         XO("\"%s\" \nis a not an audio file. \nAudacity cannot open this type of file.")
+         XO("\"%s\" \nis a not an audio file. \nWavacity cannot open this type of file.")
          .Format( fName );
       return false;
    }
@@ -694,13 +694,13 @@ bool Importer::Import(
    wxLogError(wxT("Importer::Import: Opening failed."));
 
    // None of our plugins can handle this file.  It might be that
-   // Audacity supports this format, but support was not compiled in.
+   // Wavacity supports this format, but support was not compiled in.
    // If so, notify the user of this fact
    for (const auto &unusableImportPlugin : sUnusableImportPluginList())
    {
       if( unusableImportPlugin->SupportsExtension(extension) )
       {
-         errorMessage = XO("This version of Audacity was not compiled with %s support.")
+         errorMessage = XO("This version of Wavacity was not compiled with %s support.")
             .Format( unusableImportPlugin->GetPluginFormatDescription() );
          return false;
       }
@@ -714,7 +714,7 @@ bool Importer::Import(
       if (extension.IsSameAs(wxT("cda"), false)) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is an audio CD track. \nAudacity cannot open audio CDs directly. \nExtract (rip) the CD tracks to an audio format that \nAudacity can import, such as WAV or AIFF.")
+"\"%s\" is an audio CD track. \nWavacity cannot open audio CDs directly. \nExtract (rip) the CD tracks to an audio format that \nWavacity can import, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -723,7 +723,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("m3u"), false))||(extension.IsSameAs(wxT("ram"), false))||(extension.IsSameAs(wxT("pls"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is a playlist file. \nAudacity cannot open this file because it only contains links to other files. \nYou may be able to open it in a text editor and download the actual audio files.")
+"\"%s\" is a playlist file. \nWavacity cannot open this file because it only contains links to other files. \nYou may be able to open it in a text editor and download the actual audio files.")
             .Format( fName );
          return false;
       }
@@ -731,7 +731,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("wma"), false))||(extension.IsSameAs(wxT("asf"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is a Windows Media Audio file. \nAudacity cannot open this type of file due to patent restrictions. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
+"\"%s\" is a Windows Media Audio file. \nWavacity cannot open this type of file due to patent restrictions. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -739,7 +739,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("aac"), false))||(extension.IsSameAs(wxT("m4a"), false))||(extension.IsSameAs(wxT("m4r"), false))||(extension.IsSameAs(wxT("mp4"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is an Advanced Audio Coding file.\nWithout the optional FFmpeg library, Audacity cannot open this type of file.\nOtherwise, you need to convert it to a supported audio format, such as WAV or AIFF.")
+"\"%s\" is an Advanced Audio Coding file.\nWithout the optional FFmpeg library, Wavacity cannot open this type of file.\nOtherwise, you need to convert it to a supported audio format, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -747,7 +747,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("m4p"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is an encrypted audio file. \nThese typically are from an online music store. \nAudacity cannot open this type of file due to the encryption. \nTry recording the file into Audacity, or burn it to audio CD then \nextract the CD track to a supported audio format such as WAV or AIFF.")
+"\"%s\" is an encrypted audio file. \nThese typically are from an online music store. \nWavacity cannot open this type of file due to the encryption. \nTry recording the file into Wavacity, or burn it to audio CD then \nextract the CD track to a supported audio format such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -755,7 +755,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("ra"), false))||(extension.IsSameAs(wxT("rm"), false))||(extension.IsSameAs(wxT("rpm"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is a RealPlayer media file. \nAudacity cannot open this proprietary format. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
+"\"%s\" is a RealPlayer media file. \nWavacity cannot open this proprietary format. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -764,7 +764,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("kar"), false))||(extension.IsSameAs(wxT("mod"), false))||(extension.IsSameAs(wxT("rmi"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is a notes-based file, not an audio file. \nAudacity cannot open this type of file. \nTry converting it to an audio file such as WAV or AIFF and \nthen import it, or record it into Audacity.")
+"\"%s\" is a notes-based file, not an audio file. \nWavacity cannot open this type of file. \nTry converting it to an audio file such as WAV or AIFF and \nthen import it, or record it into Wavacity.")
             .Format( fName );
          return false;
       }
@@ -773,7 +773,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("mp+"), false))||(extension.IsSameAs(wxT("mpc"), false))||(extension.IsSameAs(wxT("mpp"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is a Musepack audio file. \nAudacity cannot open this type of file. \nIf you think it might be an mp3 file, rename it to end with \".mp3\" \nand try importing it again. Otherwise you need to convert it to a supported audio \nformat, such as WAV or AIFF.")
+"\"%s\" is a Musepack audio file. \nWavacity cannot open this type of file. \nIf you think it might be an mp3 file, rename it to end with \".mp3\" \nand try importing it again. Otherwise you need to convert it to a supported audio \nformat, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -782,7 +782,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("wv"), false))||(extension.IsSameAs(wxT("wvc"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is a Wavpack audio file. \nAudacity cannot open this type of file. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
+"\"%s\" is a Wavpack audio file. \nWavacity cannot open this type of file. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -791,7 +791,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("ac3"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is a Dolby Digital audio file. \nAudacity cannot currently open this type of file. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
+"\"%s\" is a Dolby Digital audio file. \nWavacity cannot currently open this type of file. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -800,7 +800,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("spx"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is an Ogg Speex audio file. \nAudacity cannot currently open this type of file. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
+"\"%s\" is an Ogg Speex audio file. \nWavacity cannot currently open this type of file. \nYou need to convert it to a supported audio format, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -809,7 +809,7 @@ bool Importer::Import(
       if ((extension.IsSameAs(wxT("mpg"), false))||(extension.IsSameAs(wxT("mpeg"), false))||(extension.IsSameAs(wxT("avi"), false))||(extension.IsSameAs(wxT("wmv"), false))||(extension.IsSameAs(wxT("rv"), false))) {
          errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"\"%s\" is a video file. \nAudacity cannot currently open this type of file. \nYou need to extract the audio to a supported format, such as WAV or AIFF.")
+"\"%s\" is a video file. \nWavacity cannot currently open this type of file. \nYou need to extract the audio to a supported format, such as WAV or AIFF.")
             .Format( fName );
          return false;
       }
@@ -831,7 +831,7 @@ bool Importer::Import(
 
       errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"Audacity did not recognize the type of the file '%s'.\n\n%sFor uncompressed files, also try File > Import > Raw Data.")
+"Wavacity did not recognize the type of the file '%s'.\n\n%sFor uncompressed files, also try File > Import > Raw Data.")
          .Format( fName, extraMessages );
    }
    else
@@ -850,7 +850,7 @@ bool Importer::Import(
 
       errorMessage = XO(
 /* i18n-hint: %s will be the filename */
-"Audacity recognized the type of the file '%s'.\nImporters supposedly supporting such files are:\n%s,\nbut none of them understood this file format.")
+"Wavacity recognized the type of the file '%s'.\nImporters supposedly supporting such files are:\n%s,\nbut none of them understood this file format.")
          .Format( fName, pluglist );
    }
 

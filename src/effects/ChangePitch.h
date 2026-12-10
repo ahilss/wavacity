@@ -11,8 +11,8 @@
 
 #if USE_SOUNDTOUCH
 
-#ifndef __AUDACITY_EFFECT_CHANGEPITCH__
-#define __AUDACITY_EFFECT_CHANGEPITCH__
+#ifndef __WAVACITY_EFFECT_CHANGEPITCH__
+#define __WAVACITY_EFFECT_CHANGEPITCH__
 
 #include "ChangePitchBase.h"
 #include "StatefulEffectUIServices.h"
@@ -86,6 +86,6 @@ private:
 #endif
 };
 
-#   endif // __AUDACITY_EFFECT_CHANGEPITCH__
+#   endif // __WAVACITY_EFFECT_CHANGEPITCH__
 
 #endif // USE_SOUNDTOUCH

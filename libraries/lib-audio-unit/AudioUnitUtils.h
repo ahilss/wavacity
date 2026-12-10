@@ -8,8 +8,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_UNIT_UTILS__
-#define __AUDACITY_AUDIO_UNIT_UTILS__
+#ifndef __WAVACITY_AUDIO_UNIT_UTILS__
+#define __WAVACITY_AUDIO_UNIT_UTILS__
 
 #include <algorithm>
 #include <AudioUnit/AudioUnit.h>
@@ -100,7 +100,7 @@ namespace AudioUnitUtils {
     Allow the use of convenient, brief aggregate initialization syntax but also
     future-proofing in the (unlikely) event that fields of the structures are
     rearranged in the future.  (But if that really happens, then more work
-    would be needed to keep Audacity binarily compatible with different runtime
+    would be needed to keep Wavacity binarily compatible with different runtime
     system versions.)
 
     Each constructor first zero-initializes all fields of the base structure.

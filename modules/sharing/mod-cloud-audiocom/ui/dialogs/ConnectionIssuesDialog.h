@@ -17,7 +17,7 @@ namespace audacity::cloud::audiocom::sync
 class ConnectionIssuesDialog final : public AudioComDialogBase
 {
 public:
-   ConnectionIssuesDialog(const AudacityProject* project);
+   ConnectionIssuesDialog(const WavacityProject* project);
 
    static DialogButtonIdentifier OkButtonIdentifier();
 };

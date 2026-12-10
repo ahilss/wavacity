@@ -27,7 +27,7 @@ def get_conanfile_hash():
         return hashlib.sha256(f.read()).hexdigest()
 
 def init_args():
-    parser = argparse.ArgumentParser(description='Audacity Conan runner')
+    parser = argparse.ArgumentParser(description='Wavacity Conan runner')
 
     parser.add_argument('-b', '--build-dir', help='Build directory (${CMAKE_BINARY_DIR})', required=True)
     parser.add_argument('-o', '--options', help='Conan options', nargs='*')

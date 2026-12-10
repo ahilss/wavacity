@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SHUTTLE_PREFS__
-#define __AUDACITY_SHUTTLE_PREFS__
+#ifndef __WAVACITY_SHUTTLE_PREFS__
+#define __WAVACITY_SHUTTLE_PREFS__
 
 #include "SettingsVisitor.h"
 

@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MODULE_PREFS__
-#define __AUDACITY_MODULE_PREFS__
+#ifndef __WAVACITY_MODULE_PREFS__
+#define __WAVACITY_MODULE_PREFS__
 
 #include <wx/defs.h>
 

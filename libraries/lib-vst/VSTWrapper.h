@@ -9,8 +9,8 @@
   Paul Licameli split from VSTEffect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_VST_WRAPPER__
-#define __AUDACITY_VST_WRAPPER__
+#ifndef __WAVACITY_VST_WRAPPER__
+#define __WAVACITY_VST_WRAPPER__
 
 #include "EffectInterface.h"
 #include "CFResources.h"

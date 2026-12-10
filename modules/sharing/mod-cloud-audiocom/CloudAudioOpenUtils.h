@@ -12,12 +12,12 @@
 
 #include <string_view>
 
-class AudacityProject;
+class WavacityProject;
 
 namespace audacity::cloud::audiocom::sync
 {
 
-AudacityProject* OpenAudioFromCloud(std::string_view audioId);
+WavacityProject* OpenAudioFromCloud(std::string_view audioId);
 
 bool HandleAudioLink(std::string_view link);
 

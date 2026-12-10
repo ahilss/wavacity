@@ -29,25 +29,25 @@ executable.
 #include <string.h>
 #include <unistd.h>
 
-static const char audacity[] = "Audacity";
+static const char wavacity[] = "Wavacity";
 extern char **environ;
 
 int main(int argc, char *argv[])
 {
    size_t len = strlen(argv[0]);
-   char *path = alloca(len + sizeof(audacity)); // not precise, but we don't need it to be
+   char *path = alloca(len + sizeof(wavacity)); // not precise, but we don't need it to be
 
    strcpy(path, argv[0]);
 
    char *slash = strrchr(path, '/');
    if (slash)
    {
-      strcpy(++slash, audacity);
+      strcpy(++slash, wavacity);
    }
    // change argv[0] so that `ps` will show the actually running binary
    argv[0] = path;
 
-   if (!getenv("AUDACITY_PRESERVE_LIBRARY_PATH")) {
+   if (!getenv("WAVACITY_PRESERVE_LIBRARY_PATH")) {
       unsetenv("DYLD_LIBRARY_PATH");
    }
 

@@ -80,7 +80,7 @@ public:
       : mView{ view }
    {}
 
-   void Init( AudacityProject &project, bool clearAll ) override
+   void Init( WavacityProject &project, bool clearAll ) override
    {
       mpProject = &project;
       ForAll( project, [this, clearAll](SpectrumView &view){
@@ -124,14 +124,14 @@ public:
 
 private:
    SpectrumView &mView;
-   AudacityProject *mpProject = nullptr;
+   WavacityProject *mpProject = nullptr;
 };
 
 // This always hits, but details of the hit vary with mouse position and
 // key state.
 static UIHandlePtr BrushHandleHitTest(
    std::weak_ptr<BrushHandle> &holder,
-   const TrackPanelMouseState &st, const AudacityProject *pProject,
+   const TrackPanelMouseState &st, const WavacityProject *pProject,
    const std::shared_ptr<SpectrumView> &pChannelView,
    const std::shared_ptr<SpectralData> &mpData)
 {
@@ -155,7 +155,7 @@ static UIHandlePtr BrushHandleHitTest(
    return result;
 }
 
-void SpectrumView::ForAll( AudacityProject &project,
+void SpectrumView::ForAll( WavacityProject &project,
    std::function<void(SpectrumView &view)> fn )
 {
    if (!fn)
@@ -175,7 +175,7 @@ void SpectrumView::ForAll( AudacityProject &project,
 
 std::vector<UIHandlePtr> SpectrumView::DetailedHitTest(
    const TrackPanelMouseState &state,
-   const AudacityProject *pProject, int currentTool, bool bMultiTool )
+   const WavacityProject *pProject, int currentTool, bool bMultiTool )
 {
    const auto wt = FindWaveChannel();
    std::vector<UIHandlePtr> results;
@@ -934,7 +934,7 @@ static const WaveChannelSubViews::RegisteredFactory key{
 #include "../../../../RefreshCode.h"
 #include "../../../../prefs/PrefsDialog.h"
 #include "../../../../prefs/SpectrumPrefs.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "../../../../widgets/PopupMenuTable.h"
 
 namespace {
@@ -960,7 +960,7 @@ void SpectrogramSettingsHandler::OnSpectrogramSettings(wxCommandEvent &)
    class ViewSettingsDialog final : public PrefsDialog
    {
    public:
-      ViewSettingsDialog(wxWindow *parent, AudacityProject &project,
+      ViewSettingsDialog(wxWindow *parent, WavacityProject &project,
          const TranslatableString &title, PrefsPanel::Factories &factories,
          int page)
          : PrefsDialog(parent, &project, title, factories)
@@ -983,7 +983,7 @@ void SpectrogramSettingsHandler::OnSpectrogramSettings(wxCommandEvent &)
 
    auto gAudioIO = AudioIOBase::Get();
    if (gAudioIO->IsBusy()){
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO(
 "To change Spectrogram Settings, stop any\n playing or recording first."),
          XO("Stop the Audio First"),
@@ -1079,14 +1079,14 @@ static bool ShouldCaptureEvent(wxKeyEvent& event, SpectralData *pData)
 }
 
 unsigned SpectrumView::CaptureKey(
-   wxKeyEvent& event, ViewInfo&, wxWindow*, AudacityProject*)
+   wxKeyEvent& event, ViewInfo&, wxWindow*, WavacityProject*)
 {
    bool capture = ShouldCaptureEvent(event, mpSpectralData.get());
    event.Skip(!capture);
    return RefreshCode::RefreshNone;
 }
 
-unsigned SpectrumView::KeyDown(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow*, AudacityProject* project)
+unsigned SpectrumView::KeyDown(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow*, WavacityProject* project)
 {
    bool capture = ShouldCaptureEvent(event, mpSpectralData.get());
    event.Skip(!capture);
@@ -1097,7 +1097,7 @@ unsigned SpectrumView::KeyDown(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow*,
 }
 
 unsigned SpectrumView::Char(
-   wxKeyEvent &event, ViewInfo&, wxWindow*, AudacityProject* )
+   wxKeyEvent &event, ViewInfo&, wxWindow*, WavacityProject* )
 {
    bool capture = ShouldCaptureEvent(event, mpSpectralData.get());
    event.Skip(!capture);
@@ -1112,7 +1112,7 @@ unsigned SpectrumView::Char(
 #include "CommandContext.h"
 
 namespace {
-void DoNextPeakFrequency(AudacityProject &project, bool up)
+void DoNextPeakFrequency(WavacityProject &project, bool up)
 {
    // This only ever considered the left member of a stereo pair!
    // TODO:  account for the right hand channel too.
@@ -1182,12 +1182,12 @@ void OnNextLowerPeakFrequency(const CommandContext &context)
 };
 
 // Handler is stateful.  Needs a factory registered with
-// AudacityProject.
+// WavacityProject.
 static const AttachedProjectObjects::RegisteredFactory key{
-   [](AudacityProject&) {
+   [](WavacityProject&) {
       return std::make_unique< Handler >(); } };
 
-static CommandHandlerObject &findCommandHandler(AudacityProject &project) {
+static CommandHandlerObject &findCommandHandler(WavacityProject &project) {
    return project.AttachedObjects::Get< Handler >( key );
 };
 

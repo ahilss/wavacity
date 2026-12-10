@@ -90,7 +90,7 @@ Identifier SpectralSelectionBar::ID()
    return wxT("SpectralSelection");
 }
 
-SpectralSelectionBar::SpectralSelectionBar( AudacityProject &project )
+SpectralSelectionBar::SpectralSelectionBar( WavacityProject &project )
 : ToolBar( project, XO("Spectral Selection"), ID() )
 , mbCenterAndWidth(true)
 , mCenter(0.0), mWidth(0.0), mLow(0.0), mHigh(0.0)
@@ -116,15 +116,15 @@ ToolBar::DockID SpectralSelectionBar::DefaultDockID() const
    return BotDockID;
 }
 
-SpectralSelectionBar &SpectralSelectionBar::Get( AudacityProject &project )
+SpectralSelectionBar &SpectralSelectionBar::Get( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<SpectralSelectionBar*>(toolManager.GetToolBar(ID()));
 }
 
-const SpectralSelectionBar &SpectralSelectionBar::Get( const AudacityProject &project )
+const SpectralSelectionBar &SpectralSelectionBar::Get( const WavacityProject &project )
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 void SpectralSelectionBar::Create(wxWindow * parent)
@@ -510,7 +510,7 @@ void SpectralSelectionBar::SetBandwidthSelectionFormatName(
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew SpectralSelectionBar{ project } }; }
 };
 

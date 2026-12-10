@@ -8,15 +8,15 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_CONTROLS__
-#define __AUDACITY_TRACK_CONTROLS__
+#ifndef __WAVACITY_TRACK_CONTROLS__
+#define __WAVACITY_TRACK_CONTROLS__
 
 #include "CommonTrackPanelCell.h"
 #include "TrackInfo.h"
 
 class Track;
 
-class AUDACITY_DLL_API TrackControls /* not final */ : public CommonTrackCell
+class WAVACITY_DLL_API TrackControls /* not final */ : public CommonTrackCell
    , public std::enable_shared_from_this< TrackControls >
 {
 public:
@@ -43,6 +43,6 @@ AttachedVirtualFunction<
    std::shared_ptr< TrackControls >,
    Track
 >;
-DECLARE_EXPORTED_ATTACHED_VIRTUAL(AUDACITY_DLL_API, DoGetControls);
+DECLARE_EXPORTED_ATTACHED_VIRTUAL(WAVACITY_DLL_API, DoGetControls);
 
 #endif

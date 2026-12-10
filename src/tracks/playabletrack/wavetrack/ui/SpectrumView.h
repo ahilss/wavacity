@@ -8,8 +8,8 @@ Paul Licameli split from WaveChannelView.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SPECTRUM_VIEW__
-#define __AUDACITY_SPECTRUM_VIEW__
+#ifndef __WAVACITY_SPECTRUM_VIEW__
+#define __WAVACITY_SPECTRUM_VIEW__
 
 #include <functional>
 #include <map>
@@ -159,21 +159,21 @@ private:
 
    std::vector<UIHandlePtr> DetailedHitTest(
       const TrackPanelMouseState &state,
-      const AudacityProject *pProject, int currentTool, bool bMultiTool )
+      const WavacityProject *pProject, int currentTool, bool bMultiTool )
       override;
 
    unsigned CaptureKey
    (wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-       AudacityProject* project) override;
+       WavacityProject* project) override;
 
    unsigned KeyDown(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-       AudacityProject* project) override;
+       WavacityProject* project) override;
 
    unsigned Char
    (wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-       AudacityProject* project) override;
+       WavacityProject* project) override;
 
-   static void ForAll( AudacityProject &project,
+   static void ForAll( WavacityProject &project,
       std::function<void(SpectrumView &view)> fn );
 
    void DoSetMinimized( bool minimized ) override;

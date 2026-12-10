@@ -30,7 +30,7 @@ SpectrumVRulerControls::~SpectrumVRulerControls() = default;
 
 std::vector<UIHandlePtr> SpectrumVRulerControls::HitTest(
    const TrackPanelMouseState &st,
-   const AudacityProject *pProject)
+   const WavacityProject *pProject)
 {
    std::vector<UIHandlePtr> results;
 
@@ -50,7 +50,7 @@ std::vector<UIHandlePtr> SpectrumVRulerControls::HitTest(
 }
 
 unsigned SpectrumVRulerControls::HandleWheelRotation(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    const auto pChannel = FindWaveChannel();
@@ -65,7 +65,7 @@ std::shared_ptr<WaveChannel> SpectrumVRulerControls::FindWaveChannel()
 }
 
 unsigned SpectrumVRulerControls::DoHandleWheelRotation(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject, WaveChannel &wc)
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject, WaveChannel &wc)
 {
    using namespace RefreshCode;
    const wxMouseEvent &event = evt.event;

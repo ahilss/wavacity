@@ -8,12 +8,12 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_IMPORT_RAW__
-#define __AUDACITY_IMPORT_RAW__
+#ifndef __WAVACITY_IMPORT_RAW__
+#define __WAVACITY_IMPORT_RAW__
 
 #include <memory>
 
-class AudacityProject;
+class WavacityProject;
 class Track;
 class WaveTrackFactory;
 class wxString;
@@ -23,7 +23,7 @@ class wxWindow;
 
 using TrackHolders = std::vector<std::shared_ptr<Track>>;
 
-void ImportRaw(const AudacityProject &project, wxWindow *parent, const wxString &fileName,
+void ImportRaw(const WavacityProject &project, wxWindow *parent, const wxString &fileName,
    WaveTrackFactory *trackFactory, TrackHolders &outTracks);
 
 #endif

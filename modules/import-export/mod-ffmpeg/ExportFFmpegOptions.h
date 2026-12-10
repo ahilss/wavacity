@@ -43,7 +43,7 @@ struct ApplicableFor
 {
    bool                 enable;  //!< true if this control should be enabled, false otherwise
    int                  control; //!< control ID
-   AudacityAVCodecID codec;      //!< Codec ID
+   WavacityAVCodecID codec;      //!< Codec ID
    const char          *format;  //!< Format short name
 };
 
@@ -51,7 +51,7 @@ struct ApplicableFor
 struct CompatibilityEntry
 {
    const wxChar *fmt; //!< format, recognizable by guess_format()
-   AudacityAVCodecID codec; //!< codec ID
+   WavacityAVCodecID codec; //!< codec ID
 };
 
 /// Describes export type
@@ -65,7 +65,7 @@ struct ExposedFormat
    const int canmetadata;           //!< !=0 if format supports metadata, AV_CANMETA any avformat version, otherwise version support added
    bool canutf8;              //!< true if format supports metadata in UTF-8, false otherwise
    const TranslatableString description; //!< format description (will be shown in export dialog)
-   AudacityAVCodecID codecid;         //!< codec ID (see libavcodec/avcodec.h)
+   WavacityAVCodecID codecid;         //!< codec ID (see libavcodec/avcodec.h)
    bool compiledIn;           //!< support for this codec/format is compiled in (checked at runtime)
 };
 
@@ -140,7 +140,7 @@ private:
    ///\param id Codec ID
    ///\param selfmt format selected at the moment
    ///\return index of the selfmt in NEW format list or -1 if it is not in the list
-   int FetchCompatibleFormatList(AudacityAVCodecID id, wxString* selfmt);
+   int FetchCompatibleFormatList(WavacityAVCodecID id, wxString* selfmt);
 
    /// Retrieves codec list from libavcodec
    void FetchCodecList();
@@ -149,7 +149,7 @@ private:
    ///\param fmt Format short name
    ///\param id id of the codec selected at the moment
    ///\return index of the id in NEW codec list or -1 if it is not in the list
-   int FetchCompatibleCodecList(const wxChar* fmt, AudacityAVCodecID id);
+   int FetchCompatibleCodecList(const wxChar* fmt, WavacityAVCodecID id);
 
    /// Retrieves list of presets from configuration file
    void FetchPresetList();

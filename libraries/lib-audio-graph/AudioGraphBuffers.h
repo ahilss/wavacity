@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_GRAPH_BUFFERS__
-#define __AUDACITY_AUDIO_GRAPH_BUFFERS__
+#ifndef __WAVACITY_AUDIO_GRAPH_BUFFERS__
+#define __WAVACITY_AUDIO_GRAPH_BUFFERS__
 
 #include "SampleFormat.h"
 #include <vector>

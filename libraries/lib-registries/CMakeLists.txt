@@ -40,6 +40,6 @@ set( LIBRARIES
    lib-preferences-interface
    lib-exceptions
 )
-audacity_library( lib-registries "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-registries "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

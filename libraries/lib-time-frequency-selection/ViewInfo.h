@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VIEWINFO__
-#define __AUDACITY_VIEWINFO__
+#ifndef __WAVACITY_VIEWINFO__
+#define __WAVACITY_VIEWINFO__
 
 #include <utility>
 #include <vector>
@@ -192,8 +192,8 @@ class TIME_FREQUENCY_SELECTION_API ViewInfo final
    , public ClientData::Base
 {
 public:
-   static ViewInfo &Get( AudacityProject &project );
-   static const ViewInfo &Get( const AudacityProject &project );
+   static ViewInfo &Get( WavacityProject &project );
+   static const ViewInfo &Get( const WavacityProject &project );
 
    ViewInfo(double start, double pixelsPerSecond);
    ViewInfo( const ViewInfo & ) = delete;

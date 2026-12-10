@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_REPEAT__
-#define __AUDACITY_EFFECT_REPEAT__
+#ifndef __WAVACITY_EFFECT_REPEAT__
+#define __WAVACITY_EFFECT_REPEAT__
 
 #include "RepeatBase.h"
 #include "StatefulEffect.h"

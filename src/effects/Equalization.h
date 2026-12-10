@@ -9,8 +9,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_EQUALIZATION__
-#define __AUDACITY_EFFECT_EQUALIZATION__
+#ifndef __WAVACITY_EFFECT_EQUALIZATION__
+#define __WAVACITY_EFFECT_EQUALIZATION__
 
 #include <wx/setup.h> // for wxUSE_* macros
 

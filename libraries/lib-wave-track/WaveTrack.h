@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVETRACK__
-#define __AUDACITY_WAVETRACK__
+#ifndef __WAVACITY_WAVETRACK__
+#define __WAVACITY_WAVETRACK__
 
 #include "ClipInterface.h"
 #include "PlaybackDirection.h"
@@ -25,7 +25,7 @@
 #include <wx/thread.h>
 #include <wx/longlong.h>
 
-class AudacityProject;
+class WavacityProject;
 class BlockArray;
 
 namespace BasicUI{ class ProgressDialog; }
@@ -231,14 +231,14 @@ public:
 
    static wxString GetDefaultAudioTrackNamePreference();
 
-   static double ProjectNyquistFrequency(const AudacityProject &project);
+   static double ProjectNyquistFrequency(const WavacityProject &project);
 
    //
    // Constructor / Destructor / Duplicator
    //
 
    // Construct and also build all attachments
-   static WaveTrack *New( AudacityProject &project );
+   static WaveTrack *New( WavacityProject &project );
 
    //! Don't call directly, but use Create
    WaveTrack(CreateToken&&,
@@ -685,7 +685,7 @@ public:
 
    void RemoveInterval(const IntervalHolder& interval);
 
-   Track::Holder PasteInto(AudacityProject &project, TrackList &list)
+   Track::Holder PasteInto(WavacityProject &project, TrackList &list)
       const override;
 
    bool HasClipNamed(const wxString& name) const;
@@ -875,10 +875,10 @@ class WAVE_TRACK_API WaveTrackFactory final
    : public ClientData::Base
 {
  public:
-   static WaveTrackFactory &Get( AudacityProject &project );
-   static const WaveTrackFactory &Get( const AudacityProject &project );
-   static WaveTrackFactory &Reset( AudacityProject &project );
-   static void Destroy( AudacityProject &project );
+   static WaveTrackFactory &Get( WavacityProject &project );
+   static const WaveTrackFactory &Get( const WavacityProject &project );
+   static WaveTrackFactory &Reset( WavacityProject &project );
+   static void Destroy( WavacityProject &project );
 
    WaveTrackFactory(
       const ProjectRate& rate,
@@ -962,4 +962,4 @@ WAVE_TRACK_API bool GetEditClipsCanMove();
 using WaveTrackIORegistry = XMLMethodRegistry<WaveTrack>;
 DECLARE_XML_METHOD_REGISTRY( WAVE_TRACK_API, WaveTrackIORegistry );
 
-#endif // __AUDACITY_WAVETRACK__
+#endif // __WAVACITY_WAVETRACK__

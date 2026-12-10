@@ -18,7 +18,7 @@
 
 #include "ShuttleGui.h"
 #include "../widgets/valnum.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 namespace{ BuiltinEffectsModule::Registration< EffectFindClipping > reg; }
 

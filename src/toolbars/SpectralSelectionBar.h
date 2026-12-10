@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SPECTRAL_SELECTION_BAR__
-#define __AUDACITY_SPECTRAL_SELECTION_BAR__
+#ifndef __WAVACITY_SPECTRAL_SELECTION_BAR__
+#define __WAVACITY_SPECTRAL_SELECTION_BAR__
 
 #include <wx/defs.h>
 
@@ -22,7 +22,7 @@ class wxCommandEvent;
 class wxDC;
 class wxSizeEvent;
 
-class AudacityProject;
+class WavacityProject;
 class NumericTextCtrl;
 struct ProjectNumericFormatsEvent;
 
@@ -32,14 +32,14 @@ public:
 
    static Identifier ID();
 
-   SpectralSelectionBar( AudacityProject &project );
+   SpectralSelectionBar( WavacityProject &project );
    virtual ~SpectralSelectionBar();
 
    bool ShownByDefault() const override;
    DockID DefaultDockID() const override;
 
-   static SpectralSelectionBar &Get( AudacityProject &project );
-   static const SpectralSelectionBar &Get( const AudacityProject &project );
+   static SpectralSelectionBar &Get( WavacityProject &project );
+   static const SpectralSelectionBar &Get( const WavacityProject &project );
 
    void Create(wxWindow *parent) override;
 

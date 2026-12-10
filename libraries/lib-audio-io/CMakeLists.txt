@@ -26,6 +26,6 @@ set( LIBRARIES
    lib-project-rate-interface
    lib-realtime-effects
 )
-audacity_library( lib-audio-io "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-audio-io "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

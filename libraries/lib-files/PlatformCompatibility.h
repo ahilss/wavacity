@@ -17,8 +17,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMPATIBILITY__
-#define __AUDACITY_COMPATIBILITY__
+#ifndef __WAVACITY_COMPATIBILITY__
+#define __WAVACITY_COMPATIBILITY__
 
 #include "Identifier.h"
 

@@ -11,8 +11,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_EQUALIZATION_FILTER__
-#define __AUDACITY_EQUALIZATION_FILTER__
+#ifndef __WAVACITY_EQUALIZATION_FILTER__
+#define __WAVACITY_EQUALIZATION_FILTER__
 
 #include "EqualizationParameters.h" // base class
 #include "Envelope.h" // member

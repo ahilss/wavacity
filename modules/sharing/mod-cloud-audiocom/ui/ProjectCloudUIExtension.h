@@ -15,7 +15,7 @@
 #include "ClientData.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 
 namespace BasicUI
 {
@@ -29,11 +29,11 @@ struct CloudStatusChangedMessage;
 class ProjectCloudUIExtension final : public ClientData::Base
 {
 public:
-   explicit ProjectCloudUIExtension(AudacityProject& project);
+   explicit ProjectCloudUIExtension(WavacityProject& project);
    ~ProjectCloudUIExtension() override;
 
-   static ProjectCloudUIExtension& Get(AudacityProject& project);
-   static const ProjectCloudUIExtension& Get(const AudacityProject& project);
+   static ProjectCloudUIExtension& Get(WavacityProject& project);
+   static const ProjectCloudUIExtension& Get(const WavacityProject& project);
 
    bool AllowClosing();
 
@@ -41,7 +41,7 @@ private:
    void SetUploadProgress(double progress);
    void OnCloudStatusChanged(const CloudStatusChangedMessage& message);
 
-   AudacityProject& mProject;
+   WavacityProject& mProject;
 
    std::unique_ptr<BasicUI::ProgressDialog> mProgressDialog;
 

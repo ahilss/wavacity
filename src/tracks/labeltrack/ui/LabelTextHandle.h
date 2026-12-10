@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LABEL_TEXT_HANDLE__
-#define __AUDACITY_LABEL_TEXT_HANDLE__
+#ifndef __WAVACITY_LABEL_TEXT_HANDLE__
+#define __WAVACITY_LABEL_TEXT_HANDLE__
 
 #include "LabelDefaultClickHandle.h"
 #include "SelectedRegion.h"
@@ -37,31 +37,31 @@ public:
    std::shared_ptr<const Track> FindTrack() const override;
    int GetLabelNum() const { return mLabelNum; }
 
-   void Enter(bool forward, AudacityProject *) override;
+   void Enter(bool forward, WavacityProject *) override;
 
    bool HandlesRightClick() override;
 
    Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject)
+      (const TrackPanelMouseState &state, WavacityProject *pProject)
       override;
 
    Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
        wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject *pProject) override;
+   Result Cancel(WavacityProject *pProject) override;
 
 private:
    void HandleTextClick
-      (AudacityProject &project, const wxMouseEvent & evt);
+      (WavacityProject &project, const wxMouseEvent & evt);
    void HandleTextDragRelease(
-      AudacityProject &project, const wxMouseEvent & evt);
+      WavacityProject &project, const wxMouseEvent & evt);
 
    std::weak_ptr<LabelTrack> mpLT {};
    int mLabelNum{ -1 };

@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_FILE_NAMES__
-#define __AUDACITY_FILE_NAMES__
+#ifndef __WAVACITY_FILE_NAMES__
+#define __WAVACITY_FILE_NAMES__
 
 #include <wx/dir.h> // for wxDIR_FILES
 #include "Identifier.h"
@@ -71,7 +71,7 @@ namespace FileNames
    // Frequently used types
    extern FILES_API const FileType
         AllFiles // *
-      , AudacityProjects // *.aup3
+      , WavacityProjects // *.aup3
       , DynamicLibraries // depends on the operating system
       , TextFiles // *.txt
       , XMLFiles; // *.xml, *.XML
@@ -94,16 +94,16 @@ namespace FileNames
 
    FILES_API wxString MkDir(const wxString &Str);
 
-   /** \brief A list of directories that should be searched for Audacity files
+   /** \brief A list of directories that should be searched for Wavacity files
     * (plug-ins, help files, etc.).
     *
-    * On Unix this will include the directory Audacity was installed into,
-    * plus the current user's .audacity-data/Plug-Ins directory.  Additional
-    * directories can be specified using the AUDACITY_PATH environment
+    * On Unix this will include the directory Wavacity was installed into,
+    * plus the current user's .wavacity-data/Plug-Ins directory.  Additional
+    * directories can be specified using the WAVACITY_PATH environment
     * variable.  On Windows or Mac OS, this will include the directory
-    * which contains the Audacity program. */
-   FILES_API const FilePaths &AudacityPathList();
-   FILES_API void SetAudacityPathList( FilePaths list );
+    * which contains the Wavacity program. */
+   FILES_API const FilePaths &WavacityPathList();
+   FILES_API void SetWavacityPathList( FilePaths list );
 
    // originally an ExportMultipleDialog method. Append suffix if newName appears in otherNames.
    FILES_API void MakeNameUnique(
@@ -111,25 +111,25 @@ namespace FileNames
 
    FILES_API wxString LowerCaseAppNameInPath( const wxString & dirIn);
 
-   /** \brief Audacity user cache directory
+   /** \brief Wavacity user cache directory
     *
-    * Where audacity keeps its cache squirreled away, by default ~/.cache/audacity/
-    * on Unix, Application Data/Audacity on windows system */
+    * Where wavacity keeps its cache squirreled away, by default ~/.cache/wavacity/
+    * on Unix, Application Data/Wavacity on windows system */
    FILES_API FilePath CacheDir();
-   /** \brief Audacity user config directory
+   /** \brief Wavacity user config directory
     *
-    * Where audacity keeps its settigns squirreled away, by default ~/.config/audacity/
-    * on Unix, Application Data/Audacity on windows system */
+    * Where wavacity keeps its settigns squirreled away, by default ~/.config/wavacity/
+    * on Unix, Application Data/Wavacity on windows system */
    FILES_API FilePath ConfigDir();
-   /** \brief Audacity user data directory
+   /** \brief Wavacity user data directory
     *
-    * Where audacity keeps its user data squirreled away, by default ~/.local/share/audacity/
-    * on Unix, Application Data/Audacity on windows system */
+    * Where wavacity keeps its user data squirreled away, by default ~/.local/share/wavacity/
+    * on Unix, Application Data/Wavacity on windows system */
    FILES_API FilePath DataDir();
-   /** \brief Audacity user state directory
+   /** \brief Wavacity user state directory
     *
-    * Where audacity keeps its user state squirreled away, by default ~/.local/state/audacity/
-    * on Unix, Application Data/Audacity on windows system */
+    * Where wavacity keeps its user state squirreled away, by default ~/.local/state/wavacity/
+    * on Unix, Application Data/Wavacity on windows system */
    FILES_API FilePath StateDir();
 
    FILES_API FilePath ResourcesDir();

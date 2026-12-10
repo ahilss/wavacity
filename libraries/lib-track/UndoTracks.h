@@ -7,8 +7,8 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_UNDO_TRACKS__
-#define __AUDACITY_UNDO_TRACKS__
+#ifndef __WAVACITY_UNDO_TRACKS__
+#define __WAVACITY_UNDO_TRACKS__
 
 class TrackList;
 struct UndoStackElem;

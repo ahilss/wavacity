@@ -29,7 +29,7 @@ static const std::string becomeAPartnerUrl = "https://developer.musehub.com/muse
 static const std::string musehubAPIEndpointUrl = "https://customers-api.musehub.com/graphql/v3";
 static const std::string musehubAPIDevEndpointUrl = "https://customers-api-dev.musehub.com/graphql/v3";
 static const std::string musehubEffectUrl = "https://www.musehub.com/plugin/";
-static const std::string musehubEffectsQueryId = "audacity-effects-page-v1";
+static const std::string musehubEffectsQueryId = "wavacity-effects-page-v1";
 static const std::string fallbackLocale = "en-US";
 
 static const std::string musehubEffectUtmParams =
@@ -43,7 +43,7 @@ static const std::string musehubEffectUtmParams =
 static const std::string getEffectsQuery = R"(
     query EffectsQuery($locale: String) {
       product_pages_configuration {
-        audacityPageSections {
+        wavacityPageSections {
           ... on ProductPageSectionDynamic {
             title(locale: { locale: $locale })
             productCards {
@@ -117,14 +117,14 @@ static std::optional<EffectsGroup> parseEffectGroup(const rapidjson::Value& grou
 static std::vector<EffectsGroup> parseProductPages(const rapidjson::Document& doc) {
    if (!doc.HasMember("data") ||
        !doc["data"].HasMember("product_pages_configuration") ||
-       !doc["data"]["product_pages_configuration"].HasMember("audacityPageSections")) {
+       !doc["data"]["product_pages_configuration"].HasMember("wavacityPageSections")) {
       assert(false);
       return {};
    }
 
    std::vector<EffectsGroup> pages;
 
-   const rapidjson::Value& sections = doc["data"]["product_pages_configuration"]["audacityPageSections"];
+   const rapidjson::Value& sections = doc["data"]["product_pages_configuration"]["wavacityPageSections"];
 
    for (rapidjson::SizeType i = 0; i < sections.Size(); i++) {
       auto group = parseEffectGroup(sections[i]);

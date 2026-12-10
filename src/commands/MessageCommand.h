@@ -24,7 +24,7 @@
 #include "CommandType.h"
 #include "Command.h"
 
-class MessageCommand : public AudacityCommand
+class MessageCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -38,7 +38,7 @@ public:
    void PopulateOrExchange(ShuttleGui & S) override;
    bool Apply(const CommandContext & context) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#message";}
 public:
    wxString mMessage;

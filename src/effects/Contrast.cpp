@@ -23,7 +23,7 @@
 #include "ViewInfo.h"
 #include "HelpSystem.h"
 #include "../widgets/NumericTextCtrl.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 #include <cmath>
 #include <limits>
@@ -452,7 +452,7 @@ void ContrastDialog::OnExport(wxCommandEvent & WXUNUSED(event))
    wxFFileOutputStream ffStream{ fName };
 
    if (!ffStream.IsOk()) {
-      AudacityMessageBox( XO("Couldn't write to file: %s").Format( fName ) );
+      WavacityMessageBox( XO("Couldn't write to file: %s").Format( fName ) );
       return;
    }
 
@@ -554,7 +554,7 @@ void ContrastDialog::OnReset(wxCommandEvent & /*event*/)
    mDiffText->ChangeValue(wxT(""));
 }
 
-AudacityProject& ContrastDialog::GetProject()
+WavacityProject& ContrastDialog::GetProject()
 {
    return *FindProjectFromWindow(this);
 }
@@ -568,7 +568,7 @@ namespace {
 
 // Contrast window attached to each project is built on demand by:
 AttachedWindows::RegisteredFactory sContrastDialogKey{
-   []( AudacityProject &parent ) -> wxWeakRef< wxWindow > {
+   []( WavacityProject &parent ) -> wxWeakRef< wxWindow > {
       auto &window = GetProjectFrame(parent);
       return safenew ContrastDialog(
          &window, -1, XO("Contrast Analysis (WCAG 2 compliance)"),

@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVE_TRACK_SINK__
-#define __AUDACITY_WAVE_TRACK_SINK__
+#ifndef __WAVACITY_WAVE_TRACK_SINK__
+#define __WAVACITY_WAVE_TRACK_SINK__
 
 #include "AudioGraphSink.h" // to inherit
 #include "SampleCount.h"

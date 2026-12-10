@@ -226,20 +226,20 @@ void PlayRegion::Notify()
 
 const TranslatableString LoopToggleText = XXO("Enable &Looping");
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-   []( AudacityProject &project ) {
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+   []( WavacityProject &project ) {
       return std::make_unique<ViewInfo>(0.0, ZoomInfo::GetDefaultZoom());
    }
 };
 
-ViewInfo &ViewInfo::Get( AudacityProject &project )
+ViewInfo &ViewInfo::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ViewInfo >( key );
 }
 
-const ViewInfo &ViewInfo::Get( const AudacityProject &project )
+const ViewInfo &ViewInfo::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
 ViewInfo::ViewInfo(double start, double pixelsPerSecond)
@@ -275,7 +275,7 @@ void ViewInfo::WriteXMLAttributes(XMLWriter &xmlFile) const
 static struct ViewInfo::ProjectFileIORegistration {
 
 ProjectFileIORegistry::AttributeReaderEntries entries {
-[](AudacityProject &project) -> NotifyingSelectedRegion &
+[](WavacityProject &project) -> NotifyingSelectedRegion &
 {
    return ViewInfo::Get(project).selectedRegion;
 },
@@ -284,7 +284,7 @@ NotifyingSelectedRegion::Mutators("sel0", "sel1")
 
 ProjectFileIORegistry::AttributeReaderEntries entries2 {
 // Just a pointer to function, but needing overload resolution as non-const:
-(ViewInfo& (*)(AudacityProject &)) &ViewInfo::Get,
+(ViewInfo& (*)(WavacityProject &)) &ViewInfo::Get,
 {
    { "vpos", [](auto &viewInfo, auto value){
       viewInfo.vpos = value.Get(viewInfo.vpos);
@@ -307,7 +307,7 @@ int ViewInfo::UpdateScrollPrefsID()
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-[](const AudacityProject &project, XMLWriter &xmlFile){
+[](const WavacityProject &project, XMLWriter &xmlFile){
    ViewInfo::Get(project).WriteXMLAttributes(xmlFile);
 }
 };
@@ -315,17 +315,17 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 // Undo/redo handling of selection changes
 namespace {
 struct SelectedRegionRestorer final : UndoStateExtension {
-   SelectedRegionRestorer(AudacityProject &project)
+   SelectedRegionRestorer(WavacityProject &project)
       : mSelectedRegion{ ViewInfo::Get(project).selectedRegion }
    {}
-   void RestoreUndoRedoState(AudacityProject &project) override {
+   void RestoreUndoRedoState(WavacityProject &project) override {
       ViewInfo::Get(project).selectedRegion = mSelectedRegion;
    }
    SelectedRegion mSelectedRegion;
 };
 
 UndoRedoExtensionRegistry::Entry sEntry {
-   [](AudacityProject &project) -> std::shared_ptr<UndoStateExtension> {
+   [](WavacityProject &project) -> std::shared_ptr<UndoStateExtension> {
       return std::make_shared<SelectedRegionRestorer>(project);
    }
 };

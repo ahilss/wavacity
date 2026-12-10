@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_BASS_TREBLE__
-#define __AUDACITY_EFFECT_BASS_TREBLE__
+#ifndef __WAVACITY_EFFECT_BASS_TREBLE__
+#define __WAVACITY_EFFECT_BASS_TREBLE__
 
 #include "BassTrebleBase.h"
 #include "StatelessPerTrackEffect.h"

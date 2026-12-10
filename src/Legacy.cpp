@@ -9,12 +9,12 @@
 *******************************************************************//*!
 
 \file Legacy.cpp
-\brief Converts old Audacity file types.  Implements
+\brief Converts old Wavacity file types.  Implements
 AutoRollbackRenamer.
 
-  These routines convert Audacity project files from the
+  These routines convert Wavacity project files from the
   0.98...1.0 format into an XML format that's compatible with
-  Audacity 1.2.0 and newer.
+  Wavacity 1.2.0 and newer.
 
 *//****************************************************************//**
 
@@ -37,7 +37,7 @@ On failure the old version is put back in place.
 #include <wx/filefn.h>
 #include <wx/textfile.h>
 
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "XMLWriter.h"
 
 static bool ConvertLegacyTrack(wxTextFile *f, XMLFileWriter &xmlFile)
@@ -275,7 +275,7 @@ bool ConvertLegacyProjectFile(const wxFileName &filename)
       xmlFile.StartTag(wxT("audacityproject"));
       xmlFile.WriteAttr(wxT("projname"), f.GetNextLine());
       xmlFile.WriteAttr(wxT("version"), wxT("1.1.0"));
-      xmlFile.WriteAttr(wxT("audacityversion"),AUDACITY_VERSION_STRING);
+      xmlFile.WriteAttr(wxT("audacityversion"),WAVACITY_VERSION_STRING);
 
       label = f.GetNextLine();
       while (label != wxT("BeginTracks")) {
@@ -297,11 +297,11 @@ bool ConvertLegacyProjectFile(const wxFileName &filename)
       xmlFile.EndTag(wxT("audacityproject"));
       xmlFile.Commit();
 
-      ::AudacityMessageBox(
+      ::WavacityMessageBox(
          XO(
 "Converted a 1.0 project file to the new format.\nThe old file has been saved as '%s'")
             .Format( xmlFile.GetBackupName() ),
-         XO("Opening Audacity Project"));
+         XO("Opening Wavacity Project"));
 
       return true;
    } );

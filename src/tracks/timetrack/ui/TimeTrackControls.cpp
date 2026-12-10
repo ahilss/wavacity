@@ -25,7 +25,7 @@ Paul Licameli split from TrackPanel.cpp
 #ifdef __WXWASM__
 #include <wx/valnum.h>
 #endif
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 TimeTrackControls::~TimeTrackControls()
 {
@@ -33,7 +33,7 @@ TimeTrackControls::~TimeTrackControls()
 
 std::vector<UIHandlePtr> TimeTrackControls::HitTest
 (const TrackPanelMouseState & state,
- const AudacityProject *pProject)
+ const WavacityProject *pProject)
 {
    return CommonTrackControls::HitTest(state, pProject);
 }
@@ -134,7 +134,7 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
          event.Skip();
       }
       else {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("Upper Speed Limit must be greater than the Lower Speed Limit"),
             XO("Invalid Limits"), wxOK | wxICON_ERROR, dialog);
       }
@@ -165,7 +165,7 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
       return;
 
    while(scLower->GetValue() >= scUpper->GetValue()) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Upper Speed Limit must be greater than the Lower Speed Limit"),
          XO("Invalid Limits"),
          wxOK | wxICON_ERROR,
@@ -180,7 +180,7 @@ void TimeTrackMenuTable::OnSetTimeTrackRange(wxCommandEvent & /*event*/)
 
    if (lower >= TimeTrackControls::kRangeMin &&
        upper <= TimeTrackControls::kRangeMax) {
-      AudacityProject *const project = &mpData->project;
+      WavacityProject *const project = &mpData->project;
       track.SetRangeLower((double)lower / 100.0);
       track.SetRangeUpper((double)upper / 100.0);
       ProjectHistory::Get( *project )
@@ -196,7 +196,7 @@ void TimeTrackMenuTable::OnTimeTrackLin(wxCommandEvent & /*event*/)
 {
    auto &track = static_cast<TimeTrack&>(mpData->track);
    track.SetDisplayLog(false);
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
    ProjectHistory::Get( *project )
       .PushState(XO("Set time track display to linear"), XO("Set Display"));
 
@@ -208,7 +208,7 @@ void TimeTrackMenuTable::OnTimeTrackLog(wxCommandEvent & /*event*/)
 {
    auto &track = static_cast<TimeTrack&>(mpData->track);
    track.SetDisplayLog(true);
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
    ProjectHistory::Get( *project )
       .PushState(XO("Set time track display to logarithmic"), XO("Set Display"));
 
@@ -219,7 +219,7 @@ void TimeTrackMenuTable::OnTimeTrackLog(wxCommandEvent & /*event*/)
 void TimeTrackMenuTable::OnTimeTrackLogInt(wxCommandEvent & /*event*/)
 {
    auto &track = static_cast<TimeTrack&>(mpData->track);
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
    if (track.GetInterpolateLog()) {
       track.SetInterpolateLog(false);
       ProjectHistory::Get( *project )

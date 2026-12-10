@@ -14,7 +14,7 @@
 #include "BasicUI.h"
 #include "ShuttleGui.h"
 #include "LibraryPrefs.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "HelpSystem.h"
 #include "ReadOnlyText.h"
 #include <wx/stattext.h>
@@ -100,9 +100,9 @@ void OnFFmpegFindButton(State &state)
 
    // Libs are fine, don't show "locate" dialog unless user really wants it
    if (!locate) {
-      int response = AudacityMessageBox(
+      int response = WavacityMessageBox(
          XO(
-"Audacity has automatically detected valid FFmpeg libraries.\nDo you still want to locate them manually?"),
+"Wavacity has automatically detected valid FFmpeg libraries.\nDo you still want to locate them manually?"),
          XO("Success"),
          wxCENTRE | wxYES_NO | wxNO_DEFAULT |wxICON_QUESTION);
       if (response == wxYES) {

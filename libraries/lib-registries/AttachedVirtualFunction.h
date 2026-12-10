@@ -9,8 +9,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ATTACHED_VIRTUAL_FUNCTION__
-#define __AUDACITY_ATTACHED_VIRTUAL_FUNCTION__
+#ifndef __WAVACITY_ATTACHED_VIRTUAL_FUNCTION__
+#define __WAVACITY_ATTACHED_VIRTUAL_FUNCTION__
 
 
 #include <functional>
@@ -73,7 +73,7 @@ AttachedVirtualFunction<
    int, double // other arguments
 >;
 // Allow correct linkage for overrides defined in dynamically loaded modules:
-DECLARE_EXPORTED_ATTACHED_VIRTUAL(AUDACITY_DLL_API, DoSomething);
+DECLARE_EXPORTED_ATTACHED_VIRTUAL(WAVACITY_DLL_API, DoSomething);
 ```
 
 Definitions needed:

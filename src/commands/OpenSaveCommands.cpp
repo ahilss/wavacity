@@ -21,7 +21,7 @@
 #include "MenuRegistry.h"
 #include "../CommonCommandFlags.h"
 #include "LoadCommands.h"
-#include "AudacityLogger.h"
+#include "WavacityLogger.h"
 #include "Project.h"
 #include "ProjectFileIO.h"
 #include "../ProjectFileManager.h"
@@ -193,7 +193,7 @@ void SaveLogCommand::PopulateOrExchange(ShuttleGui & S)
 
 bool SaveLogCommand::Apply(const CommandContext &context)
 {
-   auto logger = AudacityLogger::Get();
+   auto logger = WavacityLogger::Get();
    return logger->SaveLog(mFileName);
 }
 
@@ -214,14 +214,14 @@ bool ClearLogCommand::VisitSettings( SettingsVisitor & S )
 bool ClearLogCommand::VisitSettings( ConstSettingsVisitor & S )
    { return VisitSettings<true>(S); }
 
-bool ClearLogCommand::PromptUser(AudacityProject& project, std::function<void (bool)> callback)
+bool ClearLogCommand::PromptUser(WavacityProject& project, std::function<void (bool)> callback)
 {
    return true;
 }
 
 bool ClearLogCommand::Apply(const CommandContext &context)
 {
-   auto logger = AudacityLogger::Get();
+   auto logger = WavacityLogger::Get();
    return logger->ClearLog();
 }
 
@@ -237,9 +237,9 @@ AttachedItem sAttachment{
       // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
       // you would have to use "CompareAudio" here.)
       Command( wxT("OpenProject2"), XXO("Open Project..."),
-         CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+         CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
       Command( wxT("SaveProject2"), XXO("Save Project..."),
-         CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() )
+         CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() )
    ),
    wxT("Optional/Extra/Part2/Scriptables2")
 };

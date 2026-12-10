@@ -13,8 +13,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_METER_PANEL__
-#define __AUDACITY_METER_PANEL__
+#ifndef __WAVACITY_METER_PANEL__
+#define __WAVACITY_METER_PANEL__
 
 #include <atomic>
 #include <wx/setup.h> // for wxUSE_* macros
@@ -30,7 +30,7 @@
 #include "Ruler.h" // member variable
 #include "SampleFormat.h"
 
-class AudacityProject;
+class WavacityProject;
 struct AudioIOEvent;
 
 // Increase this when we add support for multichannel meters
@@ -85,7 +85,7 @@ class MeterAx;
 \brief MeterPanel is a panel that paints the meter used for monitoring
 or playback.
 ************************************************************************/
-class AUDACITY_DLL_API MeterPanel final
+class WAVACITY_DLL_API MeterPanel final
    : public MeterPanelBase, private PrefsListener
    , public NonInterferingBase
 {
@@ -104,7 +104,7 @@ class AUDACITY_DLL_API MeterPanel final
    };
 
 
-   MeterPanel(AudacityProject *,
+   MeterPanel(WavacityProject *,
          wxWindow* parent, wxWindowID id,
          bool isInput,
          const wxPoint& pos = wxDefaultPosition,
@@ -237,7 +237,7 @@ class AUDACITY_DLL_API MeterPanel final
    Observer::Subscription mAudioIOStatusSubscription;
    Observer::Subscription mAudioCaptureSubscription;
 
-   AudacityProject *mProject;
+   WavacityProject *mProject;
    MeterUpdateQueue mQueue;
    wxTimer          mTimer;
    wxTimer          mTipTimer;
@@ -305,4 +305,4 @@ class AUDACITY_DLL_API MeterPanel final
    DECLARE_EVENT_TABLE()
 };
 
-#endif // __AUDACITY_METER_PANEL__
+#endif // __WAVACITY_METER_PANEL__

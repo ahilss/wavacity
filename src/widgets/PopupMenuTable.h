@@ -15,8 +15,8 @@ tables, and automatically attaches and detaches the event handlers.
 
 **********************************************************************/
 
-#ifndef __AUDACITY_POPUP_MENU_TABLE__
-#define __AUDACITY_POPUP_MENU_TABLE__
+#ifndef __WAVACITY_POPUP_MENU_TABLE__
+#define __WAVACITY_POPUP_MENU_TABLE__
 
 class wxCommandEvent;
 
@@ -40,7 +40,7 @@ struct PopupMenuTableTraits : Registry::DefaultTraits {
 };
 using PopupMenuGroupItem = Registry::GroupItem<PopupMenuTableTraits>;
 
-struct AUDACITY_DLL_API PopupMenuTableEntry : Registry::SingleItem
+struct WAVACITY_DLL_API PopupMenuTableEntry : Registry::SingleItem
 {
    enum Type { Item, RadioItem, CheckItem };
    using InitFunction =
@@ -72,7 +72,7 @@ struct AUDACITY_DLL_API PopupMenuTableEntry : Registry::SingleItem
    ~PopupMenuTableEntry() override;
 };
 
-struct AUDACITY_DLL_API PopupSubMenu
+struct WAVACITY_DLL_API PopupSubMenu
    : PopupMenuGroupItem, MenuRegistry::ItemProperties
 {
    TranslatableString caption;
@@ -111,7 +111,7 @@ public:
 };
 
 // Opaque structure built by PopupMenuTable::BuildMenu
-class AUDACITY_DLL_API PopupMenu
+class WAVACITY_DLL_API PopupMenu
 {
 public:
    virtual ~PopupMenu();
@@ -123,7 +123,7 @@ public:
    virtual void Popup( wxWindow &window, const wxPoint &pos ) = 0;
 };
 
-class AUDACITY_DLL_API PopupMenuTable : public PopupMenuHandler
+class WAVACITY_DLL_API PopupMenuTable : public PopupMenuHandler
 {
 public:
    using Entry = PopupMenuTableEntry;

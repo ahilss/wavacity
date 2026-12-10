@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_IMPORT_EXPORT_PREFS__
-#define __AUDACITY_IMPORT_EXPORT_PREFS__
+#ifndef __WAVACITY_IMPORT_EXPORT_PREFS__
+#define __WAVACITY_IMPORT_EXPORT_PREFS__
 
 #include <wx/defs.h>
 
@@ -23,7 +23,7 @@ class ShuttleGui;
 
 template< typename Enum > class EnumSetting;
 
-class AUDACITY_DLL_API ImportExportPrefs final : public PrefsPanel
+class WAVACITY_DLL_API ImportExportPrefs final : public PrefsPanel
 {
    struct PopulatorItem;
  public:
@@ -33,7 +33,7 @@ class AUDACITY_DLL_API ImportExportPrefs final : public PrefsPanel
 
    //! To be statically constructed, it registers additions to the
    //! Import/Export preference page
-   struct AUDACITY_DLL_API RegisteredControls
+   struct WAVACITY_DLL_API RegisteredControls
       : public Registry::RegisteredItem<PopulatorItem>
    {
       // Whether any controls have been registered
@@ -42,7 +42,7 @@ class AUDACITY_DLL_API ImportExportPrefs final : public PrefsPanel
       RegisteredControls(const Identifier &id, Populator populator,
          const Registry::Placement &placement = { wxEmptyString, {} });
 
-      struct AUDACITY_DLL_API Init{ Init(); };
+      struct WAVACITY_DLL_API Init{ Init(); };
    };
 
    static EnumSetting<bool> MusicFileImportSetting;
@@ -61,7 +61,7 @@ class AUDACITY_DLL_API ImportExportPrefs final : public PrefsPanel
    struct Traits : Registry::DefaultTraits {
       using LeafTypes = List<PopulatorItem>;
    };
-   struct AUDACITY_DLL_API PopulatorItem final : Registry::SingleItem {
+   struct WAVACITY_DLL_API PopulatorItem final : Registry::SingleItem {
       static Registry::GroupItem<Traits> &Registry();
 
       PopulatorItem(const Identifier &id, Populator populator);

@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PLUGINMANAGER_H__
-#define __AUDACITY_PLUGINMANAGER_H__
+#ifndef __WAVACITY_PLUGINMANAGER_H__
+#define __WAVACITY_PLUGINMANAGER_H__
 
 #include <wx/defs.h>
 
@@ -117,7 +117,7 @@ public:
    static Identifier GetEffectNameFromID(const PluginID &ID);
 
    // This string persists in configuration files
-   // So config compatibility will break if it is changed across Audacity versions
+   // So config compatibility will break if it is changed across Wavacity versions
    static wxString GetPluginTypeString(PluginType type);
 
    static bool IsPluginAvailable(const PluginDescriptor& plug);
@@ -267,4 +267,4 @@ private:
 // Latest version of the plugin registry config
 constexpr auto REGVERCUR = "1.5";
 
-#endif /* __AUDACITY_PLUGINMANAGER_H__ */
+#endif /* __WAVACITY_PLUGINMANAGER_H__ */

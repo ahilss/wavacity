@@ -36,7 +36,7 @@ MinimizeButtonHandle::~MinimizeButtonHandle()
 }
 
 UIHandle::Result MinimizeButtonHandle::CommitChanges
-(const wxMouseEvent &, AudacityProject *pProject, wxWindow*)
+(const wxMouseEvent &, WavacityProject *pProject, wxWindow*)
 {
    using namespace RefreshCode;
 
@@ -57,7 +57,7 @@ UIHandle::Result MinimizeButtonHandle::CommitChanges
 }
 
 TranslatableString MinimizeButtonHandle::Tip(
-   const wxMouseState &, AudacityProject &) const
+   const wxMouseState &, WavacityProject &) const
 {
    auto pTrack = GetTrack();
    return ChannelView::Get(*pTrack->GetChannel(0)).GetMinimized()
@@ -93,7 +93,7 @@ CloseButtonHandle::~CloseButtonHandle()
 }
 
 UIHandle::Result CloseButtonHandle::CommitChanges(const wxMouseEvent &,
-   AudacityProject *pProject, wxWindow*)
+   WavacityProject *pProject, wxWindow*)
 {
    using namespace RefreshCode;
    Result result = RefreshNone;
@@ -117,7 +117,7 @@ UIHandle::Result CloseButtonHandle::CommitChanges(const wxMouseEvent &,
 }
 
 TranslatableString CloseButtonHandle::Tip(
-   const wxMouseState &, AudacityProject &project) const
+   const wxMouseState &, WavacityProject &project) const
 {
    auto name = XO("Delete Track");
    auto focused =
@@ -161,7 +161,7 @@ MenuButtonHandle::~MenuButtonHandle()
 }
 
 UIHandle::Result MenuButtonHandle::CommitChanges
-(const wxMouseEvent &, AudacityProject *pProject, wxWindow *WXUNUSED(pParent))
+(const wxMouseEvent &, WavacityProject *pProject, wxWindow *WXUNUSED(pParent))
 {
    auto &trackPanel = TrackPanel::Get( *pProject );
    auto pCell = mpCell.lock();
@@ -177,7 +177,7 @@ UIHandle::Result MenuButtonHandle::CommitChanges
 }
 
 TranslatableString MenuButtonHandle::Tip(
-   const wxMouseState &, AudacityProject &project) const
+   const wxMouseState &, WavacityProject &project) const
 {
    auto name = XO("Open menu...");
    auto focused =

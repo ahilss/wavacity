@@ -40,8 +40,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMAND_PARAMETERS_H__
-#define __AUDACITY_COMMAND_PARAMETERS_H__
+#ifndef __WAVACITY_COMMAND_PARAMETERS_H__
+#define __WAVACITY_COMMAND_PARAMETERS_H__
 
 #include <locale.h>
 

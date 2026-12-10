@@ -382,7 +382,7 @@ CloudSyncService::SyncFuture CloudSyncService::OpenFromCloud(
 }
 
 CloudSyncService::SyncFuture CloudSyncService::SyncProject(
-   AudacityProject& project, const std::string& path, bool forceSync,
+   WavacityProject& project, const std::string& path, bool forceSync,
    sync::ProgressCallback callback)
 {
    ASSERT_MAIN_THREAD();

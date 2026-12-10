@@ -35,7 +35,7 @@
 
 #include "SelectFile.h"
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "ConfigInterface.h"
 
 // NOTE:  To debug the subprocess, use wxLogDebug and, on Windows, Debugview
@@ -78,7 +78,7 @@ VSTEffect::~VSTEffect() = default;
 /// from the beginning.  I've left the default 8k, just in case, but now the user
 /// can set the buffering based on their specific setup and needs.
 ///
-/// And at the same time I added buffer delay compensation, which allows Audacity
+/// And at the same time I added buffer delay compensation, which allows Wavacity
 /// to account for latency introduced by some effects.  This is based on information
 /// provided by the effect, so it will not work with all effects since they don't
 /// all provide the information (kn0ck0ut is one).
@@ -163,7 +163,7 @@ void VSTEffect::ExportPresets(
       {
         { XO("Standard VST bank file"), { wxT("fxb") }, true },
         { XO("Standard VST program file"), { wxT("fxp") }, true },
-        { XO("Audacity VST preset file"), { wxT("xml") }, true },
+        { XO("Wavacity VST preset file"), { wxT("xml") }, true },
       },
       wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxRESIZE_BORDER,
       NULL);
@@ -195,7 +195,7 @@ void VSTEffect::ExportPresets(
    else
    {
       // This shouldn't happen, but complain anyway
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Unrecognized file extension."),
          XO("Error Saving VST Presets"),
          wxOK | wxCENTRE,
@@ -261,7 +261,7 @@ OptionalMessage VSTEffect::ImportPresetsNC(EffectSettings& settings)
    else
    {
       // This shouldn't happen, but complain anyway
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Unrecognized file extension."),
          XO("Error Loading VST Presets"),
          wxOK | wxCENTRE,
@@ -272,7 +272,7 @@ OptionalMessage VSTEffect::ImportPresetsNC(EffectSettings& settings)
 
    if (!success)
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Unable to load presets file."),
          XO("Error Loading VST Presets"),
          wxOK | wxCENTRE,

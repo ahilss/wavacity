@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_MESSAGE_BUFFER__
-#define __AUDACITY_MESSAGE_BUFFER__
+#ifndef __WAVACITY_MESSAGE_BUFFER__
+#define __WAVACITY_MESSAGE_BUFFER__
 
 #include <atomic>
 

@@ -8,13 +8,13 @@ Paul Licameli split from ProjectWindow.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VIEWPORT__
-#define __AUDACITY_VIEWPORT__
+#ifndef __WAVACITY_VIEWPORT__
+#define __WAVACITY_VIEWPORT__
 
 #include "ClientData.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 class Track;
 class TrackList;
 
@@ -64,10 +64,10 @@ class VIEWPORT_API Viewport final
    , public std::enable_shared_from_this<Viewport>
 {
 public:
-   static Viewport &Get(AudacityProject &project);
-   static const Viewport &Get(const AudacityProject &project);
+   static Viewport &Get(WavacityProject &project);
+   static const Viewport &Get(const WavacityProject &project);
 
-   explicit Viewport(AudacityProject &project);
+   explicit Viewport(WavacityProject &project);
    void SetCallbacks(std::unique_ptr<ViewportCallbacks> pCallbacks);
 
    double ScrollingLowerBoundTime() const;
@@ -189,7 +189,7 @@ private:
    void OnUndoRedo();
    void OnUndoReset();
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    std::unique_ptr<ViewportCallbacks> mpCallbacks{};
 
    const Observer::Subscription

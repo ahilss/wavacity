@@ -261,7 +261,7 @@ protected:
    TranslatableString mInfo;
    TranslatableString mAuthor;
    // Version number of the specific plug-in (not to be confused with mVersion)
-   // For shipped plug-ins this will be the same as the Audacity release version
+   // For shipped plug-ins this will be the same as the Wavacity release version
    // when the plug-in was last modified.
    TranslatableString mReleaseVersion;
    TranslatableString mCopyright;

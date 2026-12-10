@@ -18,9 +18,9 @@ set( DEFINES
 )
 set( LIBRARIES
    PRIVATE
-      Audacity
+      Wavacity
 )
-audacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+wavacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "${DEFINES}" "" )
 
 set_target_properties( ${TARGET} PROPERTIES EXCLUDE_FROM_ALL YES )

@@ -21,7 +21,7 @@
   normal project window, or within a ToolBarFrame.
 
   All of the controls in this window were custom-written for
-  Audacity - they are not native controls on any platform -
+  Wavacity - they are not native controls on any platform -
   however, it is intended that the images could be easily
   replaced to allow "skinning" or just customization to
   match the look and feel of each platform.
@@ -103,7 +103,7 @@ Identifier ToolsToolBar::ID()
 }
 
 //Standard constructor
-ToolsToolBar::ToolsToolBar( AudacityProject &project )
+ToolsToolBar::ToolsToolBar( WavacityProject &project )
 : ToolBar(project, XO("Tools"), ID())
 {
    using namespace ToolCodes;
@@ -132,15 +132,15 @@ ToolsToolBar::~ToolsToolBar()
       "mismatch in number of tools" );
 }
 
-ToolsToolBar &ToolsToolBar::Get( AudacityProject &project )
+ToolsToolBar &ToolsToolBar::Get( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<ToolsToolBar*>(toolManager.GetToolBar(ID()));
 }
 
-const ToolsToolBar &ToolsToolBar::Get( const AudacityProject &project )
+const ToolsToolBar &ToolsToolBar::Get( const WavacityProject &project )
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 void ToolsToolBar::RegenerateTooltips()
@@ -149,7 +149,7 @@ void ToolsToolBar::RegenerateTooltips()
 // JKC:
 //   Under Win98 Tooltips appear to be buggy, when you have a lot of
 //   tooltip messages flying around.  I found that just creating a
-//   twelfth tooltip caused Audacity to crash when it tried to show
+//   twelfth tooltip caused Wavacity to crash when it tried to show
 //   any tooltip.
 //
 //   Win98 does NOT recover from this crash - for any application which is
@@ -291,7 +291,7 @@ void ToolsToolBar::Create(wxWindow * parent)
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew ToolsToolBar{ project } }; }
 };
 
@@ -313,7 +313,7 @@ AttachedToolBarMenuItem sAttachment{
 namespace {
 
 /// Called by handlers that set tools.
-void SetTool(AudacityProject &project, int tool)
+void SetTool(WavacityProject &project, int tool)
 {
    auto toolbar = &ToolsToolBar::Get( project );
    if (toolbar) {

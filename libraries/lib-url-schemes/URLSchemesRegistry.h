@@ -16,13 +16,13 @@
 
 #include "Observer.h"
 
-//! A message that is invoked when a custom-scheme URL is passed to Audacity
+//! A message that is invoked when a custom-scheme URL is passed to Wavacity
 struct URLschemeHandlerMessage final
 {
    std::string_view url;
 };
 
-//! Registry for custom URL schemes, that enables Audacity to handle open-url
+//! Registry for custom URL schemes, that enables Wavacity to handle open-url
 //! system requests
 class URL_SCHEMES_API URLSchemesRegistry final :
     public Observer::Publisher<URLschemeHandlerMessage>
@@ -39,13 +39,13 @@ public:
 
    void SetRegistrar(SchemeRegistrar registrar);
 
-   //! Returns true, if Audacity can handle custom URLs
+   //! Returns true, if Wavacity can handle custom URLs
    bool IsURLHandlingSupported() const noexcept;
 
-   //! Associates a new scheme with Audacity.
+   //! Associates a new scheme with Wavacity.
    /*!
     * On Windows, it is ensured that the last opened
-    * will handle the URL. Returns true if Audacity succeeded updating
+    * will handle the URL. Returns true if Wavacity succeeded updating
     * the registry.
     *
     * On macOS, scheme registration is done using the Info.plist
@@ -56,7 +56,7 @@ public:
    bool RegisterScheme(std::string_view scheme);
 
    //! Called by the application main class
-   //! when a custom-scheme URL is passed to Audacity,
+   //! when a custom-scheme URL is passed to Wavacity,
    //! effectively sending URLschemeHandlerMessage to
    //! subscribers.
    void HandleURL(std::string_view url);

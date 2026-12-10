@@ -40,7 +40,7 @@ public:
          mAVStream->id = id;
    }
 
-   AudacityAVRational GetTimeBase() const noexcept override
+   WavacityAVRational GetTimeBase() const noexcept override
    {
       if (mAVStream != nullptr)
          return { mAVStream->time_base.num, mAVStream->time_base.den };
@@ -48,7 +48,7 @@ public:
       return {};
    }
 
-   void SetTimeBase(AudacityAVRational time_base) noexcept override
+   void SetTimeBase(WavacityAVRational time_base) noexcept override
    {
       if (mAVStream == nullptr)
          return;
@@ -127,7 +127,7 @@ public:
          mAVStream->discard = static_cast<AVDiscard>(discard);
    }
 
-   AudacityAVRational GetSampleAspectRatio() const noexcept override
+   WavacityAVRational GetSampleAspectRatio() const noexcept override
    {
       if (mAVStream != nullptr)
          return { mAVStream->sample_aspect_ratio.num,
@@ -137,7 +137,7 @@ public:
    }
 
    void SetSampleAspectRatio(
-      AudacityAVRational sample_aspect_ratio) noexcept override
+      WavacityAVRational sample_aspect_ratio) noexcept override
    {
       if (mAVStream == nullptr)
          return;

@@ -8,8 +8,8 @@ Paul Licameli split from class TrackView (now called ChannelView)
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMON_TRACK_VIEW__
-#define __AUDACITY_COMMON_TRACK_VIEW__
+#ifndef __WAVACITY_COMMON_TRACK_VIEW__
+#define __WAVACITY_COMMON_TRACK_VIEW__
 
 #include "ChannelView.h" // to inherit
 
@@ -19,7 +19,7 @@ class TimeShiftHandle;
 class ZoomInfo;
 
 //! Implements some hit-testing shared by many ChannelView subtypes
-class AUDACITY_DLL_API CommonChannelView /* not final */ : public ChannelView
+class WAVACITY_DLL_API CommonChannelView /* not final */ : public ChannelView
 {
 public:
    using ChannelView::ChannelView;
@@ -31,7 +31,7 @@ public:
    // uniformly in all tracks, disregarding track contents.
    // Do not further override this...
    std::vector<UIHandlePtr> HitTest
-      (const TrackPanelMouseState &, const AudacityProject *pProject)
+      (const TrackPanelMouseState &, const WavacityProject *pProject)
    final;
 
    void TimeShiftHitTest();
@@ -50,7 +50,7 @@ protected:
    // Rather override this for subclasses:
    virtual std::vector<UIHandlePtr> DetailedHitTest
       (const TrackPanelMouseState &,
-       const AudacityProject *pProject, int currentTool, bool bMultiTool)
+       const WavacityProject *pProject, int currentTool, bool bMultiTool)
       = 0;
 
    std::weak_ptr<SelectHandle> mSelectHandle;

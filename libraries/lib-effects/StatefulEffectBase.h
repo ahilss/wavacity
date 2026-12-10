@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_STATEFUL_EFFECT_BASE__
-#define __AUDACITY_STATEFUL_EFFECT_BASE__
+#ifndef __WAVACITY_STATEFUL_EFFECT_BASE__
+#define __WAVACITY_STATEFUL_EFFECT_BASE__
 
 #include "EffectPlugin.h"
 

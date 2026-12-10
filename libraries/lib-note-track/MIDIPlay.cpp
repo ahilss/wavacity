@@ -3,7 +3,7 @@
 Audacity: A Digital Audio Editor
 
 @file MIDIPlay.cpp
-@brief Inject added MIDI playback capability into Audacity's audio engine
+@brief Inject added MIDI playback capability into Wavacity's audio engine
 
 Paul Licameli split from AudioIO.cpp and AudioIOBase.cpp
 
@@ -28,13 +28,13 @@ Paul Licameli split from AudioIO.cpp and AudioIOBase.cpp
   \par
   MIDI output is driven by the low latency thread (PortAudio's callback)
   that also sends samples to the output device.  The relatively low
-  latency to the output device allows Audacity to stop audio output
+  latency to the output device allows Wavacity to stop audio output
   quickly. We want the same behavior for MIDI, but there is not
   periodic callback from PortMidi (because MIDI is asynchronous).
 
   \par
   When Audio is running, MIDI is synchronized to Audio. Globals are set
-  in the Audio callback (audacityAudioCallback) for use by a time
+  in the Audio callback (wavacityAudioCallback) for use by a time
   function that reports milliseconds to PortMidi. (Details below.)
 
   \par MIDI Without Audio
@@ -50,7 +50,7 @@ Paul Licameli split from AudioIO.cpp and AudioIOBase.cpp
   \par Audio Time
   Normally, the current time during playback is given by the variable
   mTime. mTime normally advances by frames / samplerate each time an
-  audio buffer is output by the audio callback. However, Audacity has
+  audio buffer is output by the audio callback. However, Wavacity has
   a speed control that can perform continuously variable time stretching
   on audio. This is achieved in two places: the playback "mixer" that
   generates the samples for output processes the audio according to
@@ -146,7 +146,7 @@ Time (in seconds, = total_sample_count / sample_rate)
   Therefore, we define the following interface for MIDI timing:
   \li \c AudioTime() is the time based on all samples written so far, including zeros output during pauses. AudioTime() is based on the start location mT0, not zero.
   \li \c PauseTime() is the amount of time spent paused, based on a count of zero-padding samples output.
-  \li \c MidiTime() is an estimate in milliseconds of the current audio output time + 1s. In other words, what audacity track time corresponds to the audio (plus pause insertions) at the DAC output?
+  \li \c MidiTime() is an estimate in milliseconds of the current audio output time + 1s. In other words, what wavacity track time corresponds to the audio (plus pause insertions) at the DAC output?
 
   \par AudioTime() and PauseTime() computation
   AudioTime() is simply mT0 + mNumFrames / mRate.
@@ -280,7 +280,7 @@ Time (in seconds, = total_sample_count / sample_rate)
   ALSA is complicated because we get varying values of
   framesPerBuffer from callback to callback. It seems there is a lot
   of variation in callback times and buffer space. One solution would
-  be to go to fixed size double buffer, but Audacity seems to work
+  be to go to fixed size double buffer, but Wavacity seems to work
   better as is, so Plan C is to rely on one invariant which is that
   the output buffer cannot overflow, so there's a limit to how far
   ahead of the DAC time we can be writing samples into the
@@ -531,7 +531,7 @@ MIDIPlay::MIDIPlay(const PlaybackSchedule &schedule)
       wxString pmErrStr = LAT1CTOWX(Pm_GetErrorText(pmErr));
       if (!pmErrStr.empty())
          errStr += XO("Error: %s").Format( pmErrStr );
-      // XXX: we are in libaudacity, popping up dialogs not allowed!  A
+      // XXX: we are in libwavacity, popping up dialogs not allowed!  A
       // long-term solution will probably involve exceptions
       using namespace BasicUI;
       ShowMessageBox(
@@ -1041,7 +1041,7 @@ double MIDIPlay::PauseTime(double rate, unsigned long pauseFrames)
 
 
 // MidiTime() is an estimate in milliseconds of the current audio
-// output (DAC) time + 1s. In other words, what audacity track time
+// output (DAC) time + 1s. In other words, what wavacity track time
 // corresponds to the audio (including pause insertions) at the output?
 //
 PmTimestamp MIDIPlay::MidiTime()

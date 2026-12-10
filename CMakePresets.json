@@ -4,16 +4,16 @@
     {
       "name": "features",
       "hidden": true,
-      "description": "Audacity build toggles",
+      "description": "Wavacity build toggles",
       "cacheVariables": {
-        "audacity_has_vst3": "ON",
-        "audacity_has_networking": "OFF",
-        "audacity_has_audiocom_upload": "OFF",
-        "audacity_has_updates_check": "OFF",
-        "audacity_use_ffmpeg": "loaded",
-        "audacity_use_ladspa": "ON",
-        "audacity_use_nyquist": "ON",
-        "audacity_has_tests": "ON"
+        "wavacity_has_vst3": "ON",
+        "wavacity_has_networking": "OFF",
+        "wavacity_has_audiocom_upload": "OFF",
+        "wavacity_has_updates_check": "OFF",
+        "wavacity_use_ffmpeg": "loaded",
+        "wavacity_use_ladspa": "ON",
+        "wavacity_use_nyquist": "ON",
+        "wavacity_has_tests": "ON"
       }
     },
     {

@@ -17,7 +17,7 @@ namespace audacity::cloud::audiocom::sync
 class NotCloudProjectDialog final : public AudioComDialogBase
 {
 public:
-   explicit NotCloudProjectDialog(const AudacityProject* project);
+   explicit NotCloudProjectDialog(const WavacityProject* project);
 
    static DialogButtonIdentifier SaveLocallyIdentifier();
    static DialogButtonIdentifier SaveRemotelyIdentifier();

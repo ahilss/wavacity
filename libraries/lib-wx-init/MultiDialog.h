@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MULTIDIALOG__
-#define __AUDACITY_MULTIDIALOG__
+#ifndef __WAVACITY_MULTIDIALOG__
+#define __WAVACITY_MULTIDIALOG__
 
 #include <wx/defs.h>
 
@@ -30,4 +30,4 @@ int ShowMultiDialog(const TranslatableString &message,
                     const TranslatableString &boxMsg,
                     bool log);
 
-#endif // __AUDACITY_MULTIDIALOG__
+#endif // __WAVACITY_MULTIDIALOG__

@@ -50,7 +50,7 @@ bool TimeShiftHandle::Clicked() const
    return mClipMoveState.initialized;
 }
 
-void TimeShiftHandle::Enter(bool, AudacityProject *)
+void TimeShiftHandle::Enter(bool, WavacityProject *)
 {
 #ifdef EXPERIMENTAL_TRACK_PANEL_HIGHLIGHTING
    mChangeHighlight = RefreshCode::RefreshCell;
@@ -58,7 +58,7 @@ void TimeShiftHandle::Enter(bool, AudacityProject *)
 }
 
 HitTestPreview TimeShiftHandle::HitPreview
-(const AudacityProject *WXUNUSED(pProject), bool unsafe)
+(const WavacityProject *WXUNUSED(pProject), bool unsafe)
 {
    static auto disabledCursor =
       ::MakeCursor(wxCURSOR_NO_ENTRY, DisabledCursorXpm, 16, 16);
@@ -266,7 +266,7 @@ bool CoarseTrackShifter::SyncLocks()
 }
 
 DEFINE_ATTACHED_VIRTUAL(MakeTrackShifter) {
-   return [](Track &track, AudacityProject&) {
+   return [](Track &track, WavacityProject&) {
       return std::make_unique<CoarseTrackShifter>(track);
    };
 }
@@ -274,7 +274,7 @@ DEFINE_ATTACHED_VIRTUAL(MakeTrackShifter) {
 void RegisterTrackShifter() {}
 
 void ClipMoveState::Init(
-   AudacityProject &project,
+   WavacityProject &project,
    Track &capturedTrack,
    TrackShifter::HitTestResult hitTestResult,
    std::unique_ptr<TrackShifter> pHit,
@@ -457,7 +457,7 @@ SnapPointArray FindCandidates(
 }
 
 UIHandle::Result TimeShiftHandle::Click(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    const bool unsafe = ProjectAudioIO::Get( *pProject ).IsAudioActive();
@@ -809,7 +809,7 @@ void TimeShiftHandle::DoSlideVertical(
 }
 
 UIHandle::Result TimeShiftHandle::Drag
-(const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+(const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    const bool unsafe = ProjectAudioIO::Get( *pProject ).IsAudioActive();
@@ -909,7 +909,7 @@ UIHandle::Result TimeShiftHandle::Drag
 }
 
 HitTestPreview TimeShiftHandle::Preview
-(const TrackPanelMouseState &, AudacityProject *pProject)
+(const TrackPanelMouseState &, WavacityProject *pProject)
 {
    // After all that, it still may be unsafe to drag.
    // Even if so, make an informative cursor change from default to "banned."
@@ -918,7 +918,7 @@ HitTestPreview TimeShiftHandle::Preview
 }
 
 UIHandle::Result TimeShiftHandle::Release
-(const TrackPanelMouseEvent &, AudacityProject *pProject,
+(const TrackPanelMouseEvent &, WavacityProject *pProject,
  wxWindow *)
 {
    using namespace RefreshCode;
@@ -961,7 +961,7 @@ UIHandle::Result TimeShiftHandle::Release
    return result | FixScrollbars;
 }
 
-UIHandle::Result TimeShiftHandle::Cancel(AudacityProject *pProject)
+UIHandle::Result TimeShiftHandle::Cancel(WavacityProject *pProject)
 {
    if(mClipMoveState.initialized)
    {

@@ -6,11 +6,11 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WIDGETS_KEYVIEW__
-#define __AUDACITY_WIDGETS_KEYVIEW__
+#ifndef __WAVACITY_WIDGETS_KEYVIEW__
+#define __WAVACITY_WIDGETS_KEYVIEW__
 
 
-#include "audacity/Types.h"
+#include "wavacity/Types.h"
 
 #include <vector>
 #include <wx/setup.h> // for wxUSE_* macros

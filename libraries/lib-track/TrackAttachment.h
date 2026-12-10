@@ -9,8 +9,8 @@ Paul Licameli split from CommonTrackPanelCell.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_ATTACHMENT__
-#define __AUDACITY_TRACK_ATTACHMENT__
+#ifndef __WAVACITY_TRACK_ATTACHMENT__
+#define __WAVACITY_TRACK_ATTACHMENT__
 
 #include <wx/chartype.h>
 #include <memory>

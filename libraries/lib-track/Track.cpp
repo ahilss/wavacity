@@ -9,7 +9,7 @@
 *******************************************************************//**
 
 \class Track
-\brief Fundamental data object of Audacity, displayed in the TrackPanel.
+\brief Fundamental data object of Wavacity, displayed in the TrackPanel.
 Classes derived form it include the WaveTrack, NoteTrack, LabelTrack
 and TimeTrack.
 
@@ -307,27 +307,27 @@ bool Track::LinkConsistencyFix(bool doFix)
 // same value as in the default constructed TrackId:
 long TrackList::sCounter = -1;
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-   [](AudacityProject &project) { return TrackList::Create( &project ); }
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+   [](WavacityProject &project) { return TrackList::Create( &project ); }
 };
 
-TrackList &TrackList::Get( AudacityProject &project )
+TrackList &TrackList::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< TrackList >( key );
 }
 
-const TrackList &TrackList::Get( const AudacityProject &project )
+const TrackList &TrackList::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-TrackList::TrackList( AudacityProject *pOwner )
+TrackList::TrackList( WavacityProject *pOwner )
    : mOwner{ pOwner }
 {
 }
 
 // Factory function
-TrackListHolder TrackList::Create(AudacityProject *pOwner)
+TrackListHolder TrackList::Create(WavacityProject *pOwner)
 {
    return std::make_shared<TrackList>(pOwner);
 }
@@ -808,7 +808,7 @@ void Track::WriteCommonXMLAttributes(
 {
    if (includeNameAndSelected) {
       // May write name and selectedness redundantly for right channels,
-      // but continue doing that in case the file is opened in Audacity 3.1.x
+      // but continue doing that in case the file is opened in Wavacity 3.1.x
       // which does not have unique ChannelGroupData for the track
       xmlFile.WriteAttr(wxT("name"), GetName());
       xmlFile.WriteAttr(wxT("isSelected"), this->GetSelected());
@@ -858,7 +858,7 @@ Track::LinkType Track::GetLinkType() const noexcept
    return mLinkType;
 }
 
-TrackListHolder TrackList::Temporary(AudacityProject *pProject,
+TrackListHolder TrackList::Temporary(WavacityProject *pProject,
    const Track::Holder &pTrack)
 {
     assert(pTrack == nullptr || pTrack->GetOwner() == nullptr);

@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_BUTTON__
-#define __AUDACITY_BUTTON__
+#ifndef __WAVACITY_BUTTON__
+#define __WAVACITY_BUTTON__
 
 #include <vector>
 #include <array>
@@ -102,7 +102,7 @@ public:
 
 #endif // wxUSE_ACCESSIBILITY
 
-class AUDACITY_DLL_API AButton : public wxWindow {
+class WAVACITY_DLL_API AButton : public wxWindow {
    friend class AButtonAx;
    class Listener;
 

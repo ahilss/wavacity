@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_AMPLIFY__
-#define __AUDACITY_EFFECT_AMPLIFY__
+#ifndef __WAVACITY_EFFECT_AMPLIFY__
+#define __WAVACITY_EFFECT_AMPLIFY__
 
 #include "AmplifyBase.h"
 #include "StatefulEffectUIServices.h"
@@ -59,4 +59,4 @@ private:
    wxCheckBox *mClip;
 };
 
-#endif // __AUDACITY_EFFECT_AMPLIFY__
+#endif // __WAVACITY_EFFECT_AMPLIFY__

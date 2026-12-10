@@ -36,6 +36,6 @@ if( WASM )
    list( REMOVE_ITEM LIBRARIES lib-ipc-interface )
 endif()
 
-audacity_library( lib-module-manager "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-module-manager "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -20,7 +20,7 @@
   window, or within a ToolBarFrame.
 
   All of the controls in this window were custom-written for
-  Audacity - they are not native controls on any platform -
+  Wavacity - they are not native controls on any platform -
   however, it is intended that the images could be easily
   replaced to allow "skinning" or just customization to
   match the look and feel of each platform.
@@ -94,7 +94,7 @@ Identifier CutCopyPasteToolBar::ID()
 }
 
 //Standard constructor
-CutCopyPasteToolBar::CutCopyPasteToolBar( AudacityProject &project )
+CutCopyPasteToolBar::CutCopyPasteToolBar( WavacityProject &project )
 : ToolBar(project, XO("Cut/Copy/Paste"), ID())
 , mButtons{ this, project, CutCopyPasteToolbarButtonList, TBNumButtons, first_TB_ID }
 {
@@ -182,7 +182,7 @@ void CutCopyPasteToolBar::OnButton(wxCommandEvent & event)
 void RegisterCutCopyPasteToolBar() {}
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew CutCopyPasteToolBar{ project } }; }
 };
 

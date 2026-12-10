@@ -48,13 +48,13 @@ processing.  See also MacrosWindow and ApplyMacroDialog.
 
 #include "AllThemeResources.h"
 
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 #include "CommandContext.h"
 #include "commands/CommandDispatch.h"
 #include "CommandManager.h"
 
-MacroCommands::MacroCommands( AudacityProject &project )
+MacroCommands::MacroCommands( WavacityProject &project )
 : mProject{ project }
 {
    ResetMacro();
@@ -151,7 +151,7 @@ wxString MacroCommands::ReadMacro(const wxString & macro, wxWindow *parent)
       check.SetPath(name.GetPath());
       if (check.FileExists())
       {
-         int id = AudacityMessageBox(
+         int id = WavacityMessageBox(
             XO("Macro %s already exists. Would you like to replace it?").Format(check.GetName()),
             XO("Import Macro"),
             wxYES_NO);
@@ -302,7 +302,7 @@ bool MacroCommands::RenameMacro(const wxString & oldmacro, const wxString & newm
 }
 
 // Gets all commands that are valid for this mode.
-MacroCommandsCatalog::MacroCommandsCatalog( const AudacityProject *project )
+MacroCommandsCatalog::MacroCommandsCatalog( const WavacityProject *project )
 {
    if (!project)
       return;
@@ -313,7 +313,7 @@ MacroCommandsCatalog::MacroCommandsCatalog( const AudacityProject *project )
    EffectManager& em = EffectManager::Get();
    {
       for (auto &plug
-           : pm.PluginsOfType(PluginTypeEffect|PluginTypeAudacityCommand)) {
+           : pm.PluginsOfType(PluginTypeEffect|PluginTypeWavacityCommand)) {
          auto command = pm.GetCommandIdentifier(plug.GetID());
          if (!command.empty())
             commands.push_back( {
@@ -455,7 +455,7 @@ wxString MacroCommands::GetCurrentParamsFor(const CommandID & command)
 }
 
 wxString MacroCommands::PromptForParamsFor(
-   const CommandID& command, const wxString& params, AudacityProject& project)
+   const CommandID& command, const wxString& params, WavacityProject& project)
 {
    const PluginID& ID = PluginManager::Get().GetByCommandIdentifier(command);
    if (ID.empty())
@@ -535,16 +535,16 @@ bool MacroCommands::ApplyEffectCommand(
    if (!plug)
       return false;
 
-   AudacityProject *project = &mProject;
+   WavacityProject *project = &mProject;
 
    // IF nothing selected, THEN select everything depending
    // on preferences setting.
    // (most effects require that you have something selected).
-   if( plug->GetPluginType() != PluginTypeAudacityCommand )
+   if( plug->GetPluginType() != PluginTypeWavacityCommand )
    {
       if( !SelectUtilities::SelectAllIfNoneAndAllowed( *project ) )
       {
-         AudacityMessageBox(
+         WavacityMessageBox(
             // i18n-hint: %s will be replaced by the name of an action, such as "Remove Tracks".
             XO("\"%s\" requires one or more tracks to be selected.").Format(friendlyCommand));
          return false;
@@ -558,9 +558,9 @@ bool MacroCommands::ApplyEffectCommand(
    // transfer the parameters to the effect...
    if (EffectAndCommandPluginManager::Get().SetEffectParameters(ID, params))
    {
-      if( plug->GetPluginType() == PluginTypeAudacityCommand )
+      if( plug->GetPluginType() == PluginTypeWavacityCommand )
          // and apply the effect...
-         res = CommandDispatch::DoAudacityCommand(ID,
+         res = CommandDispatch::DoWavacityCommand(ID,
             Context,
             EffectManager::kConfigured |
             EffectManager::kSkipState |
@@ -609,7 +609,7 @@ bool MacroCommands::ApplyCommand( const TranslatableString &friendlyCommand,
          return true;
    }
 
-   AudacityMessageBox(
+   WavacityMessageBox(
       XO("Your batch command of %s was not recognized.")
          .Format( friendlyCommand ) );
 
@@ -622,7 +622,7 @@ bool MacroCommands::ApplyCommandInBatchMode(
    CommandContext const * pContext)
 {
    assert(!pContext || &pContext->project == &GetProject());
-   AudacityProject *project = &mProject;
+   WavacityProject *project = &mProject;
    auto &settings = ProjectSettings::Get( *project );
    // Recalc flags and enable items that may have become enabled.
    CommandManager::Get(*project).UpdateMenus(false);
@@ -654,7 +654,7 @@ bool MacroCommands::ApplyMacro(
    auto cleanup1 = valueRestorer(MacroReentryCount);
    MacroReentryCount++;
 
-   AudacityProject *proj = &mProject;
+   WavacityProject *proj = &mProject;
    bool res = false;
 
    // Only perform this group on initial entry.  They should not be done
@@ -815,14 +815,14 @@ bool MacroCommands::ReportAndSkip(
    //TODO: Add a cancel button to these, and add the logic so that we can abort.
    if( !params.empty() )
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Apply %s with parameter(s)\n\n%s")
             .Format( friendlyCommand, params ),
          XO("Test Mode"));
    }
    else
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Apply %s").Format( friendlyCommand ),
          XO("Test Mode"));
    }
@@ -839,9 +839,9 @@ void MacroCommands::MigrateLegacyChains()
       // but only if like-named files are not already present in Macros.
 
       // Leave the old copies in place, in case a user wants to go back to
-      // an old Audacity version.  They will have their old chains intact, but
+      // an old Wavacity version.  They will have their old chains intact, but
       // won't have any edits they made to the copy that now lives in Macros
-      // which old Audacity will not read.
+      // which old Wavacity will not read.
 
       const auto oldDir = FileNames::LegacyChainDir();
       FilePaths files;

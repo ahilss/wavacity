@@ -34,6 +34,6 @@ set( LIBRARIES
    lib-mixer
    lib-time-and-pitch
 )
-audacity_library( lib-stretching-sequence "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-stretching-sequence "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -1,7 +1,7 @@
-pkgname=audacity
-pkgver=TMPL_AUDACITY_VERSION
+pkgname=wavacity
+pkgver=TMPL_WAVACITY_VERSION
 pkgrel=1
-pkgdesc="Audacity is an easy-to-use, multi-track audio editor and recorder"
+pkgdesc="Wavacity is an easy-to-use, multi-track audio editor and recorder"
 groups=(audio)
 url="https://audacityteam.org"
 license=(GPL)
@@ -62,11 +62,11 @@ makedepends=(
 
 optdepends=('ffmpeg: additional import/export capabilities')
 
-provides=(audacity audacity-test)
-conflicts=(audacity audacity-test)
+provides=(wavacity wavacity-test)
+conflicts=(wavacity wavacity-test)
 
 source=(
-  "TMPL_AUDACITY_SOURCES"
+  "TMPL_WAVACITY_SOURCES"
 )
 
 md5sums=(
@@ -81,16 +81,16 @@ build() {
     cmake_args=(
         -D CMAKE_BUILD_TYPE=Release
         -D CMAKE_INSTALL_PREFIX=/usr
-        -D audacity_conan_enabled=Off
-        -D audacity_use_pch=no
-        -D audacity_use_sbsms=local # sbsms is only available in AUR
-        -D audacity_has_vst3=no
+        -D wavacity_conan_enabled=Off
+        -D wavacity_use_pch=no
+        -D wavacity_use_sbsms=local # sbsms is only available in AUR
+        -D wavacity_has_vst3=no
         -D CMAKE_C_FLAGS="${CFLAGS}"
         -D CMAKE_CXX_FLAGS="${CXXFLAGS}"
-        #-D audacity_use_vst3sdk=system
+        #-D wavacity_use_vst3sdk=system
     )
 
-    sourceDir=$(echo audacity-sources-*/)
+    sourceDir=$(echo wavacity-sources-*/)
 
     cmake -S "${sourceDir}" -B build "${cmake_args[@]}"
     cmake --build build -- -j`nproc`

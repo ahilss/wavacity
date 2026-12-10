@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_TEMP_DIRECTORY__
-#define __AUDACITY_TEMP_DIRECTORY__
+#ifndef __WAVACITY_TEMP_DIRECTORY__
+#define __WAVACITY_TEMP_DIRECTORY__
 
 
 #include "BasicUI.h"

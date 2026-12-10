@@ -11,24 +11,24 @@
 #include "Project.h"
 #include "Track.h"
 
-static const AudacityProject::AttachedObjects::RegisteredFactory
+static const WavacityProject::AttachedObjects::RegisteredFactory
 sPendingTracksKey{
-  [](AudacityProject &project){
+  [](WavacityProject &project){
      return std::make_shared<PendingTracks>(project);
    }
 };
 
-PendingTracks &PendingTracks::Get(AudacityProject &project)
+PendingTracks &PendingTracks::Get(WavacityProject &project)
 {
    return project.AttachedObjects::Get<PendingTracks>(sPendingTracksKey);
 }
 
-const PendingTracks &PendingTracks::Get(const AudacityProject &project)
+const PendingTracks &PendingTracks::Get(const WavacityProject &project)
 {
-   return Get(const_cast<AudacityProject &>(project));
+   return Get(const_cast<WavacityProject &>(project));
 }
 
-PendingTracks::PendingTracks(AudacityProject &project)
+PendingTracks::PendingTracks(WavacityProject &project)
    : mTracks{ TrackList::Get(project) }
    , mTrackListSubscription { mTracks.Subscribe(
       [this](const TrackListEvent &event){

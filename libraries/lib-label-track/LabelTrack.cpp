@@ -100,7 +100,7 @@ wxString LabelTrack::GetDefaultName()
    return _("Labels");
 }
 
-LabelTrack *LabelTrack::New( AudacityProject &project )
+LabelTrack *LabelTrack::New( WavacityProject &project )
 {
    auto &tracks = TrackList::Get( project );
    auto result = tracks.Add(std::make_shared<LabelTrack>());
@@ -155,7 +155,7 @@ auto LabelTrack::ClassTypeInfo() -> const TypeInfo &
    return typeInfo();
 }
 
-Track::Holder LabelTrack::PasteInto(AudacityProject &, TrackList &list) const
+Track::Holder LabelTrack::PasteInto(WavacityProject &, TrackList &list) const
 {
    auto pNewTrack = std::make_shared<LabelTrack>();
    pNewTrack->Init(*this);
@@ -460,7 +460,7 @@ LabelStruct LabelStruct::Import(wxTextFile &file, int &index, LabelFormat format
 
       // Newer selection fields are written on additional lines beginning with
       // '\' which is an impossible numerical character that older versions of
-      // audacity will ignore.  Test for the presence of such a line and then
+      // wavacity will ignore.  Test for the presence of such a line and then
       // parse it if we can.
 
       // There may also be additional continuation lines from future formats that
@@ -521,7 +521,7 @@ LabelStruct LabelStruct::Import(wxTextFile &file, int &index, LabelFormat format
       // blank line after it
       title = file[index++];
 
-      // Labels in audacity should be only one line, so join multiple lines
+      // Labels in wavacity should be only one line, so join multiple lines
       // with spaces.  This is not reversed on export.
       while (index < (int)file.GetLineCount() &&
              !file.GetLine(index).IsEmpty()) 
@@ -601,7 +601,7 @@ void LabelStruct::Export(wxTextFile &file, LabelFormat format, int index, bool i
       return;
 
       // Write a \ character at the start of a second line,
-      // so that earlier versions of Audacity ignore it.
+      // so that earlier versions of Wavacity ignore it.
       file.AddLine(wxString::Format(wxT("\\\t%s\t%s"),
          Internat::ToString(f0, FLT_DIG),
          Internat::ToString(f1, FLT_DIG)
@@ -834,7 +834,7 @@ bool LabelTrack::HandleXMLTag(const std::string_view& tag, const AttributesList 
 
       } // while
 
-      // Handle files created by Audacity 1.1.   Labels in Audacity 1.1
+      // Handle files created by Wavacity 1.1.   Labels in Wavacity 1.1
       // did not have separate start- and end-times.
       // PRL: this superfluous now, given class SelectedRegion's internal
       // consistency guarantees

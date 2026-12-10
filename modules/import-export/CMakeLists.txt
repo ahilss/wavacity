@@ -42,4 +42,4 @@ if ( USE_LIBOPUS AND USE_OPUSFILE AND USE_LIBOGG )
    list ( APPEND MODULES mod-opus )
 endif()
 
-audacity_module_subdirectory("${MODULES}")
+wavacity_module_subdirectory("${MODULES}")

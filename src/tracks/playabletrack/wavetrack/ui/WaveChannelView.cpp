@@ -313,7 +313,7 @@ public:
    }
 
    Result Click(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject ) override
+      const TrackPanelMouseEvent &event, WavacityProject *pProject ) override
    {
       using namespace RefreshCode;
       const auto &permutation = mAdjuster.mPermutation;
@@ -365,7 +365,7 @@ public:
       return RefreshNone;
    }
 
-   Result Drag( const TrackPanelMouseEvent &event, AudacityProject * ) override
+   Result Drag( const TrackPanelMouseEvent &event, WavacityProject * ) override
    {
       using namespace RefreshCode;
       auto pView = mAdjuster.mwView.lock();
@@ -439,7 +439,7 @@ public:
    }
 
    HitTestPreview Preview(
-      const TrackPanelMouseState &state, AudacityProject * ) override
+      const TrackPanelMouseState &state, WavacityProject * ) override
    {
       static auto resizeCursor =
          ::MakeCursor(wxCURSOR_ARROW, SubViewsCursorXpm, 16, 16);
@@ -451,14 +451,14 @@ public:
    }
 
    Result Release(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      const TrackPanelMouseEvent &event, WavacityProject *pProject,
       wxWindow *pParent) override
    {
       ProjectHistory::Get( *pProject ).ModifyState( false );
       return RefreshCode::RefreshNone;
    }
 
-   Result Cancel( AudacityProject * ) override
+   Result Cancel( WavacityProject * ) override
    {
       mAdjuster.UpdateViews( true );
       return RefreshCode::RefreshAll;
@@ -547,7 +547,7 @@ public:
    }
 
    Result Click(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject ) override
+      const TrackPanelMouseEvent &event, WavacityProject *pProject ) override
    {
       using namespace RefreshCode;
       const auto &permutation = mAdjuster.mPermutation;
@@ -602,7 +602,7 @@ public:
       return Neutral;
    }
 
-   Result Drag( const TrackPanelMouseEvent &event, AudacityProject * ) override
+   Result Drag( const TrackPanelMouseEvent &event, WavacityProject * ) override
    {
       using namespace RefreshCode;
       auto pView = mAdjuster.mwView.lock();
@@ -640,7 +640,7 @@ public:
    }
 
    HitTestPreview Preview(
-      const TrackPanelMouseState &state, AudacityProject * ) override
+      const TrackPanelMouseState &state, WavacityProject * ) override
    {
       static auto hoverCursor =
          ::MakeCursor(wxCURSOR_HAND, RearrangeCursorXpm, 16, 16);
@@ -654,14 +654,14 @@ public:
    }
 
    Result Release(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      const TrackPanelMouseEvent &event, WavacityProject *pProject,
       wxWindow *pParent) override
    {
       ProjectHistory::Get( *pProject ).ModifyState( false );
       return RefreshCode::RefreshNone;
    }
 
-   Result Cancel( AudacityProject * ) override
+   Result Cancel( WavacityProject * ) override
    {
       mAdjuster.UpdateViews( true );
       return RefreshCode::RefreshAll;
@@ -723,7 +723,7 @@ public:
    }
 
    Result CommitChanges(
-      const wxMouseEvent &event, AudacityProject *pProject, wxWindow *pParent)
+      const wxMouseEvent &event, WavacityProject *pProject, wxWindow *pParent)
       override
    {
       ProjectHistory::Get( *pProject ).ModifyState( false );
@@ -735,7 +735,7 @@ public:
    }
 
    TranslatableString Tip(
-      const wxMouseState &state, AudacityProject &project) const override
+      const wxMouseState &state, WavacityProject &project) const override
    {
       return XO("Close sub-view");
    }
@@ -762,7 +762,7 @@ std::pair<
    std::vector<UIHandlePtr>
 > WaveChannelSubView::DoDetailedHitTest(
    const TrackPanelMouseState &state,
-   const AudacityProject *pProject, int currentTool, bool bMultiTool,
+   const WavacityProject *pProject, int currentTool, bool bMultiTool,
    const std::shared_ptr<WaveChannel> &wc)
 {
    const auto waveTrack = wc->GetTrack().SharedPointer<WaveTrack>();
@@ -882,7 +882,7 @@ std::weak_ptr<WaveChannelView> WaveChannelSubView::GetWaveChannelView() const
 }
 
 auto WaveChannelSubView::GetMenuItems(
-   const wxRect &rect, const wxPoint *pPosition, AudacityProject *pProject)
+   const wxRect &rect, const wxPoint *pPosition, WavacityProject *pProject)
       -> std::vector<MenuItem>
 {
    auto pChannel = FindWaveChannel();
@@ -999,7 +999,7 @@ void WaveChannelView::CopyTo(Track &track, size_t iChannel) const
 
 std::vector<UIHandlePtr> WaveChannelView::DetailedHitTest(
    const TrackPanelMouseState &st,
-   const AudacityProject *pProject, int currentTool, bool bMultiTool)
+   const WavacityProject *pProject, int currentTool, bool bMultiTool)
 {
    // should not come here any more, delegation to sub-view instead
    wxASSERT( false );
@@ -1009,7 +1009,7 @@ std::vector<UIHandlePtr> WaveChannelView::DetailedHitTest(
 std::pair< bool, std::vector<UIHandlePtr> >
 WaveChannelView::DoDetailedHitTest(
    const TrackPanelMouseState &st,
-   const AudacityProject *pProject, int currentTool, bool bMultiTool,
+   const WavacityProject *pProject, int currentTool, bool bMultiTool,
    const std::shared_ptr<WaveChannel> &pChannel,
    CommonChannelView &view)
 {
@@ -1205,7 +1205,7 @@ namespace {
 }
 
 bool WaveChannelView::SelectNextClip(
-   ViewInfo& viewInfo, AudacityProject* project, bool forward)
+   ViewInfo& viewInfo, WavacityProject* project, bool forward)
 {
    //Iterates through clips in a looped manner
    const auto pChannel = FindWaveChannel();
@@ -1338,7 +1338,7 @@ auto WaveChannelView::GetSubViews(const wxRect* rect) -> Refinement
  */
 unsigned WaveChannelView::CaptureKey(
    wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-   AudacityProject* project)
+   WavacityProject* project)
 {
    unsigned result{ RefreshCode::RefreshNone };
    const auto pChannel = FindWaveChannel();
@@ -1390,7 +1390,7 @@ unsigned WaveChannelView::CaptureKey(
 
 unsigned WaveChannelView::KeyDown(
    wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-   AudacityProject* project)
+   WavacityProject* project)
 {
    unsigned result{ RefreshCode::RefreshNone };
    if (auto delegate = mKeyEventDelegate.lock()) {
@@ -1417,7 +1417,7 @@ unsigned WaveChannelView::KeyDown(
 
 unsigned WaveChannelView::Char(
    wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-   AudacityProject* project)
+   WavacityProject* project)
 {
    unsigned result{ RefreshCode::RefreshNone };
    if (auto delegate = mKeyEventDelegate.lock()) {
@@ -1434,7 +1434,7 @@ unsigned WaveChannelView::Char(
    return result;
 }
 
-unsigned WaveChannelView::LoseFocus(AudacityProject *project)
+unsigned WaveChannelView::LoseFocus(WavacityProject *project)
 {
    unsigned result = RefreshCode::RefreshNone;
    if (auto delegate = mKeyEventDelegate.lock()) {
@@ -1449,8 +1449,8 @@ unsigned WaveChannelView::LoseFocus(AudacityProject *project)
 }
 
 namespace {
-using PMF = bool (WaveTrackAffordanceControls::*)(AudacityProject &);
-bool AnyAffordance(AudacityProject& project, WaveChannelView &view, PMF pmf)
+using PMF = bool (WaveTrackAffordanceControls::*)(WavacityProject &);
+bool AnyAffordance(WavacityProject& project, WaveChannelView &view, PMF pmf)
 {
    const auto pWaveChannel = view.FindWaveChannel();
    const auto pTrack = &pWaveChannel->GetTrack();
@@ -1465,13 +1465,13 @@ bool AnyAffordance(AudacityProject& project, WaveChannelView &view, PMF pmf)
 }
 }
 
-bool WaveChannelView::CutSelectedText(AudacityProject& project)
+bool WaveChannelView::CutSelectedText(WavacityProject& project)
 {
    return
       AnyAffordance(project, *this, &WaveTrackAffordanceControls::OnTextCut);
 }
 
-bool WaveChannelView::CopySelectedText(AudacityProject& project)
+bool WaveChannelView::CopySelectedText(WavacityProject& project)
 {
    return
       AnyAffordance(project, *this, &WaveTrackAffordanceControls::OnTextCopy);
@@ -1505,13 +1505,13 @@ bool WaveChannelView::HitTest(const ClipTimes& clip,
    return ClipHitTestArea(clip, viewInfo, viewRect).Contains(pos);
 }
 
-bool WaveChannelView::PasteText(AudacityProject& project)
+bool WaveChannelView::PasteText(WavacityProject& project)
 {
    return
       AnyAffordance(project, *this, &WaveTrackAffordanceControls::OnTextPaste);
 }
 
-bool WaveChannelView::SelectAllText(AudacityProject& project)
+bool WaveChannelView::SelectAllText(WavacityProject& project)
 {
    return
       AnyAffordance(project, *this, &WaveTrackAffordanceControls::OnTextSelect);

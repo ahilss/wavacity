@@ -14,7 +14,7 @@
 #include <functional>
 #include <string_view>
 
-class AudacityProject;
+class WavacityProject;
 
 namespace audacity::cloud::audiocom::sync
 {
@@ -24,6 +24,6 @@ enum class MixdownState : uint32_t;
 bool HandleMixdownLink(std::string_view link);
 
 void UploadMixdown(
-   AudacityProject& project,
-   std::function<void(AudacityProject&, MixdownState)> onComplete);
+   WavacityProject& project,
+   std::function<void(WavacityProject&, MixdownState)> onComplete);
 } // namespace audacity::cloud::audiocom::sync

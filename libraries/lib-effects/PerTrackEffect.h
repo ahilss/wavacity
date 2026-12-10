@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PER_TRACK_EFFECT__
-#define __AUDACITY_PER_TRACK_EFFECT__
+#ifndef __WAVACITY_PER_TRACK_EFFECT__
+#define __WAVACITY_PER_TRACK_EFFECT__
 
 #include "AudioGraphSink.h" // to inherit
 #include "AudioGraphSource.h" // to inherit

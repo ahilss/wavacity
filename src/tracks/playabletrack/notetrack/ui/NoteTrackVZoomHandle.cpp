@@ -32,7 +32,7 @@ namespace
    struct InitMenuData
    {
    public:
-      AudacityProject &project;
+      WavacityProject &project;
       NoteTrack *pTrack;
       wxRect rect;
       unsigned result;
@@ -55,7 +55,7 @@ NoteTrackVZoomHandle::NoteTrackVZoomHandle
 {
 }
 
-void NoteTrackVZoomHandle::Enter(bool, AudacityProject *)
+void NoteTrackVZoomHandle::Enter(bool, WavacityProject *)
 {
 #ifdef EXPERIMENTAL_TRACK_PANEL_HIGHLIGHTING
    mChangeHighlight = RefreshCode::RefreshCell;
@@ -108,7 +108,7 @@ bool NoteTrackVZoomHandle::HandlesRightClick()
 }
 
 UIHandle::Result NoteTrackVZoomHandle::Click
-(const TrackPanelMouseEvent &, AudacityProject *)
+(const TrackPanelMouseEvent &, WavacityProject *)
 {
    // change note track to zoom like audio track
    //          mpTrack->StartVScroll();
@@ -117,7 +117,7 @@ UIHandle::Result NoteTrackVZoomHandle::Click
 }
 
 UIHandle::Result NoteTrackVZoomHandle::Drag
-(const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+(const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    auto pTrack = TrackList::Get( *pProject ).Lock(mpTrack);
@@ -135,7 +135,7 @@ UIHandle::Result NoteTrackVZoomHandle::Drag
 }
 
 HitTestPreview NoteTrackVZoomHandle::Preview
-(const TrackPanelMouseState &st, AudacityProject *)
+(const TrackPanelMouseState &st, WavacityProject *)
 {
    return HitPreview(st.state);
 }
@@ -239,7 +239,7 @@ void NoteTrackVRulerMenuTable::OnZoom( int iZoomCode ){
       data.ShiftNoteRange(-12);
       break;
    }
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
    ProjectHistory::Get( *project ).ModifyState(false);
    using namespace RefreshCode;
    mpData->result = UpdateVRuler | RefreshAll;
@@ -281,7 +281,7 @@ END_POPUP_MENU()
 
 
 UIHandle::Result NoteTrackVZoomHandle::Release
-(const TrackPanelMouseEvent &evt, AudacityProject *pProject,
+(const TrackPanelMouseEvent &evt, WavacityProject *pProject,
  wxWindow *pParent)
 {
    using namespace RefreshCode;
@@ -346,7 +346,7 @@ UIHandle::Result NoteTrackVZoomHandle::Release
    return RefreshAll;
 }
 
-UIHandle::Result NoteTrackVZoomHandle::Cancel(AudacityProject *WXUNUSED(pProject))
+UIHandle::Result NoteTrackVZoomHandle::Cancel(WavacityProject *WXUNUSED(pProject))
 {
    // Cancel is implemented!  And there is no initial state to restore,
    // so just return a code.

@@ -131,7 +131,7 @@ Changes:
 
 * SIMD is returned where possible.
 * Buffer size is obeyed
-* Some Audacity specific cases covered
+* Some Wavacity specific cases covered
 
 Adapted from JSON for Modern C++
 
@@ -1205,7 +1205,7 @@ ToCharsResult float_to_chars(
    const int kMinExp = digitsAfterDecimalPoint < 0 ? -4 : -digitsAfterDecimalPoint;
    constexpr int kMaxExp = std::numeric_limits<double>::digits10;
 
-   // Audacity specific extension imitating Internat::ToDisplayString
+   // Wavacity specific extension imitating Internat::ToDisplayString
    // for a consistent behavior
    if (digitsAfterDecimalPoint >= 0)
    {

@@ -12,6 +12,6 @@ set( SOURCES
 set( LIBRARIES
    lib-effects-interface
 )
-audacity_library( lib-label-track "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-label-track "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

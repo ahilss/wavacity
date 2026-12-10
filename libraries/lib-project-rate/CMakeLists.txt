@@ -20,6 +20,6 @@ set( LIBRARIES
    lib-audio-devices-interface
    lib-math-interface
 )
-audacity_library( lib-project-rate "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-project-rate "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

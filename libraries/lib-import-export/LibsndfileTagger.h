@@ -24,7 +24,7 @@ namespace LibImportExport
 namespace Test
 {
 /*!
- * @brief In the Audacity code, we only are interested in
+ * @brief In the Wavacity code, we only are interested in
  * LibFileFormats::AcidizerTags and the information it carries, but for testing
  * we need to mimic more than one way ACID metadata may be set out there. We
  * therefore need to be able to set tempo, beats and one-shot status

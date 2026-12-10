@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TIMESHIFT_HANDLE__
-#define __AUDACITY_TIMESHIFT_HANDLE__
+#ifndef __WAVACITY_TIMESHIFT_HANDLE__
+#define __WAVACITY_TIMESHIFT_HANDLE__
 
 #include <functional>
 #include <unordered_map>
@@ -30,7 +30,7 @@ class ViewInfo;
 class wxMouseState;
 
 //! Abstract base class for policies to manipulate a track type for Time Shift
-class AUDACITY_DLL_API TrackShifter {
+class WAVACITY_DLL_API TrackShifter {
 public:
    TrackShifter();
    TrackShifter(const TrackShifter&) = delete;
@@ -228,12 +228,12 @@ private:
 struct MakeTrackShifterTag;
 //! Declare an open method to get time shifting policy for the track
 using MakeTrackShifter = AttachedVirtualFunction<
-   MakeTrackShifterTag, std::unique_ptr<TrackShifter>, Track, AudacityProject&>;
-DECLARE_EXPORTED_ATTACHED_VIRTUAL(AUDACITY_DLL_API, MakeTrackShifter);
+   MakeTrackShifterTag, std::unique_ptr<TrackShifter>, Track, WavacityProject&>;
+DECLARE_EXPORTED_ATTACHED_VIRTUAL(WAVACITY_DLL_API, MakeTrackShifter);
 
 class ViewInfo;
 
-struct AUDACITY_DLL_API ClipMoveState {
+struct WAVACITY_DLL_API ClipMoveState {
    ClipMoveState() = default;
 
    ClipMoveState(const ClipMoveState&) = delete;
@@ -246,7 +246,7 @@ struct AUDACITY_DLL_API ClipMoveState {
    
    //! Will associate a TrackShifter with each track in the list
    void Init(
-      AudacityProject &project,
+      WavacityProject &project,
       Track &capturedTrack, //<! pHit if not null associates with this track
       TrackShifter::HitTestResult hitTestResult, //!< must not be `Miss`
       std::unique_ptr<TrackShifter> pHit, /*!<
@@ -289,11 +289,11 @@ struct AUDACITY_DLL_API ClipMoveState {
    }
 };
 
-class AUDACITY_DLL_API TimeShiftHandle : public UIHandle
+class WAVACITY_DLL_API TimeShiftHandle : public UIHandle
 {
    TimeShiftHandle(const TimeShiftHandle&) = delete;
    static HitTestPreview HitPreview
-      (const AudacityProject *pProject, bool unsafe);
+      (const WavacityProject *pProject, bool unsafe);
 
 public:
    TimeShiftHandle(std::shared_ptr<Track> pTrack, bool gripHit);
@@ -314,23 +314,23 @@ public:
 
    std::shared_ptr<const Track> FindTrack() const override;
 
-   void Enter(bool forward, AudacityProject *) override;
+   void Enter(bool forward, WavacityProject *) override;
 
    Result Click(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview(
-      const TrackPanelMouseState &state, AudacityProject *pProject)
+      const TrackPanelMouseState &state, WavacityProject *pProject)
       override;
 
    Result Release(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      const TrackPanelMouseEvent &event, WavacityProject *pProject,
       wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject *pProject) override;
+   Result Cancel(WavacityProject *pProject) override;
 
    bool StopsOnKeystroke() override { return true; }
 

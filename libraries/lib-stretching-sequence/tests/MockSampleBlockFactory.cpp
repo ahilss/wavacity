@@ -10,6 +10,6 @@
 **********************************************************************/
 #include "MockSampleBlockFactory.h"
 
-static SampleBlockFactory::Factory::Scope scope { [](AudacityProject&) {
+static SampleBlockFactory::Factory::Scope scope { [](WavacityProject&) {
    return std::make_shared<MockSampleBlockFactory>();
 } };

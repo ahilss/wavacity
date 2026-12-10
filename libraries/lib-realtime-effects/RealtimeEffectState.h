@@ -8,8 +8,8 @@
 
  *********************************************************************/
 
-#ifndef __AUDACITY_REALTIMEEFFECTSTATE_H__
-#define __AUDACITY_REALTIMEEFFECTSTATE_H__
+#ifndef __WAVACITY_REALTIMEEFFECTSTATE_H__
+#define __WAVACITY_REALTIMEEFFECTSTATE_H__
 
 #include <atomic>
 #include <cstddef>
@@ -203,4 +203,4 @@ private:
    //! @}
 };
 
-#endif // __AUDACITY_REALTIMEEFFECTSTATE_H__
+#endif // __WAVACITY_REALTIMEEFFECTSTATE_H__

@@ -10,7 +10,7 @@
 
 \class ModulePrefs
 \brief A PrefsPanel to enable/disable certain modules.  'Modules' are 
-dynamically linked libraries that modify Audacity.  They are plug-ins 
+dynamically linked libraries that modify Wavacity.  They are plug-ins
 with names like mod-script-pipe that add NEW features.
 
 *//*******************************************************************/
@@ -31,7 +31,7 @@ with names like mod-script-pipe that add NEW features.
 ////////////////////////////////////////////////////////////////////////////////
 
 ModulePrefs::ModulePrefs(wxWindow * parent, wxWindowID winid)
-/* i18n-hint: Modules are optional extensions to Audacity that add NEW features.*/
+/* i18n-hint: Modules are optional extensions to Wavacity that add NEW features.*/
 :  PrefsPanel(parent, winid, XO("Modules"))
 {
    Populate();
@@ -63,7 +63,7 @@ void ModulePrefs::GetAllModuleStatuses(){
    //    mod-menu-munger
    //    mod-theming
 
-   // TODO: On an Audacity upgrade we should (?) actually untick modules.
+   // TODO: On a Wavacity upgrade we should (?) actually untick modules.
    // The old modules might be still around, and we do not want to use them.
    mModules.clear();
    mStatuses.clear();
@@ -112,9 +112,9 @@ void ModulePrefs::PopulateOrExchange(ShuttleGui & S)
    S.StartStatic( {} );
    {
       S.AddFixedText(XO(
-"Modules are optional components of Audacity that enable some functionality, such as importing and exporting. \nIt is generally not necessary to change these settings.") );
+"Modules are optional components of Wavacity that enable some functionality, such as importing and exporting. \nIt is generally not necessary to change these settings.") );
       S.AddFixedText(XO(
-"Changes to these settings only take effect when restarting Audacity.\n") );
+"Changes to these settings only take effect when restarting Wavacity.\n") );
       {
         S.StartMultiColumn( 2 );
         int i;
@@ -152,7 +152,7 @@ bool ModulePrefs::Commit()
 
 namespace{
 PrefsPanel::Registration sAttachment{ "Module",
-   [](wxWindow *parent, wxWindowID winid, AudacityProject *)
+   [](wxWindow *parent, wxWindowID winid, WavacityProject *)
    {
       wxASSERT(parent); // to justify safenew
       return safenew ModulePrefs(parent, winid);

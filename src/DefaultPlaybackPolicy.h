@@ -7,12 +7,12 @@
  Paul Licameli split from PlaybackSchedule.h
  
  **********************************************************************/
-#ifndef __AUDACITY_DEFAULT_PLAYBACK_POLICY__
-#define __AUDACITY_DEFAULT_PLAYBACK_POLICY__
+#ifndef __WAVACITY_DEFAULT_PLAYBACK_POLICY__
+#define __WAVACITY_DEFAULT_PLAYBACK_POLICY__
 
 #include "PlaybackSchedule.h"
 
-//! The PlaybackPolicy used by Audacity for most playback.
+//! The PlaybackPolicy used by Wavacity for most playback.
 /*! It subscribes to messages from ViewInfo and PlayRegion for loop bounds
  adjustment.  Therefore it is not a low-level class that can be defined with
  the playback engine.
@@ -22,7 +22,7 @@ class DefaultPlaybackPolicy final
    , public NonInterferingBase
 {
 public:
-   DefaultPlaybackPolicy( AudacityProject &project,
+   DefaultPlaybackPolicy( WavacityProject &project,
       double trackEndTime, double loopEndTime, std::optional<double> pStartTime,
       bool loopEnabled, bool variableSpeed);
    ~DefaultPlaybackPolicy() override;
@@ -55,7 +55,7 @@ private:
    void WriteMessage();
    double GetPlaySpeed();
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    // The main thread writes changes in response to user events, and
    // the audio thread later reads, and changes the playback.

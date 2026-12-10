@@ -10,8 +10,8 @@
   Paul Licameli split from Equalization.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_EQUALIZATION_BAND_SLIDERS__
-#define __AUDACITY_EQUALIZATION_BAND_SLIDERS__
+#ifndef __WAVACITY_EQUALIZATION_BAND_SLIDERS__
+#define __WAVACITY_EQUALIZATION_BAND_SLIDERS__
 
 #define NUMBER_OF_BANDS 31
 #define NUM_PTS 180

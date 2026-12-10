@@ -1,6 +1,6 @@
 /***************************************************************************
 
-   Audacity: A Digtial Audio Editor
+   Wavacity: A Digtial Audio Editor
 
    VoiceKey.h: a class implementing a voice key
 
@@ -8,8 +8,8 @@
    Distributed under the terms of the GPL Version 2 or later.
 
 ***************************************************************************/
-#ifndef __AUDACITY_VOICEKEY__
-#define __AUDACITY_VOICEKEY__
+#ifndef __WAVACITY_VOICEKEY__
+#define __WAVACITY_VOICEKEY__
 
 
 #ifndef M_PI

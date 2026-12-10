@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_NYQUIST__
-#define __AUDACITY_EFFECT_NYQUIST__
+#ifndef __WAVACITY_EFFECT_NYQUIST__
+#define __WAVACITY_EFFECT_NYQUIST__
 
 #include "../StatefulEffectUIServices.h"
 #include "NyquistBase.h"

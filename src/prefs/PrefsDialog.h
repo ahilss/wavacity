@@ -9,27 +9,27 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PREFS_DIALOG__
-#define __AUDACITY_PREFS_DIALOG__
+#ifndef __WAVACITY_PREFS_DIALOG__
+#define __WAVACITY_PREFS_DIALOG__
 
 #include <functional>
 #include <vector>
 #include "wxPanelWrapper.h" // to inherit
 #include "PrefsPanel.h"
 
-class AudacityProject;
+class WavacityProject;
 class wxTreebook;
 class wxTreeEvent;
 class SettingTransaction;
 class ShuttleGui;
 
-class AudacityProject;
+class WavacityProject;
 
-class AUDACITY_DLL_API PrefsDialog /* not final */ : public wxDialogWrapper
+class WAVACITY_DLL_API PrefsDialog /* not final */ : public wxDialogWrapper
 {
  public:
    PrefsDialog(wxWindow * parent,
-      AudacityProject *pProject, // may be null
+      WavacityProject *pProject, // may be null
       const TranslatableString &titlePrefix = XO("Preferences:"),
       PrefsPanel::Factories &factories =
          PrefsPanel::DefaultFactories());
@@ -76,14 +76,14 @@ private:
 
 // This adds code appropriate only to the original use of PrefsDialog for
 // global settings -- not its reuses elsewhere as in View Settings
-class AUDACITY_DLL_API GlobalPrefsDialog final : public PrefsDialog
+class WAVACITY_DLL_API GlobalPrefsDialog final : public PrefsDialog
 {
 public:
    /*!
     @param pProject may be null
     */
    GlobalPrefsDialog(
-      wxWindow * parent, AudacityProject *pProject,
+      wxWindow * parent, WavacityProject *pProject,
       PrefsPanel::Factories &factories =
          PrefsPanel::DefaultFactories());
    virtual ~GlobalPrefsDialog();
@@ -91,7 +91,7 @@ public:
    void SavePreferredPage() override;
 };
 
-class AudacityProject;
-void AUDACITY_DLL_API DoReloadPreferences( AudacityProject &project );
+class WavacityProject;
+void WAVACITY_DLL_API DoReloadPreferences( WavacityProject &project );
 
 #endif

@@ -7,8 +7,8 @@
   Paul Licameli split from EffectBase.h
 
 **********************************************************************/
-#ifndef __AUDACITY_EFFECT_OUTPUT_TRACKS__
-#define __AUDACITY_EFFECT_OUTPUT_TRACKS__
+#ifndef __WAVACITY_EFFECT_OUTPUT_TRACKS__
+#define __WAVACITY_EFFECT_OUTPUT_TRACKS__
 
 class Track;
 class TrackList;

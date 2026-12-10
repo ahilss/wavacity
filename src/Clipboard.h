@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CLIPBOARD__
-#define __AUDACITY_CLIPBOARD__
+#ifndef __WAVACITY_CLIPBOARD__
+#define __WAVACITY_CLIPBOARD__
 
 
 
@@ -17,13 +17,13 @@
 
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 class TrackList;
 
 //! Message is sent during idle time by the global clipboard
 struct ClipboardChangeMessage {};
 
-class AUDACITY_DLL_API Clipboard final
+class WAVACITY_DLL_API Clipboard final
    : public Observer::Publisher<ClipboardChangeMessage>
 {
 public:
@@ -35,7 +35,7 @@ public:
    double T1() const { return mT1; }
    double Duration() const { return mT1 - mT0; }
 
-   const std::weak_ptr<AudacityProject> &Project() const { return mProject; }
+   const std::weak_ptr<WavacityProject> &Project() const { return mProject; }
 
    void Clear();
    
@@ -44,13 +44,13 @@ public:
     */
    void Assign(
      TrackList && newContents, double t0, double t1,
-     const std::weak_ptr<AudacityProject> &pProject );
+     const std::weak_ptr<WavacityProject> &pProject );
 
    ~Clipboard();
 
    void Swap( Clipboard &other );
 
-   struct AUDACITY_DLL_API Scope;
+   struct WAVACITY_DLL_API Scope;
 
 private:
    Clipboard();
@@ -61,7 +61,7 @@ private:
     @invariant `!mTracks->GetOwner()`
     */
    std::shared_ptr<TrackList> mTracks;
-   std::weak_ptr<AudacityProject> mProject{};
+   std::weak_ptr<WavacityProject> mProject{};
    double mT0{ 0 };
    double mT1{ 0 };
 };

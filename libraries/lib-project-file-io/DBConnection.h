@@ -9,8 +9,8 @@ Paul Licameli -- split from ProjectFileIO.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_DB_CONNECTION__
-#define __AUDACITY_DB_CONNECTION__
+#ifndef __WAVACITY_DB_CONNECTION__
+#define __WAVACITY_DB_CONNECTION__
 
 #include <atomic>
 #include <condition_variable>
@@ -27,7 +27,7 @@ Paul Licameli -- split from ProjectFileIO.h
 struct sqlite3;
 struct sqlite3_stmt;
 class wxString;
-class AudacityProject;
+class WavacityProject;
 
 struct DBConnectionErrors
 {
@@ -43,7 +43,7 @@ public:
    using CheckpointFailureCallback = std::function<void()>;
 
    DBConnection(
-      const std::weak_ptr<AudacityProject> &pProject,
+      const std::weak_ptr<WavacityProject> &pProject,
       const std::shared_ptr<DBConnectionErrors> &pErrors,
       CheckpointFailureCallback callback /*!<
          Invoked in the main thread in idle time after detection of
@@ -110,7 +110,7 @@ private:
    static int CheckpointHook(void *data, sqlite3 *db, const char *schema, int pages);
 
 private:
-   std::weak_ptr<AudacityProject> mpProject;
+   std::weak_ptr<WavacityProject> mpProject;
    sqlite3 *mDB;
    sqlite3 *mCheckpointDB;
 
@@ -145,8 +145,8 @@ class ConnectionPtr final
    , public std::enable_shared_from_this< ConnectionPtr >
 {
 public:
-   static ConnectionPtr &Get( AudacityProject &project );
-   static const ConnectionPtr &Get( const AudacityProject &project );
+   static ConnectionPtr &Get( WavacityProject &project );
+   static const ConnectionPtr &Get( const WavacityProject &project );
 
    ~ConnectionPtr() override;
 

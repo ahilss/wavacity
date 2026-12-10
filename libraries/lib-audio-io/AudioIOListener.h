@@ -9,8 +9,8 @@
   Use the PortAudio library to play and record sound
 
 **********************************************************************/
-#ifndef __AUDACITY_AUDIO_IO_LISTENER__
-#define __AUDACITY_AUDIO_IO_LISTENER__
+#ifndef __WAVACITY_AUDIO_IO_LISTENER__
+#define __WAVACITY_AUDIO_IO_LISTENER__
 
 #include <memory>
 #include <vector>

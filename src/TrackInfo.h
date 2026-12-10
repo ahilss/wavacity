@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_INFO__
-#define __AUDACITY_TRACK_INFO__
+#ifndef __WAVACITY_TRACK_INFO__
+#define __WAVACITY_TRACK_INFO__
 
 
 
@@ -58,10 +58,10 @@ namespace TrackInfo
    using TCPLines = std::vector< TCPLine >;
 
    // return y value and height
-   AUDACITY_DLL_API
+   WAVACITY_DLL_API
    std::pair< int, int > CalcItemY( const TCPLines &lines, unsigned iItem );
 
-   AUDACITY_DLL_API
+   WAVACITY_DLL_API
    void SetTrackInfoFont(wxDC *dc);
 };
 

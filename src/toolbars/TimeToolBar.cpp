@@ -38,7 +38,7 @@
 IMPLEMENT_CLASS(TimeToolBar, ToolBar);
 
 // Having a fixed ID for the Audio Position is helpful for
-// the Jaws screen reader script for Audacity.
+// the Jaws screen reader script for Wavacity.
 enum {
    TimeBarFirstID = 2800,
    AudioPositionID
@@ -55,7 +55,7 @@ Identifier TimeToolBar::ID()
    return wxT("Time");
 }
 
-TimeToolBar::TimeToolBar(AudacityProject &project)
+TimeToolBar::TimeToolBar(WavacityProject &project)
    :  ToolBar(project, XO("Time"), ID(), true)
    , mAudioTime{ nullptr }
 {
@@ -72,15 +72,15 @@ ToolBar::DockID TimeToolBar::DefaultDockID() const
    return BotDockID;
 }
 
-TimeToolBar &TimeToolBar::Get(AudacityProject &project)
+TimeToolBar &TimeToolBar::Get(WavacityProject &project)
 {
    auto &toolManager = ToolManager::Get(project);
    return *static_cast<TimeToolBar*>(toolManager.GetToolBar(ID()));
 }
 
-const TimeToolBar &TimeToolBar::Get(const AudacityProject &project)
+const TimeToolBar &TimeToolBar::Get(const WavacityProject &project)
 {
-   return Get(const_cast<AudacityProject&>(project)) ;
+   return Get(const_cast<WavacityProject&>(project)) ;
 }
 
 void TimeToolBar::Populate()
@@ -394,7 +394,7 @@ wxSize TimeToolBar::ComputeSizing(int digitH)
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project )
+   []( WavacityProject &project )
    {
       return ToolBar::Holder{ safenew TimeToolBar{ project } };
    }

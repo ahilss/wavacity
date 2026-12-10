@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LINEAR_DB_FORMAT__
-#define __AUDACITY_LINEAR_DB_FORMAT__
+#ifndef __WAVACITY_LINEAR_DB_FORMAT__
+#define __WAVACITY_LINEAR_DB_FORMAT__
 
 #include "RulerFormat.h"
 

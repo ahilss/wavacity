@@ -9,8 +9,8 @@
   Paul Licameli split from LadspaEffect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_LADSPA_EFFECT_BASE__
-#define __AUDACITY_LADSPA_EFFECT_BASE__
+#ifndef __WAVACITY_LADSPA_EFFECT_BASE__
+#define __WAVACITY_LADSPA_EFFECT_BASE__
 
 #include "LadspaInstance.h" // for LadspaEffectSettings
 #include <wx/dynlib.h> // member variable

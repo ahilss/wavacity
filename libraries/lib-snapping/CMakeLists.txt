@@ -32,4 +32,4 @@ set( LIBRARIES
    lib-track-interface
 )
 
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )
+wavacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )

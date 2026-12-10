@@ -27,4 +27,4 @@ endif()
 
 list( APPEND LIBRARIES PRIVATE lib-string-utils lib-utility)
 
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "" )
+wavacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "" )

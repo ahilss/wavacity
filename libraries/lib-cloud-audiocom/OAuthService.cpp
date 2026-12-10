@@ -171,7 +171,7 @@ bool OAuthService::HandleLinkURI(
          token = arg.substr(tokenPrefix.length());
       else if (IsPrefixed(arg, authorizationCodePrefix))
       {
-         //authorization code was generated for audio.com, not audacity...
+         //authorization code was generated for audio.com, not wavacity...
          useAudioComRedirectURI = true;
          authorizationCode = arg.substr(authorizationCodePrefix.length());
       }

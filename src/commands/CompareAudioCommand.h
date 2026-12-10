@@ -23,7 +23,7 @@ classes
 
 class WaveTrack;
 
-class CompareAudioCommand final : public AudacityCommand
+class CompareAudioCommand final : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -36,7 +36,7 @@ public:
    bool VisitSettings( ConstSettingsVisitor & S ) override;
    void PopulateOrExchange(ShuttleGui & S) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#compare_Audio";}
    bool Apply(const CommandContext &context) override;
 
@@ -48,7 +48,7 @@ private:
    const WaveTrack *mTrack1;
 
    // Update member variables with project selection data (and validate)
-   bool GetSelection(const CommandContext &context, AudacityProject &proj);
+   bool GetSelection(const CommandContext &context, WavacityProject &proj);
 
 protected:
    double CompareSample(double value1, double value2) /* not override */;

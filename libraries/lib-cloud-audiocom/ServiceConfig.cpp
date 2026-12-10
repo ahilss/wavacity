@@ -26,7 +26,7 @@ namespace audacity::cloud::audiocom
 namespace
 {
 #define MTM_CAMPAIGN \
-   "mtm_campaign=Audacity&mtm_source=Audacity-{version_number}&mtm_content={button_name}"
+   "mtm_campaign=Wavacity&mtm_source=Wavacity-{version_number}&mtm_content={button_name}"
 
 StringSetting audioComApiEndpoint { L"/CloudServices/AudioCom/ApiEndpoint",
                                     L"https://api.audio.com" };
@@ -155,7 +155,7 @@ std::string ServiceConfig::GetOAuthLoginPage(AudiocomTrace trace) const
    return Substitute(
       mOAuthLoginPage,
       { { "auth_client_id", GetOAuthClientID() },
-        { "version_number", audacity::ToUTF8(AUDACITY_VERSION_STRING) },
+        { "version_number", audacity::ToUTF8(WAVACITY_VERSION_STRING) },
         { "button_name", GetButtonName(trace) } });
 }
 
@@ -197,7 +197,7 @@ std::string ServiceConfig::GetFinishUploadPage(
       { { "audio_id", audioID },
         { "auth_token", token },
         { "auth_client_id", mOAuthClientID },
-        { "version_number", audacity::ToUTF8(AUDACITY_VERSION_STRING) },
+        { "version_number", audacity::ToUTF8(WAVACITY_VERSION_STRING) },
         { "button_name", GetButtonName(trace) } });
 }
 
@@ -210,7 +210,7 @@ std::string ServiceConfig::GetAudioPagePath(
       {
         { "user_slug", userSlug },
         { "audio_slug", audioSlug },
-        { "version_number", audacity::ToUTF8(AUDACITY_VERSION_STRING) },
+        { "version_number", audacity::ToUTF8(WAVACITY_VERSION_STRING) },
         { "button_name", GetButtonName(trace) } });
 }
 
@@ -426,7 +426,7 @@ std::string ServiceConfig::GetProjectPagePath(
       {
          { "user_slug", userSlug },
          { "project_slug", projectSlug },
-         { "version_number", audacity::ToUTF8(AUDACITY_VERSION_STRING) },
+         { "version_number", audacity::ToUTF8(WAVACITY_VERSION_STRING) },
          { "button_name", GetButtonName(trace) },
       });
 }
@@ -438,7 +438,7 @@ std::string ServiceConfig::GetProjectsPagePath(
       "/{user_slug}/projects?" MTM_CAMPAIGN,
       {
          { "user_slug", userSlug },
-         { "version_number", audacity::ToUTF8(AUDACITY_VERSION_STRING) },
+         { "version_number", audacity::ToUTF8(WAVACITY_VERSION_STRING) },
          { "button_name", GetButtonName(trace) },
       });
 }
@@ -446,7 +446,7 @@ std::string ServiceConfig::GetProjectsPagePath(
 std::string ServiceConfig::GetTaskPollUrl() const
 {
    return Substitute(
-      "{api_url}/audacity/task/pending",
+      "{api_url}/wavacity/task/pending",
       {
          { "api_url", mApiEndpoint },
       });
@@ -455,7 +455,7 @@ std::string ServiceConfig::GetTaskPollUrl() const
 std::string ServiceConfig::GetTaskAckUrl(std::string_view taskId) const
 {
    return Substitute(
-      "{api_url}/audacity/task/ack?id={task_id}",
+      "{api_url}/wavacity/task/ack?id={task_id}",
       {
          { "api_url", mApiEndpoint },
          { "task_id", taskId }
@@ -465,7 +465,7 @@ std::string ServiceConfig::GetTaskAckUrl(std::string_view taskId) const
 std::string ServiceConfig::GetTaskResultUrl(std::string_view taskId) const
 {
    return Substitute(
-      "{api_url}/audacity/task/result?id={task_id}",
+      "{api_url}/wavacity/task/result?id={task_id}",
       {
          { "api_url", mApiEndpoint },
          { "task_id", taskId }

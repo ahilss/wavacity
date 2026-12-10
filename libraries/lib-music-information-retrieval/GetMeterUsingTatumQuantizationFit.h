@@ -36,7 +36,7 @@ analyses which are then combined together. Finally, albeit restricting the use
 of application, the loop assumption reduces the number of tried hypotheses,
 reducing the risk of non-musical recordings to be detected as musical by sheer
 luck. This increased robustness of the algorithm against false positives is
-quintessential for Audacity, where non-music users should not be bothered by
+quintessential for Wavacity, where non-music users should not be bothered by
 wrong detections. The loop assumption is nevertheless not fundamental, and the
 algorithm could be implemented without it, at the cost of a higher risk of false
 positives.

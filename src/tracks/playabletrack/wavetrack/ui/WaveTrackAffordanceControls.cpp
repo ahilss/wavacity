@@ -30,7 +30,7 @@
 #include "UndoManager.h"
 #include "ShuttleGui.h"
 #include "../../../../ProjectWindows.h"
-#include "../../../../commands/AudacityCommand.h"
+#include "../../../../commands/WavacityCommand.h"
 
 #include "../../../ui/SelectHandle.h"
 #include "../../../ui/TextEditHelper.h"
@@ -59,7 +59,7 @@
 #include "UserException.h"
 
 
-class SetWaveClipNameCommand : public AudacityCommand
+class SetWaveClipNameCommand : public WavacityCommand
 {
 public:
     static const ComponentInterfaceSymbol Symbol;
@@ -107,21 +107,21 @@ public:
         return mpTrack;
     }
 
-    Result Click(const TrackPanelMouseEvent& event, AudacityProject* project) override
+    Result Click(const TrackPanelMouseEvent& event, WavacityProject* project) override
     {
         if (mHelper->OnClick(event.event, project))
             return RefreshCode::RefreshCell;
         return RefreshCode::RefreshNone;
     }
 
-    Result Drag(const TrackPanelMouseEvent& event, AudacityProject* project) override
+    Result Drag(const TrackPanelMouseEvent& event, WavacityProject* project) override
     {
         if (mHelper->OnDrag(event.event, project))
             return RefreshCode::RefreshCell;
         return RefreshCode::RefreshNone;
     }
 
-    HitTestPreview Preview(const TrackPanelMouseState& state, AudacityProject* pProject) override
+    HitTestPreview Preview(const TrackPanelMouseState& state, WavacityProject* pProject) override
     {
         static auto ibeamCursor =
             ::MakeCursor(wxCURSOR_IBEAM, IBeamCursorXpm, 17, 16);
@@ -131,14 +131,14 @@ public:
         };
     }
 
-    Result Release(const TrackPanelMouseEvent& event, AudacityProject* project, wxWindow*) override
+    Result Release(const TrackPanelMouseEvent& event, WavacityProject* project, wxWindow*) override
     {
         if (mHelper->OnRelease(event.event, project))
             return RefreshCode::RefreshCell;
         return RefreshCode::RefreshNone;
     }
 
-    Result Cancel(AudacityProject* project) override
+    Result Cancel(WavacityProject* project) override
     {
         if (mHelper)
         {
@@ -169,7 +169,7 @@ WaveTrackAffordanceControls::WaveTrackAffordanceControls(const std::shared_ptr<T
    }
 }
 
-std::vector<UIHandlePtr> WaveTrackAffordanceControls::HitTest(const TrackPanelMouseState& state, const AudacityProject* pProject)
+std::vector<UIHandlePtr> WaveTrackAffordanceControls::HitTest(const TrackPanelMouseState& state, const WavacityProject* pProject)
 {
     std::vector<UIHandlePtr> results;
 
@@ -363,7 +363,7 @@ bool WaveTrackAffordanceControls::IsIntervalVisible(const IntervalIterator& it) 
                      it) != mVisibleIntervals.end();
 }
 
-bool WaveTrackAffordanceControls::StartEditClipName(AudacityProject& project, IntervalIterator it)
+bool WaveTrackAffordanceControls::StartEditClipName(WavacityProject& project, IntervalIterator it)
 {
     bool useDialog{ false };
     gPrefs->Read(wxT("/GUI/DialogForNameNewLabel"), &useDialog, false);
@@ -420,7 +420,7 @@ auto FindAffordance(WaveTrack &track)
 }
 
 std::pair<std::shared_ptr<WaveTrack>, ChannelGroup::IntervalIterator<WaveTrack::Interval>>
-SelectedIntervalOfFocusedTrack(AudacityProject &project, bool wholeInterval = true)
+SelectedIntervalOfFocusedTrack(WavacityProject &project, bool wholeInterval = true)
 {
    // Note that TrackFocus may change its state as a side effect, defining
    // a track focus if there was none
@@ -456,9 +456,9 @@ SelectedIntervalOfFocusedTrack(AudacityProject &project, bool wholeInterval = tr
 const ReservedCommandFlag &SomeClipIsSelectedFlag()
 {
    static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          // const_cast isn't pretty but not harmful in this case
-         return SelectedIntervalOfFocusedTrack(const_cast<AudacityProject&>(project)).first != nullptr;
+         return SelectedIntervalOfFocusedTrack(const_cast<WavacityProject&>(project)).first != nullptr;
       }
    };
    return flag;
@@ -467,10 +467,10 @@ const ReservedCommandFlag &SomeClipIsSelectedFlag()
 const ReservedCommandFlag &StretchedClipIsSelectedFlag()
 {
    static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          // const_cast isn't pretty but not harmful in this case
          auto result = SelectedIntervalOfFocusedTrack(
-            const_cast<AudacityProject&>(project));
+            const_cast<WavacityProject&>(project));
 
          auto interval = *result.second;
          return interval != nullptr && interval->HasPitchOrSpeed();
@@ -481,7 +481,7 @@ const ReservedCommandFlag &StretchedClipIsSelectedFlag()
 
 }
 
-unsigned WaveTrackAffordanceControls::CaptureKey(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent, AudacityProject* project)
+unsigned WaveTrackAffordanceControls::CaptureKey(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent, WavacityProject* project)
 {
     if (!mTextEditHelper
        || !mTextEditHelper->CaptureKey(event.GetKeyCode(), event.GetModifiers()))
@@ -491,7 +491,7 @@ unsigned WaveTrackAffordanceControls::CaptureKey(wxKeyEvent& event, ViewInfo& vi
 }
 
 
-unsigned WaveTrackAffordanceControls::KeyDown(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow*, AudacityProject* project)
+unsigned WaveTrackAffordanceControls::KeyDown(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow*, WavacityProject* project)
 {
     auto keyCode = event.GetKeyCode();
 
@@ -506,19 +506,19 @@ unsigned WaveTrackAffordanceControls::KeyDown(wxKeyEvent& event, ViewInfo& viewI
     return RefreshCode::RefreshNone;
 }
 
-unsigned WaveTrackAffordanceControls::Char(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent, AudacityProject* project)
+unsigned WaveTrackAffordanceControls::Char(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent, WavacityProject* project)
 {
     if (mTextEditHelper && mTextEditHelper->OnChar(event.GetUnicodeKey(), project))
         return RefreshCode::RefreshCell;
     return RefreshCode::RefreshNone;
 }
 
-unsigned WaveTrackAffordanceControls::LoseFocus(AudacityProject *)
+unsigned WaveTrackAffordanceControls::LoseFocus(WavacityProject *)
 {
    return ExitTextEditing();
 }
 
-void WaveTrackAffordanceControls::OnTextEditFinished(AudacityProject* project, const wxString& text)
+void WaveTrackAffordanceControls::OnTextEditFinished(WavacityProject* project, const wxString& text)
 {
     if (auto interval = *mEditedInterval)
     {
@@ -532,17 +532,17 @@ void WaveTrackAffordanceControls::OnTextEditFinished(AudacityProject* project, c
     ResetClipNameEdit();
 }
 
-void WaveTrackAffordanceControls::OnTextEditCancelled(AudacityProject* project)
+void WaveTrackAffordanceControls::OnTextEditCancelled(WavacityProject* project)
 {
     ResetClipNameEdit();
 }
 
-void WaveTrackAffordanceControls::OnTextModified(AudacityProject* project, const wxString& text)
+void WaveTrackAffordanceControls::OnTextModified(WavacityProject* project, const wxString& text)
 {
     //Nothing to do
 }
 
-void WaveTrackAffordanceControls::OnTextContextMenu(AudacityProject* project, const wxPoint& position)
+void WaveTrackAffordanceControls::OnTextContextMenu(WavacityProject* project, const wxPoint& position)
 {
 }
 
@@ -578,7 +578,7 @@ unsigned WaveTrackAffordanceControls::ExitTextEditing()
     return RefreshNone;
 }
 
-bool WaveTrackAffordanceControls::OnTextCopy(AudacityProject& project)
+bool WaveTrackAffordanceControls::OnTextCopy(WavacityProject& project)
 {
    if (mTextEditHelper)
    {
@@ -588,7 +588,7 @@ bool WaveTrackAffordanceControls::OnTextCopy(AudacityProject& project)
    return false;
 }
 
-bool WaveTrackAffordanceControls::OnTextCut(AudacityProject& project)
+bool WaveTrackAffordanceControls::OnTextCut(WavacityProject& project)
 {
    if (mTextEditHelper)
    {
@@ -598,7 +598,7 @@ bool WaveTrackAffordanceControls::OnTextCut(AudacityProject& project)
    return false;
 }
 
-bool WaveTrackAffordanceControls::OnTextPaste(AudacityProject& project)
+bool WaveTrackAffordanceControls::OnTextPaste(WavacityProject& project)
 {
    if (mTextEditHelper)
    {
@@ -608,7 +608,7 @@ bool WaveTrackAffordanceControls::OnTextPaste(AudacityProject& project)
    return false;
 }
 
-bool WaveTrackAffordanceControls::OnTextSelect(AudacityProject& project)
+bool WaveTrackAffordanceControls::OnTextSelect(WavacityProject& project)
 {
    if (mTextEditHelper)
    {
@@ -618,7 +618,7 @@ bool WaveTrackAffordanceControls::OnTextSelect(AudacityProject& project)
    return false;
 }
 
-unsigned WaveTrackAffordanceControls::OnAffordanceClick(const TrackPanelMouseEvent& event, AudacityProject* project)
+unsigned WaveTrackAffordanceControls::OnAffordanceClick(const TrackPanelMouseEvent& event, WavacityProject* project)
 {
     auto& viewInfo = ViewInfo::Get(*project);
     if (mTextEditHelper)
@@ -646,7 +646,7 @@ unsigned WaveTrackAffordanceControls::OnAffordanceClick(const TrackPanelMouseEve
     return RefreshCode::RefreshNone;
 }
 
-void WaveTrackAffordanceControls::StartEditSelectedClipName(AudacityProject& project)
+void WaveTrackAffordanceControls::StartEditSelectedClipName(WavacityProject& project)
 {
    auto [track, it] = SelectedIntervalOfFocusedTrack(project);
    if(track != FindTrack())
@@ -655,7 +655,7 @@ void WaveTrackAffordanceControls::StartEditSelectedClipName(AudacityProject& pro
 }
 
 void WaveTrackAffordanceControls::StartEditSelectedClipSpeed(
-   AudacityProject& project)
+   WavacityProject& project)
 {
    constexpr auto wholeInterval = false;
    auto [track, it] = SelectedIntervalOfFocusedTrack(project, wholeInterval);
@@ -672,7 +672,7 @@ void WaveTrackAffordanceControls::StartEditSelectedClipSpeed(
 }
 
 void WaveTrackAffordanceControls::OnRenderClipStretching(
-   AudacityProject& project) const
+   WavacityProject& project) const
 {
    const auto [track, it] = SelectedIntervalOfFocusedTrack(project);
 
@@ -707,7 +707,7 @@ std::shared_ptr<TextEditHelper> WaveTrackAffordanceControls::MakeTextEditHelper(
 }
 
 auto WaveTrackAffordanceControls::GetMenuItems(
-   const wxRect &rect, const wxPoint *pPosition, AudacityProject *pProject)
+   const wxRect &rect, const wxPoint *pPosition, WavacityProject *pProject)
       -> std::vector<MenuItem>
 {
    return WaveClipUIUtilities::GetWaveClipMenuItems();
@@ -719,7 +719,7 @@ namespace {
 
 // Menu handler functions
 
-void EditClipName(AudacityProject &project)
+void EditClipName(WavacityProject &project)
 {
    
    if(auto pWaveTrack = dynamic_cast<WaveTrack *>(TrackFocus::Get(project).Get()))

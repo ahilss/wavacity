@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_METER_TOOLBAR__
-#define __AUDACITY_METER_TOOLBAR__
+#ifndef __WAVACITY_METER_TOOLBAR__
+#define __WAVACITY_METER_TOOLBAR__
 
 #include <functional>
 #include <vector>
@@ -23,7 +23,7 @@ class wxGridBagSizer;
 class wxSizeEvent;
 class wxWindow;
 
-class AudacityProject;
+class WavacityProject;
 class MeterPanel;
 class MeterToolBar;
 
@@ -43,16 +43,16 @@ class MeterToolBar final : public ToolBar {
    static Identifier PlayID();
    static Identifier RecordID();
 
-   MeterToolBar(AudacityProject &project,
+   MeterToolBar(WavacityProject &project,
       unsigned whichMeters,
       const TranslatableString &label, Identifier ID);
    virtual ~MeterToolBar();
 
-   static MeterToolBars GetToolBars(AudacityProject &project);
-   static ConstMeterToolBars GetToolBars(const AudacityProject &project);
+   static MeterToolBars GetToolBars(WavacityProject &project);
+   static ConstMeterToolBars GetToolBars(const WavacityProject &project);
 
-   static MeterToolBar & Get(AudacityProject &project, bool forPlayMeterToolBar);
-   static const MeterToolBar & Get(const AudacityProject &project, bool forPlayMeterToolBar);
+   static MeterToolBar & Get(WavacityProject &project, bool forPlayMeterToolBar);
+   static const MeterToolBar & Get(const WavacityProject &project, bool forPlayMeterToolBar);
 
    bool ShownByDefault() const override;
 

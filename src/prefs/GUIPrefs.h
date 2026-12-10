@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_GUI_PREFS__
-#define __AUDACITY_GUI_PREFS__
+#ifndef __WAVACITY_GUI_PREFS__
+#define __WAVACITY_GUI_PREFS__
 
 #include <wx/defs.h>
 
@@ -23,7 +23,7 @@ class ShuttleGui;
 
 #define GUI_PREFS_PLUGIN_SYMBOL ComponentInterfaceSymbol{ XO("GUI") }
 
-class AUDACITY_DLL_API GUIPrefs final : public PrefsPanel
+class WAVACITY_DLL_API GUIPrefs final : public PrefsPanel
 {
  public:
    GUIPrefs(wxWindow * parent, wxWindowID winid);
@@ -46,7 +46,7 @@ class AUDACITY_DLL_API GUIPrefs final : public PrefsPanel
    int mDefaultRangeIndex;
 };
 
-AUDACITY_DLL_API BoolSetting& ShowRMSPref();
-AUDACITY_DLL_API BoolSetting& ShowClippingPref();
+WAVACITY_DLL_API BoolSetting& ShowRMSPref();
+WAVACITY_DLL_API BoolSetting& ShowClippingPref();
 
 #endif

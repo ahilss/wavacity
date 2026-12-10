@@ -17,7 +17,7 @@ namespace audacity::cloud::audiocom::sync
 class SyncSucceededDialog final : public AudioComDialogBase
 {
 public:
-   explicit SyncSucceededDialog(const AudacityProject* project);
+   explicit SyncSucceededDialog(const WavacityProject* project);
 
    static DialogButtonIdentifier DoneIdentifier();
    static DialogButtonIdentifier ViewOnlineIdentifier();

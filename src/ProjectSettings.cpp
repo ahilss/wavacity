@@ -4,7 +4,7 @@ Audacity: A Digital Audio Editor
 
 ProjectSettings.cpp
 
-Paul Licameli split from AudacityProject.cpp
+Paul Licameli split from WavacityProject.cpp
 
 **********************************************************************/
 
@@ -17,26 +17,26 @@ Paul Licameli split from AudacityProject.cpp
 #include "QualitySettings.h"
 #include "widgets/NumericTextCtrl.h"
 
-static const AudacityProject::AttachedObjects::RegisteredFactory
+static const WavacityProject::AttachedObjects::RegisteredFactory
 sProjectSettingsKey{
-  []( AudacityProject &project ){
+  []( WavacityProject &project ){
      auto result = std::make_shared< ProjectSettings >( project );
      return result;
    }
 };
 
-ProjectSettings &ProjectSettings::Get( AudacityProject &project )
+ProjectSettings &ProjectSettings::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectSettings >(
       sProjectSettingsKey );
 }
 
-const ProjectSettings &ProjectSettings::Get( const AudacityProject &project )
+const ProjectSettings &ProjectSettings::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-ProjectSettings::ProjectSettings(AudacityProject &project)
+ProjectSettings::ProjectSettings(WavacityProject &project)
    : mProject{ project }
    , mCurrentBrushRadius ( 5 )
 {

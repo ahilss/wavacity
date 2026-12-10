@@ -4,7 +4,7 @@
 
   @file VST3OptionsDialog.h
 
-  @brief Part of Audacity VST3 module, duplicate from VSTEffect.cpp 
+  @brief Part of Wavacity VST3 module, duplicate from VSTEffect.cpp
 
 **********************************************************************/
 

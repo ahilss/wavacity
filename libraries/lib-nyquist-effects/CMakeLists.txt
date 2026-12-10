@@ -16,6 +16,6 @@ set( LIBRARIES
    lib-wave-track-settings
    libnyquist
 )
-audacity_library( lib-nyquist-effects "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-nyquist-effects "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

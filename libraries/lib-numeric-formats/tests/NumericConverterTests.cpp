@@ -73,7 +73,7 @@ TEST_CASE("BeatsNumericConverterFormatter", "")
    MockedPrefs mockedPrefs;
    MockedAudio mockedAudio;
    
-   auto project = AudacityProject::Create();
+   auto project = WavacityProject::Create();
    auto& timeSignature = ProjectTimeSignature::Get(*project);
    
    timeSignature.SetTempo(120.0);

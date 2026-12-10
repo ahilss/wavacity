@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LV2_PREFERENCES__
-#define __AUDACITY_LV2_PREFERENCES__
+#ifndef __WAVACITY_LV2_PREFERENCES__
+#define __WAVACITY_LV2_PREFERENCES__
 
 #if defined(USE_LV2)
 

@@ -14,8 +14,8 @@
 
 #if USE_SOUNDTOUCH
 
-#ifndef __AUDACITY_EFFECT_SOUNDTOUCH__
-#define __AUDACITY_EFFECT_SOUNDTOUCH__
+#ifndef __WAVACITY_EFFECT_SOUNDTOUCH__
+#define __WAVACITY_EFFECT_SOUNDTOUCH__
 
 #include "StatefulEffect.h"
 

@@ -19,8 +19,8 @@
   The structure was largely stolen from Domonic Mazzoni's NoiseRemoval
   module, and reworked for the NEW effect.
 
-  This file is intended to become part of Audacity.  You may modify
-  and/or distribute it under the same terms as Audacity itself.
+  This file is intended to become part of Wavacity.  You may modify
+  and/or distribute it under the same terms as Wavacity itself.
 
 *//*******************************************************************/
 #include "ClickRemovalBase.h"

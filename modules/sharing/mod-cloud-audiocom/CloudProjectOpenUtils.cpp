@@ -97,7 +97,7 @@ enum class ConflictResolution
 };
 
 ConflictResolution
-GetConfilctResolution(AudacityProject* project, const ProjectSyncResult& result)
+GetConfilctResolution(WavacityProject* project, const ProjectSyncResult& result)
 {
    if (result.Result.Code != SyncResultCode::Conflict)
       return ConflictResolution::None;
@@ -130,12 +130,12 @@ void LogTransferStats(TransferStats stats)
 
 } // namespace
 
-AudacityProject* GetPotentialTarget()
+WavacityProject* GetPotentialTarget()
 {
    return AllProjects {}.empty() ? nullptr : AllProjects {}.rbegin()->get();
 }
 
-AudacityProject* GetOpenedProject(std::string_view projectId)
+WavacityProject* GetOpenedProject(std::string_view projectId)
 {
    const auto begin = AllProjects {}.begin(), end = AllProjects {}.end();
    auto iter = std::find_if(
@@ -151,8 +151,8 @@ AudacityProject* GetOpenedProject(std::string_view projectId)
    return iter->get();
 }
 
-AudacityProject* OpenProjectFromCloud(
-   AudacityProject* potentialTarget, std::string_view projectId,
+WavacityProject* OpenProjectFromCloud(
+   WavacityProject* potentialTarget, std::string_view projectId,
    std::string_view snapshotId, CloudSyncService::SyncMode mode)
 {
    ASSERT_MAIN_THREAD();
@@ -253,8 +253,8 @@ AudacityProject* OpenProjectFromCloud(
    return project;
 }
 
-AudacityProject* OpenProjectFromCloud(
-   AudacityProject* potentialTarget, std::string_view projectId,
+WavacityProject* OpenProjectFromCloud(
+   WavacityProject* potentialTarget, std::string_view projectId,
    std::string_view snapshotId, bool forceNew)
 {
    return OpenProjectFromCloud(
@@ -264,7 +264,7 @@ AudacityProject* OpenProjectFromCloud(
 }
 
 bool SyncCloudProject(
-   AudacityProject& project, std::string_view path, AudiocomTrace trace,
+   WavacityProject& project, std::string_view path, AudiocomTrace trace,
    bool force)
 {
    ASSERT_MAIN_THREAD();
@@ -337,7 +337,7 @@ bool HandleProjectLink(std::string_view uri)
    return true;
 }
 
-void ReopenProject(AudacityProject& project)
+void ReopenProject(WavacityProject& project)
 {
    auto& projectCloudExtension = ProjectCloudExtension::Get(project);
 

@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_CLICK_REMOVAL__
-#define __AUDACITY_EFFECT_CLICK_REMOVAL__
+#ifndef __WAVACITY_EFFECT_CLICK_REMOVAL__
+#define __WAVACITY_EFFECT_CLICK_REMOVAL__
 
 #include "ClickRemovalBase.h"
 #include "StatefulEffectUIServices.h"

@@ -8,8 +8,8 @@
 
 *******************************************************************/
 
-#ifndef __AUDACITY_PROJECTSERIALIZER__
-#define __AUDACITY_PROJECTSERIALIZER__
+#ifndef __WAVACITY_PROJECTSERIALIZER__
+#define __WAVACITY_PROJECTSERIALIZER__
 
 #include "XMLTagHandler.h"
 
@@ -32,7 +32,7 @@ class BufferedStreamReader;
 using NameMap = std::unordered_map<wxString, unsigned short>;
 using IdMap = std::unordered_map<unsigned short, std::string>;
 
-// This class's overrides do NOT throw AudacityException.
+// This class's overrides do NOT throw WavacityException.
 class PROJECT_FILE_IO_API ProjectSerializer final : public XMLWriter
 {
 public:

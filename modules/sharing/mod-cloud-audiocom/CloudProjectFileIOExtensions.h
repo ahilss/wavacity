@@ -17,12 +17,12 @@
 
 #include "GlobalVariable.h"
 
-class AudacityProject;
+class WavacityProject;
 
 namespace audacity::cloud::audiocom::sync
 {
 
-struct OnCloseHook : GlobalHook<OnCloseHook, bool(AudacityProject&)>
+struct OnCloseHook : GlobalHook<OnCloseHook, bool(WavacityProject&)>
 {
 };
 
@@ -30,8 +30,8 @@ struct CreateSnapshotResponse;
 using CreateSnapshotCallback = std::function<void(const CreateSnapshotResponse&)>;
 
 void SaveToCloud(
-   AudacityProject& project, UploadMode mode,
+   WavacityProject& project, UploadMode mode,
    CreateSnapshotCallback snapshotCallback = {});
 
-bool ResaveLocally(AudacityProject& project);
+bool ResaveLocally(WavacityProject& project);
 } // namespace audacity::cloud::audiocom::sync

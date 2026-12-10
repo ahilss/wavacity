@@ -6,7 +6,7 @@
 
   @author Vitaly Sverchinsky
 
-  @brief Part of Audacity VST3 module
+  @brief Part of Wavacity VST3 module
 
 **********************************************************************/
 
@@ -20,7 +20,7 @@
 #include <wx/log.h>
 #include <wx/utils.h>
 
-#include "AudacityVst3HostApplication.h"
+#include "WavacityVst3HostApplication.h"
 #include "ModuleManager.h"
 
 #include "wxArrayStringEx.h"
@@ -32,7 +32,7 @@
 #include "VST3Wrapper.h"
 
 
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(WavacityModule)
 {
    // Create our effects module and register
    // Trust the module manager not to leak this
@@ -84,7 +84,7 @@ std::shared_ptr<VST3::Hosting::Module> VST3EffectsModule::GetModule(const wxStri
    if(!module)
       throw std::runtime_error(moduleCreateError.c_str());
 
-   module->getFactory().setHostContext(&AudacityVst3HostApplication::Get());
+   module->getFactory().setHostContext(&WavacityVst3HostApplication::Get());
 
    mModules[path] = module;
    return module;
@@ -107,12 +107,12 @@ VendorSymbol VST3EffectsModule::GetVendor() const
 
 wxString VST3EffectsModule::GetVersion() const
 {
-   return AUDACITY_VERSION_STRING;
+   return WAVACITY_VERSION_STRING;
 }
 
 TranslatableString VST3EffectsModule::GetDescription() const
 {
-   return XO("Adds the ability to use VST3 effects in Audacity.");
+   return XO("Adds the ability to use VST3 effects in Wavacity.");
 }
 
 bool VST3EffectsModule::Initialize()

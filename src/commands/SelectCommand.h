@@ -22,9 +22,9 @@
 #include "CommandType.h"
 #include "Command.h"
 
-//#include "../commands/AudacityCommand.h"
+//#include "../commands/WavacityCommand.h"
 
-class SelectTimeCommand : public AudacityCommand
+class SelectTimeCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -38,7 +38,7 @@ public:
    void PopulateOrExchange(ShuttleGui & S) override;
    bool Apply(const CommandContext & context) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_I#select_time";}
 
    bool bHasT0;
@@ -52,7 +52,7 @@ public:
    bool mFromEnd;
 };
 
-class SelectFrequenciesCommand : public AudacityCommand
+class SelectFrequenciesCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -66,7 +66,7 @@ public:
    void PopulateOrExchange(ShuttleGui & S) override;
    bool Apply(const CommandContext & context) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_I#select_frequencies";}
 
    bool bHasBottom;
@@ -77,7 +77,7 @@ public:
 };
 
 
-class SelectTracksCommand : public AudacityCommand
+class SelectTracksCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -90,7 +90,7 @@ public:
    bool VisitSettings( ConstSettingsVisitor & S ) override;
    void PopulateOrExchange(ShuttleGui & S) override;
    bool Apply(const CommandContext & context) override;
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_I#select_tracks";}
 
    bool bHasFirstTrack;
@@ -103,7 +103,7 @@ public:
 };
 
 
-class SelectCommand : public AudacityCommand
+class SelectCommand : public WavacityCommand
 {
 public:
    static const ComponentInterfaceSymbol Symbol;
@@ -125,7 +125,7 @@ public:
          mSelFreq.Apply( context )&&
          mSelTracks.Apply(context);
    }
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_II#select";}
 private:
    SelectTimeCommand mSelTime;

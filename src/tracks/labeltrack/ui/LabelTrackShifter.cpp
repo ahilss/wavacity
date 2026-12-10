@@ -10,7 +10,7 @@
 
 class LabelTrackShifter final : public TrackShifter {
 public:
-   LabelTrackShifter( LabelTrack &track, AudacityProject &project )
+   LabelTrackShifter( LabelTrack &track, WavacityProject &project )
       : mpTrack{ track.SharedPointer<LabelTrack>() }
       , mProject{ project }
    {
@@ -242,12 +242,12 @@ private:
 
    Observer::Subscription mSubscription;
    const std::shared_ptr<LabelTrack> mpTrack;
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 };
 
 using MakeLabelTrackShifter = MakeTrackShifter::Override<LabelTrack>;
 DEFINE_ATTACHED_VIRTUAL_OVERRIDE(MakeLabelTrackShifter) {
-   return [](LabelTrack &track, AudacityProject &project) {
+   return [](LabelTrack &track, WavacityProject &project) {
       return std::make_unique<LabelTrackShifter>(track, project);
    };
 }

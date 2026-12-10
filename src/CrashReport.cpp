@@ -19,7 +19,7 @@
 
 #include "wxFileNameWrapper.h"
 #include "ActiveProject.h"
-#include "AudacityLogger.h"
+#include "WavacityLogger.h"
 #include "AudioIOBase.h"
 #include "AudioIOExt.h"
 #include "BasicUI.h"
@@ -29,7 +29,7 @@
 #include "Project.h"
 #include "ProjectFileIO.h"
 #include "prefs/GUISettings.h"
-#include "AudacityTextEntryDialog.h"
+#include "WavacityTextEntryDialog.h"
 
 namespace CrashReport {
 
@@ -47,14 +47,14 @@ void Generate(wxDebugReport::Context ctx)
       // Provides a progress dialog with indeterminate mode
       using namespace BasicUI;
       auto pd = MakeGenericProgress({},
-         XO("Audacity Support Data"), XO("This may take several seconds"));
+         XO("Wavacity Support Data"), XO("This may take several seconds"));
       wxASSERT(pd);
 
       std::atomic_bool done = {false};
       auto thread = std::thread([&]
       {
          wxFileNameWrapper fn{ FileNames::Configuration() };
-         rpt.AddFile(fn.GetFullPath(), _TS("Audacity Configuration"));
+         rpt.AddFile(fn.GetFullPath(), _TS("Wavacity Configuration"));
          rpt.AddFile(FileNames::PluginRegistry(), wxT("Plugin Registry"));
          rpt.AddFile(FileNames::PluginSettings(), wxT("Plugin Settings"));
    
@@ -75,10 +75,10 @@ void Generate(wxDebugReport::Context ctx)
             }
          }
    
-         auto logger = AudacityLogger::Get();
+         auto logger = WavacityLogger::Get();
          if (logger)
          {
-            rpt.AddText(wxT("log.txt"), logger->GetLog(), _TS("Audacity Log"));
+            rpt.AddText(wxT("log.txt"), logger->GetLog(), _TS("Wavacity Log"));
          }
    
          done = true;
@@ -102,9 +102,9 @@ void Generate(wxDebugReport::Context ctx)
    
    if (ok && rpt.Process())
    {
-      AudacityTextEntryDialog dlg(nullptr,
+      WavacityTextEntryDialog dlg(nullptr,
          XO("Report generated to:"),
-         XO("Audacity Support Data"),
+         XO("Wavacity Support Data"),
          rpt.GetCompressedFileName(),
          wxOK | wxCENTER);
       dlg.SetName(dlg.GetTitle());

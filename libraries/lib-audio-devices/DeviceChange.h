@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_DEVICECHANGE_H__
-#define __AUDACITY_DEVICECHANGE_H__
+#ifndef __WAVACITY_DEVICECHANGE_H__
+#define __WAVACITY_DEVICECHANGE_H__
 
 #include "Observer.h"
 

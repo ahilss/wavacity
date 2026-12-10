@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_BATCH_COMMANDS_DIALOG__
-#define __AUDACITY_BATCH_COMMANDS_DIALOG__
+#ifndef __WAVACITY_BATCH_COMMANDS_DIALOG__
+#define __WAVACITY_BATCH_COMMANDS_DIALOG__
 
 #include <wx/defs.h>
 
@@ -23,7 +23,7 @@ class wxWindow;
 class Effect;
 class CommandContext;
 class CommandManager;
-class AudacityProject;
+class WavacityProject;
 class wxArrayStringEx;
 
 class MacroCommandsCatalog {
@@ -35,7 +35,7 @@ public:
    };
    using Entries = std::vector<Entry>;
 
-   MacroCommandsCatalog( const AudacityProject *project );
+   MacroCommandsCatalog( const WavacityProject *project );
 
    // binary search
    Entries::const_iterator ByFriendlyName( const TranslatableString &friendlyName ) const;
@@ -60,8 +60,8 @@ private:
 class MacroCommands final {
  public:
    // constructors and destructors
-   MacroCommands( AudacityProject &project );
-   AudacityProject &GetProject() { return mProject; }
+   MacroCommands( WavacityProject &project );
+   WavacityProject &GetProject() { return mProject; }
  public:
    bool ApplyMacro( const MacroCommandsCatalog &catalog,
       const wxString & filename = {});
@@ -92,7 +92,7 @@ class MacroCommands final {
    static wxString GetCurrentParamsFor(const CommandID & command);
    static wxString PromptForParamsFor(
       const CommandID& command, const wxString& params,
-      AudacityProject& project);
+      WavacityProject& project);
    static wxString PromptForPresetFor(const CommandID & command, const wxString & params, wxWindow *parent);
 
    // These commands do depend on the command list.
@@ -121,7 +121,7 @@ class MacroCommands final {
    wxString Join(const wxString & command, const wxString & param);
 
 private:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    CommandIDs mCommandMacro;
    wxArrayString mParamsMacro;

@@ -9,10 +9,10 @@ Paul Licameli split from ProjectSettings.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_RATE__
-#define __AUDACITY_PROJECT_RATE__
+#ifndef __WAVACITY_PROJECT_RATE__
+#define __WAVACITY_PROJECT_RATE__
 
-class AudacityProject;
+class WavacityProject;
 
 #include "ClientData.h"
 #include "Observer.h"
@@ -23,10 +23,10 @@ class PROJECT_RATE_API ProjectRate final
    , public Observer::Publisher<double>
 {
 public:
-   static ProjectRate &Get( AudacityProject &project );
-   static const ProjectRate &Get( const AudacityProject &project );
+   static ProjectRate &Get( WavacityProject &project );
+   static const ProjectRate &Get( const WavacityProject &project );
    
-   explicit ProjectRate(AudacityProject &project);
+   explicit ProjectRate(WavacityProject &project);
    ProjectRate( const ProjectRate & ) = delete;
    ProjectRate &operator=( const ProjectRate & ) = delete;
 

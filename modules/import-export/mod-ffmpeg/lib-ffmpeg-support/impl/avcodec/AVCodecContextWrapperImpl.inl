@@ -371,7 +371,7 @@ public:
          mAVCodecContext->strict_std_compliance = value;
    }
 
-   struct AudacityAVRational GetTimeBase() const noexcept override
+   struct WavacityAVRational GetTimeBase() const noexcept override
    {
       if (mAVCodecContext != nullptr)
       {
@@ -382,7 +382,7 @@ public:
       return {};
    }
 
-   void SetTimeBase(struct AudacityAVRational value) noexcept override
+   void SetTimeBase(struct WavacityAVRational value) noexcept override
    {
       if (mAVCodecContext != nullptr)
       {
@@ -391,7 +391,7 @@ public:
       };
    }
 
-   sampleFormat GetPreferredAudacitySampleFormat() const noexcept override
+   sampleFormat GetPreferredWavacitySampleFormat() const noexcept override
    {
       if (mAVCodecContext == nullptr)
          return int16Sample;

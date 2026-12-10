@@ -10,8 +10,8 @@
   Paul Licameli split from Equalization.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_EQUALIZATION_CURVES_DIALOG__
-#define __AUDACITY_EQUALIZATION_CURVES_DIALOG__
+#ifndef __WAVACITY_EQUALIZATION_CURVES_DIALOG__
+#define __WAVACITY_EQUALIZATION_CURVES_DIALOG__
 
 #include "EqualizationCurves.h"
 #include "wxPanelWrapper.h"

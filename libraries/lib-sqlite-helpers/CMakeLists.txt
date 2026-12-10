@@ -32,5 +32,5 @@ set( LIBRARIES
       lib-strings-interface
       lib-string-utils-interface
 )
-audacity_library( lib-sqlite-helpers "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-sqlite-helpers "${SOURCES}" "${LIBRARIES}"
    "" "" )

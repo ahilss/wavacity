@@ -23,7 +23,7 @@
 #include "LoadEffects.h"
 
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "../widgets/valnum.h"
 
 namespace{ BuiltinEffectsModule::Registration< EffectEcho > reg; }

@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_TIMESCALE__
-#define __AUDACITY_EFFECT_TIMESCALE__
+#ifndef __WAVACITY_EFFECT_TIMESCALE__
+#define __WAVACITY_EFFECT_TIMESCALE__
 
 #if USE_SBSMS
 
@@ -64,6 +64,6 @@ private:
    wxTextCtrl *m_pTextCtrl_PitchPercentChangeEnd;
 };
 
-#endif // __AUDACITY_EFFECT_TIMESCALE
+#endif // __WAVACITY_EFFECT_TIMESCALE
 
 #endif // USE_SBSMS

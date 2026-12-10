@@ -25,7 +25,7 @@ class wxComboBox;
 class wxSizeEvent;
 class SpinControl;
 
-class AudacityProject;
+class WavacityProject;
 
 struct AudioIOEvent;
 
@@ -35,14 +35,14 @@ class TimeSignatureToolBar final : public ToolBar
  public:
    static Identifier ID();
 
-   TimeSignatureToolBar(AudacityProject& project);
+   TimeSignatureToolBar(WavacityProject& project);
    virtual ~TimeSignatureToolBar();
 
    bool ShownByDefault() const override;
    DockID DefaultDockID() const override;
 
-   static TimeSignatureToolBar& Get(AudacityProject& project);
-   static const TimeSignatureToolBar& Get(const AudacityProject& project);
+   static TimeSignatureToolBar& Get(WavacityProject& project);
+   static const TimeSignatureToolBar& Get(const WavacityProject& project);
 
    void Create(wxWindow *parent) override;
 

@@ -148,7 +148,7 @@ bool ChannelView::HandleXMLAttribute(
 
    if (attr == HeightAttributeName(index) && valueView.TryGet(nValue)) {
       // Bug 2803: Extreme values for track height (caused by integer overflow)
-      // will stall Audacity as it tries to create an enormous vertical ruler.
+      // will stall Wavacity as it tries to create an enormous vertical ruler.
       // So clamp to reasonable values.
       nValue = std::max( 40l, std::min( nValue, 1000l ));
       SetExpandedHeight(nValue);
@@ -252,9 +252,9 @@ namespace {
  */
 struct TrackPositioner final : ClientData::Base
 {
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
-   explicit TrackPositioner( AudacityProject &project )
+   explicit TrackPositioner( WavacityProject &project )
       : mProject{ project }
    {
       mSubscription = PendingTracks::Get(project)
@@ -297,8 +297,8 @@ struct TrackPositioner final : ClientData::Base
    Observer::Subscription mSubscription;
 };
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-  []( AudacityProject &project ){
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+  []( WavacityProject &project ){
      return std::make_shared< TrackPositioner >( project );
    }
 };

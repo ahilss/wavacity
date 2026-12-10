@@ -26,21 +26,21 @@ to that system.
 #include "CommandType.h"
 #include "../BatchCommands.h"
 
-class AudacityProject;
+class WavacityProject;
 
 class BatchEvalCommandType final : public OldStyleCommandType
 {
 public:
    ComponentInterfaceSymbol BuildName() const override;
    void BuildSignature(CommandSignature &signature) override;
-   OldStyleCommandPointer Create( AudacityProject &project,
+   OldStyleCommandPointer Create( WavacityProject &project,
       std::unique_ptr<CommandOutputTargets> &&target) override;
 };
 
 class BatchEvalCommand final : public CommandImplementation
 {
 public:
-   BatchEvalCommand(AudacityProject &project, OldStyleCommandType &type)
+   BatchEvalCommand(WavacityProject &project, OldStyleCommandType &type)
       : CommandImplementation(project, type)
    { }
 

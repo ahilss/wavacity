@@ -4,12 +4,12 @@ Audacity: A Digital Audio Editor
 
 ProjectWindow.h
 
-Paul Licameli split from AudacityProject.h
+Paul Licameli split from WavacityProject.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_WINDOW__
-#define __AUDACITY_PROJECT_WINDOW__
+#ifndef __WAVACITY_PROJECT_WINDOW__
+#define __WAVACITY_PROJECT_WINDOW__
 
 #include <memory>
 #include "ProjectWindowBase.h" // to inherit
@@ -30,21 +30,21 @@ struct ProjectWindowDestroyedMessage final : Observer::Message {};
 
 ///\brief A top-level window associated with a project, and handling scrollbars
 /// and zooming
-class AUDACITY_DLL_API ProjectWindow final : public ProjectWindowBase
+class WAVACITY_DLL_API ProjectWindow final : public ProjectWindowBase
 , public PrefsListener
    , public Observer::Publisher<ProjectWindowDestroyedMessage>
 {
 public:
    using Observer::Publisher<ProjectWindowDestroyedMessage>::Publish;
-   static ProjectWindow &Get( AudacityProject &project );
-   static const ProjectWindow &Get( const AudacityProject &project );
-   static ProjectWindow *Find( AudacityProject *pProject );
-   static const ProjectWindow *Find( const AudacityProject *pProject );
+   static ProjectWindow &Get( WavacityProject &project );
+   static const ProjectWindow &Get( const WavacityProject &project );
+   static ProjectWindow *Find( WavacityProject *pProject );
+   static const ProjectWindow *Find( const WavacityProject *pProject );
 
    explicit ProjectWindow(
       wxWindow * parent, wxWindowID id,
       const wxPoint & pos, const wxSize &size,
-      AudacityProject &project );
+      WavacityProject &project );
    ~ProjectWindow() override;
 
    // Next available ID for sub-windows
@@ -81,7 +81,7 @@ public:
       : public Observer::Publisher<PlaybackScrollerMessage>
    {
    public:
-      explicit PlaybackScroller(AudacityProject *project);
+      explicit PlaybackScroller(WavacityProject *project);
 
       enum class Mode {
          Off,
@@ -101,7 +101,7 @@ public:
       void OnTimer();
 
    private:
-      AudacityProject *mProject;
+      WavacityProject *mProject;
       Mode mMode { Mode::Off };
 
       // During timer update, grab the volatile stream time just once, so that
@@ -217,15 +217,15 @@ private:
 void GetDefaultWindowRect(wxRect *defRect);
 void GetNextWindowPlacement(wxRect *nextRect, bool *pMaximized, bool *pIconized);
 
-extern AUDACITY_DLL_API BoolSetting ProjectWindowMaximized;
-extern AUDACITY_DLL_API BoolSetting ProjectWindowIconized;
-extern AUDACITY_DLL_API IntSetting ProjectWindowX;
-extern AUDACITY_DLL_API IntSetting ProjectWindowY;
-extern AUDACITY_DLL_API IntSetting ProjectWindowWidth;
-extern AUDACITY_DLL_API IntSetting ProjectWindowHeight;
-extern AUDACITY_DLL_API IntSetting ProjectWindowNormalX;
-extern AUDACITY_DLL_API IntSetting ProjectWindowNormalY;
-extern AUDACITY_DLL_API IntSetting ProjectWindowNormalWidth;
-extern AUDACITY_DLL_API IntSetting ProjectWindowNormalHeight;
+extern WAVACITY_DLL_API BoolSetting ProjectWindowMaximized;
+extern WAVACITY_DLL_API BoolSetting ProjectWindowIconized;
+extern WAVACITY_DLL_API IntSetting ProjectWindowX;
+extern WAVACITY_DLL_API IntSetting ProjectWindowY;
+extern WAVACITY_DLL_API IntSetting ProjectWindowWidth;
+extern WAVACITY_DLL_API IntSetting ProjectWindowHeight;
+extern WAVACITY_DLL_API IntSetting ProjectWindowNormalX;
+extern WAVACITY_DLL_API IntSetting ProjectWindowNormalY;
+extern WAVACITY_DLL_API IntSetting ProjectWindowNormalWidth;
+extern WAVACITY_DLL_API IntSetting ProjectWindowNormalHeight;
 
 #endif

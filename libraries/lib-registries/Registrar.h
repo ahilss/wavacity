@@ -10,21 +10,21 @@
 
 \class Registrar
 \brief Base class for registration callback.
-Audacity will call providers RegisterNameOfThing() functions with
+Wavacity will call providers RegisterNameOfThing() functions with
 an &Registrar as the argument.  RegisterNameOfThing() is then 
 responsible for calling the appropriate callback functions.
 
 **********************************************************************/
 
 
-#ifndef __AUDACITY_REGISTRAR__
-#define __AUDACITY_REGISTRAR__
+#ifndef __WAVACITY_REGISTRAR__
+#define __WAVACITY_REGISTRAR__
 
 
 
 #include <memory>
 
-class AudacityCommand;
+class WavacityCommand;
 class LoadableModule;
 class ComponentInterface;
 class Effect;
@@ -43,7 +43,7 @@ public:
    bool bWantsCommandTypes;
    bool bWantsEffects;
    virtual void AddCommandType(std::unique_ptr<ComponentInterface> && WXUNUSED(comDef) ){;};
-   virtual void AddCommand(std::unique_ptr<AudacityCommand> && WXUNUSED(command) ){;};
+   virtual void AddCommand(std::unique_ptr<WavacityCommand> && WXUNUSED(command) ){;};
    virtual void AddModule(std::unique_ptr<LoadableModule> && WXUNUSED(module) ){;};
    virtual void AddEffect(std::unique_ptr<Effect> && WXUNUSED(effect) ){;};
 };

@@ -9,8 +9,8 @@
   Paul Licameli split from LadspaEffect.cpp
 
 **********************************************************************/
-#ifndef __AUDACITY_LADSPA_EDITOR__
-#define __AUDACITY_LADSPA_EDITOR__
+#ifndef __WAVACITY_LADSPA_EDITOR__
+#define __WAVACITY_LADSPA_EDITOR__
 
 #include "../EffectEditor.h"
 #include "LadspaInstance.h" // for LadspaEffectSettings

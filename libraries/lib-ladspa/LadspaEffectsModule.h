@@ -9,8 +9,8 @@
   Paul Licameli split from LadspaEffect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_LADSPA_EFFECTS_MODULE__
-#define __AUDACITY_LADSPA_EFFECTS_MODULE__
+#ifndef __WAVACITY_LADSPA_EFFECTS_MODULE__
+#define __WAVACITY_LADSPA_EFFECTS_MODULE__
 
 #include "Callable.h"
 #include "GlobalVariable.h"

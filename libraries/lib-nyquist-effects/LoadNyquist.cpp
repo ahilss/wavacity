@@ -23,7 +23,7 @@
 #include <nyx.h>
 
 // ============================================================================
-// List of effects that ship with Audacity.  These will be autoregistered.
+// List of effects that ship with Wavacity.  These will be autoregistered.
 // ============================================================================
 const static wxChar *kShippedEffects[] =
 {
@@ -62,13 +62,13 @@ const static wxChar *kShippedEffects[] =
 // ============================================================================
 // Module registration entry point
 //
-// This is the symbol that Audacity looks for when the module is built as a
+// This is the symbol that Wavacity looks for when the module is built as a
 // dynamic library.
 //
-// When the module is builtin to Audacity, we use the same function, but it is
+// When the module is builtin to Wavacity, we use the same function, but it is
 // declared static so as not to clash with other builtin modules.
 // ============================================================================
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(WavacityModule)
 {
    // Create and register the importer
    // Trust the module manager not to leak this
@@ -121,7 +121,7 @@ wxString NyquistEffectsModule::GetVersion() const
 
 TranslatableString NyquistEffectsModule::GetDescription() const
 {
-   return XO("Provides Nyquist Effects support to Audacity");
+   return XO("Provides Nyquist Effects support to Wavacity");
 }
 
 // ============================================================================
@@ -130,11 +130,11 @@ TranslatableString NyquistEffectsModule::GetDescription() const
 
 bool NyquistEffectsModule::Initialize()
 {
-   const auto &audacityPathList = FileNames::AudacityPathList();
+   const auto &wavacityPathList = FileNames::WavacityPathList();
 
-   for (size_t i = 0, cnt = audacityPathList.size(); i < cnt; i++)
+   for (size_t i = 0, cnt = wavacityPathList.size(); i < cnt; i++)
    {
-      wxFileName name(audacityPathList[i], wxT(""));
+      wxFileName name(wavacityPathList[i], wxT(""));
       name.AppendDir(wxT("nyquist"));
       name.SetFullName(wxT("nyquist.lsp"));
       if (name.FileExists())
@@ -180,7 +180,7 @@ FilePath NyquistEffectsModule::InstallPath()
 void NyquistEffectsModule::AutoRegisterPlugins(PluginManagerInterface & pm)
 {
    // Autoregister effects that we "think" are ones that have been shipped with
-   // Audacity.  A little simplistic, but it should suffice for now.
+   // Wavacity.  A little simplistic, but it should suffice for now.
    auto pathList = NyquistBase::GetNyquistSearchPath();
    FilePaths files;
    TranslatableString ignoredErrMsg;

@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_UNIT_EDITOR__
-#define __AUDACITY_AUDIO_UNIT_EDITOR__
+#ifndef __WAVACITY_AUDIO_UNIT_EDITOR__
+#define __WAVACITY_AUDIO_UNIT_EDITOR__
 
 #include <AudioToolbox/AudioUnitUtilities.h>
 #include <unordered_map>

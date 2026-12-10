@@ -23,22 +23,22 @@
 #include "widgets/TimeFormat.h"
 
 static const AttachedProjectObjects::RegisteredFactory key {
-   [](AudacityProject& project) { return std::make_shared<ProjectTimeRuler>(project); }
+   [](WavacityProject& project) { return std::make_shared<ProjectTimeRuler>(project); }
 };
 
-ProjectTimeRuler& ProjectTimeRuler::Get(AudacityProject& project)
+ProjectTimeRuler& ProjectTimeRuler::Get(WavacityProject& project)
 {
    return project.AttachedObjects::Get<ProjectTimeRuler&>(key);
 }
 
-const ProjectTimeRuler& ProjectTimeRuler::Get(const AudacityProject& project)
+const ProjectTimeRuler& ProjectTimeRuler::Get(const WavacityProject& project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
 struct ProjectTimeRuler::Impl final
 {
-   explicit Impl(AudacityProject& project)
+   explicit Impl(WavacityProject& project)
        : beatsFormat { ProjectTimeSignature::Get(project) }
        , projectTimeSignatureChanged { ProjectTimeSignature::Get(project)
                                           .Subscribe([this](const auto& msg) {
@@ -81,7 +81,7 @@ private:
    Observer::Subscription timeDisplayModeChanged;
 };
 
-ProjectTimeRuler::ProjectTimeRuler(AudacityProject& project)
+ProjectTimeRuler::ProjectTimeRuler(WavacityProject& project)
     : mImpl { std::make_unique<Impl>(project) }
 {
 }

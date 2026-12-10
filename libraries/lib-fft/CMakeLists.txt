@@ -26,6 +26,6 @@ set( LIBRARIES
    lib-strings-interface
    lib-utility-interface
 )
-audacity_library( lib-fft "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-fft "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

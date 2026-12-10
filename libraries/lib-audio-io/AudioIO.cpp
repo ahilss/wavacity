@@ -129,7 +129,7 @@ AudioIO *AudioIO::Get()
 }
 
 struct AudioIoCallback::TransportState {
-   TransportState(std::weak_ptr<AudacityProject> wOwningProject,
+   TransportState(std::weak_ptr<WavacityProject> wOwningProject,
       const ConstPlayableSequences &playbackSequences,
       unsigned numPlaybackChannels, double sampleRate)
    {
@@ -175,7 +175,7 @@ bool AudioIoCallback::mCachedBestRateCapturing;
 #include "pa_linux_alsa.h"
 #endif
 
-int audacityAudioCallback(const void *inputBuffer, void *outputBuffer,
+int wavacityAudioCallback(const void *inputBuffer, void *outputBuffer,
                           unsigned long framesPerBuffer,
                           const PaStreamCallbackTimeInfo *timeInfo,
                           PaStreamCallbackFlags statusFlags, void *userData );
@@ -277,7 +277,7 @@ AudioIO::AudioIO()
       wxString paErrStr = LAT1CTOWX(Pa_GetErrorText(err));
       if (!paErrStr.empty())
          errStr += XO("Error: %s").Format( paErrStr );
-      // XXX: we are in libaudacity, popping up dialogs not allowed!  A
+      // XXX: we are in libwavacity, popping up dialogs not allowed!  A
       // long-term solution will probably involve exceptions
       using namespace BasicUI;
       ShowMessageBox(
@@ -344,7 +344,7 @@ AudioIO::~AudioIO()
 }
 
 std::shared_ptr<RealtimeEffectState>
-AudioIO::AddState(AudacityProject &project,
+AudioIO::AddState(WavacityProject &project,
    ChannelGroup *pGroup, const PluginID & id)
 {
    RealtimeEffects::InitializationScope *pInit = nullptr;
@@ -355,7 +355,7 @@ AudioIO::AddState(AudacityProject &project,
 }
 
 std::shared_ptr<RealtimeEffectState>
-AudioIO::ReplaceState(AudacityProject &project,
+AudioIO::ReplaceState(WavacityProject &project,
    ChannelGroup *pGroup, size_t index, const PluginID & id)
 {
    RealtimeEffects::InitializationScope *pInit = nullptr;
@@ -366,7 +366,7 @@ AudioIO::ReplaceState(AudacityProject &project,
       .ReplaceState(pInit, pGroup, index, id);
 }
 
-void AudioIO::RemoveState(AudacityProject &project,
+void AudioIO::RemoveState(WavacityProject &project,
    ChannelGroup *pGroup,
    const std::shared_ptr<RealtimeEffectState> pState)
 {
@@ -457,7 +457,7 @@ wxArrayString AudioIO::GetInputSourceNames()
 #endif
 }
 
-static PaSampleFormat AudacityToPortAudioSampleFormat(sampleFormat format)
+static PaSampleFormat WavacityToPortAudioSampleFormat(sampleFormat format)
 {
    switch(format) {
    case int16Sample:
@@ -515,7 +515,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartStreamOptions &options,
    // since we need float values anyway to apply the volume.
    // ANSWER-ME: So we *never* actually handle 24-bit?! This causes mCapture to
    // be set to floatSample below.
-   // JKC: YES that's right.  Internally Audacity uses float, and float has space for
+   // JKC: YES that's right.  Internally Wavacity uses float, and float has space for
    // 24 bits as well as exponent.  Actual 24 bit would require packing and
    // unpacking unaligned bytes and would be inefficient.
    // ANSWER ME: is floatSample 64 bit on 64 bit machines?
@@ -616,7 +616,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartStreamOptions &options,
          mRate = captureDeviceInfo->defaultSampleRate;
 
       captureParameters.sampleFormat =
-         AudacityToPortAudioSampleFormat(mCaptureFormat);
+         WavacityToPortAudioSampleFormat(mCaptureFormat);
 
       captureParameters.hostApiSpecificStreamInfo = NULL;
       captureParameters.channelCount = mNumCaptureChannels;
@@ -679,7 +679,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartStreamOptions &options,
                                     usePlayback ? &playbackParameters : NULL,
                                     mRate, paFramesPerBufferUnspecified,
                                     paNoFlag,
-                                    audacityAudioCallback, lpUserData );
+                                    wavacityAudioCallback, lpUserData );
       if (mLastPaError == paNoError) {
          const auto stream = Pa_GetStreamInfo(mPortStreamV19);
          // Use the reported latency as a hint about the hardware buffer size
@@ -700,7 +700,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartStreamOptions &options,
          // Instead, it reports periodSize * (periodsCount - 1). It is impossible
          // to retrieve periodSize or periodsCount either. By default PA sets
          // periodsCount to 4. However it was observed, that PA reports back ~100msec
-         // latency and expects a buffer of ~200msecs on Audacity default settings
+         // latency and expects a buffer of ~200msecs on Wavacity default settings
          // which suggests that ALSA changes the periodsCount to suit its needs.
          //
          // Why 3? 2 doesn't work for me, 3 does :-) So similar to PA - this
@@ -744,7 +744,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartStreamOptions &options,
 #if (defined(__WXMAC__) || defined(__WXMSW__)) && wxCHECK_VERSION(3,1,0)
    // Don't want the system to sleep while audio I/O is active
    if (mPortStreamV19 != NULL && mLastPaError == paNoError) {
-      wxPowerResource::Acquire(wxPOWER_RESOURCE_SCREEN, _("Audacity Audio"));
+      wxPowerResource::Acquire(wxPOWER_RESOURCE_SCREEN, _("Wavacity Audio"));
    }
 #endif
 
@@ -757,7 +757,7 @@ wxString AudioIO::LastPaErrorString()
 }
 
 void AudioIO::SetOwningProject(
-   const std::shared_ptr<AudacityProject> &pProject )
+   const std::shared_ptr<WavacityProject> &pProject )
 {
    if ( !mOwningProject.expired() ) {
       wxASSERT(false);
@@ -1055,11 +1055,11 @@ int AudioIO::StartStream(const TransportSequences &sequences,
 
 #ifdef REALTIME_ALSA_THREAD
       // PRL: Do this in hope of less thread scheduling jitter in calls to
-      // audacityAudioCallback.
+      // wavacityAudioCallback.
       // Not needed to make audio playback work smoothly.
       // But needed in case we also play MIDI, so that the variable "offset"
       // in AudioIO::MidiTime() is a better approximation of the duration
-      // between the call of audacityAudioCallback and the actual output of
+      // between the call of wavacityAudioCallback and the actual output of
       // the first audio sample.
       // (Which we should be able to determine from fields of
       // PaStreamCallbackTimeInfo, but that seems not to work as documented with
@@ -1412,7 +1412,7 @@ void AudioIO::StartStreamCleanup(bool bOnlyBuffers)
    mPlaybackSchedule.GetPolicy().Finalize( mPlaybackSchedule );
 }
 
-bool AudioIO::IsAvailable(AudacityProject &project) const
+bool AudioIO::IsAvailable(WavacityProject &project) const
 {
    auto pOwningProject = mOwningProject.lock();
    return !pOwningProject || pOwningProject.get() == &project;
@@ -1583,7 +1583,7 @@ void AudioIO::StopStream()
             // The calls to Flush
             // may cause exceptions because of exhaustion of disk space.
             // Stop those exceptions here, or else they propagate through too
-            // many parts of Audacity that are not effects or editing
+            // many parts of Wavacity that are not effects or editing
             // operations.  GuardedCall ensures that the user sees a warning.
 
             // Also be sure to Flush each sequence, at the top of the
@@ -2228,7 +2228,7 @@ void AudioIO::DrainRecordBuffers()
    if (mRecordingException || mCaptureSequences.empty())
       return;
 
-   auto delayedHandler = [this] ( AudacityException * pException ) {
+   auto delayedHandler = [this] ( WavacityException * pException ) {
       // In the main thread, stop recording
       // This is one place where the application handles disk
       // exhaustion exceptions from RecordableSequence operations, without
@@ -2241,7 +2241,7 @@ void AudioIO::DrainRecordBuffers()
 
       // Note that the Flush in StopStream() may throw another exception,
       // but StopStream() contains that exception, and the logic in
-      // AudacityException::DelayedHandlerAction prevents redundant message
+      // WavacityException::DelayedHandlerAction prevents redundant message
       // boxes.
       StopStream();
       DefaultDelayedHandlerAction( pException );
@@ -2415,7 +2415,7 @@ void AudioIO::DrainRecordBuffers()
       // end of record buffering
    },
    // handler
-   [this] ( AudacityException *pException ) {
+   [this] ( WavacityException *pException ) {
       if ( pException ) {
          // So that we don't attempt to fill the recording buffer again
          // before the main thread stops recording
@@ -2627,7 +2627,7 @@ static void DoSoftwarePlaythrough(constSamplePtr inputBuffer,
          outputBuffer[2*i + 1] = outputBuffer[2*i];
 }
 
-int audacityAudioCallback(const void *inputBuffer, void *outputBuffer,
+int wavacityAudioCallback(const void *inputBuffer, void *outputBuffer,
                           unsigned long framesPerBuffer,
                           const PaStreamCallbackTimeInfo *timeInfo,
                           const PaStreamCallbackFlags statusFlags, void *userData )
@@ -2942,7 +2942,7 @@ void AudioIoCallback::DrainInputBuffers(
                   inputFloats[numCaptureChannels*i+t];
          } break;
          case int24Sample:
-            // We should never get here. Audacity's int24Sample format
+            // We should never get here. Wavacity's int24Sample format
             // is different from PortAudio's sample format and so we
             // make PortAudio return float samples when recording in
             // 24-bit samples.

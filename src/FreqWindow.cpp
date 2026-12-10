@@ -79,7 +79,7 @@ the mouse around.
 
 #include "WaveTrack.h"
 
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "HelpSystem.h"
 #include "widgets/FreqGauge.h"
 #include "widgets/LinearDBFormat.h"
@@ -185,7 +185,7 @@ BEGIN_EVENT_TABLE(FrequencyPlotDialog, wxDialogWrapper)
 END_EVENT_TABLE()
 
 FrequencyPlotDialog::FrequencyPlotDialog(
-   wxWindow* parent, wxWindowID id, AudacityProject& project,
+   wxWindow* parent, wxWindowID id, WavacityProject& project,
    const TranslatableString& title, const wxPoint& pos)
     : PlotSpectrumBase { project }
     , wxDialogWrapper(
@@ -1015,7 +1015,7 @@ void FrequencyPlotDialog::OnExport(wxCommandEvent & WXUNUSED(event))
 
    wxFFileOutputStream ffStream{ fName };
    if (!ffStream.IsOk()) {
-      AudacityMessageBox( XO("Couldn't write to file: %s").Format( fName ) );
+      WavacityMessageBox( XO("Couldn't write to file: %s").Format( fName ) );
       return;
    }
 
@@ -1145,7 +1145,7 @@ void FreqPlot::OnMouseEvent(wxMouseEvent & event)
 namespace {
 
 AttachedWindows::RegisteredFactory sFrequencyWindowKey{
-   []( AudacityProject &parent ) -> wxWeakRef< wxWindow > {
+   []( WavacityProject &parent ) -> wxWeakRef< wxWindow > {
       auto &window = GetProjectFrame(parent);
       return safenew FrequencyPlotDialog(
          &window, -1, parent, FrequencyAnalysisTitle,

@@ -15,7 +15,7 @@
 
 MockedPrefs prefs;
 MockedAudio audio;
-const auto project = AudacityProject::Create();
+const auto project = WavacityProject::Create();
 const auto tracks = TrackList::Create(project.get());
 
 TestWaveTrackMaker::TestWaveTrackMaker(

@@ -8,8 +8,8 @@ Paul Licameli split from WaveChannelVRulerControls.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVEFORM_VRULER_CONTROLS__
-#define __AUDACITY_WAVEFORM_VRULER_CONTROLS__
+#ifndef __WAVACITY_WAVEFORM_VRULER_CONTROLS__
+#define __WAVACITY_WAVEFORM_VRULER_CONTROLS__
 
 #include "../../../ui/ChannelVRulerControls.h" // to inherit
 
@@ -29,14 +29,14 @@ public:
 
    std::vector<UIHandlePtr> HitTest(
       const TrackPanelMouseState &state,
-      const AudacityProject *) override;
+      const WavacityProject *) override;
 
    unsigned HandleWheelRotation(
       const TrackPanelMouseEvent &event,
-      AudacityProject *pProject) override;
+      WavacityProject *pProject) override;
    static unsigned DoHandleWheelRotation(
       const TrackPanelMouseEvent &event,
-      AudacityProject *pProject, WaveChannel &wc);
+      WavacityProject *pProject, WaveChannel &wc);
 
    std::shared_ptr<WaveChannel> FindWaveChannel();
 

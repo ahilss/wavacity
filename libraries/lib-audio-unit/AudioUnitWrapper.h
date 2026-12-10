@@ -10,8 +10,8 @@
   Paul Licameli split from AudioUnitEffect.h
 
 **********************************************************************/
-#ifndef AUDACITY_AUDIOUNIT_WRAPPER_H
-#define AUDACITY_AUDIOUNIT_WRAPPER_H
+#ifndef WAVACITY_AUDIOUNIT_WRAPPER_H
+#define WAVACITY_AUDIOUNIT_WRAPPER_H
 
 #if USE_AUDIO_UNITS
 

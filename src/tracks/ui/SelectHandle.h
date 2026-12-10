@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SELECT_HANDLE__
-#define __AUDACITY_SELECT_HANDLE__
+#ifndef __WAVACITY_SELECT_HANDLE__
+#define __WAVACITY_SELECT_HANDLE__
 
 #include "../../UIHandle.h"
 #include "SelectedRegion.h"
@@ -29,7 +29,7 @@ class WaveChannel;
 class WaveTrack;
 class wxMouseState;
 
-class AUDACITY_DLL_API SelectHandle : public UIHandle
+class WAVACITY_DLL_API SelectHandle : public UIHandle
 {
    SelectHandle(const SelectHandle&);
 
@@ -43,7 +43,7 @@ public:
    // key state.
    static UIHandlePtr HitTest(
       std::weak_ptr<SelectHandle> &holder,
-      const TrackPanelMouseState &state, const AudacityProject *pProject,
+      const TrackPanelMouseState &state, const WavacityProject *pProject,
       const std::shared_ptr<ChannelView> &pChannelView);
 
    SelectHandle &operator=(const SelectHandle&) = default;
@@ -54,29 +54,29 @@ public:
 
    bool IsDragging() const override;
 
-   void SetUseSnap(bool use, AudacityProject *pProject);
-   void Enter(bool forward, AudacityProject *pProject) override;
+   void SetUseSnap(bool use, WavacityProject *pProject);
+   void Enter(bool forward, WavacityProject *pProject) override;
 
    bool HasSnap() const;
-   bool HasEscape(AudacityProject *pProject) const override;
+   bool HasEscape(WavacityProject *pProject) const override;
 
-   bool Escape(AudacityProject *pProject) override;
+   bool Escape(WavacityProject *pProject) override;
 
    Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject)
+      (const TrackPanelMouseState &state, WavacityProject *pProject)
       override;
 
    Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
        wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject*) override;
+   Result Cancel(WavacityProject*) override;
 
    static UIHandle::Result NeedChangeHighlight
       (const SelectHandle &oldState,
@@ -87,11 +87,11 @@ private:
    static Track *FindTrack(Channel *);
    Track *FindTrack();
 
-   void Connect(AudacityProject *pProject);
+   void Connect(WavacityProject *pProject);
 
-   void StartSelection(AudacityProject *pProject);
+   void StartSelection(WavacityProject *pProject);
    void AdjustSelection(
-      AudacityProject *pProject,
+      WavacityProject *pProject,
       ViewInfo &viewInfo, int mouseXCoordinate, int trackLeftEdge,
       Track *pTrack);
    void AssignSelection(ViewInfo &viewInfo, double selend);
@@ -109,7 +109,7 @@ private:
    static void StartSnappingFreqSelection(SpectrumAnalyst &analyst,
       const ViewInfo &viewInfo, const WaveChannel &wc);
    void MoveSnappingFreqSelection(
-      AudacityProject *pProject, ViewInfo &viewInfo, int mouseYCoordinate,
+      WavacityProject *pProject, ViewInfo &viewInfo, int mouseYCoordinate,
       int trackTopEdge,
       int trackHeight, ChannelView &channelView, Track *pTrack);
 public:

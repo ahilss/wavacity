@@ -13,27 +13,27 @@ export PATH := $(shell pwd)/squashfs-root/usr/bin:$(PATH)
 override_dh_auto_configure:
 	dh_auto_configure -- \
 	-DCMAKE_BUILD_TYPE=Release \
-	-Daudacity_conan_allow_prebuilt_binaries=no \
-	-Daudacity_conan_force_build_dependencies=yes \
-	-Daudacity_conan_download_cache=${CONAN_USER_HOME}/download_cache \
-	-Daudacity_lib_preference=system \
-	-Daudacity_obey_system_dependencies=On \
-	-Daudacity_use_pch=no \
-	-Daudacity_use_wxwidgets=local \
-	-Daudacity_use_vamp=local \
-	-Daudacity_use_sbsms=local \
-	-Daudacity_use_vst3sdk=local \
-	-Daudacity_has_tests=no
+	-Dwavacity_conan_allow_prebuilt_binaries=no \
+	-Dwavacity_conan_force_build_dependencies=yes \
+	-Dwavacity_conan_download_cache=${CONAN_USER_HOME}/download_cache \
+	-Dwavacity_lib_preference=system \
+	-Dwavacity_obey_system_dependencies=On \
+	-Dwavacity_use_pch=no \
+	-Dwavacity_use_wxwidgets=local \
+	-Dwavacity_use_vamp=local \
+	-Dwavacity_use_sbsms=local \
+	-Dwavacity_use_vst3sdk=local \
+	-Dwavacity_has_tests=no
 
 # tests fails with system portaudio
 override_dh_auto_test:
 
 override_dh_shlibdeps:
-	dh_shlibdeps -l$(shell pwd)/debian/audacity/usr/lib/$(DEB_BUILD_GNU_TYPE)/audacity
+	dh_shlibdeps -l$(shell pwd)/debian/wavacity/usr/lib/$(DEB_BUILD_GNU_TYPE)/wavacity
 
 execute_after_dh_auto_install:
-	#mv debian/audacity/usr/share/appdata/ debian/audacity/usr/share/metainfo/
-	rm debian/audacity/usr/share/doc/audacity/LICENSE.txt
+	#mv debian/wavacity/usr/share/appdata/ debian/wavacity/usr/share/metainfo/
+	rm debian/wavacity/usr/share/doc/wavacity/LICENSE.txt
 
 execute_before_dh_auto_configure:
 	mkdir -p ${CONAN_USER_HOME}

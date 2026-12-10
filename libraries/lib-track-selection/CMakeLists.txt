@@ -21,6 +21,6 @@ set( SOURCES
 set( LIBRARIES
    lib-time-frequency-selection-interface
 )
-audacity_library( lib-track-selection "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-track-selection "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

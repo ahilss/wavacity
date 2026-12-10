@@ -10,8 +10,8 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_AUDIO_GRAPH_CHANNEL__
-#define __AUDACITY_AUDIO_GRAPH_CHANNEL__
+#ifndef __WAVACITY_AUDIO_GRAPH_CHANNEL__
+#define __WAVACITY_AUDIO_GRAPH_CHANNEL__
 
 namespace AudioGraph {
 //! Mutually exclusive channel classifications

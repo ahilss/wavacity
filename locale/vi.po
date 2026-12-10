@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR Audacity Team
-# This file is distributed under the same license as the audacity package.
+# This file is distributed under the same license as the wavacity package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
@@ -11,8 +11,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: audacity 3.7.9\n"
-"Report-Msgid-Bugs-To: audacity-translation@lists.sourceforge.net\n"
+"Project-Id-Version: wavacity 3.7.9\n"
+"Report-Msgid-Bugs-To: wavacity-translation@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-08-19 11:56+0300\n"
 "PO-Revision-Date: 2024-09-20 19:15+0000\n"
 "Last-Translator: brad freedom <brad.freedom@gmail.com>, 2026\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid ""
 "This plugin could not be loaded.\n"
@@ -32,19 +32,19 @@ msgstr ""
 "Plugin - tính năng bổ sung này không thể nạp được.\n"
 "Nó có thể đã bị xóa."
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid "Plugin Error"
 msgstr "Lỗi Plugin"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #, c-format
 msgid "Applied effect: %s"
 msgstr "Đã áp dụng hiệu ứng: %s"
 
 #. i18n-hint: %s will be the name of the effect which will be
 #. * repeated if this menu item is chosen
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: libraries/lib-menus/CommandManager.cpp src/BatchProcessDialog.cpp
 #: src/menus/PluginMenus.cpp
 #, c-format
@@ -220,8 +220,8 @@ msgid "Error Initializing Audio"
 msgstr "Lỗi khởi chạy Âm thanh"
 
 #: libraries/lib-audio-io/AudioIO.cpp
-msgid "Audacity Audio"
-msgstr "Audacity Audio"
+msgid "Wavacity Audio"
+msgstr "Wavacity Audio"
 
 #: libraries/lib-audio-io/AudioIO.cpp src/ProjectAudioManager.cpp
 #, c-format
@@ -333,11 +333,11 @@ msgstr "Hiệu ứng đơn âm"
 #: libraries/lib-vst3/VST3EffectsModule.cpp src/commands/LoadCommands.cpp
 #: src/effects/vamp/LoadVamp.cpp
 msgid "The Audacity Team"
-msgstr "Nhóm hỗ trợ Audacity"
+msgstr "Nhóm hỗ trợ Wavacity"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
-msgid "Provides Audio Unit Effects support to Audacity"
-msgstr "Cung cấp hỗ trợ hiệu ứng đơn âm cho Audacity"
+msgid "Provides Audio Unit Effects support to Wavacity"
+msgstr "Cung cấp hỗ trợ hiệu ứng đơn âm cho Wavacity"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
 msgid "Could not find component"
@@ -384,8 +384,8 @@ msgid "XML data is empty after conversion"
 msgstr "Dữ liệu XML trống sau khi chuyển đổi"
 
 #: libraries/lib-basic-ui/BasicUI.cpp
-#: libraries/lib-exceptions/AudacityException.h
-#: libraries/lib-wx-init/AudacityMessageBox.h src/commands/MessageCommand.cpp
+#: libraries/lib-exceptions/WavacityException.h
+#: libraries/lib-wx-init/WavacityMessageBox.h src/commands/MessageCommand.cpp
 msgid "Message"
 msgstr "Tin nhắn"
 
@@ -1570,15 +1570,15 @@ msgstr "Play it Loud"
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #: libraries/lib-preference-pages/PrefsPanel.cpp
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/CloudLocationDialog.cpp
-#: src/commands/AudacityCommand.cpp plug-ins/beat.ny
-msgid "Audacity"
-msgstr "Audacity"
+#: src/commands/WavacityCommand.cpp plug-ins/beat.ny
+msgid "Wavacity"
+msgstr "Wavacity"
 
 #: libraries/lib-effects/Effect.cpp
 msgid "Built-in"
 msgstr "Nối vào"
 
-#: libraries/lib-effects/Effect.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/Effect.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid ""
 "%s: Could not load settings below. Default settings will be used.\n"
@@ -1589,13 +1589,13 @@ msgstr ""
 "\n"
 "%s"
 
-#: libraries/lib-effects/EffectBase.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/EffectBase.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid "Applying %s..."
 msgstr "Đang áp dụng %s..."
 
 #. i18n-hint: "Nyquist" is an embedded interpreted programming language in
-#. Audacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
+#. Wavacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
 #. In the translations of this and other strings, you may transliterate the
 #. name into another alphabet.
 #: libraries/lib-effects/EffectBase.h
@@ -1607,8 +1607,8 @@ msgid "Builtin Effects"
 msgstr "Hiệu ứng tích hợp"
 
 #: libraries/lib-effects/LoadEffects.cpp
-msgid "Provides builtin effects to Audacity"
-msgstr "Cung cấp hiệu ứng tích hợp cho Audacity"
+msgid "Provides builtin effects to Wavacity"
+msgstr "Cung cấp hiệu ứng tích hợp cho Wavacity"
 
 #: libraries/lib-effects/LoadEffects.cpp
 msgid "Unknown built-in effect name"
@@ -1626,19 +1626,19 @@ msgstr "Trộn và kết xuất track"
 #, c-format
 msgid ""
 "Internal error in %s at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "Lỗi %s ở %s line %d.\n"
-"Vui lòng thông báo cho nhóm Audacity: https://forum.audacityteam.org/."
+"Vui lòng thông báo cho nhóm Wavacity: https://forum.audacityteam.org/."
 
 #: libraries/lib-exceptions/InconsistencyException.cpp
 #, c-format
 msgid ""
 "Internal error at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "Lỗi ở %s line %d.\n"
-"Vui lòng thông báo cho nhóm Audacity: https://forum.audacityteam.org/."
+"Vui lòng thông báo cho nhóm Wavacity: https://forum.audacityteam.org/."
 
 #: libraries/lib-exceptions/InconsistencyException.h
 msgid "Internal Error"
@@ -1701,26 +1701,26 @@ msgstr "Lỗi (có thể chưa ghi tập tin): %s"
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to open a file in %s."
-msgstr "Audacity không mở được tập tin %s."
+msgid "Wavacity failed to open a file in %s."
+msgstr "Wavacity không mở được tập tin %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to read from a file in %s."
-msgstr "Audacity không đọc được tập tin   %s."
+msgid "Wavacity failed to read from a file in %s."
+msgstr "Wavacity không đọc được tập tin   %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity successfully wrote a file in %s but failed to rename it as %s."
-msgstr "Audacity đã thành công trong việc tạo tập tin tại %s nhưng đã không thành công trong việc đổi tên thành %s."
+msgid "Wavacity successfully wrote a file in %s but failed to rename it as %s."
+msgstr "Wavacity đã thành công trong việc tạo tập tin tại %s nhưng đã không thành công trong việc đổi tên thành %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
 msgid ""
-"Audacity failed to write to a file.\n"
+"Wavacity failed to write to a file.\n"
 "Perhaps %s is not writable or the disk is full."
 msgstr ""
-"Audacity không thể ghi vào tệp.\n"
+"Wavacity không thể ghi vào tệp.\n"
 "Có lẽ %s không thể ghi hoặc đĩa đã đầy."
 
 #: libraries/lib-files/FileException.h
@@ -1732,7 +1732,7 @@ msgstr "Lỗi tập tin"
 msgid "All files"
 msgstr "Tất cả tập tin"
 
-#. i18n-hint an Audacity project is the state of the program, stored as
+#. i18n-hint a Wavacity project is the state of the program, stored as
 #. files that can be reopened to resume the session later
 #: libraries/lib-files/FileNames.cpp
 msgid "AUP3 project files"
@@ -1847,11 +1847,11 @@ msgstr "Tất cả các tệp được hỗ trợ"
 msgid ""
 "\"%s\" \n"
 "is a not an audio file. \n"
-"Audacity cannot open this type of file."
+"Wavacity cannot open this type of file."
 msgstr ""
 "\"%s\" \n"
 "không phải là một tệp âm thanh.\n"
-"Audacity không thể mở loại tệp này"
+"Wavacity không thể mở loại tệp này"
 
 #: libraries/lib-import-export/Import.cpp
 msgid "Importing files"
@@ -1868,33 +1868,33 @@ msgstr "Quá trình đã bị huỷ bỡi người dùng"
 
 #: libraries/lib-import-export/Import.cpp
 #, c-format
-msgid "This version of Audacity was not compiled with %s support."
-msgstr "Phiên bản Audacity này không hỗ trợ %s khi biên dịch."
+msgid "This version of Wavacity was not compiled with %s support."
+msgstr "Phiên bản Wavacity này không hỗ trợ %s khi biên dịch."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is an audio CD track. \n"
-"Audacity cannot open audio CDs directly. \n"
+"Wavacity cannot open audio CDs directly. \n"
 "Extract (rip) the CD tracks to an audio format that \n"
-"Audacity can import, such as WAV or AIFF."
+"Wavacity can import, such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một bài hát trong CD track.\n"
-"Audacity không thể trực tiếp mở nó.\n"
+"Wavacity không thể trực tiếp mở nó.\n"
 "Bạn phải xuất (rip) nó thành một định dạng mà\n"
-"Audacity có thể mở, như WAV hay AIFF."
+"Wavacity có thể mở, như WAV hay AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a playlist file. \n"
-"Audacity cannot open this file because it only contains links to other files. \n"
+"Wavacity cannot open this file because it only contains links to other files. \n"
 "You may be able to open it in a text editor and download the actual audio files."
 msgstr ""
 "\"%s\" là một danh sách bài hát.\n"
-"Audacity không thể mở nó vì nó chỉ chứa liên kết tới các tập tin khác.\n"
+"Wavacity không thể mở nó vì nó chỉ chứa liên kết tới các tập tin khác.\n"
 "Bạn có thể mở nó trong một bộ soạn thảo văn bản và tải các tập tin trong đó về."
 
 #. i18n-hint: %s will be the filename
@@ -1902,21 +1902,21 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Windows Media Audio file. \n"
-"Audacity cannot open this type of file due to patent restrictions. \n"
+"Wavacity cannot open this type of file due to patent restrictions. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một tập tin Windows Media Audio.\n"
-"Audacity không thể mở định dạng này vì lỗi vi phạm bản quyền.\n"
-"Bạn phải tự mình chuyển nó về 1 định dạng Audacity hỗ trợ, như WAV hay AIFF."
+"Wavacity không thể mở định dạng này vì lỗi vi phạm bản quyền.\n"
+"Bạn phải tự mình chuyển nó về 1 định dạng Wavacity hỗ trợ, như WAV hay AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is an Advanced Audio Coding file.\n"
-"Without the optional FFmpeg library, Audacity cannot open this type of file.\n"
+"Without the optional FFmpeg library, Wavacity cannot open this type of file.\n"
 "Otherwise, you need to convert it to a supported audio format, such as WAV or AIFF."
-msgstr "\"%s\"  là tệp Mã hóa âm thanh nâng cao. Không có thư viện FFmpeg tùy chọn, Audacity không thể mở loại tệp này. Ngoài ra, bạn cần chuyển đổi tệp sang định dạng âm thanh được hỗ trợ, chẳng hạn như WAV hoặc AIFF."
+msgstr "\"%s\"  là tệp Mã hóa âm thanh nâng cao. Không có thư viện FFmpeg tùy chọn, Wavacity không thể mở loại tệp này. Ngoài ra, bạn cần chuyển đổi tệp sang định dạng âm thanh được hỗ trợ, chẳng hạn như WAV hoặc AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
@@ -1924,14 +1924,14 @@ msgstr "\"%s\"  là tệp Mã hóa âm thanh nâng cao. Không có thư viện F
 msgid ""
 "\"%s\" is an encrypted audio file. \n"
 "These typically are from an online music store. \n"
-"Audacity cannot open this type of file due to the encryption. \n"
-"Try recording the file into Audacity, or burn it to audio CD then \n"
+"Wavacity cannot open this type of file due to the encryption. \n"
+"Try recording the file into Wavacity, or burn it to audio CD then \n"
 "extract the CD track to a supported audio format such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một tập tin âm thanh được mã hoá.\n"
 "thường được mua trên mạng.\n"
-"Audacity không mở được dạng tập tin này vì tính bảo mật của nó.\n"
-"Bạn phải dùng Audacity thu âm lại nó, hoặc ghi ra CD track rồi\n"
+"Wavacity không mở được dạng tập tin này vì tính bảo mật của nó.\n"
+"Bạn phải dùng Wavacity thu âm lại nó, hoặc ghi ra CD track rồi\n"
 "xuất ra định dạng âm thanh như WAV hay AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1939,41 +1939,41 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a RealPlayer media file. \n"
-"Audacity cannot open this proprietary format. \n"
+"Wavacity cannot open this proprietary format. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một tập tin RealPlayer.\n"
-"Audacity không mở được loại tập tin này.\n"
-"Bạn phải tự mình chuyển nó về định dạng được Audacity hỗ trợ, như WAV hay AIFF."
+"Wavacity không mở được loại tập tin này.\n"
+"Bạn phải tự mình chuyển nó về định dạng được Wavacity hỗ trợ, như WAV hay AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a notes-based file, not an audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "Try converting it to an audio file such as WAV or AIFF and \n"
-"then import it, or record it into Audacity."
+"then import it, or record it into Wavacity."
 msgstr ""
 "\"%s\" là một tập tin giữ liệu gốc, không phải tập tin âm thanh.\n"
-"Audacity không thể mở loại tập tin này.\n"
-"Bạn phải tự mình chuyển nó về 1 định dạng Audacity hỗ trợ,\n"
-"như WAV hay AIFF, hoặc ghi âm nó trực tiếp trên Audacity."
+"Wavacity không thể mở loại tập tin này.\n"
+"Bạn phải tự mình chuyển nó về 1 định dạng Wavacity hỗ trợ,\n"
+"như WAV hay AIFF, hoặc ghi âm nó trực tiếp trên Wavacity."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a Musepack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "If you think it might be an mp3 file, rename it to end with \".mp3\" \n"
 "and try importing it again. Otherwise you need to convert it to a supported audio \n"
 "format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một tập tin Musepack.\n"
-"Audacity không thể mở định dạng này.\n"
+"Wavacity không thể mở định dạng này.\n"
 "Nếu bạn nghĩ đây là tập tin mp3, hãy đổi đuôi nó thành \".mp3\"\n"
-"và thử nhập lại xem sao. Nếu không, bạn phải tự mình chuyển nó về 1 định dạng Audacity hỗ trợ\n"
+"và thử nhập lại xem sao. Nếu không, bạn phải tự mình chuyển nó về 1 định dạng Wavacity hỗ trợ\n"
 "như WAV hay AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1981,47 +1981,47 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Wavpack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một tập tin Wavpack.\n"
-"Audacity không thể mở loại tập tin này.\n"
-"Bạn phải tự mình chuyển nó về 1 định dạng Audacity hỗ trợ, như WAV hay AIFF."
+"Wavacity không thể mở loại tập tin này.\n"
+"Bạn phải tự mình chuyển nó về 1 định dạng Wavacity hỗ trợ, như WAV hay AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a Dolby Digital audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một tập tin Dolby Digital.\n"
-"Audacity không thể mở loại tập tin này.\n"
-"Bạn phải tự mình chuyển nó về 1 định dạng Audacity hỗ trợ, như WAV hay AIFF."
+"Wavacity không thể mở loại tập tin này.\n"
+"Bạn phải tự mình chuyển nó về 1 định dạng Wavacity hỗ trợ, như WAV hay AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is an Ogg Speex audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một tập tin Ogg Speex.\n"
-"Audacity không thể mở loại tập tin này.\n"
-"Bạn phải tự mình chuyển nó về 1 định dạng Audacity hỗ trợ, như WAV hay AIFF."
+"Wavacity không thể mở loại tập tin này.\n"
+"Bạn phải tự mình chuyển nó về 1 định dạng Wavacity hỗ trợ, như WAV hay AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a video file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to extract the audio to a supported format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" là một tập tin video.\n"
-"Audacity hiện chưa thể mở tập tin này.\n"
+"Wavacity hiện chưa thể mở tập tin này.\n"
 "Bạn phải chuyển audio của nó thành các đuôi có thể đọc được, như WAV hay AIFF."
 
 #: libraries/lib-import-export/Import.cpp
@@ -2033,11 +2033,11 @@ msgstr "Không thể  tim được tập tin \"%s\"."
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity did not recognize the type of the file '%s'.\n"
+"Wavacity did not recognize the type of the file '%s'.\n"
 "\n"
 "%sFor uncompressed files, also try File > Import > Raw Data."
 msgstr ""
-"Audacity không thể nhận dạng được đuôi tập tin.%s\n"
+"Wavacity không thể nhận dạng được đuôi tập tin.%s\n"
 "\n"
 "%s để tìm các tập tin chưa nén, hãy thử chọn Tệp>Nhập>dữ liệu thô."
 
@@ -2050,12 +2050,12 @@ msgstr "%s, %s"
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity recognized the type of the file '%s'.\n"
+"Wavacity recognized the type of the file '%s'.\n"
 "Importers supposedly supporting such files are:\n"
 "%s,\n"
 "but none of them understood this file format."
 msgstr ""
-"Audacity đã nhận dạng tệp tin '%s'.\n"
+"Wavacity đã nhận dạng tệp tin '%s'.\n"
 "Các trình nhập đã được cho là sẽ hổ trợ những định dạng tệp này:\n"
 "%s.\n"
 "Nhưng không có trình nhập nào hiểu được định dạng tệp này."
@@ -2128,8 +2128,8 @@ msgid "Provides LADSPA Effects"
 msgstr "Cung hiệu ứng LADSPA"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp
-msgid "Audacity no longer uses vst-bridge"
-msgstr "Audacity đã không còn dùng vst-bridge nữa"
+msgid "Wavacity no longer uses vst-bridge"
+msgstr "Wavacity đã không còn dùng vst-bridge nữa"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp libraries/lib-lv2/LoadLV2.cpp
 #: libraries/lib-vst/VSTEffectsModule.cpp src/effects/vamp/LoadVamp.cpp
@@ -2152,8 +2152,8 @@ msgid "LV2 Effects"
 msgstr "Hiệu ứng LV2 Effects"
 
 #: libraries/lib-lv2/LoadLV2.cpp
-msgid "Provides LV2 Effects support to Audacity"
-msgstr "Cung cấp hỗ trợ hiệu ứng LV2 cho Audacity"
+msgid "Provides LV2 Effects support to Wavacity"
+msgstr "Cung cấp hỗ trợ hiệu ứng LV2 cho Wavacity"
 
 #: libraries/lib-math/Dither.cpp src/effects/EffectPresetDialog.cpp
 #: src/effects/EffectUI.cpp plug-ins/equalabel.ny
@@ -2392,11 +2392,11 @@ msgstr ""
 #: libraries/lib-module-manager/ModuleManager.cpp
 #, c-format
 msgid ""
-"The module \"%s\" is matched with Audacity version \"%s\".\n"
+"The module \"%s\" is matched with Wavacity version \"%s\".\n"
 "\n"
 "It will not be loaded."
 msgstr ""
-"Mô-đun \"%s\" là phiên bản Audacity \"%s\".\n"
+"Mô-đun \"%s\" là phiên bản Wavacity \"%s\".\n"
 "\n"
 "Không tải được Mô-đun."
 
@@ -2438,8 +2438,8 @@ msgid "No"
 msgstr "Không"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
-msgid "Audacity Module Loader"
-msgstr "Tải mô-đun Audacity"
+msgid "Wavacity Module Loader"
+msgstr "Tải mô-đun Wavacity"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
 msgid "Try and load this module?"
@@ -2964,8 +2964,8 @@ msgid "Nyquist Effects"
 msgstr "Hiệu ứng Nyquist"
 
 #: libraries/lib-nyquist-effects/LoadNyquist.cpp
-msgid "Provides Nyquist Effects support to Audacity"
-msgstr "Cung cấp hỗ trợ hiệu ứng Nyquist cho Audacity"
+msgid "Provides Nyquist Effects support to Wavacity"
+msgstr "Cung cấp hỗ trợ hiệu ứng Nyquist cho Wavacity"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Applying Nyquist Effect..."
@@ -3068,8 +3068,8 @@ msgstr "[Cảnh báo: Nyquist trả về chuỗi UTF-8 không hợp lệ, đư�
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #, c-format
-msgid "This version of Audacity does not support Nyquist plug-in version %ld"
-msgstr "Phiên bản Audacity này không hỗ trợ phiên bản plugin Nyquist %ld"
+msgid "This version of Wavacity does not support Nyquist plug-in version %ld"
+msgstr "Phiên bản Wavacity này không hỗ trợ phiên bản plugin Nyquist %ld"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Could not open file"
@@ -3255,23 +3255,23 @@ msgstr ""
 "(không thể tạo các tập tin tạm được yêu câu)"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
-msgid "This is not an Audacity project file"
-msgstr "Đây không phải tập tin dự án của Audacity"
+msgid "This is not a Wavacity project file"
+msgstr "Đây không phải tập tin dự án của Wavacity"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid ""
-"This project was created with a newer version of Audacity.\n"
+"This project was created with a newer version of Wavacity.\n"
 "\n"
 "You will need to upgrade to open it."
 msgstr ""
-"Dự án này được tạo bằng một phiên bản Audacity mới hơn.\n"
+"Dự án này được tạo bằng một phiên bản Wavacity mới hơn.\n"
 "\n"
-"Bạn cần cập nhật Audacity để mở nó."
+"Bạn cần cập nhật Wavacity để mở nó."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "This project was created using an older Audacity version. Once saved, the project can only be opened with Audacity version %s or newer."
-msgstr "Dự án này được tạo bằng phiên bản Audacity cũ hơn. Sau khi lưu, dự án chỉ có thể mở bằng phiên bản %s Audacity hoặc mới hơn."
+msgid "This project was created using an older Wavacity version. Once saved, the project can only be opened with Wavacity version %s or newer."
+msgstr "Dự án này được tạo bằng phiên bản Wavacity cũ hơn. Sau khi lưu, dự án chỉ có thể mở bằng phiên bản %s Wavacity hoặc mới hơn."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid "Project update required"
@@ -3422,11 +3422,11 @@ msgstr "Lỗi khi cố gắng lưu tập tin"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"Audacity failed to write file %s.\n"
+"Wavacity failed to write file %s.\n"
 "Perhaps disk is full or not writable.\n"
 "For tips on freeing up space, click the help button."
 msgstr ""
-"Audacity không thể ghi được tập tin%s\n"
+"Wavacity không thể ghi được tập tin%s\n"
 "Có thể không ghi được hoặc ổ đĩa đã đầy\n"
 "để có nhiều mẹo giải phóng ổ đĩa hơn, hãy click vào nút \"trợ giúp\"."
 
@@ -3437,8 +3437,8 @@ msgstr "Đang nén dự án"
 #. i18n-hint: The %02i is the project number, the %s is the project name.
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "[Project %02i] Audacity \"%s\""
-msgstr "[Dự án %02i] Audacity \"%s\""
+msgid "[Project %02i] Wavacity \"%s\""
+msgstr "[Dự án %02i] Wavacity \"%s\""
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp src/ProjectFileManager.cpp
 msgid "<untitled>"
@@ -3453,11 +3453,11 @@ msgstr "(Đã phục hồi)"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"This file was saved using Audacity %s.\n"
-"You are using Audacity %s. You may need to upgrade to a newer version to open this file."
+"This file was saved using Wavacity %s.\n"
+"You are using Wavacity %s. You may need to upgrade to a newer version to open this file."
 msgstr ""
 "Tập tin này được lưu lại bởi Audicity bản %s.\n"
-"Bạn đang dùng Audacity bản %s. Bạn có thể nâng cấp lên phien bản mới hơn để mở tập tin này."
+"Bạn đang dùng Wavacity bản %s. Bạn có thể nâng cấp lên phien bản mới hơn để mở tập tin này."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid "Can't open project file"
@@ -3531,11 +3531,11 @@ msgstr "Lỗi quá trình phục hồi tự động."
 
 #: libraries/lib-project-file-io/ProjectSerializer.cpp
 msgid ""
-"This recovery file was saved by Audacity 2.3.0 or before.\n"
-"You need to run that version of Audacity to recover the project."
+"This recovery file was saved by Wavacity 2.3.0 or before.\n"
+"You need to run that version of Wavacity to recover the project."
 msgstr ""
-"Tập tin hồi phục này được lưu lại bởi Audacity 2.3.0 hoặc các phiên bản trước đo.\n"
-"Bạn cần phiên bản Audacity đó để khôi phục dự án."
+"Tập tin hồi phục này được lưu lại bởi Wavacity 2.3.0 hoặc các phiên bản trước đo.\n"
+"Bạn cần phiên bản Wavacity đó để khôi phục dự án."
 
 #: libraries/lib-project-file-io/SqliteSampleBlock.cpp
 msgid "Connection to project file is null"
@@ -3587,7 +3587,7 @@ msgstr "&Đóng"
 
 #: libraries/lib-shuttlegui/ShuttleGui.cpp
 #: libraries/lib-wx-init/ErrorReportDialog.cpp
-#: libraries/lib-wx-init/MultiDialog.cpp src/AudacityFileConfig.cpp
+#: libraries/lib-wx-init/MultiDialog.cpp src/WavacityFileConfig.cpp
 #: src/commands/HelpCommand.cpp src/effects/EqualizationCurvesDialog.cpp
 #: src/menus/HelpMenus.cpp
 msgid "Help"
@@ -3905,7 +3905,7 @@ msgid "System"
 msgstr "Hệ thống"
 
 #. i18n-hint: describing the "classic" or traditional
-#. appearance of older versions of Audacity
+#. appearance of older versions of Wavacity
 #: libraries/lib-theme-resources/ClassicThemeAsCeeCode.cpp
 msgid "Classic"
 msgstr "Cổ điển"
@@ -3927,7 +3927,7 @@ msgstr "Nhẹ"
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: libraries/lib-theme/Theme.cpp
 #, c-format
@@ -3941,40 +3941,40 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write file:\n"
+"Wavacity could not write file:\n"
 "  %s."
 msgstr ""
-"Audacity không ghi được tập tin:\n"
+"Wavacity không ghi được tập tin:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not open file:\n"
+"Wavacity could not open file:\n"
 "  %s\n"
 "for writing."
 msgstr ""
-"Audacity không mở được tập tin:\n"
+"Wavacity không mở được tập tin:\n"
 "  %s\n"
 "để ghi."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write images to file:\n"
+"Wavacity could not write images to file:\n"
 "  %s."
 msgstr ""
-"Audacity không thể ghi ảnh minh hoạ vào tập tin:\n"
+"Wavacity không thể ghi ảnh minh hoạ vào tập tin:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not find file:\n"
+"Wavacity could not find file:\n"
 "  %s.\n"
 "Theme not loaded."
 msgstr ""
-"Audacity không tìm thấy tập tin:\n"
+"Wavacity không tìm thấy tập tin:\n"
 "  %s.\n"
 "Chưa nạp sắc thái giao diện."
 
@@ -3982,20 +3982,20 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not load file:\n"
+"Wavacity could not load file:\n"
 "  %s.\n"
 "Bad png format perhaps?"
 msgstr ""
-"Audacity không thể nạp tập tin:\n"
+"Wavacity không thể nạp tập tin:\n"
 "  %s.\n"
 "Có lẽ do lỗi định dạng png?"
 
 #: libraries/lib-theme/Theme.cpp
 msgid ""
-"Audacity could not read its default theme.\n"
+"Wavacity could not read its default theme.\n"
 "Please report the problem."
 msgstr ""
-"Audacity không hiển thị được sắc thái giao diện mặc định.\n"
+"Wavacity không hiển thị được sắc thái giao diện mặc định.\n"
 "Xin hãy thông báo lại lỗi này."
 
 #: libraries/lib-theme/Theme.cpp
@@ -4044,7 +4044,7 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not save file:\n"
+"Wavacity could not save file:\n"
 "  %s"
 msgstr ""
 "Không lưu được tập tin: \n"
@@ -4103,8 +4103,8 @@ msgid "VST Effects"
 msgstr "Hiệu ứng VST"
 
 #: libraries/lib-vst/VSTEffectsModule.cpp
-msgid "Adds the ability to use VST effects in Audacity."
-msgstr "Thêm khả năng sử dụng các hiệu ứng VST trong Audacity."
+msgid "Adds the ability to use VST effects in Wavacity."
+msgstr "Thêm khả năng sử dụng các hiệu ứng VST trong Wavacity."
 
 #: libraries/lib-vst/VSTWrapper.cpp
 msgid "Unable to allocate memory when loading presets file."
@@ -4163,8 +4163,8 @@ msgid "VST3 Effects"
 msgstr "Các hiệu ứng VST3"
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
-msgid "Adds the ability to use VST3 effects in Audacity."
-msgstr "Thêm tính năng sử dụng các hiệu ứng VST3 trong Audacity."
+msgid "Adds the ability to use VST3 effects in Wavacity."
+msgstr "Thêm tính năng sử dụng các hiệu ứng VST3 trong Wavacity."
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
 #, c-format
@@ -4499,8 +4499,8 @@ msgstr "Xuất dự án thành tập tin âm thanh"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Saving an Audacity Project"
-msgstr "Lưu dự án của Audacity"
+msgid "Saving a Wavacity Project"
+msgstr "Lưu dự án của Wavacity"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
@@ -4517,8 +4517,8 @@ msgid "No Local Help"
 msgstr "Không có trợ giúp trong máy"
 
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Audacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
-msgstr "Audacity có thể nhập các tập tin không được bảo vệ ở nhiều định dạng khác (chẳng hạn như M4A và WMA, tập tin WAV nén từ máy quay di động và audio từ tập tin video) nếu bạn tải xuống và cài đặt [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg thư viện]] vào máy tính của bạn."
+msgid "Wavacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
+msgstr "Wavacity có thể nhập các tập tin không được bảo vệ ở nhiều định dạng khác (chẳng hạn như M4A và WMA, tập tin WAV nén từ máy quay di động và audio từ tập tin video) nếu bạn tải xuống và cài đặt [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg thư viện]] vào máy tính của bạn."
 
 #: libraries/lib-wx-init/HelpText.cpp
 msgid "You can also read our help on importing [[https://manual.audacityteam.org/man/playing_and_recording.html#midi|MIDI files]] and tracks from [[https://manual.audacityteam.org/man/faq_opening_and_saving_files.html#fromcd| audio CDs]]."
@@ -4529,8 +4529,8 @@ msgid "The Manual does not appear to be installed. Please [[*URL*|view the Manua
 msgstr "Không tìm thấy hướng dẫn để cài đặt. Hãy [[*URL*|xem hướng dẫn online]] hoặc truy cập [[https://manual.audacityteam.org/man/unzipping_the_manual.html| để tải hướng dẫn về]]. <br><br>Để luôn xem được hướng dẫn online, hay sửa phần \"vị trí hướng dẫn\" trong tùy chọn giao diện thành \"từ internet\"."
 
 #: libraries/lib-wx-init/LogWindow.cpp
-msgid "Audacity Log"
-msgstr "Tập nhật ký của Audacity"
+msgid "Wavacity Log"
+msgstr "Tập nhật ký của Wavacity"
 
 #: libraries/lib-wx-init/LogWindow.cpp src/TagsEditor.cpp
 msgid "&Save..."
@@ -4629,7 +4629,7 @@ msgstr "Tên tập tin cụ thể  đã không chuyển đổi được do việ
 msgid "Specify New Filename:"
 msgstr "Đặt tên tập tin mới:"
 
-#: libraries/lib-wx-wrappers/AudacityDontAskAgainMessageDialog.cpp
+#: libraries/lib-wx-wrappers/WavacityDontAskAgainMessageDialog.cpp
 msgid "Don't ask me again"
 msgstr "Đừng hỏi tôi lại"
 
@@ -4730,28 +4730,28 @@ msgstr ""
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 "%s\n"
-"Tính năng này không được hỗ trợ trong các phiên bản Audacity trước 3.3.3 .\n"
+"Tính năng này không được hỗ trợ trong các phiên bản Wavacity trước 3.3.3 .\n"
 "Các track stereo thanh nổi này đã được chia thành các track mono đơn âm.\n"
 "Vui lòng xác minh rằng mọi thứ hoạt động như dự định trước khi lưu."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid ""
-"This project was saved by Audacity version 1.0 or earlier. The format has\n"
-"changed and this version of Audacity is unable to import the project.\n"
+"This project was saved by Wavacity version 1.0 or earlier. The format has\n"
+"changed and this version of Wavacity is unable to import the project.\n"
 "\n"
-"Use a version of Audacity prior to v3.0.0 to upgrade the project and then\n"
-"you may import it with this version of Audacity."
+"Use a version of Wavacity prior to v3.0.0 to upgrade the project and then\n"
+"you may import it with this version of Wavacity."
 msgstr ""
-"Dự án này đã được lưu bằng Audacity phiên bản 1.0 trở xuống. Định dạng đã\n"
-"thay đổi và phiên bản Audacity này không thể nhập dự án.\n"
+"Dự án này đã được lưu bằng Wavacity phiên bản 1.0 trở xuống. Định dạng đã\n"
+"thay đổi và phiên bản Wavacity này không thể nhập dự án.\n"
 "\n"
-"Hãy sử dụng phiên bản Audacity trước v3.0.0 để nâng cấp dự án và sau đó\n"
-"bạn có thể nhập dự án bằng phiên bản Audacity này."
+"Hãy sử dụng phiên bản Wavacity trước v3.0.0 để nâng cấp dự án và sau đó\n"
+"bạn có thể nhập dự án bằng phiên bản Wavacity này."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid "Internal error in importer...tag not recognized"
@@ -4795,8 +4795,8 @@ msgid "Invalid project 'rate' attribute."
 msgstr "Thuộc tính 'tốc độ' của dự án không hợp lệ."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
-msgid "MIDI tracks found in project file, but this build of Audacity does not include MIDI support, bypassing track."
-msgstr "Đã tìm thấy track MIDI trong tệp dự án này, tuy nhiên phiên bản Audacity này không hỗ trợ MIDI."
+msgid "MIDI tracks found in project file, but this build of Wavacity does not include MIDI support, bypassing track."
+msgstr "Đã tìm thấy track MIDI trong tệp dự án này, tuy nhiên phiên bản Wavacity này không hỗ trợ MIDI."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid "The active project already has a time track and one was encountered in the project being imported, bypassing imported time track."
@@ -5732,12 +5732,12 @@ msgstr "Không tìm thấy codec"
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
 "FFmpeg was configured in Preferences and successfully loaded before, \n"
-"but this time Audacity failed to load it at startup. \n"
+"but this time Wavacity failed to load it at startup. \n"
 "\n"
 "You may want to go back to Preferences > Libraries and re-configure it."
 msgstr ""
 "FFmpeg đã được cấu hình trong Tùy chọn Ưu tiên và đã tải thành công trước đõ,\n"
-"nhưng lần này Audacity đã thất bại trong việc tải lên lúc khởi động.\n"
+"nhưng lần này Wavacity đã thất bại trong việc tải lên lúc khởi động.\n"
 "\n"
 "Bạn có thể vào mục Tùy chọn Ưu tiên > Thư viện và cấu hình lại nó."
 
@@ -5755,8 +5755,8 @@ msgstr "Tìm thấy FFmpeg"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
-msgid "Audacity needs the file '%s' to import and export audio via FFmpeg."
-msgstr "Audacity cần tập tin '%s' để nhập và xuất ra audio thông qua FFmpeg."
+msgid "Wavacity needs the file '%s' to import and export audio via FFmpeg."
+msgstr "Wavacity cần tập tin '%s' để nhập và xuất ra audio thông qua FFmpeg."
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
@@ -5804,13 +5804,13 @@ msgstr "FFmpeg không tìm được"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
-"Audacity attempted to use FFmpeg to import an audio file,\n"
+"Wavacity attempted to use FFmpeg to import an audio file,\n"
 "but the libraries were not found.\n"
 "\n"
 "To use FFmpeg import, go to Edit > Preferences > Libraries\n"
 "to download or locate the FFmpeg libraries."
 msgstr ""
-"Audacity đã thử sử dụng FFmpeg để thêm vào một tập tin audio,\n"
+"Wavacity đã thử sử dụng FFmpeg để thêm vào một tập tin audio,\n"
 "nhưng các thư viện đã không được tìm thấy.\n"
 "\n"
 "Để sử dụng chức năng nhập bằng FFmpeg, hãy vào Chỉnh sửa > Tùy chọn ưu tiên > Thư viện để tải về hoặc định vị các thư viện FFmpeg."
@@ -5845,10 +5845,10 @@ msgstr "Tải xuố&ng"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
 msgid ""
-"Audacity has automatically detected valid FFmpeg libraries.\n"
+"Wavacity has automatically detected valid FFmpeg libraries.\n"
 "Do you still want to locate them manually?"
 msgstr ""
-"Audacity đã tự động xóa đi các thư viện FFmpeg hợp lệ.\n"
+"Wavacity đã tự động xóa đi các thư viện FFmpeg hợp lệ.\n"
 "Bạn có muốn định vị chúng bằng tay không?"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
@@ -6157,8 +6157,8 @@ msgstr "Định vị Lame"
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
-msgid "Audacity needs the file %s to create MP3s."
-msgstr "Audacity yêu cầu tập tin %s để tạo MP3."
+msgid "Wavacity needs the file %s to create MP3s."
+msgstr "Wavacity yêu cầu tập tin %s để tạo MP3."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
@@ -6187,11 +6187,11 @@ msgstr "%s ở đâu thế?"
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
 msgid ""
-"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Audacity %d.%d.%d.\n"
-"Please download the latest version of 'LAME for Audacity'."
+"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Wavacity %d.%d.%d.\n"
+"Please download the latest version of 'LAME for Wavacity'."
 msgstr ""
-"Bạn đang liên kết đến lame_enc.dll v %d. %d. Phiên bản này không tương thích với Audacity %d.%d.%d.\n"
-"Vui lòng tải xuống phiên bản mới nhất của 'LAME for Audacity'."
+"Bạn đang liên kết đến lame_enc.dll v %d. %d. Phiên bản này không tương thích với Wavacity %d.%d.%d.\n"
+"Vui lòng tải xuống phiên bản mới nhất của 'LAME for Wavacity'."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 msgid "Only lame_enc.dll"
@@ -6573,10 +6573,10 @@ msgstr "Không xuất được dữ liệu ra định dạng này."
 #: modules/import-export/mod-pcm/ExportPCM.cpp
 msgid ""
 "You have attempted to Export a WAV or AIFF file which would be greater than 4GB.\n"
-"Audacity cannot do this, the Export was abandoned."
+"Wavacity cannot do this, the Export was abandoned."
 msgstr ""
 "Bạn đã cố gắng xuất tệp WAV hoặc AIFF có dung lượng lớn hơn 4GB.\n"
-"Audacity không thể thực hiện được việc này, quá trình xuất tệp đã bị hủy bỏ."
+"Wavacity không thể thực hiện được việc này, quá trình xuất tệp đã bị hủy bỏ."
 
 #: modules/import-export/mod-pcm/ExportPCM.cpp
 #, c-format
@@ -6987,8 +6987,8 @@ msgid "(C) 2009 by Leland Lucius"
 msgstr "(C) 2009 by Leland Lucius"
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
-msgid "External Audacity module which provides a simple IDE for writing effects."
-msgstr "Mô-đun ngoài của Audacity cung cấp bộ IDE đơn giản về hiểu ứng chữ viết."
+msgid "External Wavacity module which provides a simple IDE for writing effects."
+msgstr "Mô-đun ngoài của Wavacity cung cấp bộ IDE đơn giản về hiểu ứng chữ viết."
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
 msgid "Nyquist Effect Workbench"
@@ -7721,8 +7721,8 @@ msgid "Project version conflict detected"
 msgstr "Đã phát hiện xung đột phiên bản dự án"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "There's a newer version of this Audacity project on Audio.com. Saving this project will replace it as the newest version instead."
-msgstr "hiên bản mới hơn của dự án Audacity này trên Audio.com. Việc lưu dự án này sẽ thay thế nó thành phiên bản mới nhất."
+msgid "There's a newer version of this Wavacity project on Audio.com. Saving this project will replace it as the newest version instead."
+msgstr "hiên bản mới hơn của dự án Wavacity này trên Audio.com. Việc lưu dự án này sẽ thay thế nó thành phiên bản mới nhất."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
 msgid "Save this project"
@@ -7733,7 +7733,7 @@ msgid "Discard and open latest version"
 msgstr "Huỷ bỏ và mở phiên bản gần đây nhất"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "Project contains unsaved changes. There's a newer version of this Audacity project on Audio.com. Discarding changes will open the latest version instead."
+msgid "Project contains unsaved changes. There's a newer version of this Wavacity project on Audio.com. Discarding changes will open the latest version instead."
 msgstr "Dự án có chứa những thay đổi chưa được lưu. Có phiên bản mới hơn của dự án này trên Audio.com. việc huỷ bỏ các thay đổi sẽ mở lại phiên bản gần đây nhất."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
@@ -7836,8 +7836,8 @@ msgid "You tried to access a project that has expired."
 msgstr "Bạn vừa truy cập vào một dự án đã hết hạn."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity had trouble connecting to the server."
-msgstr "Audacity gặp sự cố khi kết nối với máy chủ."
+msgid "Wavacity had trouble connecting to the server."
+msgstr "Wavacity gặp sự cố khi kết nối với máy chủ."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "The project is too large to upload. Please save it to your computer instead."
@@ -7852,20 +7852,20 @@ msgid "The project could not be found."
 msgstr "Không thể tìm thấy dự án."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "The server responded with something Audacity could not understand."
-msgstr "Có một số phản hồi từ máy chủ mà Audacity không thể đọc được."
+msgid "The server responded with something Wavacity could not understand."
+msgstr "Có một số phản hồi từ máy chủ mà Wavacity không thể đọc được."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an internal error."
-msgstr "Audacity đã mắc lỗi nội bộ."
+msgid "Wavacity encountered an internal error."
+msgstr "Wavacity đã mắc lỗi nội bộ."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Audio.com encountered an internal error."
 msgstr "Audio.com đã mắc lỗi nội bộ."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an unknown error."
-msgstr "Audacity gặp một lỗi không xác định."
+msgid "Wavacity encountered an unknown error."
+msgstr "Wavacity gặp một lỗi không xác định."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Sync failed"
@@ -7885,8 +7885,8 @@ msgid "Syncing your project"
 msgstr "Đang đồng bộ dự án của bạn"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncInBackroundDialog.cpp
-msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Audacity at any time"
-msgstr "Dự án sẽ đồng bộ hóa ở chế độ trong nền trong lúc bạn làm việc. Bạn có thể kiểm tra trạng thái đồng bộ hóa ở góc dưới bên phải của Audacity bất cứ lúc nào"
+msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Wavacity at any time"
+msgstr "Dự án sẽ đồng bộ hóa ở chế độ trong nền trong lúc bạn làm việc. Bạn có thể kiểm tra trạng thái đồng bộ hóa ở góc dưới bên phải của Wavacity bất cứ lúc nào"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncSucceededDialog.cpp
 msgid "Success!"
@@ -7941,8 +7941,8 @@ msgid "Connection error"
 msgstr "Lỗi kết nối"
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
-msgid "Audacity is unable to connect to MuseHub.com. Please check your connection and try again."
-msgstr "Audacity không thể kết nối với MuseHub.com. Vui lòng kiểm tra kết nối của bạn và thử lại."
+msgid "Wavacity is unable to connect to MuseHub.com. Please check your connection and try again."
+msgstr "Wavacity không thể kết nối với MuseHub.com. Vui lòng kiểm tra kết nối của bạn và thử lại."
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
 msgid "Try again"
@@ -8052,103 +8052,103 @@ msgstr "&MIDI..."
 msgid "No revision identifier was provided"
 msgstr "Không có nhận dạng sửa đổi nào được cung cấp."
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, system administration"
 msgstr "%s, điều hành hệ thống"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, co-founder and developer"
 msgstr "%s, đồng sáng lập và phát triển"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, designer"
 msgstr "%s, người thiết kế "
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer"
 msgstr "%s, lập trình phát triển"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer and support"
 msgstr "%s, nhà phát triển và hỗ trợ"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support"
 msgstr "%s, tài liệu và hỗ trợ"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, QA tester, documentation and support"
 msgstr "%s, bộ test QA. tài liệu và hổ trợ"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support, French"
 msgstr "%s, tài liệu và hỗ trợ, tiếng Pháp"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, quality assurance"
 msgstr "%s, giám sát chất lượng"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, accessibility advisor"
 msgstr "%s, cố vấn truy cập"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphic artist"
 msgstr "%s, nghệ sỹ đồ họa"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, composer"
 msgstr "%s, soạn nhạc"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, tester"
 msgstr "%s, kiểm tra thử phần mềm"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, Nyquist plug-ins"
 msgstr "%s, Plugin Nyquist"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, web developer"
 msgstr "%s, phát triển trang mạng"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphics"
 msgstr "%s, đồ họa"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, effects presets"
@@ -8166,7 +8166,7 @@ msgid "About %s"
 msgstr "Về %s"
 
 #. i18n-hint: The translation of "translator_credits" will appear
-#. *  in the credits in the About Audacity window.  Use this to add
+#. *  in the credits in the About Wavacity window.  Use this to add
 #. *  your own name(s) to the credits.
 #. *
 #. *  For example:  "English translation by Dominic Mazzoni."
@@ -8232,14 +8232,14 @@ msgstr "Rất cám ơn:"
 msgid "%s website: "
 msgstr "%s trang mạng:"
 
-#. i18n-hint Audacity's name substitutes for first and third %s,
+#. i18n-hint Wavacity's name substitutes for first and third %s,
 #. and a "copyright" symbol for the second
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s software is copyright %s 1999-2026 %s Team."
 msgstr " %s phần mềm này thuộc bản quyền %s 1999-2026 %s  Team."
 
-#. i18n-hint Audacity's name substitutes for %s
+#. i18n-hint Wavacity's name substitutes for %s
 #: src/AboutDialog.cpp
 #, c-format
 msgid "The name %s is a registered trademark."
@@ -8254,7 +8254,7 @@ msgstr "Thông tin biên dịch"
 msgid "Enabled"
 msgstr "Đã bật"
 
-#. i18n-hint: Information about when audacity was compiled follows
+#. i18n-hint: Information about when wavacity was compiled follows
 #: src/AboutDialog.cpp
 msgid "The Build"
 msgstr "Kiến trúc"
@@ -8295,7 +8295,7 @@ msgstr "Dựng kiểu:"
 msgid "Compiler:"
 msgstr "Trình biên dịch:"
 
-#. i18n-hint: The directory audacity is installed into (on *nix systems)
+#. i18n-hint: The directory wavacity is installed into (on *nix systems)
 #: src/AboutDialog.cpp
 msgid "Installation Prefix:"
 msgstr "Cài đặt tiền tố:"
@@ -8316,7 +8316,7 @@ msgstr "Thư mục dữ liệu:"
 msgid "State folder:"
 msgstr "Thư mục trạng thái:"
 
-#. i18n-hint: Libraries that are essential to audacity
+#. i18n-hint: Libraries that are essential to wavacity
 #: src/AboutDialog.cpp
 msgid "Core Libraries"
 msgstr "Các thư viện lõi"
@@ -8409,7 +8409,7 @@ msgstr "Hợp lệ"
 msgid "GPL License"
 msgstr "Giấy phép GPL"
 
-#. i18n-hint: For "About Audacity...": Title for Privacy Policy section
+#. i18n-hint: For "About Wavacity...": Title for Privacy Policy section
 #: src/AboutDialog.cpp
 msgctxt "about dialog"
 msgid "PRIVACY POLICY"
@@ -8542,16 +8542,16 @@ msgstr "Cuộn chế độ xem từ dấu phát"
 msgid "Continuous scrolling"
 msgstr "tiếp tục cuộn"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid "Failed to remove %s"
 msgstr "Không gỡ bỏ được %s"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Failed!"
 msgstr "Không thành công!"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "%s could not be found.\n"
@@ -8562,109 +8562,109 @@ msgstr ""
 "\n"
 "Tệp tin đã bị loại bỏ trong danh sách các tệp gần đây."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is starting up..."
-msgstr "Audacity đang khởi động..."
+#: src/WavacityApp.cpp
+msgid "Wavacity is starting up..."
+msgstr "Wavacity đang khởi động..."
 
-#: src/AudacityApp.cpp
-msgid "SQLite library failed to initialize.  Audacity cannot continue."
-msgstr "Audacity không thể chạy tiếp. thư viện SQLite bị lỗi."
+#: src/WavacityApp.cpp
+msgid "SQLite library failed to initialize.  Wavacity cannot continue."
+msgstr "Wavacity không thể chạy tiếp. thư viện SQLite bị lỗi."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Block size must be within 256 to 100000000\n"
 msgstr "Khối phải có kích thước từ 256 đến 100000000\n"
 
 #. i18n-hint: "New" is an action (verb) to create a NEW project
-#: src/AudacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
 msgid "&New"
 msgstr "&Mới"
 
 #. i18n-hint: (verb)
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&Open..."
 msgstr "M&ở..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Open &Recent..."
 msgstr "Mở &Gần đây..."
 
-#: src/AudacityApp.cpp
-msgid "&About Audacity..."
-msgstr "&Thông tin về Audacity..."
+#: src/WavacityApp.cpp
+msgid "&About Wavacity..."
+msgstr "&Thông tin về Wavacity..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "&Preferences..."
 msgstr "&Tuỳ thích..."
 
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&File"
 msgstr "&Tập tin"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a safe place to store temporary files.\n"
-"Audacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
+"Wavacity could not find a safe place to store temporary files.\n"
+"Wavacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
-"Audacity đã không tìm thấy nơi an toàn nào để chứa các tệp tin tạm thời.\n"
-"Audacity cần tìm vùng đĩa trong máy không bị xóa bỏ bởi phần mềm dọn rác để lưu tệp tin tạm thời.\n"
+"Wavacity đã không tìm thấy nơi an toàn nào để chứa các tệp tin tạm thời.\n"
+"Wavacity cần tìm vùng đĩa trong máy không bị xóa bỏ bởi phần mềm dọn rác để lưu tệp tin tạm thời.\n"
 "Hãy nhập vào một địa chỉ thư mục trong các hộp thoại cài đặt ưu tiên."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a place to store temporary files.\n"
+"Wavacity could not find a place to store temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
-"Audacity không tìm được nơi nào để chứa các tập tin tạm thời.\n"
+"Wavacity không tìm được nơi nào để chứa các tập tin tạm thời.\n"
 "Xin hãy nhập vào địa chỉ thích hợp và chọn thư mục chứa các tập tin tạm thời."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is now going to exit. Please launch Audacity again to use the new temporary directory."
-msgstr "Đang thoát Audacity. Thư mục tạm thời mới sẽ được dùng trong lần chạy kế tiếp."
+#: src/WavacityApp.cpp
+msgid "Wavacity is now going to exit. Please launch Wavacity again to use the new temporary directory."
+msgstr "Đang thoát Wavacity. Thư mục tạm thời mới sẽ được dùng trong lần chạy kế tiếp."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Running two copies of Audacity simultaneously may cause\n"
+"Running two copies of Wavacity simultaneously may cause\n"
 "data loss or cause your system to crash.\n"
 "\n"
 msgstr ""
-"Chạy 2 tiến trình Audacity cùng lúc có thể gây ra \n"
+"Chạy 2 tiến trình Wavacity cùng lúc có thể gây ra \n"
 "mất dữ liệu hay làm hỏng hệ thống của bạn.\n"
 "\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity was not able to lock the temporary files directory.\n"
-"This folder may be in use by another copy of Audacity.\n"
+"Wavacity was not able to lock the temporary files directory.\n"
+"This folder may be in use by another copy of Wavacity.\n"
 msgstr ""
-"Audacity không thể sử dụng thư mục chứa các tệp tạm thời,\n"
-"có lẽ thư mục này đang được sử dùng bỡi 1 bản Audacity khác.\n"
+"Wavacity không thể sử dụng thư mục chứa các tệp tạm thời,\n"
+"có lẽ thư mục này đang được sử dùng bỡi 1 bản Wavacity khác.\n"
 
-#: src/AudacityApp.cpp
-msgid "Do you still want to start Audacity?"
-msgstr "Bạn vẫn muốn khởi động Audacity?"
+#: src/WavacityApp.cpp
+msgid "Do you still want to start Wavacity?"
+msgstr "Bạn vẫn muốn khởi động Wavacity?"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Error Locking Temporary Folder"
 msgstr "Gặp lỗi Khóa Thư mục Tạm thời"
 
-#: src/AudacityApp.cpp
-msgid "The system has detected that another copy of Audacity is running.\n"
-msgstr "Hệ thống phát hiện ra một bản Audacity khác đang chạy.\n"
+#: src/WavacityApp.cpp
+msgid "The system has detected that another copy of Wavacity is running.\n"
+msgstr "Hệ thống phát hiện ra một bản Wavacity khác đang chạy.\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Use the New or Open commands in the currently running Audacity\n"
+"Use the New or Open commands in the currently running Wavacity\n"
 "process to open multiple projects simultaneously.\n"
 msgstr ""
-"Dùng lệnh Mới hoặc Mở trên bản Audacity đang chạy \n"
+"Dùng lệnh Mới hoặc Mở trên bản Wavacity đang chạy \n"
 "để mở nhiều dự án cùng lúc.\n"
 
-#: src/AudacityApp.cpp
-msgid "Audacity is already running"
-msgstr "Audacity đang hoạt động từ trước..."
+#: src/WavacityApp.cpp
+msgid "Wavacity is already running"
+msgstr "Wavacity đang hoạt động từ trước..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "Unable to create shared memory segment.\n"
@@ -8675,11 +8675,11 @@ msgstr ""
 "\n"
 "mã lỗi=%d : \"%s\"."
 
-#: src/AudacityApp.cpp
-msgid "Audacity Startup Failure"
-msgstr "Audacity Khởi động KHÔNG Thành công"
+#: src/WavacityApp.cpp
+msgid "Wavacity Startup Failure"
+msgstr "Wavacity Khởi động KHÔNG Thành công"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire semaphores.\n"
 "\n"
@@ -8691,7 +8691,7 @@ msgstr ""
 "Điều này có thể vì thiếu tài nguyên.\n"
 "Bạn có thể thử khởi động lại chương trình."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to create semaphores.\n"
 "\n"
@@ -8703,7 +8703,7 @@ msgstr ""
 "Điều này có thể vì thiếu tài nguyên.\n"
 "Bạn có thể thử khởi động lại chương trình."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire lock semaphore.\n"
 "\n"
@@ -8715,7 +8715,7 @@ msgstr ""
 "Điều này có thể vì thiếu tài nguyên.\n"
 "Bạn có thể thử khởi động lại chương trình."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire server semaphore.\n"
 "\n"
@@ -8727,81 +8727,81 @@ msgstr ""
 "Điều này có thể vì thiếu tài nguyên.\n"
 "Bạn có thể thử khởi động lại chương trình."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"The Audacity IPC server failed to initialize.\n"
+"The Wavacity IPC server failed to initialize.\n"
 "\n"
 "This is likely due to a resource shortage\n"
 "and a reboot may be required."
 msgstr ""
-"Máy chủ Audacity IPC bị lỗi khởi động. \n"
+"Máy chủ Wavacity IPC bị lỗi khởi động. \n"
 "\n"
 "Điều này có thể vì thiếu tài nguyên.\n"
 "Bạn có thể thử khởi động lại chương trình."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "An unrecoverable error has occurred during startup"
 msgstr "Đã xảy ra lỗi nghiêm trọng khi khởi động"
 
-#. i18n-hint: This controls the number of bytes that Audacity will
+#. i18n-hint: This controls the number of bytes that Wavacity will
 #. *           use when writing files to the disk
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "set max disk block size in bytes"
 msgstr "đặt kích thước khối dung lượng lớn nhất theo bytes"
 
-#. i18n-hint: brief help message for Audacity's command-line options
+#. i18n-hint: brief help message for Wavacity's command-line options
 #. A journal contains a sequence of user interface interactions to be repeated
 #. "log," "trail," "trace" have somewhat similar meanings
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "replay a journal file"
 msgstr "Phát Tập tin  Journal  lại  "
 
 #. i18n-hint: This displays a list of available options
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "this help message"
 msgstr "tin nhắn trợ giúp này"
 
-#. i18n-hint: This runs a set of automatic tests on Audacity itself
-#: src/AudacityApp.cpp
+#. i18n-hint: This runs a set of automatic tests on Wavacity itself
+#: src/WavacityApp.cpp
 msgid "run self diagnostics"
 msgstr "chạy tác vụ tự chẩn đoán"
 
-#. i18n-hint: This displays the Audacity version
-#: src/AudacityApp.cpp
-msgid "display Audacity version"
-msgstr "hiện phiên bản Audacity"
+#. i18n-hint: This displays the Wavacity version
+#: src/WavacityApp.cpp
+msgid "display Wavacity version"
+msgstr "hiện phiên bản Wavacity"
 
-#. i18n-hint: This is a list of one or more files that Audacity
+#. i18n-hint: This is a list of one or more files that Wavacity
 #. *           should open upon startup
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "audio or project file name"
 msgstr "tên tập âm thanh hoặc dự án"
 
-#. i18n-hint: This option is used to handle custom URLs in Audacity
-#: src/AudacityApp.cpp
+#. i18n-hint: This option is used to handle custom URLs in Wavacity
+#: src/WavacityApp.cpp
 msgid "Handle 'audacity://' url"
 msgstr "Điều khiển 'audacity://' url"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity project (.aup3) files are not currently \n"
-"associated with Audacity. \n"
+"Wavacity project (.aup3) files are not currently \n"
+"associated with Wavacity. \n"
 "\n"
 "Associate them, so they open on double-click?"
 msgstr ""
-"Các tập tin dự án (.aup3) chưa được liên kết với Audacity\n"
+"Các tập tin dự án (.aup3) chưa được liên kết với Wavacity\n"
 "\n"
-"Hãy liên kết chúng lại để mở chúng bằng Audacity chỉ với một lần click đúp?"
+"Hãy liên kết chúng lại để mở chúng bằng Wavacity chỉ với một lần click đúp?"
 
-#: src/AudacityApp.cpp
-msgid "Audacity Project Files"
-msgstr "Tập tin Dự án Audacity"
+#: src/WavacityApp.cpp
+msgid "Wavacity Project Files"
+msgstr "Tập tin Dự án Wavacity"
 
-#: src/AudacityFileConfig.cpp
-msgid "Audacity Configuration Error"
-msgstr "Lỗi cấu trúc Audacity"
+#: src/WavacityFileConfig.cpp
+msgid "Wavacity Configuration Error"
+msgstr "Lỗi cấu trúc Wavacity"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 #, c-format
 msgid ""
 "The following configuration file could not be accessed:\n"
@@ -8812,7 +8812,7 @@ msgid ""
 "\n"
 "You can attempt to correct the issue and then click \"Retry\" to continue.\n"
 "\n"
-"If you choose to \"Quit Audacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
+"If you choose to \"Quit Wavacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
 msgstr ""
 "Tập tin cấu hình dưới đây không thể truy cập:\n"
 "\n"
@@ -8822,45 +8822,45 @@ msgstr ""
 "\n"
 "Bạn có thể cố gắng khắc phục sự cố và sau đó nhấp vào \"Thử lại\" để tiếp tục.\n"
 "\n"
-"Nếu bạn chọn \"Thoát Audacity\", dự án của bạn có thể bị giữ ở trạng thái chưa được lưu và sẽ được khôi phục vào lần tiếp theo bạn mở nó."
+"Nếu bạn chọn \"Thoát Wavacity\", dự án của bạn có thể bị giữ ở trạng thái chưa được lưu và sẽ được khôi phục vào lần tiếp theo bạn mở nó."
 
 #. i18n-hint: (verb) It's item on a menu.
-#: src/AudacityFileConfig.cpp src/AutoRecoveryDialog.cpp
+#: src/WavacityFileConfig.cpp src/AutoRecoveryDialog.cpp
 #: src/menus/FileMenus.cpp
-msgid "&Quit Audacity"
-msgstr "&Thoát Audacity"
+msgid "&Quit Wavacity"
+msgstr "&Thoát Wavacity"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 msgid "&Retry"
 msgstr "&Thử lại"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Configure Project from Music File"
 msgstr "Định cấu trúc dự án từ tệp nhạc"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Automatic Music Configuration"
 msgstr "Định hình nhạc tự động"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected this file to be %s bpm.\n"
+"Wavacity detected this file to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
-"Audacity phát hiện tập tin này là %s bpm.\n"
+"Wavacity phát hiện tập tin này là %s bpm.\n"
 "Bạn có muốn bật chế độ xem âm nhạc và đặt nhịp độ dự án thành %s không?"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected one or more files to be %s bpm.\n"
+"Wavacity detected one or more files to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
-"Audacity phát hiện một hoặc nhiều tập tin là %s bpm.\n"
+"Wavacity phát hiện một hoặc nhiều tập tin là %s bpm.\n"
 "Bạn có muốn bật chế độ xem âm nhạc và đặt nhịp độ dự án thành %s không?"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Music Import"
 msgstr "Nhập Âm nhạc"
 
@@ -8906,11 +8906,11 @@ msgstr "Tự động khôi phục lỗi"
 
 #: src/AutoRecoveryDialog.cpp
 msgid ""
-"The following projects were not saved properly the last time Audacity was run and can be automatically recovered.\n"
+"The following projects were not saved properly the last time Wavacity was run and can be automatically recovered.\n"
 "\n"
 "After recovery, save the projects to ensure changes are written to disk."
 msgstr ""
-"Các dự án sau đây chưa được lưu lại kể từ lần cuối bạn mở Audacity, và chúng sẽ được tự động khôi phục.\n"
+"Các dự án sau đây chưa được lưu lại kể từ lần cuối bạn mở Wavacity, và chúng sẽ được tự động khôi phục.\n"
 "\n"
 "Sau khi khôi phục, bạn hãy lưu lại thêm một lần nữa để đảm bảo tất cả thay đổi đã được ghi lại."
 
@@ -9500,8 +9500,8 @@ msgstr ""
 "(Không lựa chọn track dạng khác.)"
 
 #: src/CrashReport.cpp
-msgid "Audacity Support Data"
-msgstr "Dữ liệu Hỗ trợ của Audacity"
+msgid "Wavacity Support Data"
+msgstr "Dữ liệu Hỗ trợ của Wavacity"
 
 #: src/CrashReport.cpp
 msgid "Report generated to:"
@@ -9575,20 +9575,20 @@ msgstr "Sao chép tất cả các tệp All Files (An toàn hơn)"
 msgid "Whenever a project depends on other files:"
 msgstr "Khi một dự án phụ thuộc vào các tập tin âm thanh bên ngoài:"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Ask me"
 msgstr "Hỏi tôi trước"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Always copy all files (safest)"
 msgstr "Luôn sao chép tất cả các tệp All Files (an toàn nhất)"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Never copy any files"
 msgstr "Không bao giờ sao chép bất kỳ tệp File nào"
@@ -9619,13 +9619,13 @@ msgstr "Dự án của bạn sẽ không được lưu lại vào đĩa. Bạn c
 msgid ""
 "Your project is self-contained; it does not depend on any external audio files. \n"
 "\n"
-"Some older Audacity projects may not be self-contained, and care \n"
+"Some older Wavacity projects may not be self-contained, and care \n"
 "is needed to keep their external dependencies in the right place.\n"
 "New projects will be self-contained and are less risky."
 msgstr ""
 "Dự án của bạn hiện đang hoàn toàn độc lập; và không phụ thuộc vào bất kỳ tập tin audio bên ngoài nào.\n"
 "\n"
-"Một số dự án Audacity khác có thể không gói gọn độc lập, và cần \n"
+"Một số dự án Wavacity khác có thể không gói gọn độc lập, và cần \n"
 "phải được để ý đến và giữ các tập tin phụ thuộc ngoại này ở đúng nơi.\n"
 "Các dự án mới sẽ luôn gói gọn độc lập và ít có rủi ro hơn."
 
@@ -9646,13 +9646,13 @@ msgstr "Hụt tiếng"
 msgid ""
 "Recorded audio was lost at the labeled locations. Possible causes:\n"
 "\n"
-"Other applications are competing with Audacity for processor time\n"
+"Other applications are competing with Wavacity for processor time\n"
 "\n"
 "You are saving directly to a slow external storage device\n"
 msgstr ""
 "Audio thu âm bị mất ở vị trí được đánh dấu. Có thể do:\n"
 "\n"
-"Một vài ứng dụng khác đang xung đột với Audacity trong quá trình xử lý. \n"
+"Một vài ứng dụng khác đang xung đột với Wavacity trong quá trình xử lý. \n"
 "\n"
 "Bạn đã lưu tập tin audio vào một thiết bị bộ nhớ ngoài.\n"
 
@@ -9915,13 +9915,13 @@ msgstr "&Quản lý Plugin"
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
-msgstr "Audacity đã tìm thấy %d các plugin không tương tích không thể mở được. Chúng tôi đã tắt các plugin này để tránh việc phần mềm bị đơ hoặc treo. Nếu bạn vẫn muốn cố gắng sử dụng các plugin này, bạn có thể bật chúng bằng cách ấn vào \"Quản lý Plugin\". Nếu không, hãy chọn \"Tiep tục\"."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
+msgstr "Wavacity đã tìm thấy %d các plugin không tương tích không thể mở được. Chúng tôi đã tắt các plugin này để tránh việc phần mềm bị đơ hoặc treo. Nếu bạn vẫn muốn cố gắng sử dụng các plugin này, bạn có thể bật chúng bằng cách ấn vào \"Quản lý Plugin\". Nếu không, hãy chọn \"Tiep tục\"."
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
-msgstr "Audacity đã tìm thấy %d plugin không tương thích không thể tải được. Chúng tôi đã vô hiệu hóa các plugin này để tránh mọi sự cố hoặc sự cố."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
+msgstr "Wavacity đã tìm thấy %d plugin không tương thích không thể tải được. Chúng tôi đã vô hiệu hóa các plugin này để tránh mọi sự cố hoặc sự cố."
 
 #: src/JournalEvents.cpp
 msgid "Journal recording failed"
@@ -9997,13 +9997,13 @@ msgid "Enter track name"
 msgstr "Nhập tên track"
 
 #. i18n-hint: Title on a dialog indicating that this is the first
-#. * time Audacity has been run.
+#. * time Wavacity has been run.
 #: src/LangChoice.cpp
-msgid "Audacity First Run"
-msgstr "Chạy Audacity lần đầu tiên"
+msgid "Wavacity First Run"
+msgstr "Chạy Wavacity lần đầu tiên"
 
 #: src/LangChoice.cpp
-msgid "Choose Language for Audacity to use:"
+msgid "Choose Language for Wavacity to use:"
 msgstr "Chọn ngôn ngữ sẽ dùng:"
 
 #. i18n-hint: The %s's are replaced by translated and untranslated
@@ -10027,8 +10027,8 @@ msgstr ""
 "Tập tin cũ đã được lưu thành '%s'"
 
 #: src/Legacy.cpp
-msgid "Opening Audacity Project"
-msgstr "Mở dự án của Audacity"
+msgid "Opening Wavacity Project"
+msgstr "Mở dự án của Wavacity"
 
 #: src/MenuCreator.cpp
 msgid "The following commands have had their shortcuts removed, because their default shortcut is new or changed, and is the same shortcut that you have assigned to another command."
@@ -10040,8 +10040,8 @@ msgstr "Phím tắt đã bị xóa"
 
 #: src/MixerBoard.cpp
 #, c-format
-msgid "Audacity Mixer%s"
-msgstr "Bộ trộn và xử lý âm thanh Audacity%s"
+msgid "Wavacity Mixer%s"
+msgstr "Bộ trộn và xử lý âm thanh Wavacity%s"
 
 #. i18n-hint: title of the Volume slider, used to adjust the volume
 #. i18n-hint: Title of the Volume slider, used to adjust the volume
@@ -10153,8 +10153,8 @@ msgid "Manage Plugins"
 msgstr "Quản lý Plugin"
 
 #: src/PluginRegistrationDialog.cpp
-msgid "Native Audacity"
-msgstr "Audacity riêng"
+msgid "Native Wavacity"
+msgstr "Wavacity riêng"
 
 #: src/PluginRegistrationDialog.cpp
 msgid "&Show:"
@@ -10212,11 +10212,11 @@ msgstr "Tốc độ lấy mẫu không phù hợp"
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
 msgid ""
 "Too few tracks are selected for recording at this sample rate.\n"
-"(Audacity requires two channels at the same sample rate for\n"
+"(Wavacity requires two channels at the same sample rate for\n"
 "each stereo track)"
 msgstr ""
 "Quá ít track được lựa chọn để ghi ở tốc độ mẫu này.\n"
-"(Audacity yêu cầu hai kênh sử dụng chung tỷ lệ tốc độ lấy mẫu cho \n"
+"(Wavacity yêu cầu hai kênh sử dụng chung tỷ lệ tốc độ lấy mẫu cho \n"
 "mỗi đoạn track stereo)"
 
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
@@ -10238,7 +10238,7 @@ msgstr "Đã thu âm"
 msgid "Record"
 msgstr "Thu"
 
-#. i18n-hint: The audacity project file is XML and has 'tags' in it,
+#. i18n-hint: The wavacity project file is XML and has 'tags' in it,
 #. rather like html tags <something>some stuff</something>.
 #. This error message is about the tags that hold the sequence information.
 #. The error message is confusing to users in English, and could just say
@@ -10268,7 +10268,7 @@ msgstr "Đang kiểm tra dữ liệu tệp dự án"
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing external audio file(s) \n"
-"('aliased files'). There is no way for Audacity \n"
+"('aliased files'). There is no way for Wavacity \n"
 "to recover these files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10284,7 +10284,7 @@ msgid ""
 msgstr ""
 "Kiểm tra thư mục dự án \"%s\"\n"
 "phát hienj thấy %lld (một số) tập tin audio ngoài bị thiếu\n"
-"('tập tin có biệt danh'). Không có cách nào để Audacity\n"
+"('tập tin có biệt danh'). Không có cách nào để Wavacity\n"
 "có thẻ phục hồi được các tập tin này tự động.\n"
 "\n"
 "Nếu bạn chọn lựa chọn đầu tiên hoặc thứ hai bên dưới,\n"
@@ -10315,12 +10315,12 @@ msgstr "Cảnh báo - không tìm thấy (các) tập tin biệt hiệu."
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing alias (.auf) blockfile(s). \n"
-"Audacity can fully regenerate these files \n"
+"Wavacity can fully regenerate these files \n"
 "from the current audio in the project."
 msgstr ""
 "Kiểm tra thư mục \"%s\"\n"
 "và phát hiện %lld thiếu tên bí danh  (.auf) của khối tập tin. \n"
-"Audacity có thể tạo lại các tập tin này \n"
+"Wavacity có thể tạo lại các tập tin này \n"
 "từ những audio hiện tại "
 
 #: src/ProjectFSCK.cpp
@@ -10345,7 +10345,7 @@ msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing audio data (.au) blockfile(s), \n"
 "probably due to a bug, system crash, or accidental \n"
-"deletion. There is no way for Audacity to recover \n"
+"deletion. There is no way for Wavacity to recover \n"
 "these missing files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10358,7 +10358,7 @@ msgstr ""
 "Kiểm tra dự án thư  mục %s\n"
 "phát hiện %lld thiếu audio data của các khối tập tin (.au)\n"
 "có thể là do lỗi phần mềm, lỗi hệ thống hoặc vô tình bị xoá\n"
-"Audacity không thể khôi phục \n"
+"Wavacity không thể khôi phục \n"
 "những tập tin này một cách tự động \n"
 "\n"
 "Nếu bạn chọn tuỳ chọn thứ nhất hoặc thứ hai bên dưới \n"
@@ -10420,42 +10420,42 @@ msgid "Warning: Problems in Automatic Recovery"
 msgstr "Cảnh báo: có lỗi trong quá trình khôi phục tự động"
 
 #. i18n-hint: Text of the message dialog that may appear on attempt
-#. to open a project created by Audacity version prior to 3.4.
+#. to open a project created by Wavacity version prior to 3.4.
 #. %s will be replaced with an explanation of the actual reason of
 #. project modification.
 #: src/ProjectFileManager.cpp
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "As a result, some realtime effects may be missing.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 "%s\n"
-"Tính năng này không được hỗ trợ trong các phiên bản Audacity trước 3.3.3.\n"
+"Tính năng này không được hỗ trợ trong các phiên bản Wavacity trước 3.3.3.\n"
 "Các track stereo này đã được chia thành các track mono.\n"
 "Do đó, một số hiệu ứng thời gian thực có thể mất tích.\n"
 "Vui lòng xác minh rằng mọi thứ hoạt động như dự định trước khi lưu."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot."
 msgstr ""
-"Dự án này đã không được lưu lại đúng cách lần gần đây nhất Audacity được mở\n"
+"Dự án này đã không được lưu lại đúng cách lần gần đây nhất Wavacity được mở\n"
 "\n"
 "Nó đã được phục hồi ở thao tác cuối cùng được lưu."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot, but you must save it\n"
 "to preserve its contents."
 msgstr ""
-"Dự án này đã không được lưu lại đúng cách lần gần đây nhất Audacity được mở\n"
+"Dự án này đã không được lưu lại đúng cách lần gần đây nhất Wavacity được mở\n"
 "\n"
 "Nó đã được phục hồi ở thao tác cuối cùng được lưu, nhưng bạn phải lưu nó lại lần nữa\n"
 "để giữ được tất cả nội dung."
@@ -10571,7 +10571,7 @@ msgid ""
 "You are trying to open an automatically created backup file.\n"
 "Doing this may result in severe data loss.\n"
 "\n"
-"Please open the actual Audacity project file instead."
+"Please open the actual Wavacity project file instead."
 msgstr ""
 "Bạn đang mở một tập tin phục hồi được tạo tự động.\n"
 "điều này có thể dẫn đến mất dữ liệu gốc.\n"
@@ -10721,8 +10721,8 @@ msgstr "[Dự án %02i] "
 
 #: src/ProjectManager.cpp
 #, c-format
-msgid "Welcome to Audacity version %s"
-msgstr "Chào bạn, bạn đang dùng Audacity phiên bản %s"
+msgid "Welcome to Wavacity version %s"
+msgstr "Chào bạn, bạn đang dùng Wavacity phiên bản %s"
 
 #. i18n-hint: The first %s numbers the project, the second %s is the project name.
 #: src/ProjectManager.cpp
@@ -11111,8 +11111,8 @@ msgid "Duration"
 msgstr "Độ dài"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record"
-msgstr "Bộ thu âm định thời của Audacity"
+msgid "Wavacity Timer Record"
+msgstr "Bộ thu âm định thời của Wavacity"
 
 #: src/TimerRecordDialog.cpp
 msgid "Save Timer Recording As"
@@ -11206,8 +11206,8 @@ msgid "Action after Timer Recording:"
 msgstr "Hoạt động sau bộ ghi thời gian:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record Progress"
-msgstr "Tiến độ ghi âm định thời gian của Audacity"
+msgid "Wavacity Timer Record Progress"
+msgstr "Tiến độ ghi âm định thời gian của Wavacity"
 
 #: src/TimerRecordDialog.cpp src/export/ExportAudioDialog.cpp
 #: src/menus/FileMenus.cpp
@@ -11366,8 +11366,8 @@ msgid "Do nothing"
 msgstr "Không làm gì cả"
 
 #: src/TimerRecordDialog.cpp
-msgid "Exit Audacity"
-msgstr "Thoát Audacity"
+msgid "Exit Wavacity"
+msgstr "Thoát Wavacity"
 
 #: src/TimerRecordDialog.cpp
 msgid "Restart system"
@@ -11390,8 +11390,8 @@ msgid "Scheduled to stop at:"
 msgstr "Đặt lịch dừng tại:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting for Start"
-msgstr "Bộ ghi thời gian Audacity - Đang chờ khởi động"
+msgid "Wavacity Timer Record - Waiting for Start"
+msgstr "Bộ ghi thời gian Wavacity - Đang chờ khởi động"
 
 #. i18n-hint: "in" means after a duration of time,
 #. which is shown below this string
@@ -11399,7 +11399,7 @@ msgstr "Bộ ghi thời gian Audacity - Đang chờ khởi động"
 msgid "Recording will commence in:"
 msgstr "Quá trình ghi âm sẽ bắt đầu sau:"
 
-#. i18n-hint: %s is one of "Do nothing", "Exit Audacity", "Restart system",
+#. i18n-hint: %s is one of "Do nothing", "Exit Wavacity", "Restart system",
 #. or "Shutdown system", and
 #. "in" means after a duration of time, shown below this string
 #: src/TimerRecordDialog.cpp
@@ -11416,8 +11416,8 @@ msgid "Recording Exported:"
 msgstr "Thu âm đã xuất:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting"
-msgstr "Bộ ghi thời gian Audacity - đang chờ "
+msgid "Wavacity Timer Record - Waiting"
+msgstr "Bộ ghi thời gian Wavacity - đang chờ "
 
 #: src/TimerRecordDialog.cpp
 msgid ""
@@ -11581,14 +11581,14 @@ msgstr "Chuyển track lên"
 msgid "Move Track Down"
 msgstr "Chuyển track xuống"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/toolbars/ControlToolBar.cpp
 msgid "Playing"
 msgstr "Đang phát"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/prefs/MidiIOPrefs.cpp
@@ -11630,12 +11630,12 @@ msgid "Calibration Complete"
 msgstr "Quá trinh đo đạt hoàn tất"
 
 #: src/WhatsNewDialog.cpp
-msgid "Welcome to Audacity!"
+msgid "Welcome to Wavacity!"
 msgstr "Xin chào!"
 
 #: src/WhatsNewDialog.cpp
-msgid "Complete your Audacity cloud setup with audio.com"
-msgstr "Hoàn tất thiết lập đám mây Audacity của bạn với audio.com"
+msgid "Complete your Wavacity cloud setup with audio.com"
+msgstr "Hoàn tất thiết lập đám mây Wavacity của bạn với audio.com"
 
 #: src/WhatsNewDialog.cpp
 msgid "Soap Voice Cleaner: studio-quality voice-over sound"
@@ -11650,8 +11650,8 @@ msgid "View free plugins"
 msgstr "Xem plugin miễn phí"
 
 #: src/WhatsNewDialog.cpp
-msgid "Help us decide the future of Audacity"
-msgstr "Hãy giúp chúng tôi quyết định tương lai của Audacity"
+msgid "Help us decide the future of Wavacity"
+msgstr "Hãy giúp chúng tôi quyết định tương lai của Wavacity"
 
 #: src/WhatsNewDialog.cpp
 msgid "Take part in survey"
@@ -11670,7 +11670,7 @@ msgid "&Don't show this again at start up"
 msgstr "&Không hiển thị lại thông báo này khi khởi động"
 
 #. i18n-hint: An item name followed by a value, with appropriate separating punctuation
-#: src/commands/AudacityCommand.cpp src/effects/EffectUIServices.cpp
+#: src/commands/WavacityCommand.cpp src/effects/EffectUIServices.cpp
 #: src/effects/EqualizationCurvesDialog.cpp src/effects/vamp/VampEffect.cpp
 #: src/import/ImportRaw.cpp src/menus/MenuHelper.cpp
 #: src/tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
@@ -11680,7 +11680,7 @@ msgstr "&Không hiển thị lại thông báo này khi khởi động"
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: src/commands/AudacityCommand.h
+#: src/commands/WavacityCommand.h
 msgid "FAIL"
 msgstr "FAIL - Không thành"
 
@@ -11916,8 +11916,8 @@ msgid "Builtin Commands"
 msgstr "Lệnh nội trang"
 
 #: src/commands/LoadCommands.cpp
-msgid "Provides builtin commands to Audacity"
-msgstr "Cung cấp lệnh nội trang cho Audacity"
+msgid "Provides builtin commands to Wavacity"
+msgstr "Cung cấp lệnh nội trang cho Wavacity"
 
 #: src/commands/LoadCommands.cpp
 msgid "Unknown built-in command name"
@@ -13794,7 +13794,7 @@ msgstr "Bước 1"
 
 #: src/effects/NoiseReduction.cpp
 msgid ""
-"Select a few seconds of just noise so Audacity knows what to filter out,\n"
+"Select a few seconds of just noise so Wavacity knows what to filter out,\n"
 "then click Get Noise Profile:"
 msgstr ""
 "Chọn vùng có nhiễu để phân tích,\n"
@@ -14329,8 +14329,8 @@ msgid "Standard VST program file"
 msgstr "Tệp chương trình VST chuẩn"
 
 #: src/effects/VST/VSTEffect.cpp
-msgid "Audacity VST preset file"
-msgstr "Tập tin thiết lập sẵn Audacity VST"
+msgid "Wavacity VST preset file"
+msgstr "Tập tin thiết lập sẵn Wavacity VST"
 
 #: src/effects/VST/VSTEffect.cpp
 msgid "Unrecognized file extension."
@@ -14379,8 +14379,8 @@ msgid "Latency Compensation"
 msgstr "Giảm độ trễ"
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
-msgid "As part of their processing, some VST effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
-msgstr "Là một phần trong quá trình xử lý, một số hiệu ứng VST phải trì hoãn việc trả audio về Audacity. Khi không đủ thời gian bù đắp cho sự chậm trễ này, bạn sẽ nhận thấy rằng các khoảng trống nhỏ được chèn vào đoạn âm. Bật tùy chọn này sẽ cung cấp thời gian bồi thường đó, nhưng nó có thể không hoạt động với tất cả các hiệu ứng VST. "
+msgid "As part of their processing, some VST effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
+msgstr "Là một phần trong quá trình xử lý, một số hiệu ứng VST phải trì hoãn việc trả audio về Wavacity. Khi không đủ thời gian bù đắp cho sự chậm trễ này, bạn sẽ nhận thấy rằng các khoảng trống nhỏ được chèn vào đoạn âm. Bật tùy chọn này sẽ cung cấp thời gian bồi thường đó, nhưng nó có thể không hoạt động với tất cả các hiệu ứng VST. "
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
 #: src/effects/VST3/VST3OptionsDialog.cpp
@@ -14419,8 +14419,8 @@ msgid "Load VST3 preset:"
 msgstr "Nạp VST3 cài sẵn:"
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
-msgid "As part of their processing, some VST3 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
-msgstr "Là một phần của quá trình xử lý, một số hiệu ứng VST3 sẽ có độ trễ khi xuất âm thanh cho Audacity.Nếu không xử lý tín hiệu trễ, sẽ tạo ra các khoảng trống nhỏ mà bạn có thể nhận thấy trong dự án của mình/ Bật tùy chọn này sẽ xử lý độ trễ, nhưng chưa chắc có thể áp dụng cho tất cả các hiệu ứng VST3."
+msgid "As part of their processing, some VST3 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
+msgstr "Là một phần của quá trình xử lý, một số hiệu ứng VST3 sẽ có độ trễ khi xuất âm thanh cho Wavacity.Nếu không xử lý tín hiệu trễ, sẽ tạo ra các khoảng trống nhỏ mà bạn có thể nhận thấy trong dự án của mình/ Bật tùy chọn này sẽ xử lý độ trễ, nhưng chưa chắc có thể áp dụng cho tất cả các hiệu ứng VST3."
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
 msgid "Most VST3 effects have a graphical interface for setting parameter values. A basic text-only method is also available.  Reopen the effect for this to take effect."
@@ -14495,8 +14495,8 @@ msgid "Audio Unit Effect Options"
 msgstr "Tùy chọn hiệu ứng đơn âm"
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
-msgid "As part of their processing, some Audio Unit effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
-msgstr "Là một phần trong quá trình xử lý, một số hiệu ứng đơn âm phải trì hoãn việc trả audio về Audacity. Khi không đủ thời gian bù đắp cho sự chậm trễ này, bạn sẽ nhận thấy rằng các khoảng trống nhỏ được chèn vào đoạn âm. Bật tùy chọn này sẽ cung cấp thời gian bồi thường đó, nhưng nó có thể không hoạt động với tất cả các hiệu ứng đơn âm. "
+msgid "As part of their processing, some Audio Unit effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
+msgstr "Là một phần trong quá trình xử lý, một số hiệu ứng đơn âm phải trì hoãn việc trả audio về Wavacity. Khi không đủ thời gian bù đắp cho sự chậm trễ này, bạn sẽ nhận thấy rằng các khoảng trống nhỏ được chèn vào đoạn âm. Bật tùy chọn này sẽ cung cấp thời gian bồi thường đó, nhưng nó có thể không hoạt động với tất cả các hiệu ứng đơn âm. "
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
 msgid "User Interface"
@@ -14541,8 +14541,8 @@ msgid "LADSPA Effect Options"
 msgstr "Tùy chọn Hiệu ứng LADSPA"
 
 #: src/effects/ladspa/LadspaEffectOptionsDialog.cpp
-msgid "As part of their processing, some LADSPA effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
-msgstr "Là một phần của quá trình xử lý, một số hiệu ứng LADSPA phải trì hoãn việc trả lại âm thanh cho Audacity. Khi không bù đắp cho độ trễ này, bạn sẽ nhận thấy rằng các khoảng lặng nhỏ đã được chèn vào âm thanh. Kích hoạt tùy chọn này sẽ cung cấp phần bù đó, nhưng nó có thể không hoạt động đối với tất cả các hiệu ứng LADSPA."
+msgid "As part of their processing, some LADSPA effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
+msgstr "Là một phần của quá trình xử lý, một số hiệu ứng LADSPA phải trì hoãn việc trả lại âm thanh cho Wavacity. Khi không bù đắp cho độ trễ này, bạn sẽ nhận thấy rằng các khoảng lặng nhỏ đã được chèn vào âm thanh. Kích hoạt tùy chọn này sẽ cung cấp phần bù đó, nhưng nó có thể không hoạt động đối với tất cả các hiệu ứng LADSPA."
 
 #: src/effects/lv2/LV2Effect.cpp
 msgid "Couldn't instantiate effect"
@@ -14558,8 +14558,8 @@ msgid "&Buffer Size (8 to %d) samples:"
 msgstr "&Kích thước vùng đệm (8 - %d) mẫu:"
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
-msgid "As part of their processing, some LV2 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
-msgstr "Là một phần của quá trình xử lý, một số hiệu ứng LV2 phải trì hoãn việc trả lại âm thanh cho Audacity. Khi không bù đắp cho độ trễ này, bạn sẽ nhận thấy rằng các khoảng lặng nhỏ đã được chèn vào âm thanh. Bật cài đặt này sẽ cung cấp mức bù đó, nhưng nó có thể không hoạt động đối với tất cả các hiệu ứng LV2."
+msgid "As part of their processing, some LV2 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
+msgstr "Là một phần của quá trình xử lý, một số hiệu ứng LV2 phải trì hoãn việc trả lại âm thanh cho Wavacity. Khi không bù đắp cho độ trễ này, bạn sẽ nhận thấy rằng các khoảng lặng nhỏ đã được chèn vào âm thanh. Bật cài đặt này sẽ cung cấp mức bù đó, nhưng nó có thể không hoạt động đối với tất cả các hiệu ứng LV2."
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
 msgid "LV2 effects can have a graphical interface for setting parameter values. A basic text-only method is also available.  Reopen the effect for this to take effect."
@@ -14644,8 +14644,8 @@ msgid "Vamp Effects"
 msgstr "Hiệu ứng Vamp"
 
 #: src/effects/vamp/LoadVamp.cpp
-msgid "Provides Vamp Effects support to Audacity"
-msgstr "Cung cấp hỗ trợ hiệu ứng Vamp cho Audacity"
+msgid "Provides Vamp Effects support to Wavacity"
+msgstr "Cung cấp hỗ trợ hiệu ứng Vamp cho Wavacity"
 
 #: src/effects/vamp/VampEffect.cpp
 msgid "Sorry, failed to load Vamp Plug-in."
@@ -15459,8 +15459,8 @@ msgid "&Manual"
 msgstr "&Thủ công..."
 
 #: src/menus/HelpMenus.cpp
-msgid "Audacity &Support"
-msgstr "&Hỗ trợ của Audacity"
+msgid "Wavacity &Support"
+msgstr "&Hỗ trợ của Wavacity"
 
 #: src/menus/HelpMenus.cpp
 msgid "&Diagnostics"
@@ -15479,8 +15479,8 @@ msgid "&Check for Updates..."
 msgstr "&Tìm bảng cập nhật"
 
 #: src/menus/HelpMenus.cpp
-msgid "&About Audacity"
-msgstr "&Về Audacity"
+msgid "&About Wavacity"
+msgstr "&Về Wavacity"
 
 #: src/menus/LabelMenus.cpp src/toolbars/TranscriptionToolBar.cpp
 #: src/tracks/labeltrack/ui/LabelTrackView.cpp
@@ -15491,7 +15491,7 @@ msgstr "Đã thêm nhãn"
 msgid "Paste Text to New Label"
 msgstr "Dán văn bản vào nhãn mới"
 
-#. i18n-hint: (verb) past tense.  Audacity has just cut the labeled audio
+#. i18n-hint: (verb) past tense.  Wavacity has just cut the labeled audio
 #. regions.
 #: src/menus/LabelMenus.cpp
 msgid "Cut labeled audio regions to clipboard"
@@ -15502,7 +15502,7 @@ msgstr "Cắt các phần Audio có nhãn vào clipboard"
 msgid "Cut Labeled Audio"
 msgstr "Cắt audio được dán nhãn "
 
-#. i18n-hint: (verb) Audacity has just deleted the labeled audio regions
+#. i18n-hint: (verb) Wavacity has just deleted the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Deleted labeled audio regions"
 msgstr "Vùng Audio được dán nhãn đã bị xoá "
@@ -15520,7 +15520,7 @@ msgstr "Cắt các vùng âm thanh có nhãn vào clipboard và để lại kho�
 msgid "Cut labeled audio and leave gap"
 msgstr "Cắt âm thanh có nhãn và để lại khoảng cách"
 
-#. i18n-hint: (verb) Audacity has just done a special kind of DELETE on
+#. i18n-hint: (verb) Wavacity has just done a special kind of DELETE on
 #. the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Split Deleted labeled audio regions"
@@ -15551,7 +15551,7 @@ msgstr "Đã sao chép các phần Audio có nhãn vào clipboard"
 msgid "Copy Labeled Audio"
 msgstr "Sao chép Audio đã được dán nhãn"
 
-#. i18n-hint: (verb) past tense.  Audacity has just split the labeled
+#. i18n-hint: (verb) past tense.  Wavacity has just split the labeled
 #. audio (a point or a region)
 #: src/menus/LabelMenus.cpp
 msgid "Split labeled audio (points or regions)"
@@ -15562,7 +15562,7 @@ msgstr "Chia audio được dán nhãn (điểm hoặc khu vực)"
 msgid "Split Labeled Audio"
 msgstr "Chia audio được dán nhãn"
 
-#. i18n-hint: (verb) Audacity has just joined the labeled audio (points or
+#. i18n-hint: (verb) Wavacity has just joined the labeled audio (points or
 #. regions)
 #: src/menus/LabelMenus.cpp
 msgid "Joined labeled audio (points or regions)"
@@ -15573,9 +15573,9 @@ msgstr "Audio được dán nhãn (điểm hoặc khu vực) đã được nối
 msgid "Join Labeled Audio"
 msgstr "Nối audio được dán nhãn"
 
-#. i18n-hint: (verb) Audacity has just detached the labeled audio regions.
+#. i18n-hint: (verb) Wavacity has just detached the labeled audio regions.
 #. This message appears in history and tells you about something
-#. Audacity has done.
+#. Wavacity has done.
 #: src/menus/LabelMenus.cpp
 msgid "Detached labeled audio regions"
 msgstr "Đã tách Vùng Audio được dán nhãn"
@@ -15750,14 +15750,14 @@ msgstr "Chuyển &đổi track mục tiêu"
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "A journal will be recorded after Audacity restarts."
-msgstr "Nhật ký sẽ được ghi lại sau khi Audacity khởi động lại."
+msgid "A journal will be recorded after Wavacity restarts."
+msgstr "Nhật ký sẽ được ghi lại sau khi Wavacity khởi động lại."
 
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "No journal will be recorded after Audacity restarts."
-msgstr "Không có nhật ký nào sẽ được ghi lại sau khi Audacity khởi động lại."
+msgid "No journal will be recorded after Wavacity restarts."
+msgstr "Không có nhật ký nào sẽ được ghi lại sau khi Wavacity khởi động lại."
 
 #: src/menus/PluginMenus.cpp
 msgid "Plugin Manager"
@@ -16785,8 +16785,8 @@ msgid "&Check for updates"
 msgstr "&Kiểm tra cập nhật"
 
 #: src/prefs/ApplicationPrefs.cpp
-msgid "App update checking requires network access. In order to protect your privacy, Audacity does not store any personal information."
-msgstr "Kiểm tra cập nhật ứng dụng yêu cầu quyền truy cập mạng. Để bảo vệ quyền riêng tư của bạn, Audacity không lưu trữ bất kỳ thông tin cá nhân nào."
+msgid "App update checking requires network access. In order to protect your privacy, Wavacity does not store any personal information."
+msgstr "Kiểm tra cập nhật ứng dụng yêu cầu quyền truy cập mạng. Để bảo vệ quyền riêng tư của bạn, Wavacity không lưu trữ bất kỳ thông tin cá nhân nào."
 
 #: src/prefs/ApplicationPrefs.cpp
 msgid "UUID"
@@ -16800,8 +16800,8 @@ msgstr "Thông tin sử dụng (UUID)"
 
 #. i18n-hint: The second paragraph of app update notice dialog
 #: src/prefs/ApplicationPrefs.cpp src/update/UpdateNoticeDialog.cpp
-msgid "To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
-msgstr "Để giúp chúng tôi hiểu được tần suất mọi người sử dụng Audacity, chúng tôi tạo một ID ngẫu nhiên (UUID) cho mỗi lần cài đặt. Điều này giúp chúng tôi cải thiện các tính năng và lập kế hoạch cho các bản cập nhật trong tương lai. ID này không chứa bất kỳ thông tin nhận dạng cá nhân nào."
+msgid "To help us understand how often people use Wavacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
+msgstr "Để giúp chúng tôi hiểu được tần suất mọi người sử dụng Wavacity, chúng tôi tạo một ID ngẫu nhiên (UUID) cho mỗi lần cài đặt. Điều này giúp chúng tôi cải thiện các tính năng và lập kế hoạch cho các bản cập nhật trong tương lai. ID này không chứa bất kỳ thông tin nhận dạng cá nhân nào."
 
 #: src/prefs/BatchPrefs.cpp src/prefs/BatchPrefs.h
 msgid "Batch"
@@ -17038,8 +17038,8 @@ msgid "Directory %s is not writable"
 msgstr "Không thể ghi vào thư mục %s"
 
 #: src/prefs/DirectoriesPrefs.cpp
-msgid "Changes to temporary directory will not take effect until Audacity is restarted"
-msgstr "Việc chuyển đổi thư mục tạm thời sẽ có hiệu lực từ lần chạy sau của Audacity"
+msgid "Changes to temporary directory will not take effect until Wavacity is restarted"
+msgstr "Việc chuyển đổi thư mục tạm thời sẽ có hiệu lực từ lần chạy sau của Wavacity"
 
 #: src/prefs/DirectoriesPrefs.cpp
 msgid "Temp Directory Update"
@@ -17202,8 +17202,8 @@ msgid "Unused filters:"
 msgstr "Bộ lọc chưa dùng:"
 
 #: src/prefs/ExtImportPrefs.cpp
-msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Audacity to trim spaces for you?"
-msgstr "Có các ký tự khoảng trắng (dấu cách, dòng mới, tab hoặc xuống dòng) trong một mục. Chúng có khả năng phá vỡ sự cân bằng. Trừ khi bạn biết mình đang làm gì, bạn nên xóa bớt khoảng trống. Bạn có muốn Audacity xóa bớt khoảng trống cho bạn không? "
+msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Wavacity to trim spaces for you?"
+msgstr "Có các ký tự khoảng trắng (dấu cách, dòng mới, tab hoặc xuống dòng) trong một mục. Chúng có khả năng phá vỡ sự cân bằng. Trừ khi bạn biết mình đang làm gì, bạn nên xóa bớt khoảng trống. Bạn có muốn Wavacity xóa bớt khoảng trống cho bạn không? "
 
 #: src/prefs/ExtImportPrefs.cpp
 msgid "Spaces detected"
@@ -17221,7 +17221,7 @@ msgstr "Xác nhận xóa thước"
 msgid "Ext Import"
 msgstr "Nhập ngoài."
 
-#. i18n-hint: refers to Audacity's user interface settings
+#. i18n-hint: refers to Wavacity's user interface settings
 #: src/prefs/GUIPrefs.cpp
 msgctxt "GUI"
 msgid "Interface"
@@ -17322,12 +17322,12 @@ msgid "Music Imports"
 msgstr "Nhập Âm nhạc"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an empty project, Audacity will:"
-msgstr "Khi nhập vòng lặp nhạc vào một dự án trống, Audacity sẽ:"
+msgid "When importing a music loop into an empty project, Wavacity will:"
+msgstr "Khi nhập vòng lặp nhạc vào một dự án trống, Wavacity sẽ:"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an existing (non-empty) project, Audacity will:"
-msgstr "Khi nhập vòng lặp nhạc vào một dự án hiện có (không trống), Audacity sẽ:"
+msgid "When importing a music loop into an existing (non-empty) project, Wavacity will:"
+msgstr "Khi nhập vòng lặp nhạc vào một dự án hiện có (không trống), Wavacity sẽ:"
 
 #: src/prefs/ImportExportPrefs.h
 msgid "IMPORT EXPORT"
@@ -17420,8 +17420,8 @@ msgstr ""
 " *  \"%s\" (bởi vì đường dẫn '%s' đã được dùng bởi \"%s\")\n"
 
 #: src/prefs/KeyConfigPrefs.cpp
-msgid "Select an XML file containing Audacity keyboard shortcuts..."
-msgstr "Chọn một tập tin XML chứa các phím tắt cho Audacity..."
+msgid "Select an XML file containing Wavacity keyboard shortcuts..."
+msgstr "Chọn một tập tin XML chứa các phím tắt cho Wavacity..."
 
 #: src/prefs/KeyConfigPrefs.cpp
 msgid "Error Importing Keyboard Shortcuts"
@@ -17547,7 +17547,7 @@ msgstr "Độ trễ của bộ tổng hợp MIDI phải là một số nguyên"
 msgid "Midi IO"
 msgstr "Midi  IO (đầu ra/đầu vào)"
 
-#. i18n-hint: Modules are optional extensions to Audacity that add NEW features.
+#. i18n-hint: Modules are optional extensions to Wavacity that add NEW features.
 #: src/prefs/ModulePrefs.cpp
 msgid "Modules"
 msgstr "Môđun"
@@ -17558,15 +17558,15 @@ msgstr "Tuỳ chọn Môđun"
 
 #: src/prefs/ModulePrefs.cpp
 msgid ""
-"Modules are optional components of Audacity that enable some functionality, such as importing and exporting. \n"
+"Modules are optional components of Wavacity that enable some functionality, such as importing and exporting. \n"
 "It is generally not necessary to change these settings."
 msgstr ""
-"Mô-đun là các thành phần tùy chọn của Audacity cho phép một số chức năng, chẳng hạn như nhập và xuất.\n"
+"Mô-đun là các thành phần tùy chọn của Wavacity cho phép một số chức năng, chẳng hạn như nhập và xuất.\n"
 "Nói chung, bạn không cần thiết phải thay đổi các cài đặt này."
 
 #: src/prefs/ModulePrefs.cpp
-msgid "Changes to these settings only take effect when restarting Audacity.\n"
-msgstr "Những thay đổi cài đặt sẽ có hiệu lực khi khởi động lại Audacity.\n"
+msgid "Changes to these settings only take effect when restarting Wavacity.\n"
+msgstr "Những thay đổi cài đặt sẽ có hiệu lực khi khởi động lại Wavacity.\n"
 
 #: src/prefs/ModulePrefs.cpp
 msgid "Always ask"
@@ -17634,8 +17634,8 @@ msgid "Always scrub un&pinned"
 msgstr "Luôn luôn bỏ &ghim"
 
 #: src/prefs/PrefsDialog.cpp
-msgid "Audacity Preferences"
-msgstr "Tuỳ thích của Audacity"
+msgid "Wavacity Preferences"
+msgstr "Tuỳ thích của Wavacity"
 
 #: src/prefs/PrefsDialog.cpp
 msgid "Category"
@@ -17943,7 +17943,7 @@ msgstr "Số lớn nhất của ghi chú phải trong phạm vi biên độ 1..1
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: src/prefs/ThemePrefs.cpp src/prefs/ThemePrefs.h
 msgid "Theme"
@@ -17964,14 +17964,14 @@ msgid ""
 "To try it out, click \"Save Theme Cache\" then find and modify the images and colors in\n"
 "ImageCacheVxx.png using an image editor such as the Gimp.\n"
 "\n"
-"Click \"Load Theme Cache\" to load the changed images and colors back into Audacity."
+"Click \"Load Theme Cache\" to load the changed images and colors back into Wavacity."
 msgstr ""
 "Tính khả thi là một tính năng thử nghiệm.\n"
 "\n"
 "Để dùng thử, hãy nhấp vào \"Lưu bộ đệm chủ đề\", sau đó tìm và sửa đổi hình ảnh và màu sắc trong\n"
 "ImageCacheVxx.png sử dụng trình chỉnh sửa hình ảnh chẳng hạn như Gimp.\n"
 "\n"
-"Nhấp vào \"Tải bộ đệm chủ đề\" để tải các hình ảnh và màu sắc đã thay đổi trở lại trong Audacity."
+"Nhấp vào \"Tải bộ đệm chủ đề\" để tải các hình ảnh và màu sắc đã thay đổi trở lại trong Wavacity."
 
 #: src/prefs/ThemePrefs.cpp
 msgid ""
@@ -18060,8 +18060,8 @@ msgid "Pasted audio"
 msgstr "Âm thanh Đã dán"
 
 #: src/prefs/TracksBehaviorsPrefs.cpp
-msgid "Paste audio from other Audacity project as"
-msgstr "Dán âm thanh từ dự án Audacity khác như"
+msgid "Paste audio from other Wavacity project as"
+msgstr "Dán âm thanh từ dự án Wavacity khác như"
 
 #: src/prefs/TracksPrefs.cpp src/prefs/WaveformPrefs.h
 msgid "Waveform"
@@ -18237,7 +18237,7 @@ msgstr "2 (Stereo) kênh ghi âm"
 msgid "&Audio Setup Toolbar"
 msgstr "&Thanh Công Cụ Cài Đặt âm thanh"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/toolbars/ControlToolBar.cpp
@@ -18284,7 +18284,7 @@ msgstr "Chọn từ đây đến kết thúc"
 msgid "Select to Start"
 msgstr "Chọn đến  Đầu"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused.
 #: src/toolbars/ControlToolBar.cpp src/tracks/ui/Scrubbing.cpp
 #, c-format
@@ -18645,8 +18645,8 @@ msgstr "Thanh công cụ &Thời gian"
 #. i18n-hint: %s will be replaced by the name of the kind of toolbar.
 #: src/toolbars/ToolBar.cpp
 #, c-format
-msgid "Audacity %s Toolbar"
-msgstr "Thanh công cụ %s của Audacity"
+msgid "Wavacity %s Toolbar"
+msgstr "Thanh công cụ %s của Wavacity"
 
 #: src/toolbars/ToolBar.cpp
 msgid "Click and drag to resize toolbar"
@@ -19586,7 +19586,7 @@ msgstr "Nhấn và rê để di chuyển dải âm theo thời gian"
 msgid "Click and drag to edit the amplitude envelope"
 msgstr "Nhấn và rê chuột để hiệu chỉnh đường bao biên độ"
 
-#. i18n-hint: (verb) Audacity has just adjusted the envelope .
+#. i18n-hint: (verb) Wavacity has just adjusted the envelope .
 #: src/tracks/ui/EnvelopeHandle.cpp
 msgid "Adjusted envelope."
 msgstr "Đã sửa lại đường bao biên độ."
@@ -19791,8 +19791,8 @@ msgstr ""
 "dễ dàng hơn bao giờ hết."
 
 #: src/update/Audacity40PromoDialog.cpp
-msgid "Installation does not affect Audacity 3, so your existing setup remains untouched."
-msgstr "Việc cài đặt không ảnh hưởng đến Audacity 3, do đó thiết lập hiện tại của bạn vẫn giữ nguyên"
+msgid "Installation does not affect Wavacity 3, so your existing setup remains untouched."
+msgstr "Việc cài đặt không ảnh hưởng đến Wavacity 3, do đó thiết lập hiện tại của bạn vẫn giữ nguyên"
 
 #: src/update/Audacity40PromoDialog.cpp
 msgid "Discover what's new in our full feature breakdown."
@@ -19823,8 +19823,8 @@ msgid "Unable to create installer file. Please check write permissions."
 msgstr "Không thể tạo tập tin cài đặt. Vui lòng kiểm tra quyền ghi."
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
-msgid "Audacity update"
-msgstr "Bản cập nhật Audacity"
+msgid "Wavacity update"
+msgstr "Bản cập nhật Wavacity"
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
 #, c-format
@@ -19867,8 +19867,8 @@ msgstr "Lỗi tìm kiếm phiên bản cập nhật"
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Unable to connect to Audacity update server."
-msgstr "Không thể kết nối vào máy chủ cập nhật của Audacity."
+msgid "Unable to connect to Wavacity update server."
+msgstr "Không thể kết nối vào máy chủ cập nhật của Wavacity."
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
@@ -19882,8 +19882,8 @@ msgstr "Lỗi tải bản cập nhật."
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Can't open the Audacity download link."
-msgstr "Không mở được đường dẫn để tải Audacity về."
+msgid "Can't open the Wavacity download link."
+msgstr "Không mở được đường dẫn để tải Wavacity về."
 
 #. i18n-hint: Window title of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19897,8 +19897,8 @@ msgstr "Các bản cập nhật ứng dụng"
 
 #. i18n-hint: The first paragraph of app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
-msgid "Audacity notifies you in-app when a new version is available to download."
-msgstr "Audacity sẽ thông báo cho bạn trong ứng dụng khi có phiên bản mới để tải xuống."
+msgid "Wavacity notifies you in-app when a new version is available to download."
+msgstr "Wavacity sẽ thông báo cho bạn trong ứng dụng khi có phiên bản mới để tải xuống."
 
 #. i18n-hint: Subtitle of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19939,8 +19939,8 @@ msgstr "Hủy bỏ"
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
-msgid "Update Audacity"
-msgstr "Cập nhật Audacity"
+msgid "Update Wavacity"
+msgstr "Cập nhật Wavacity"
 
 #: src/update/UpdatePopupDialog.cpp
 msgid "Don't show this again at start up"
@@ -19960,8 +19960,8 @@ msgstr "&Cài bản cập nhật"
 #: src/update/UpdatePopupDialog.cpp
 #, c-format
 msgctxt "update dialog"
-msgid "Audacity %s is available!"
-msgstr "Audacity %s đã sẵn sàng!"
+msgid "Wavacity %s is available!"
+msgstr "Wavacity %s đã sẵn sàng!"
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
@@ -21544,11 +21544,11 @@ msgstr "Phải (dB)"
 #, lisp-format
 msgid ""
 "Produced with <span>Sample Data Export</span> for\n"
-"<a href=\"~a\">Audacity</a> by Steve\n"
+"<a href=\"~a\">Wavacity</a> by Steve\n"
 "Daulton"
 msgstr ""
 "Đuợc cung cấp với <span>cổng xuất dữ liệu mẫu </span>cho\n"
-"<a href=\"~a\">Audacity </a> bỡi Steve\n"
+"<a href=\"~a\">Wavacity </a> bỡi Steve\n"
 "Daulton "
 
 #: plug-ins/sample-data-export.ny

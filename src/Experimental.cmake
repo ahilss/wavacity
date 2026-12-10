@@ -14,7 +14,7 @@
 
   JKC: This file solves a problem of how to avoid forking the
   code base when working on new features e.g:
-    - Additional displays in Audacity
+    - Additional displays in Wavacity
     - Modular architecture.
   Add options in here for the new features, and make your code
   conditional on them with #ifdef.

@@ -11,8 +11,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_PACKED_ARRAY__
-#define __AUDACITY_PACKED_ARRAY__
+#ifndef __WAVACITY_PACKED_ARRAY__
+#define __WAVACITY_PACKED_ARRAY__
 
 #include <type_traits>
 

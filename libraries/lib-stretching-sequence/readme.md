@@ -51,7 +51,7 @@ flowchart LR
 This is the continuous forward scenario, and the most typical one.
 
 ## Backward access
-Audacity's _scrubbing_ feature allows users to play their tracks _backwards_. The code using `StretchingSequence` can make `StretchingSequence` aware of it. Then our implementation is easily extended to support backward requests: after 0 instead of pushing 1 we now push -1, then -2, and so on.
+Wavacity's _scrubbing_ feature allows users to play their tracks _backwards_. The code using `StretchingSequence` can make `StretchingSequence` aware of it. Then our implementation is easily extended to support backward requests: after 0 instead of pushing 1 we now push -1, then -2, and so on.
 ```mermaid
 flowchart LR
   subgraph delay[delay line]
@@ -71,6 +71,6 @@ In this situation, `StretchingSequence` will just do this: refill the buffer and
 ### Looping
 The most common situation where random access is necessary is looping.
 
-If the `StretchingSequence` could be told the loop boundaries, its implementation could be extended to avoid those state resets each time the cursor loops over.<br/>Quality-wise, if the raw audio looped without a click, then so would the stretched loop. (This would leave the responsibility on to the user to have smooth loops, though, which maybe isn't the best Audacity can do to ease the user experience. We may want to offer automated cross-fading, and not only for looping, but also to smoothly join clips together.)
+If the `StretchingSequence` could be told the loop boundaries, its implementation could be extended to avoid those state resets each time the cursor loops over.<br/>Quality-wise, if the raw audio looped without a click, then so would the stretched loop. (This would leave the responsibility on to the user to have smooth loops, though, which maybe isn't the best Wavacity can do to ease the user experience. We may want to offer automated cross-fading, and not only for looping, but also to smoothly join clips together.)
 
 Computationally, we explained above why a loop-unaware implementation would perform suboptimally. This may not be noticeable, though, in which case we may be better off with simpler code and more time to do something else.

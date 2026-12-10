@@ -13,5 +13,5 @@ set( SOURCES
 set( LIBRARIES
    PUBLIC
 )
-audacity_library( lib-concurrency "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-concurrency "${SOURCES}" "${LIBRARIES}"
    "" "" )

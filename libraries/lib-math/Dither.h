@@ -7,8 +7,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_DITHER_H__
-#define __AUDACITY_DITHER_H__
+#ifndef __WAVACITY_DITHER_H__
+#define __WAVACITY_DITHER_H__
 
 #include "SampleFormat.h"
 
@@ -46,4 +46,4 @@ public:
                unsigned int destStride = 1);
 };
 
-#endif /* __AUDACITY_DITHER_H__ */
+#endif /* __WAVACITY_DITHER_H__ */

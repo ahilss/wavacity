@@ -10,10 +10,10 @@
 BEGIN_EVENT_TABLE(TimerRecordExportDialog, wxDialogWrapper)
    EVT_BUTTON(wxID_OK, TimerRecordExportDialog::OnOK)
    EVT_BUTTON(EditMetadataID, TimerRecordExportDialog::OnEditMetadata)
-   EVT_COMMAND(ExportFilePanelID, AUDACITY_EXPORT_FORMAT_CHANGE_EVENT, TimerRecordExportDialog::OnFormatChanged)
+   EVT_COMMAND(ExportFilePanelID, WAVACITY_EXPORT_FORMAT_CHANGE_EVENT, TimerRecordExportDialog::OnFormatChanged)
 END_EVENT_TABLE()
 
-TimerRecordExportDialog::TimerRecordExportDialog(AudacityProject& project,
+TimerRecordExportDialog::TimerRecordExportDialog(WavacityProject& project,
                                      wxWindow* parent,
                                      wxWindowID winid)
    : wxDialogWrapper(parent, winid, XO("Export Audio"))

@@ -108,7 +108,7 @@ public:
       return {};
    }
 
-   AudacityAVRational GetSampleAspectRatio() const noexcept override
+   WavacityAVRational GetSampleAspectRatio() const noexcept override
    {
       if (mAVFrame != nullptr)
          return { mAVFrame->sample_aspect_ratio.num,

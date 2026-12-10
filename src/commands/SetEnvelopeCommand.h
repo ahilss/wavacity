@@ -32,7 +32,7 @@ public:
    bool VisitSettings( ConstSettingsVisitor & S ) override;
    void PopulateOrExchange(ShuttleGui & S) override;
 
-   // AudacityCommand overrides
+   // WavacityCommand overrides
    ManualPageID ManualPage() override {return L"Extra_Menu:_Scriptables_I#set_envelope";}
    bool ApplyInner(const CommandContext & context, Track &t) override;
 

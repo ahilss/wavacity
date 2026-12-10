@@ -23,4 +23,4 @@ list (APPEND LIBRARIES
 )
 
 
-audacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )
+wavacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )

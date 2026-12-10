@@ -10,8 +10,8 @@
   @brief Various operations on WaveTrack, needing only its public interface
 
 **********************************************************************/
-#ifndef __AUDACITY_WAVE_TRACK_UTILITIES__
-#define __AUDACITY_WAVE_TRACK_UTILITIES__
+#ifndef __WAVACITY_WAVE_TRACK_UTILITIES__
+#define __WAVACITY_WAVE_TRACK_UTILITIES__
 
 #include "IteratorX.h"
 #include "WaveTrack.h"

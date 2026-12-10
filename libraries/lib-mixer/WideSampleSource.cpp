@@ -13,7 +13,7 @@
 *******************************************************************//**
 
 \class PerTrackEffect
-\brief Base class for many of the effects in Audacity.
+\brief Base class for many of the effects in Wavacity.
 
 *//*******************************************************************/
 #include "WideSampleSource.h"

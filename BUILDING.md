@@ -350,6 +350,21 @@ Wavacity's SDK versions. The packaged editor is at
 python3 emscripten/tools/serve-test.py build/emscripten/out/4.0.5/0.1.37/web
 ```
 
+### Applying the Wavacity rename
+
+Start the release branch from the tested Audacity-named port. Run the
+rename preview, then apply it in a clean checkout.
+
+```sh
+emscripten/tools/make_wavacity.sh --dry-run
+emscripten/tools/make_wavacity.sh
+```
+
+Start the branded engine build with a fresh Wavacity CMake build directory
+under `build/emscripten/out/4.0.5/build/wavacity/`. The installed
+dependencies can be reused. Open a saved Wavacity project and an Audacity
+AUP3 in the rebuilt editor. Both application-version spellings must work.
+
 ### Updating wxWidgets-Wasm
 
 The standalone browser build fetches wxWidgets-Wasm from

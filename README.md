@@ -1,29 +1,17 @@
-# Audacity
+# Wavacity
 
+[Wavacity](https://wavacity.com/) is a browser-based multitrack audio editor
+and recorder derived from [Audacity](https://www.audacityteam.org/). It
+supports Nyquist effects and AUP3 projects.
 
-[**Audacity**](https://www.audacityteam.org) is an easy-to-use, multi-track audio editor and recorder for Windows, macOS, GNU/Linux and other operating systems.
+## Build
 
-- **Recording** from any real or virtual audio device that is available to the host system.
-- **Export / Import** a wide range of audio formats, extensible with FFmpeg.
-- **High quality** using 32-bit float audio processing.
-- **Plugin Support** for multiple audio plugin formats, including VST, LV2, and AU.
-- **Macros** for chaining commands and batch processing.
-- **Scripting** in Python, Perl, or any other language that supports named pipes.
-- **Nyquist** a powerful built-in scripting language that may also be used to create plugins.
-- **Editing** multi-track editing with sample accuracy and arbitrary sample rates.
-- **Accessibility** for VI users.
-- **Analysis and visualization** tools to analyze audio or other signal data.
+This branch uses the Audacity 3.7.9 engine and Emscripten 4.0.5. See
+[the browser build instructions](BUILDING.md#wavacity-browser-release-checks)
+for SDK setup, packaging, and local testing.
 
-## Users
+## Help and license
 
-For end users, the latest Windows and macOS release version of Audacity is available from the [Audacity website](https://www.audacityteam.org/download/).
-Help with using Audacity is available [here](https://audacityteam.org/help/).
-
-## Developers
-Build instructions are available [here](https://github.com/audacity/audacity/blob/master/BUILDING.md).
-
-Additional development resources may be found [here](https://audacity.gitbook.io/dev/).
-
-## License
-
-Audacity is open source software licensed GPLv3. Most code files are GPLv2-or-later, with the notable exceptions being /lib-src (which contains third party libraries), as well as VST3-related code. Documentation is licensed CC-by 3.0 unless otherwise noted. Details can be found in the [license file](LICENSE.txt).
+See [Wavacity support](https://wavacity.com/support.html) for help with the
+browser app. The [license file](LICENSE.txt) includes the applicable GPL
+terms and notices for the upstream code.

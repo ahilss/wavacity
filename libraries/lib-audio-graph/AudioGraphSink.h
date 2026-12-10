@@ -11,8 +11,8 @@
   Paul Licameli split from PerTrackEffect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_AUDIO_GRAPH_SINK__
-#define __AUDACITY_AUDIO_GRAPH_SINK__
+#ifndef __WAVACITY_AUDIO_GRAPH_SINK__
+#define __WAVACITY_AUDIO_GRAPH_SINK__
 
 #include <cstddef>
 

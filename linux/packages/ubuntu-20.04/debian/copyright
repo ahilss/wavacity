@@ -1,5 +1,5 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: audacity
+Upstream-Name: wavacity
 Upstream-Contact: https://audacityteam.org/contact/
 Source: https://github.com/audacity/audacity
 License: GPL-3
@@ -12,7 +12,7 @@ Copyright: 2000-2001, Apple Computer, Inc
            1985-1987, David Michael Betz
            2003, David W. Durham
            2003-2005, Dominic Mazzoni and Matt Brubeck
-           1999-2017, Ekipa Audacity
+           1999-2017, Ekipa Wavacity
            2001, Erik de Castro Lopo <erikd@mega-nerd.com>
            1989-2013, Free Software Foundation, Inc.
            2010, HairerSoft
@@ -99,7 +99,7 @@ Copyright: 2007, Julien Pommier
 License: Zlib
 
 Files:
- help/audacity.appdata.xml
+ help/wavacity.appdata.xml
 Copyright:
  The Audacity Team
 License: CC0-1.0

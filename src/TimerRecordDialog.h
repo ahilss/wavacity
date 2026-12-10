@@ -13,8 +13,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TIMERRECORD_DIALOG__
-#define __AUDACITY_TIMERRECORD_DIALOG__
+#ifndef __WAVACITY_TIMERRECORD_DIALOG__
+#define __WAVACITY_TIMERRECORD_DIALOG__
 
 #include <wx/textctrl.h> // to inherit
 #include <wx/timer.h> // member variable
@@ -52,7 +52,7 @@ enum {
 #endif
 };
 
-class AudacityProject;
+class WavacityProject;
 
 class TimerRecordDialog final : public wxDialogWrapper
 {
@@ -60,7 +60,7 @@ public:
    using ProgressResult = BasicUI::ProgressResult;
 
    TimerRecordDialog(
-      wxWindow* parent, AudacityProject &project, bool bAlreadySaved);
+      wxWindow* parent, WavacityProject &project, bool bAlreadySaved);
    ~TimerRecordDialog();
 
    void OnTimer(wxTimerEvent& event);
@@ -108,7 +108,7 @@ private:
    ProgressResult PreActionDelay(int iActionIndex, TimerRecordCompletedActions eCompletedActions);
 
 private:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    wxDateTime m_DateTime_Start;
    wxDateTime m_DateTime_End;

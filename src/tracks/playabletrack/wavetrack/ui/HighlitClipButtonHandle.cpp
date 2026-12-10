@@ -53,14 +53,14 @@ void HighlitClipButtonHandle::Draw(
 }
 
 UIHandle::Result HighlitClipButtonHandle::Click(
-   const TrackPanelMouseEvent& event, AudacityProject* pProject)
+   const TrackPanelMouseEvent& event, WavacityProject* pProject)
 {
    mwCell = event.pCell;
    return 0;
 }
 
 UIHandle::Result HighlitClipButtonHandle::Drag(
-   const TrackPanelMouseEvent& event, AudacityProject* pProject)
+   const TrackPanelMouseEvent& event, WavacityProject* pProject)
 {
    const auto cancelCode = RefreshCode::RefreshCell | RefreshCode::Cancelled;
    if (event.pCell != mwCell.lock())
@@ -80,7 +80,7 @@ UIHandle::Result HighlitClipButtonHandle::Drag(
 }
 
 UIHandle::Result HighlitClipButtonHandle::Release(
-   const TrackPanelMouseEvent& event, AudacityProject* pProject,
+   const TrackPanelMouseEvent& event, WavacityProject* pProject,
    wxWindow* pParent)
 {
    mChangeHighlight = RefreshCode::RefreshNone;
@@ -89,13 +89,13 @@ UIHandle::Result HighlitClipButtonHandle::Release(
    return result | DoRelease(event, pProject, pParent);
 }
 
-UIHandle::Result HighlitClipButtonHandle::Cancel(AudacityProject* pProject)
+UIHandle::Result HighlitClipButtonHandle::Cancel(WavacityProject* pProject)
 {
    return 0;
 }
 
 UIHandle::Result HighlitClipButtonHandle::UpdateTrackSelection(
-   const TrackPanelMouseEvent& event, AudacityProject* pProject)
+   const TrackPanelMouseEvent& event, WavacityProject* pProject)
 {
    auto& trackList = TrackList::Get(*pProject);
 
@@ -122,7 +122,7 @@ std::shared_ptr<const Track> HighlitClipButtonHandle::FindTrack() const
    return mTrack;
 }
 
-void HighlitClipButtonHandle::Enter(bool forward, AudacityProject* pProject)
+void HighlitClipButtonHandle::Enter(bool forward, WavacityProject* pProject)
 {
    mChangeHighlight = RefreshCode::RefreshCell;
 }

@@ -4,7 +4,7 @@ Audacity: A Digital Audio Editor
 
 ProjectFileIO.cpp
 
-Paul Licameli split from AudacityProject.cpp
+Paul Licameli split from WavacityProject.cpp
 
 **********************************************************************/
 
@@ -61,7 +61,7 @@ Paul Licameli split from AudacityProject.cpp
 
 // Don't change this unless the file format changes
 // in an irrevocable way
-#define AUDACITY_FILE_FORMAT_VERSION "1.3.0"
+#define WAVACITY_FILE_FORMAT_VERSION "1.3.0"
 
 #undef NO_SHM
 #if !defined(__WXMSW__)
@@ -76,19 +76,19 @@ Paul Licameli split from AudacityProject.cpp
 #define PACK(b1, b2, b3, b4) ((b1 << 24) | (b2 << 16) | (b3 << 8) | b4)
 
 // The ProjectFileID is stored in the SQLite database header to identify the file
-// as an Audacity project file. It can be used by applications that identify file
+// as a Wavacity project file. It can be used by applications that identify file
 // types, such as the Linux "file" command.
 static const int ProjectFileID = PACK('A', 'U', 'D', 'Y');
 
-// The "ProjectFileVersion" represents the version of Audacity at which a specific
+// The "ProjectFileVersion" represents the version of Wavacity at which a specific
 // database schema was used. It is assumed that any changes to the database schema
-// will require a new Audacity version so if schema changes are required set this
+// will require a new Wavacity version so if schema changes are required set this
 // to the new release being produced.
 //
 // This version is checked before accessing any tables in the database since there's
 // no guarantee what tables exist. If it's found that the database is newer than the
-// currently running Audacity, an error dialog will be displayed informing the user
-// that they need a newer version of Audacity.
+// currently running Wavacity, an error dialog will be displayed informing the user
+// that they need a newer version of Wavacity.
 //
 // Note that this is NOT the "schema_version" that SQLite maintains. The value
 // specified here is stored in the "user_version" field of the SQLite database
@@ -401,25 +401,25 @@ bool ProjectFileIO::InitializeSQL()
    return true;
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sFileIOKey{
-   []( AudacityProject &parent ){
+static const WavacityProject::AttachedObjects::RegisteredFactory sFileIOKey{
+   []( WavacityProject &parent ){
       auto result = std::make_shared< ProjectFileIO >( parent );
       return result;
    }
 };
 
-ProjectFileIO &ProjectFileIO::Get( AudacityProject &project )
+ProjectFileIO &ProjectFileIO::Get( WavacityProject &project )
 {
    auto &result = project.AttachedObjects::Get< ProjectFileIO >( sFileIOKey );
    return result;
 }
 
-const ProjectFileIO &ProjectFileIO::Get( const AudacityProject &project )
+const ProjectFileIO &ProjectFileIO::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-ProjectFileIO::ProjectFileIO(AudacityProject &project)
+ProjectFileIO::ProjectFileIO(WavacityProject &project)
    : mProject{ project }
    , mpErrors{ std::make_shared<DBConnectionErrors>() }
 {
@@ -778,7 +778,7 @@ bool ProjectFileIO::CheckVersion()
    // It's a database that SQLite recognizes, but it's not one of ours
    if (wxStrtoul<char **>(result, nullptr, 10) != ProjectFileID)
    {
-      SetError(XO("This is not an Audacity project file"));
+      SetError(XO("This is not a Wavacity project file"));
       return false;
    }
 
@@ -796,7 +796,7 @@ bool ProjectFileIO::CheckVersion()
    if (SupportedProjectFormatVersion < version)
    {
       SetError(
-         XO("This project was created with a newer version of Audacity.\n\nYou will need to upgrade to open it.")
+         XO("This project was created with a newer version of Wavacity.\n\nYou will need to upgrade to open it.")
       );
       return false;
    }
@@ -804,8 +804,8 @@ bool ProjectFileIO::CheckVersion()
       using namespace BasicUI;
       wxString currentVersionStr = wxString::Format("%u.%u", BaseProjectFormatVersion.Major, BaseProjectFormatVersion.Minor);
       bool updateVersion = (MessageBoxResult::Yes == ShowMessageBox(
-         XO("This project was created using an older Audacity version. "
-            "Once saved, the project can only be opened with Audacity version %s or newer.").Format(currentVersionStr),
+         XO("This project was created using an older Wavacity version. "
+            "Once saved, the project can only be opened with Wavacity version %s or newer.").Format(currentVersionStr),
          MessageBoxOptions{}
             .Caption(XO("Project update required"))));
    }
@@ -843,7 +843,7 @@ namespace
 {
 struct ContextData final
 {
-   const AudacityProject& project;
+   const WavacityProject& project;
    const BlockIDs& blockids;
 };
 }
@@ -1020,7 +1020,7 @@ bool ProjectFileIO::CopyTo(const FilePath &destpath,
 
          // And detach the outbound DB in case (if it's attached). Don't check for
          // errors since it may not be attached. But, if it is and the DETACH fails,
-         // subsequent CopyTo() actions will fail until Audacity is relaunched.
+         // subsequent CopyTo() actions will fail until Wavacity is relaunched.
          sqlite3_exec(db, "DETACH DATABASE outbound;", nullptr, nullptr, nullptr);
 
          // RemoveProject not necessary to clean up attached database
@@ -1328,7 +1328,7 @@ bool ProjectFileIO::RenameOrWarn(const FilePath &src, const FilePath &dst)
    {
       ShowError( *ProjectFramePlacement(&mProject),
          XO("Error Writing to File"),
-         XO("Audacity failed to write file %s.\n"
+         XO("Wavacity failed to write file %s.\n"
             "Perhaps disk is full or not writable.\n"
             "For tips on freeing up space, click the help button.")
             .Format(dst),
@@ -1614,15 +1614,15 @@ void ProjectFileIO::SetProjectTitle(int number)
    {
       name =
       /* i18n-hint: The %02i is the project number, the %s is the project name.*/
-      XO("[Project %02i] Audacity \"%s\"")
+      XO("[Project %02i] Wavacity \"%s\"")
          .Format( number + 1,
                  name.empty() ? XO("<untitled>") : Verbatim((const char *)name))
          .Translation();
    }
-   // If we are not showing numbers, then <untitled> shows as 'Audacity'.
+   // If we are not showing numbers, then <untitled> shows as 'Wavacity'.
    else if (name.empty())
    {
-      name = _TS("Audacity");
+      name = _TS("Wavacity");
    }
 
    if (mRecovered)
@@ -1689,7 +1689,7 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
    auto &project = mProject;
 
    wxString fileVersion;
-   wxString audacityVersion;
+   wxString wavacityVersion;
 
    // loop through attrs, which is a null-terminated list of
    // attribute-value pairs
@@ -1710,11 +1710,11 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
       // Shipped Wavacity projects use the branded application-version field.
       else if (attr == "audacityversion" || attr == "wavacityversion")
       {
-         audacityVersion = value.ToWString();
+         wavacityVersion = value.ToWString();
       }
    } // while
 
-   if (fileVersion.empty() || audacityVersion.empty())
+   if (fileVersion.empty() || wavacityVersion.empty())
    {
       return false;
    }
@@ -1728,11 +1728,11 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
       return false;
    }
 
-   // Parse the file version Audacity was build with
+   // Parse the file version Wavacity was build with
    int cver;
    int crel;
    int crev;
-   wxSscanf(wxT(AUDACITY_FILE_FORMAT_VERSION), wxT("%i.%i.%i"), &cver, &crel, &crev);
+   wxSscanf(wxT(WAVACITY_FILE_FORMAT_VERSION), wxT("%i.%i.%i"), &cver, &crel, &crev);
 
    int fileVer = ((fver *100)+frel)*100+frev;
    int codeVer = ((cver *100)+crel)*100+crev;
@@ -1740,8 +1740,8 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
    if (codeVer<fileVer)
    {
       /* i18n-hint: %s will be replaced by the version number.*/
-      auto msg = XO("This file was saved using Audacity %s.\nYou are using Audacity %s. You may need to upgrade to a newer version to open this file.")
-         .Format(audacityVersion, AUDACITY_VERSION_STRING);
+      auto msg = XO("This file was saved using Wavacity %s.\nYou are using Wavacity %s. You may need to upgrade to a newer version to open this file.")
+         .Format(wavacityVersion, WAVACITY_VERSION_STRING);
 
       ShowError( *ProjectFramePlacement(&project),
          XO("Can't open project file"),
@@ -1797,13 +1797,13 @@ void ProjectFileIO::WriteXML(XMLWriter &xmlFile,
    auto &proj = mProject;
    auto &tracklist = tracks ? *tracks : TrackList::Get(proj);
 
-   //TIMER_START( "AudacityProject::WriteXML", xml_writer_timer );
+   //TIMER_START( "WavacityProject::WriteXML", xml_writer_timer );
 
    xmlFile.StartTag(wxT("project"));
    xmlFile.WriteAttr(wxT("xmlns"), wxT("http://audacity.sourceforge.net/xml/"));
 
-   xmlFile.WriteAttr(wxT("version"), wxT(AUDACITY_FILE_FORMAT_VERSION));
-   xmlFile.WriteAttr(wxT("audacityversion"), AUDACITY_VERSION_STRING);
+   xmlFile.WriteAttr(wxT("version"), wxT(WAVACITY_FILE_FORMAT_VERSION));
+   xmlFile.WriteAttr(wxT("audacityversion"), WAVACITY_VERSION_STRING);
 
    ProjectFileIORegistry::Get().CallWriters(proj, xmlFile);
 
@@ -2689,7 +2689,7 @@ FROM sampleblocks WHERE blockid = ?1;)";
 }
 
 InvisibleTemporaryProject::InvisibleTemporaryProject()
-   : mpProject{ AudacityProject::Create() }
+   : mpProject{ WavacityProject::Create() }
 {
 }
 
@@ -2712,7 +2712,7 @@ InvisibleTemporaryProject::~InvisibleTemporaryProject()
 
 //! Install the callback from undo manager
 static ProjectHistory::AutoSave::Scope scope {
-[](AudacityProject &project) {
+[](WavacityProject &project) {
    auto &projectFileIO = ProjectFileIO::Get(project);
    if ( !projectFileIO.AutoSave() )
       throw SimpleMessageBoxException{

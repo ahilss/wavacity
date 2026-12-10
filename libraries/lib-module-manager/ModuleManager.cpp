@@ -11,10 +11,10 @@
 *******************************************************************//*!
 
 \file ModuleManager.cpp
-\brief Based on LoadLadspa, this code loads pluggable Audacity
+\brief Based on LoadLadspa, this code loads pluggable Wavacity
 extension modules.  It also has the code to
 invoke a function returning a replacement window,
-i.e. an alternative to the usual interface, for Audacity.
+i.e. an alternative to the usual interface, for Wavacity.
 
 *//*******************************************************************/
 
@@ -54,7 +54,7 @@ Module::~Module()
    // DV: The current Registry code makes unloading of the modules
    // impossible. The order in which static objects are destroyed
    // may result in the Registry instance being destroyed after the ModuleManager.
-   // The way Audacity is currently implemented, it is not possible to
+   // The way Wavacity is currently implemented, it is not possible to
    // guarantee that the ModuleManager instance is initialized before
    // any of the Registry instances.
    if (mLib != nullptr && mLib->IsLoaded())
@@ -68,14 +68,14 @@ static BasicUI::MessageBoxResult DoMessageBox(const TranslatableString &msg)
       MessageBoxOptions{}.Caption(XO("Module Unsuitable")));
 }
 
-// Module's Major.Minor version should match the current Audacity build
+// Module's Major.Minor version should match the current Wavacity build
 static bool IsVersionCompatible(const wxString &moduleVersion)
 {
-   wxArrayString parts1 = wxStringTokenize(AUDACITY_VERSION_STRING, ".");
+   wxArrayString parts1 = wxStringTokenize(WAVACITY_VERSION_STRING, ".");
    wxArrayString parts2 = wxStringTokenize(moduleVersion, ".");
 
    if (parts1.size() < 2 || parts2.size() < 2) {
-      wxLogError("Invalid version format. Audacity version: %s, module version: %s", AUDACITY_VERSION_STRING, moduleVersion);
+      wxLogError("Invalid version format. Wavacity version: %s, module version: %s", WAVACITY_VERSION_STRING, moduleVersion);
       assert(false);
       return false;
    }
@@ -136,9 +136,9 @@ bool Module::Load(wxString &deferredErrorMessage)
    wxString moduleVersion = versionFn();
    if (!IsVersionCompatible(moduleVersion)) {
       DoMessageBox(
-         XO("The module \"%s\" is matched with Audacity version \"%s\".\n\nIt will not be loaded.")
+         XO("The module \"%s\" is matched with Wavacity version \"%s\".\n\nIt will not be loaded.")
             .Format(ShortName, moduleVersion));
-      wxLogMessage(wxT("The module \"%s\" is matched with Audacity version \"%s\". It will not be loaded."), mName, moduleVersion);
+      wxLogMessage(wxT("The module \"%s\" is matched with Wavacity version \"%s\". It will not be loaded."), mName, moduleVersion);
       mLib->Unload();
       return false;
    }
@@ -243,16 +243,16 @@ ModuleManager::~ModuleManager()
 // static
 void ModuleManager::FindModules(FilePaths &files)
 {
-   const auto &audacityPathList = FileNames::AudacityPathList();
+   const auto &wavacityPathList = FileNames::WavacityPathList();
    FilePaths pathList;
    wxString pathVar;
 
    // Code from LoadLadspa that might be useful in load modules.
-   pathVar = wxGetenv(wxT("AUDACITY_MODULES_PATH"));
+   pathVar = wxGetenv(wxT("WAVACITY_MODULES_PATH"));
    if (!pathVar.empty())
       FileNames::AddMultiPathsToPathList(pathVar, pathList);
 
-   for (const auto &path : audacityPathList) {
+   for (const auto &path : wavacityPathList) {
       wxString prefix = path + wxFILE_SEP_PATH;
       FileNames::AddUniquePathToPathList(prefix + wxT("modules"),
                                          pathList);
@@ -316,7 +316,7 @@ void ModuleManager::TryLoadModules(
             XO("Yes"), XO("No"),
          };  // could add a button here for 'yes and remember that', and put it into the cfg file.  Needs more thought.
          int action = BasicUI::ShowMultiDialog(msg,
-            XO("Audacity Module Loader"),
+            XO("Wavacity Module Loader"),
             buttons,
             "",
             XO("Try and load this module?"),
@@ -468,7 +468,7 @@ bool ModuleManager::DiscoverProviders()
    FilePaths pathList;
 
    // Code from LoadLadspa that might be useful in load modules.
-   wxString pathVar = wxString::FromUTF8(getenv("AUDACITY_MODULES_PATH"));
+   wxString pathVar = wxString::FromUTF8(getenv("WAVACITY_MODULES_PATH"));
 
    if (!pathVar.empty())
    {

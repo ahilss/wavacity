@@ -29,13 +29,13 @@ using namespace Vamp::HostExt;
 // ============================================================================
 // Module registration entry point
 //
-// This is the symbol that Audacity looks for when the module is built as a
+// This is the symbol that Wavacity looks for when the module is built as a
 // dynamic library.
 //
-// When the module is builtin to Audacity, we use the same function, but it is
+// When the module is builtin to Wavacity, we use the same function, but it is
 // declared static so as not to clash with other builtin modules.
 // ============================================================================
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(WavacityModule)
 {
    // Create and register the importer
    // Trust the module manager not to leak this
@@ -88,7 +88,7 @@ wxString VampEffectsModule::GetVersion() const
 
 TranslatableString VampEffectsModule::GetDescription() const
 {
-   return XO("Provides Vamp Effects support to Audacity");
+   return XO("Provides Vamp Effects support to Wavacity");
 }
 
 // ============================================================================
@@ -143,7 +143,7 @@ PluginPaths VampEffectsModule::FindModulePaths(PluginManagerInterface &)
       }
 
       // We limit the listed plugin outputs to those whose results can
-      // readily be displayed in an Audacity label track.
+      // readily be displayed in a Wavacity label track.
       //
       // - Any output whose features have no values (time instants only),
       //   with or without duration, is fine
@@ -261,7 +261,7 @@ std::unique_ptr<Vamp::Plugin> VampEffectsModule::FindPlugin(const PluginPath & p
    }
 
    // We limit the listed plugin outputs to those whose results can
-   // readily be displayed in an Audacity label track.
+   // readily be displayed in a Wavacity label track.
    //
    // - Any output whose features have no values (time instants only),
    //   with or without duration, is fine

@@ -15,8 +15,8 @@
 
 *************************************************************************/
 
-#ifndef __AUDACITY_WIDGETS_PROGRESSDIALOG__
-#define __AUDACITY_WIDGETS_PROGRESSDIALOG__
+#ifndef __WAVACITY_WIDGETS_PROGRESSDIALOG__
+#define __WAVACITY_WIDGETS_PROGRESSDIALOG__
 
 #include <chrono>
 

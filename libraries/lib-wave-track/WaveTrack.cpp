@@ -353,7 +353,7 @@ Track::LinkType ToLinkType(int value)
 
 }
 
-double WaveTrack::ProjectNyquistFrequency(const AudacityProject &project)
+double WaveTrack::ProjectNyquistFrequency(const WavacityProject &project)
 {
    auto &tracks = TrackList::Get(project);
    return std::max(ProjectRate::Get(project).GetRate(),
@@ -483,7 +483,7 @@ WaveTrack::Holder WaveTrackFactory::Create(size_t nChannels, const WaveTrack& pr
    return proto.EmptyCopy(nChannels, mpFactory);
 }
 
-WaveTrack *WaveTrack::New( AudacityProject &project )
+WaveTrack *WaveTrack::New( WavacityProject &project )
 {
    auto &trackFactory = WaveTrackFactory::Get( project );
    auto &tracks = TrackList::Get( project );
@@ -692,7 +692,7 @@ auto WaveTrack::ClassTypeInfo() -> const TypeInfo &
 }
 
 Track::Holder WaveTrack::PasteInto(
-   AudacityProject &project, TrackList &list) const
+   WavacityProject &project, TrackList &list) const
 {
    auto &trackFactory = WaveTrackFactory::Get(project);
    auto &pSampleBlockFactory = trackFactory.GetSampleBlockFactory();
@@ -1214,7 +1214,7 @@ namespace {
 // be pasted with visible split lines.  Normally, effects do not
 // want these extra lines, so they may be merged out.
 //
-/*! @excsafety{Weak} -- This WaveTrack remains destructible in case of AudacityException.
+/*! @excsafety{Weak} -- This WaveTrack remains destructible in case of WavacityException.
 But some of its cutline clips may have been destroyed. */
 void WaveTrack::ClearAndPaste(
    double t0,                      // Start of time to clear
@@ -3552,34 +3552,34 @@ void WaveTrack::ZipClips(bool mustAlign)
    pOwner->Remove(*pRight);
 }
 
-static auto TrackFactoryFactory = []( AudacityProject &project ) {
+static auto TrackFactoryFactory = []( WavacityProject &project ) {
    return std::make_shared< WaveTrackFactory >(
       ProjectRate::Get( project ),
       SampleBlockFactory::New( project ) );
 };
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key2{
+static const WavacityProject::AttachedObjects::RegisteredFactory key2{
    TrackFactoryFactory
 };
 
-WaveTrackFactory &WaveTrackFactory::Get( AudacityProject &project )
+WaveTrackFactory &WaveTrackFactory::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< WaveTrackFactory >( key2 );
 }
 
-const WaveTrackFactory &WaveTrackFactory::Get( const AudacityProject &project )
+const WaveTrackFactory &WaveTrackFactory::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-WaveTrackFactory &WaveTrackFactory::Reset( AudacityProject &project )
+WaveTrackFactory &WaveTrackFactory::Reset( WavacityProject &project )
 {
    auto result = TrackFactoryFactory( project );
    project.AttachedObjects::Assign( key2, result );
    return *result;
 }
 
-void WaveTrackFactory::Destroy( AudacityProject &project )
+void WaveTrackFactory::Destroy( WavacityProject &project )
 {
    project.AttachedObjects::Assign( key2, nullptr );
 }

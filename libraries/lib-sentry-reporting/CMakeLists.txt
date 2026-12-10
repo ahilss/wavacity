@@ -42,7 +42,7 @@ if(${_OPT}has_sentry_reporting)
             SENTRY_PROJECT="${SENTRY_PROJECT}"
     )
 
-    audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "" )
+    wavacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "" )
 else()
-    audacity_header_only_library( ${TARGET} "SentryHelper.h" "" "" "" )
+    wavacity_header_only_library( ${TARGET} "SentryHelper.h" "" "" "" )
 endif()

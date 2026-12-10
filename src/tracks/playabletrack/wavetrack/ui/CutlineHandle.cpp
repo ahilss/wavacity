@@ -36,7 +36,7 @@ CutlineHandle::CutlineHandle(
 {
 }
 
-void CutlineHandle::Enter(bool, AudacityProject *)
+void CutlineHandle::Enter(bool, WavacityProject *)
 {
 #ifdef EXPERIMENTAL_TRACK_PANEL_HIGHLIGHTING
    mChangeHighlight = RefreshCode::RefreshCell;
@@ -83,7 +83,7 @@ namespace
 UIHandlePtr CutlineHandle::HitTest(
    std::weak_ptr<CutlineHandle> &holder,
    const wxMouseState &state, const wxRect &rect,
-   const AudacityProject *pProject,
+   const WavacityProject *pProject,
    std::shared_ptr<WaveTrack> pTrack)
 {
    auto &viewInfo = ViewInfo::Get(*pProject);
@@ -116,7 +116,7 @@ bool CutlineHandle::HandlesRightClick()
 }
 
 UIHandle::Result CutlineHandle::Click
-(const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+(const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    const bool unsafe = ProjectAudioIO::Get( *pProject ).IsAudioActive();
@@ -165,20 +165,20 @@ UIHandle::Result CutlineHandle::Click
 }
 
 UIHandle::Result CutlineHandle::Drag
-(const TrackPanelMouseEvent &, AudacityProject *)
+(const TrackPanelMouseEvent &, WavacityProject *)
 {
    return RefreshCode::RefreshNone;
 }
 
 HitTestPreview CutlineHandle::Preview
-(const TrackPanelMouseState &, AudacityProject *pProject)
+(const TrackPanelMouseState &, WavacityProject *pProject)
 {
    const bool unsafe = ProjectAudioIO::Get( *pProject ).IsAudioActive();
    return HitPreview( unsafe );
 }
 
 UIHandle::Result CutlineHandle::Release
-(const TrackPanelMouseEvent &, AudacityProject *pProject, wxWindow *)
+(const TrackPanelMouseEvent &, WavacityProject *pProject, wxWindow *)
 {
    UIHandle::Result result = RefreshCode::RefreshNone;
 
@@ -200,13 +200,13 @@ UIHandle::Result CutlineHandle::Release
    return result;
 }
 
-UIHandle::Result CutlineHandle::Cancel(AudacityProject *pProject)
+UIHandle::Result CutlineHandle::Cancel(WavacityProject *pProject)
 {
    using namespace RefreshCode;
    UIHandle::Result result = RefreshCell;
    ProjectHistory::Get( *pProject ).RollbackState();
    if (mOperation == Expand) {
-      AudacityProject &project = *pProject;
+      WavacityProject &project = *pProject;
       auto &selectedRegion = ViewInfo::Get( project ).selectedRegion;
       selectedRegion.setTimes( mStartTime, mEndTime );
    }

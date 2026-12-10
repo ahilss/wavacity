@@ -15,7 +15,7 @@
 #include "ViewInfo.h"
 #include "WaveTrack.h"
 
-PlotSpectrumBase::PlotSpectrumBase(AudacityProject& project)
+PlotSpectrumBase::PlotSpectrumBase(WavacityProject& project)
     : mProject { &project }
     , mAnalyst(std::make_unique<SpectrumAnalyst>())
 {

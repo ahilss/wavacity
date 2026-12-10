@@ -14,7 +14,7 @@
 namespace audacity::cloud::audiocom::sync
 {
 audacity::cloud::audiocom::sync::ConnectionIssuesDialog::ConnectionIssuesDialog(
-   const AudacityProject* project)
+   const WavacityProject* project)
     : AudioComDialogBase { project, { "ConnectionIssuesDialog" } }
 {
    AddTitle(XO("We encountered an issue syncing your file"));

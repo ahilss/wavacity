@@ -15,8 +15,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACKARTIST__
-#define __AUDACITY_TRACKARTIST__
+#ifndef __WAVACITY_TRACKARTIST__
+#define __WAVACITY_TRACKARTIST__
 
 
 
@@ -37,7 +37,7 @@ class TrackPanel;
 struct TrackPanelDrawingContext;
 class ZoomInfo;
 
-class AUDACITY_DLL_API TrackArtist final : private PrefsListener {
+class WAVACITY_DLL_API TrackArtist final : private PrefsListener {
 
 public:
 
@@ -122,4 +122,4 @@ public:
    bool hasSolo{ false };
 };
 
-#endif                          // define __AUDACITY_TRACKARTIST__
+#endif                          // define __WAVACITY_TRACKARTIST__

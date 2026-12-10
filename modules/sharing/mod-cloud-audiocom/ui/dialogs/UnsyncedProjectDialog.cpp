@@ -14,7 +14,7 @@
 namespace audacity::cloud::audiocom::sync
 {
 UnsyncedProjectDialog::UnsyncedProjectDialog(
-   const AudacityProject* project, bool hasValidSnapshot)
+   const WavacityProject* project, bool hasValidSnapshot)
     : AudioComDialogBase { project }
 {
    AddTitle(XO("Cloud project incomplete"));

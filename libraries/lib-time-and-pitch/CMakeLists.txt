@@ -1,7 +1,7 @@
 #[[
 Provides time-stretching and pitch-shifting functionality.
 
-Based on the more versatile time-stretching from StaffPad, but tailored for the needs of Audacity.
+Based on the more versatile time-stretching from StaffPad, but tailored for the needs of Wavacity.
 ]]
 
 set( SOURCES
@@ -40,6 +40,6 @@ PUBLIC
    lib-utility-interface
    pffft
 )
-audacity_library( lib-time-and-pitch "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-time-and-pitch "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

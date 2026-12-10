@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LOGARITHMIC_UPDATER__
-#define __AUDACITY_LOGARITHMIC_UPDATER__
+#ifndef __WAVACITY_LOGARITHMIC_UPDATER__
+#define __WAVACITY_LOGARITHMIC_UPDATER__
 
 #include "GeneratedUpdater.h"
 

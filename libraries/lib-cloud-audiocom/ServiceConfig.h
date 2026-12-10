@@ -38,7 +38,7 @@ public:
    //! Audio.com welcome tour page
    std::string GetTourPage() const;
    //! Audio.com authorization API to automatically login current user
-   //  in the default browser when opening the project from audacity
+   //  in the default browser when opening the project from wavacity
    std::string GetAuthWithRedirectURL() const;
    //! Helper to construct the full URLs for the API
    std::string GetAPIUrl(std::string_view apiURI) const;

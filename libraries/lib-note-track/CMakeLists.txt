@@ -19,6 +19,6 @@ set( LIBRARIES
    portmidi::portmidi
    portsmf
 )
-audacity_library( lib-note-track "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-note-track "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

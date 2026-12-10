@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR Audacity Team
-# This file is distributed under the same license as the audacity package.
+# This file is distributed under the same license as the wavacity package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
@@ -10,8 +10,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: audacity 3.7.9\n"
-"Report-Msgid-Bugs-To: audacity-translation@lists.sourceforge.net\n"
+"Project-Id-Version: wavacity 3.7.9\n"
+"Report-Msgid-Bugs-To: wavacity-translation@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-08-19 11:56+0300\n"
 "PO-Revision-Date: 2024-09-20 19:15+0000\n"
 "Last-Translator: Michele Locati <michele@locati.it>, 2026\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid ""
 "This plugin could not be loaded.\n"
@@ -31,19 +31,19 @@ msgstr ""
 "Non è stato possibile caricare questa estensione.\n"
 "Potrebbe essere stata eliminata."
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid "Plugin Error"
 msgstr "Errore estensione"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #, c-format
 msgid "Applied effect: %s"
 msgstr "Effetto applicato: %s"
 
 #. i18n-hint: %s will be the name of the effect which will be
 #. * repeated if this menu item is chosen
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: libraries/lib-menus/CommandManager.cpp src/BatchProcessDialog.cpp
 #: src/menus/PluginMenus.cpp
 #, c-format
@@ -221,8 +221,8 @@ msgid "Error Initializing Audio"
 msgstr "Errore nell'inizializzazione dell'audio"
 
 #: libraries/lib-audio-io/AudioIO.cpp
-msgid "Audacity Audio"
-msgstr "Audio di Audacity"
+msgid "Wavacity Audio"
+msgstr "Audio di Wavacity"
 
 #: libraries/lib-audio-io/AudioIO.cpp src/ProjectAudioManager.cpp
 #, c-format
@@ -334,11 +334,11 @@ msgstr "Effetti unità audio"
 #: libraries/lib-vst3/VST3EffectsModule.cpp src/commands/LoadCommands.cpp
 #: src/effects/vamp/LoadVamp.cpp
 msgid "The Audacity Team"
-msgstr "Il team di Audacity"
+msgstr "Il team di Wavacity"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
-msgid "Provides Audio Unit Effects support to Audacity"
-msgstr "Fornisce ad Audacity il supporto agli effetti unità audio"
+msgid "Provides Audio Unit Effects support to Wavacity"
+msgstr "Fornisce ad Wavacity il supporto agli effetti unità audio"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
 msgid "Could not find component"
@@ -385,8 +385,8 @@ msgid "XML data is empty after conversion"
 msgstr "I dati XML sono vuoti dopo la conversione"
 
 #: libraries/lib-basic-ui/BasicUI.cpp
-#: libraries/lib-exceptions/AudacityException.h
-#: libraries/lib-wx-init/AudacityMessageBox.h src/commands/MessageCommand.cpp
+#: libraries/lib-exceptions/WavacityException.h
+#: libraries/lib-wx-init/WavacityMessageBox.h src/commands/MessageCommand.cpp
 msgid "Message"
 msgstr "Messaggio"
 
@@ -1573,15 +1573,15 @@ msgstr "A tutto volume"
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #: libraries/lib-preference-pages/PrefsPanel.cpp
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/CloudLocationDialog.cpp
-#: src/commands/AudacityCommand.cpp plug-ins/beat.ny
-msgid "Audacity"
-msgstr "Audacity"
+#: src/commands/WavacityCommand.cpp plug-ins/beat.ny
+msgid "Wavacity"
+msgstr "Wavacity"
 
 #: libraries/lib-effects/Effect.cpp
 msgid "Built-in"
 msgstr "Incorporato"
 
-#: libraries/lib-effects/Effect.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/Effect.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid ""
 "%s: Could not load settings below. Default settings will be used.\n"
@@ -1592,13 +1592,13 @@ msgstr ""
 "\n"
 "%s"
 
-#: libraries/lib-effects/EffectBase.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/EffectBase.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid "Applying %s..."
 msgstr "Applicazione di %s..."
 
 #. i18n-hint: "Nyquist" is an embedded interpreted programming language in
-#. Audacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
+#. Wavacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
 #. In the translations of this and other strings, you may transliterate the
 #. name into another alphabet.
 #: libraries/lib-effects/EffectBase.h
@@ -1610,8 +1610,8 @@ msgid "Builtin Effects"
 msgstr "Effetti incorporati"
 
 #: libraries/lib-effects/LoadEffects.cpp
-msgid "Provides builtin effects to Audacity"
-msgstr "Fornisce ad Audacity gli effetti incorporati"
+msgid "Provides builtin effects to Wavacity"
+msgstr "Fornisce ad Wavacity gli effetti incorporati"
 
 #: libraries/lib-effects/LoadEffects.cpp
 msgid "Unknown built-in effect name"
@@ -1629,19 +1629,19 @@ msgstr "Mixaggio e renderizzazione delle tracce"
 #, c-format
 msgid ""
 "Internal error in %s at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "Errore interno in %s nel file %s alla linea %d.\n"
-"Si invita a informare il team di Audacity all'indirizzo https://forum.audacityteam.org/."
+"Si invita a informare il team di Wavacity all'indirizzo https://forum.audacityteam.org/."
 
 #: libraries/lib-exceptions/InconsistencyException.cpp
 #, c-format
 msgid ""
 "Internal error at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "Errore interno nel file %s alla linea %d.\n"
-"Si invita a informare il team di Audacity all'indirizzo https://forum.audacityteam.org/."
+"Si invita a informare il team di Wavacity all'indirizzo https://forum.audacityteam.org/."
 
 #: libraries/lib-exceptions/InconsistencyException.h
 msgid "Internal Error"
@@ -1704,26 +1704,26 @@ msgstr "Errore (il file potrebbe non essere stato scritto): %s"
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to open a file in %s."
-msgstr "Audacity non è riuscito ad aprire il file in %s."
+msgid "Wavacity failed to open a file in %s."
+msgstr "Wavacity non è riuscito ad aprire il file in %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to read from a file in %s."
-msgstr "Audacity non è riuscito a leggere un file in %s."
+msgid "Wavacity failed to read from a file in %s."
+msgstr "Wavacity non è riuscito a leggere un file in %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity successfully wrote a file in %s but failed to rename it as %s."
-msgstr "Audacity ha scritto con successo un file in %s ma non è riuscito a rinominarlo in %s."
+msgid "Wavacity successfully wrote a file in %s but failed to rename it as %s."
+msgstr "Wavacity ha scritto con successo un file in %s ma non è riuscito a rinominarlo in %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
 msgid ""
-"Audacity failed to write to a file.\n"
+"Wavacity failed to write to a file.\n"
 "Perhaps %s is not writable or the disk is full."
 msgstr ""
-"Audacity non è riuscito a scrivere un file. \n"
+"Wavacity non è riuscito a scrivere un file. \n"
 "Forse %s non è scrivibile o il disco è pieno."
 
 #: libraries/lib-files/FileException.h
@@ -1735,7 +1735,7 @@ msgstr "Errore file"
 msgid "All files"
 msgstr "Tutti i file"
 
-#. i18n-hint an Audacity project is the state of the program, stored as
+#. i18n-hint a Wavacity project is the state of the program, stored as
 #. files that can be reopened to resume the session later
 #: libraries/lib-files/FileNames.cpp
 msgid "AUP3 project files"
@@ -1850,11 +1850,11 @@ msgstr "Tutti i file supportati"
 msgid ""
 "\"%s\" \n"
 "is a not an audio file. \n"
-"Audacity cannot open this type of file."
+"Wavacity cannot open this type of file."
 msgstr ""
 "\"%s\" \n"
 "non è un file audio. \n"
-"Audacity non può aprire questo tipo di file."
+"Wavacity non può aprire questo tipo di file."
 
 #: libraries/lib-import-export/Import.cpp
 msgid "Importing files"
@@ -1871,33 +1871,33 @@ msgstr "L'operazione è stata annullata dall'utente"
 
 #: libraries/lib-import-export/Import.cpp
 #, c-format
-msgid "This version of Audacity was not compiled with %s support."
-msgstr "Questa versione di Audacity non è stata compilata con il supporto per %s."
+msgid "This version of Wavacity was not compiled with %s support."
+msgstr "Questa versione di Wavacity non è stata compilata con il supporto per %s."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is an audio CD track. \n"
-"Audacity cannot open audio CDs directly. \n"
+"Wavacity cannot open audio CDs directly. \n"
 "Extract (rip) the CD tracks to an audio format that \n"
-"Audacity can import, such as WAV or AIFF."
+"Wavacity can import, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è una traccia di un CD audio. \n"
-"Audacity non può aprire direttamente i CD audio. \n"
+"Wavacity non può aprire direttamente i CD audio. \n"
 "Estrarre (fare il rip) le tracce del CD in un formato\n"
-"audio che Audacity può importare, come WAV o AIFF."
+"audio che Wavacity può importare, come WAV o AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a playlist file. \n"
-"Audacity cannot open this file because it only contains links to other files. \n"
+"Wavacity cannot open this file because it only contains links to other files. \n"
 "You may be able to open it in a text editor and download the actual audio files."
 msgstr ""
 "\"%s\" è una playlist. \n"
-"Audacity non può aprire questo file poiché contiene solo collegamenti ad altri file. \n"
+"Wavacity non può aprire questo file poiché contiene solo collegamenti ad altri file. \n"
 "È possibile aprirlo in un editor di testo e scaricare gli effettivi file audio."
 
 #. i18n-hint: %s will be the filename
@@ -1905,11 +1905,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Windows Media Audio file. \n"
-"Audacity cannot open this type of file due to patent restrictions. \n"
+"Wavacity cannot open this type of file due to patent restrictions. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file Windows Media Audio. \n"
-"Audacity non può aprire questo tipo di file a causa di restrizioni di brevetto. \n"
+"Wavacity non può aprire questo tipo di file a causa di restrizioni di brevetto. \n"
 "È necessario convertirlo in un formato audio supportato, come WAV o AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1917,11 +1917,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is an Advanced Audio Coding file.\n"
-"Without the optional FFmpeg library, Audacity cannot open this type of file.\n"
+"Without the optional FFmpeg library, Wavacity cannot open this type of file.\n"
 "Otherwise, you need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file Advanced Audio Coding. \n"
-"Audacity non può aprire questo tipo di file senza la libreria facoltativa FFmpeg.\n"
+"Wavacity non può aprire questo tipo di file senza la libreria facoltativa FFmpeg.\n"
 "Senza di essa è necessario convertirlo in un formato audio supportato, come WAV o AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1930,14 +1930,14 @@ msgstr ""
 msgid ""
 "\"%s\" is an encrypted audio file. \n"
 "These typically are from an online music store. \n"
-"Audacity cannot open this type of file due to the encryption. \n"
-"Try recording the file into Audacity, or burn it to audio CD then \n"
+"Wavacity cannot open this type of file due to the encryption. \n"
+"Try recording the file into Wavacity, or burn it to audio CD then \n"
 "extract the CD track to a supported audio format such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file audio criptato. \n"
 "Questi file tipicamente provengono da un negozio di musica online. \n"
-"Audacity non può aprire questo tipo di file a causa della crittografia. \n"
-"Cercare di registrare il file in Audacity, o di masterizzarlo in un CD audio, \n"
+"Wavacity non può aprire questo tipo di file a causa della crittografia. \n"
+"Cercare di registrare il file in Wavacity, o di masterizzarlo in un CD audio, \n"
 "quindi estrarre la traccia dal CD in un formato audio supportato come WAV o AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1945,11 +1945,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a RealPlayer media file. \n"
-"Audacity cannot open this proprietary format. \n"
+"Wavacity cannot open this proprietary format. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file multimediale RealPlayer. \n"
-"Audacity non può aprire questo formato proprietario. \n"
+"Wavacity non può aprire questo formato proprietario. \n"
 "È necessario convertirlo in un formato audio supportato, come WAV o AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1957,27 +1957,27 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a notes-based file, not an audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "Try converting it to an audio file such as WAV or AIFF and \n"
-"then import it, or record it into Audacity."
+"then import it, or record it into Wavacity."
 msgstr ""
 "\"%s\" è un file basato sulle note, non un file audio. \n"
-"Audacity non può aprire questo tipo di file. \n"
+"Wavacity non può aprire questo tipo di file. \n"
 "Cercare di convertirlo in un formato audio come WAV o AIFF e \n"
-"quindi importarlo, oppure registrarlo in Audacity."
+"quindi importarlo, oppure registrarlo in Wavacity."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a Musepack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "If you think it might be an mp3 file, rename it to end with \".mp3\" \n"
 "and try importing it again. Otherwise you need to convert it to a supported audio \n"
 "format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file audio Musepack. \n"
-"Audacity non può aprire questo tipo di file. \n"
+"Wavacity non può aprire questo tipo di file. \n"
 "Se si ritieni che possa essere un file mp3, rinominarlo affinché termini\n"
 "con l'estensione \".mp3\"  e riprovare a importarlo. Altrimenti è necessario\n"
 "convertirlo in un formato audio supportato, come WAV o AIFF."
@@ -1987,11 +1987,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Wavpack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file audio Wavpack. \n"
-"Audacity non può aprire questo tipo di file. \n"
+"Wavacity non può aprire questo tipo di file. \n"
 "È necessario convertirlo in un formato audio supportato, come WAV o AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1999,11 +1999,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Dolby Digital audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file audio Dolby Digital. \n"
-"Audacity non può attualmente aprire questo tipo di file. \n"
+"Wavacity non può attualmente aprire questo tipo di file. \n"
 "È necessario convertirlo in un formato audio supportato, come WAV o AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -2011,11 +2011,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is an Ogg Speex audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file audio Ogg Speex. \n"
-"Audacity non può attualmente aprire questo tipo di file. \n"
+"Wavacity non può attualmente aprire questo tipo di file. \n"
 "È necessario convertirlo in un formato audio supportato, come WAV o AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -2023,11 +2023,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a video file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to extract the audio to a supported format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" è un file video. \n"
-"Audacity non può attualmente aprire questo tipo di file. \n"
+"Wavacity non può attualmente aprire questo tipo di file. \n"
 "È necessario estrarne l'audio in un formato audio supportato, come WAV o AIFF."
 
 #: libraries/lib-import-export/Import.cpp
@@ -2039,11 +2039,11 @@ msgstr "Impossibile trovare il file \"%s\"."
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity did not recognize the type of the file '%s'.\n"
+"Wavacity did not recognize the type of the file '%s'.\n"
 "\n"
 "%sFor uncompressed files, also try File > Import > Raw Data."
 msgstr ""
-"Audacity non ha riconosciuto il tipo del file '%s'.\n"
+"Wavacity non ha riconosciuto il tipo del file '%s'.\n"
 "\n"
 "%sPer i file non compressi è anche possibile provare File > Importa > Dati raw."
 
@@ -2056,12 +2056,12 @@ msgstr "%s, %s"
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity recognized the type of the file '%s'.\n"
+"Wavacity recognized the type of the file '%s'.\n"
 "Importers supposedly supporting such files are:\n"
 "%s,\n"
 "but none of them understood this file format."
 msgstr ""
-"Audacity ha riconosciuto il tipo di file '%s'.\n"
+"Wavacity ha riconosciuto il tipo di file '%s'.\n"
 "Gli importatori che presumibilmente supportano tali file sono:\n"
 "%s,\n"
 "ma nessuno di essi ha riconosciuto questo formato file."
@@ -2134,8 +2134,8 @@ msgid "Provides LADSPA Effects"
 msgstr "Fornisce effetti LADSPA"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp
-msgid "Audacity no longer uses vst-bridge"
-msgstr "Audacity non usa più vst-bridge"
+msgid "Wavacity no longer uses vst-bridge"
+msgstr "Wavacity non usa più vst-bridge"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp libraries/lib-lv2/LoadLV2.cpp
 #: libraries/lib-vst/VSTEffectsModule.cpp src/effects/vamp/LoadVamp.cpp
@@ -2158,8 +2158,8 @@ msgid "LV2 Effects"
 msgstr "Effetti VL2"
 
 #: libraries/lib-lv2/LoadLV2.cpp
-msgid "Provides LV2 Effects support to Audacity"
-msgstr "Fornisce ad Audacity il supporto agli effetti LV2"
+msgid "Provides LV2 Effects support to Wavacity"
+msgstr "Fornisce ad Wavacity il supporto agli effetti LV2"
 
 #: libraries/lib-math/Dither.cpp src/effects/EffectPresetDialog.cpp
 #: src/effects/EffectUI.cpp plug-ins/equalabel.ny
@@ -2398,11 +2398,11 @@ msgstr ""
 #: libraries/lib-module-manager/ModuleManager.cpp
 #, c-format
 msgid ""
-"The module \"%s\" is matched with Audacity version \"%s\".\n"
+"The module \"%s\" is matched with Wavacity version \"%s\".\n"
 "\n"
 "It will not be loaded."
 msgstr ""
-"Il modulo \"%s\" è abbinato con la versione \"%s\" di Audacity.\n"
+"Il modulo \"%s\" è abbinato con la versione \"%s\" di Wavacity.\n"
 "\n"
 "Non verrà caricato."
 
@@ -2444,8 +2444,8 @@ msgid "No"
 msgstr "No"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
-msgid "Audacity Module Loader"
-msgstr "Caricatore di moduli di Audacity"
+msgid "Wavacity Module Loader"
+msgstr "Caricatore di moduli di Wavacity"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
 msgid "Try and load this module?"
@@ -2974,8 +2974,8 @@ msgid "Nyquist Effects"
 msgstr "Effetti Nyquist"
 
 #: libraries/lib-nyquist-effects/LoadNyquist.cpp
-msgid "Provides Nyquist Effects support to Audacity"
-msgstr "Fornisce ad Audacity il supporto agli effetti Nyquist"
+msgid "Provides Nyquist Effects support to Wavacity"
+msgstr "Fornisce ad Wavacity il supporto agli effetti Nyquist"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Applying Nyquist Effect..."
@@ -3078,8 +3078,8 @@ msgstr "[Attenzione: Nyquist ha segnalato una stringa UTF-8 non valida, converti
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #, c-format
-msgid "This version of Audacity does not support Nyquist plug-in version %ld"
-msgstr "Questa versione di Audacity non supporta la versione %ld dell'estensione Nyquist"
+msgid "This version of Wavacity does not support Nyquist plug-in version %ld"
+msgstr "Questa versione di Wavacity non supporta la versione %ld dell'estensione Nyquist"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Could not open file"
@@ -3266,23 +3266,23 @@ msgstr ""
 "(impossibile creare i file temporanei richiesti)"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
-msgid "This is not an Audacity project file"
-msgstr "Questo non è un file di progetto di Audacity"
+msgid "This is not a Wavacity project file"
+msgstr "Questo non è un file di progetto di Wavacity"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid ""
-"This project was created with a newer version of Audacity.\n"
+"This project was created with a newer version of Wavacity.\n"
 "\n"
 "You will need to upgrade to open it."
 msgstr ""
-"Questo progetto è stato creato con una versione più recente di Audacity.\n"
+"Questo progetto è stato creato con una versione più recente di Wavacity.\n"
 "\n"
 "È necessario aggiornare per aprirlo."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "This project was created using an older Audacity version. Once saved, the project can only be opened with Audacity version %s or newer."
-msgstr "Questo progetto è stato creato utilizzando una versione precedente di Audacity. Una volta salvato, il progetto può essere aperto solo con Audacity versione %s o più recente."
+msgid "This project was created using an older Wavacity version. Once saved, the project can only be opened with Wavacity version %s or newer."
+msgstr "Questo progetto è stato creato utilizzando una versione precedente di Wavacity. Una volta salvato, il progetto può essere aperto solo con Wavacity versione %s o più recente."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid "Project update required"
@@ -3433,11 +3433,11 @@ msgstr "Errore scrittura file"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"Audacity failed to write file %s.\n"
+"Wavacity failed to write file %s.\n"
 "Perhaps disk is full or not writable.\n"
 "For tips on freeing up space, click the help button."
 msgstr ""
-"Audacity non è riuscito a scrivere il file %s.\n"
+"Wavacity non è riuscito a scrivere il file %s.\n"
 "Forse il disco è pieno o non scrivibile.\n"
 "Per consigli su come liberare spazio fare clic\n"
 "sul pulsante di aiuto."
@@ -3449,8 +3449,8 @@ msgstr "Compressione del progetto"
 #. i18n-hint: The %02i is the project number, the %s is the project name.
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "[Project %02i] Audacity \"%s\""
-msgstr "[Progetto %02i] Audacity \"%s\""
+msgid "[Project %02i] Wavacity \"%s\""
+msgstr "[Progetto %02i] Wavacity \"%s\""
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp src/ProjectFileManager.cpp
 msgid "<untitled>"
@@ -3465,11 +3465,11 @@ msgstr "(Recuperato)"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"This file was saved using Audacity %s.\n"
-"You are using Audacity %s. You may need to upgrade to a newer version to open this file."
+"This file was saved using Wavacity %s.\n"
+"You are using Wavacity %s. You may need to upgrade to a newer version to open this file."
 msgstr ""
-"Questo file è stato salvato usando Audacity %s.\n"
-"Ora si sta usando Audacity %s. È necessario aggiornare a una nuova versione per aprire questo file."
+"Questo file è stato salvato usando Wavacity %s.\n"
+"Ora si sta usando Wavacity %s. È necessario aggiornare a una nuova versione per aprire questo file."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid "Can't open project file"
@@ -3543,11 +3543,11 @@ msgstr "Backup automatico del database fallito."
 
 #: libraries/lib-project-file-io/ProjectSerializer.cpp
 msgid ""
-"This recovery file was saved by Audacity 2.3.0 or before.\n"
-"You need to run that version of Audacity to recover the project."
+"This recovery file was saved by Wavacity 2.3.0 or before.\n"
+"You need to run that version of Wavacity to recover the project."
 msgstr ""
-"Questo file di ripristino è stato salvato con Audacity 2.3.0 or precedente.\n"
-"È necessario eseguire quella versione di Audacity per recuperare il progetto."
+"Questo file di ripristino è stato salvato con Wavacity 2.3.0 or precedente.\n"
+"È necessario eseguire quella versione di Wavacity per recuperare il progetto."
 
 #: libraries/lib-project-file-io/SqliteSampleBlock.cpp
 msgid "Connection to project file is null"
@@ -3599,7 +3599,7 @@ msgstr "&Chiudi"
 
 #: libraries/lib-shuttlegui/ShuttleGui.cpp
 #: libraries/lib-wx-init/ErrorReportDialog.cpp
-#: libraries/lib-wx-init/MultiDialog.cpp src/AudacityFileConfig.cpp
+#: libraries/lib-wx-init/MultiDialog.cpp src/WavacityFileConfig.cpp
 #: src/commands/HelpCommand.cpp src/effects/EqualizationCurvesDialog.cpp
 #: src/menus/HelpMenus.cpp
 msgid "Help"
@@ -3917,7 +3917,7 @@ msgid "System"
 msgstr "Sistema"
 
 #. i18n-hint: describing the "classic" or traditional
-#. appearance of older versions of Audacity
+#. appearance of older versions of Wavacity
 #: libraries/lib-theme-resources/ClassicThemeAsCeeCode.cpp
 msgid "Classic"
 msgstr "Classico"
@@ -3939,7 +3939,7 @@ msgstr "Chiaro"
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: libraries/lib-theme/Theme.cpp
 #, c-format
@@ -3953,40 +3953,40 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write file:\n"
+"Wavacity could not write file:\n"
 "  %s."
 msgstr ""
-"Audacity non può scrivere il file:\n"
+"Wavacity non può scrivere il file:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not open file:\n"
+"Wavacity could not open file:\n"
 "  %s\n"
 "for writing."
 msgstr ""
-"Audacity non può aprire il file:\n"
+"Wavacity non può aprire il file:\n"
 "  %s\n"
 "per la scrittura."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write images to file:\n"
+"Wavacity could not write images to file:\n"
 "  %s."
 msgstr ""
-"Audacity non può scrivere immagini nel file:\n"
+"Wavacity non può scrivere immagini nel file:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not find file:\n"
+"Wavacity could not find file:\n"
 "  %s.\n"
 "Theme not loaded."
 msgstr ""
-"Audacity non può trovare il file:\n"
+"Wavacity non può trovare il file:\n"
 "  %s.\n"
 "Tema non caricato."
 
@@ -3994,20 +3994,20 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not load file:\n"
+"Wavacity could not load file:\n"
 "  %s.\n"
 "Bad png format perhaps?"
 msgstr ""
-"Audacity non può caricare il file:\n"
+"Wavacity non può caricare il file:\n"
 "  %s.\n"
 "Probabile formato png non valido?"
 
 #: libraries/lib-theme/Theme.cpp
 msgid ""
-"Audacity could not read its default theme.\n"
+"Wavacity could not read its default theme.\n"
 "Please report the problem."
 msgstr ""
-"Audacity non può leggere il tema predefinito.\n"
+"Wavacity non può leggere il tema predefinito.\n"
 "Inviare un report sul problema."
 
 #: libraries/lib-theme/Theme.cpp
@@ -4058,10 +4058,10 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not save file:\n"
+"Wavacity could not save file:\n"
 "  %s"
 msgstr ""
-"Audacity non può salvare il file:\n"
+"Wavacity non può salvare il file:\n"
 "  %s"
 
 #: libraries/lib-theme/Theme.cpp src/FreqWindow.cpp src/LabelDialog.cpp
@@ -4119,8 +4119,8 @@ msgid "VST Effects"
 msgstr "Effetti VST"
 
 #: libraries/lib-vst/VSTEffectsModule.cpp
-msgid "Adds the ability to use VST effects in Audacity."
-msgstr "Aggiunge la capacità di utilizzare effetti VST in Audacity."
+msgid "Adds the ability to use VST effects in Wavacity."
+msgstr "Aggiunge la capacità di utilizzare effetti VST in Wavacity."
 
 #: libraries/lib-vst/VSTWrapper.cpp
 msgid "Unable to allocate memory when loading presets file."
@@ -4179,8 +4179,8 @@ msgid "VST3 Effects"
 msgstr "Effetti VST3"
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
-msgid "Adds the ability to use VST3 effects in Audacity."
-msgstr "Aggiunge la possibilità di usare effetti VST3 in Audacity."
+msgid "Adds the ability to use VST3 effects in Wavacity."
+msgstr "Aggiunge la possibilità di usare effetti VST3 in Wavacity."
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
 #, c-format
@@ -4515,8 +4515,8 @@ msgstr "Esportazione di un file audio"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Saving an Audacity Project"
-msgstr "Salvataggio di un progetto Audacity"
+msgid "Saving a Wavacity Project"
+msgstr "Salvataggio di un progetto Wavacity"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
@@ -4533,8 +4533,8 @@ msgid "No Local Help"
 msgstr "Nessuna guida locale"
 
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Audacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
-msgstr "Audacity può importare file non protetti in molti altri formati (come M4A e WMA, file WAV compressi da registratori portatili e audio da file video) scaricando e installando sul proprio computer la libreria opzionale [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]]."
+msgid "Wavacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
+msgstr "Wavacity può importare file non protetti in molti altri formati (come M4A e WMA, file WAV compressi da registratori portatili e audio da file video) scaricando e installando sul proprio computer la libreria opzionale [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]]."
 
 #: libraries/lib-wx-init/HelpText.cpp
 msgid "You can also read our help on importing [[https://manual.audacityteam.org/man/playing_and_recording.html#midi|MIDI files]] and tracks from [[https://manual.audacityteam.org/man/faq_opening_and_saving_files.html#fromcd| audio CDs]]."
@@ -4545,8 +4545,8 @@ msgid "The Manual does not appear to be installed. Please [[*URL*|view the Manua
 msgstr "Sembra che il manuale non sia stato installato. È possibile [[*URL*|consultare il manuale online]] o [[https://manual.audacityteam.org/man/unzipping_the_manual.html|scaricare il manuale]].<br><br>Per visualizzare sempre il manuale online, modificare l'opzione \"Posizione del manuale\" nelle preferenze dell'interfaccia, selezionando \"Da internet\"."
 
 #: libraries/lib-wx-init/LogWindow.cpp
-msgid "Audacity Log"
-msgstr "Registro di Audacity"
+msgid "Wavacity Log"
+msgstr "Registro di Wavacity"
 
 #: libraries/lib-wx-init/LogWindow.cpp src/TagsEditor.cpp
 msgid "&Save..."
@@ -4645,7 +4645,7 @@ msgstr "Il nome di file specificato non può essere convertito a causa dell'util
 msgid "Specify New Filename:"
 msgstr "Specificare nuovo nome di file:"
 
-#: libraries/lib-wx-wrappers/AudacityDontAskAgainMessageDialog.cpp
+#: libraries/lib-wx-wrappers/WavacityDontAskAgainMessageDialog.cpp
 msgid "Don't ask me again"
 msgstr "Non chiedermelo più"
 
@@ -4746,30 +4746,30 @@ msgstr ""
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 "%s\n"
-"Questa funzionalità non è supportata nelle versioni di Audacity successive alla 3.3.3.\n"
+"Questa funzionalità non è supportata nelle versioni di Wavacity successive alla 3.3.3.\n"
 "Queste tracce stereo sono state divise in tracce mono.\n"
 "Verificare che tutto funzioni come previsto prima di salvare."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid ""
-"This project was saved by Audacity version 1.0 or earlier. The format has\n"
-"changed and this version of Audacity is unable to import the project.\n"
+"This project was saved by Wavacity version 1.0 or earlier. The format has\n"
+"changed and this version of Wavacity is unable to import the project.\n"
 "\n"
-"Use a version of Audacity prior to v3.0.0 to upgrade the project and then\n"
-"you may import it with this version of Audacity."
+"Use a version of Wavacity prior to v3.0.0 to upgrade the project and then\n"
+"you may import it with this version of Wavacity."
 msgstr ""
-"Il progetto è stato salvato con Audacity versione 1.0 o precente.\n"
-"Il formato è cambiato e questa versione di Audacity non è in\n"
+"Il progetto è stato salvato con Wavacity versione 1.0 o precente.\n"
+"Il formato è cambiato e questa versione di Wavacity non è in\n"
 "grado di importare il progetto.\n"
 "\n"
-"Usare una versione di Audacity antecedente la v3.0.0 per aggiornare\n"
+"Usare una versione di Wavacity antecedente la v3.0.0 per aggiornare\n"
 "il progetto e solo dopo sarà possibile importarlo con questa versione\n"
-"di Audacity."
+"di Wavacity."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid "Internal error in importer...tag not recognized"
@@ -4813,8 +4813,8 @@ msgid "Invalid project 'rate' attribute."
 msgstr "Attributo progetto 'rate' non valido."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
-msgid "MIDI tracks found in project file, but this build of Audacity does not include MIDI support, bypassing track."
-msgstr "Nel progetto sono state trovate tracce MIDI, tuttavia questa versione di Audacity non supporta i MIDI: le tracce verranno ignorate."
+msgid "MIDI tracks found in project file, but this build of Wavacity does not include MIDI support, bypassing track."
+msgstr "Nel progetto sono state trovate tracce MIDI, tuttavia questa versione di Wavacity non supporta i MIDI: le tracce verranno ignorate."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid "The active project already has a time track and one was encountered in the project being imported, bypassing imported time track."
@@ -5750,12 +5750,12 @@ msgstr "Non è stato possibile trovare il codec"
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
 "FFmpeg was configured in Preferences and successfully loaded before, \n"
-"but this time Audacity failed to load it at startup. \n"
+"but this time Wavacity failed to load it at startup. \n"
 "\n"
 "You may want to go back to Preferences > Libraries and re-configure it."
 msgstr ""
 "FFmpeg era già stato configurato nelle preferenze e precedentemente è stato caricato \n"
-"con successo, tuttavia questa volta Audacity non è riuscito a caricarlo all'avvio. \n"
+"con successo, tuttavia questa volta Wavacity non è riuscito a caricarlo all'avvio. \n"
 "\n"
 "Tornare in Preferenze > Librerie per riconfigurarlo."
 
@@ -5773,8 +5773,8 @@ msgstr "Individua FFmpeg"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
-msgid "Audacity needs the file '%s' to import and export audio via FFmpeg."
-msgstr "Ad Audacity serve il file '%s' per importare ed esportare l'audio tramite FFmpeg."
+msgid "Wavacity needs the file '%s' to import and export audio via FFmpeg."
+msgstr "Ad Wavacity serve il file '%s' per importare ed esportare l'audio tramite FFmpeg."
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
@@ -5822,13 +5822,13 @@ msgstr "Impossibile trovare FFmpeg"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
-"Audacity attempted to use FFmpeg to import an audio file,\n"
+"Wavacity attempted to use FFmpeg to import an audio file,\n"
 "but the libraries were not found.\n"
 "\n"
 "To use FFmpeg import, go to Edit > Preferences > Libraries\n"
 "to download or locate the FFmpeg libraries."
 msgstr ""
-"Audacity ha cercato di usare FFmpeg per importare un file audio,\n"
+"Wavacity ha cercato di usare FFmpeg per importare un file audio,\n"
 "ma le librerie non sono state trovate.\n"
 "\n"
 "Per usare FFmpeg per l'importazione, andare in\n"
@@ -5865,10 +5865,10 @@ msgstr "Sca&rica"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
 msgid ""
-"Audacity has automatically detected valid FFmpeg libraries.\n"
+"Wavacity has automatically detected valid FFmpeg libraries.\n"
 "Do you still want to locate them manually?"
 msgstr ""
-"Audacity ha automaticamente individuato delle librerie FFmpeg valide.\n"
+"Wavacity ha automaticamente individuato delle librerie FFmpeg valide.\n"
 "Proseguire comunque con la ricerca manuale?"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
@@ -6177,8 +6177,8 @@ msgstr "Individua LAME"
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
-msgid "Audacity needs the file %s to create MP3s."
-msgstr "Audacity necessita del file %s per creare gli MP3."
+msgid "Wavacity needs the file %s to create MP3s."
+msgstr "Wavacity necessita del file %s per creare gli MP3."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
@@ -6207,11 +6207,11 @@ msgstr "Dove si trova il file %s?"
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
 msgid ""
-"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Audacity %d.%d.%d.\n"
-"Please download the latest version of 'LAME for Audacity'."
+"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Wavacity %d.%d.%d.\n"
+"Please download the latest version of 'LAME for Wavacity'."
 msgstr ""
-"Ci si sta collegando a lame_enc.dll v%d.%d. Questa versione non è compatibile con Audacity %d.%d.%d.\n"
-"Scaricare l'ultima versione di 'LAME per Audacity'."
+"Ci si sta collegando a lame_enc.dll v%d.%d. Questa versione non è compatibile con Wavacity %d.%d.%d.\n"
+"Scaricare l'ultima versione di 'LAME per Wavacity'."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 msgid "Only lame_enc.dll"
@@ -6593,7 +6593,7 @@ msgstr "Impossibile esportare l'audio in questo formato."
 #: modules/import-export/mod-pcm/ExportPCM.cpp
 msgid ""
 "You have attempted to Export a WAV or AIFF file which would be greater than 4GB.\n"
-"Audacity cannot do this, the Export was abandoned."
+"Wavacity cannot do this, the Export was abandoned."
 msgstr ""
 "Si è cercato di esportare un file WAV o AIFF che sarebbe più grande di 4GB.\n"
 "Questa operazione non è supportata da Aucacity: l'esportazione è stata interrotta."
@@ -7007,8 +7007,8 @@ msgid "(C) 2009 by Leland Lucius"
 msgstr "(C) 2009 Leland Lucius"
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
-msgid "External Audacity module which provides a simple IDE for writing effects."
-msgstr "Modulo esterno per Audacity che fornisce un semplice IDE per scrivere effetti."
+msgid "External Wavacity module which provides a simple IDE for writing effects."
+msgstr "Modulo esterno per Wavacity che fornisce un semplice IDE per scrivere effetti."
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
 msgid "Nyquist Effect Workbench"
@@ -7745,8 +7745,8 @@ msgid "Project version conflict detected"
 msgstr "Rilevato conflitto di versione del progetto"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "There's a newer version of this Audacity project on Audio.com. Saving this project will replace it as the newest version instead."
-msgstr "C'è una versione più recente di questo progetto Audacity su Audio.com. Il salvataggio di questo progetto ne sostituirà la versione più recente."
+msgid "There's a newer version of this Wavacity project on Audio.com. Saving this project will replace it as the newest version instead."
+msgstr "C'è una versione più recente di questo progetto Wavacity su Audio.com. Il salvataggio di questo progetto ne sostituirà la versione più recente."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
 msgid "Save this project"
@@ -7757,8 +7757,8 @@ msgid "Discard and open latest version"
 msgstr "Scarta e apri l'ultima versione"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "Project contains unsaved changes. There's a newer version of this Audacity project on Audio.com. Discarding changes will open the latest version instead."
-msgstr "Il progetto contiene modifiche non salvate. C'è una versione più recente di questo progetto Audacity su Audio.com. Se si scartano le modifiche, verrà invece aperta la versione più recente."
+msgid "Project contains unsaved changes. There's a newer version of this Wavacity project on Audio.com. Discarding changes will open the latest version instead."
+msgstr "Il progetto contiene modifiche non salvate. C'è una versione più recente di questo progetto Wavacity su Audio.com. Se si scartano le modifiche, verrà invece aperta la versione più recente."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
 msgid "Open local project"
@@ -7862,8 +7862,8 @@ msgid "You tried to access a project that has expired."
 msgstr "Hai provato ad accedere a un progetto scaduto."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity had trouble connecting to the server."
-msgstr "Audacity ha riscontrato problemi durante la connessione al server."
+msgid "Wavacity had trouble connecting to the server."
+msgstr "Wavacity ha riscontrato problemi durante la connessione al server."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "The project is too large to upload. Please save it to your computer instead."
@@ -7878,20 +7878,20 @@ msgid "The project could not be found."
 msgstr "Impossibile trovare il progetto."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "The server responded with something Audacity could not understand."
-msgstr "Il server ha risposto con qualcosa che Audacity non è riuscito a capire."
+msgid "The server responded with something Wavacity could not understand."
+msgstr "Il server ha risposto con qualcosa che Wavacity non è riuscito a capire."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an internal error."
-msgstr "Audacity ha riscontrato un errore interno."
+msgid "Wavacity encountered an internal error."
+msgstr "Wavacity ha riscontrato un errore interno."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Audio.com encountered an internal error."
 msgstr "Audio.com ha riscontrato un errore interno."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an unknown error."
-msgstr "Audacity ha riscontrato un errore sconosciuto."
+msgid "Wavacity encountered an unknown error."
+msgstr "Wavacity ha riscontrato un errore sconosciuto."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Sync failed"
@@ -7911,8 +7911,8 @@ msgid "Syncing your project"
 msgstr "Sincronizzazione del progetto"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncInBackroundDialog.cpp
-msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Audacity at any time"
-msgstr "Il progetto verrà sincronizzato in background mentre si lavora. È possibile controllare in qualsiasi momento lo stato della sincronizzazione nell'angolo in basso a destra di Audacity"
+msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Wavacity at any time"
+msgstr "Il progetto verrà sincronizzato in background mentre si lavora. È possibile controllare in qualsiasi momento lo stato della sincronizzazione nell'angolo in basso a destra di Wavacity"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncSucceededDialog.cpp
 msgid "Success!"
@@ -7967,8 +7967,8 @@ msgid "Connection error"
 msgstr "Errore di connessione"
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
-msgid "Audacity is unable to connect to MuseHub.com. Please check your connection and try again."
-msgstr "Audacity non è in grado di connettersi a MuseHub.com. Controlla la connessione a internet e riprova."
+msgid "Wavacity is unable to connect to MuseHub.com. Please check your connection and try again."
+msgstr "Wavacity non è in grado di connettersi a MuseHub.com. Controlla la connessione a internet e riprova."
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
 msgid "Try again"
@@ -8078,103 +8078,103 @@ msgstr "&MIDI..."
 msgid "No revision identifier was provided"
 msgstr "Non è stato fornito alcun identificativo di revisione"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, system administration"
 msgstr "%s, amministrazione sistema"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, co-founder and developer"
 msgstr "%s, cofondatore e sviluppatore"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, designer"
 msgstr "%s, designer"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer"
 msgstr "%s, sviluppatore"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer and support"
 msgstr "%s, sviluppatore e supporto"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support"
 msgstr "%s, documentazione e assistenza"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, QA tester, documentation and support"
 msgstr "%s, tester QA, documentazione e supporto"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support, French"
 msgstr "%s, documentazione e assistenza, Francese"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, quality assurance"
 msgstr "%s, controllo di qualità"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, accessibility advisor"
 msgstr "%s, consulente accessibilità"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphic artist"
 msgstr "%s, artista grafico"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, composer"
 msgstr "%s, compositore"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, tester"
 msgstr "%s, tester"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, Nyquist plug-ins"
 msgstr "%s, estensioni Nyquist"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, web developer"
 msgstr "%s, sviluppatore web"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphics"
 msgstr "%s, grafica"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, effects presets"
@@ -8192,7 +8192,7 @@ msgid "About %s"
 msgstr "Info su %s"
 
 #. i18n-hint: The translation of "translator_credits" will appear
-#. *  in the credits in the About Audacity window.  Use this to add
+#. *  in the credits in the About Wavacity window.  Use this to add
 #. *  your own name(s) to the credits.
 #. *
 #. *  For example:  "English translation by Dominic Mazzoni."
@@ -8258,14 +8258,14 @@ msgstr "Ringraziamenti particolari:"
 msgid "%s website: "
 msgstr "Sito web di %s: "
 
-#. i18n-hint Audacity's name substitutes for first and third %s,
+#. i18n-hint Wavacity's name substitutes for first and third %s,
 #. and a "copyright" symbol for the second
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s software is copyright %s 1999-2026 %s Team."
 msgstr "Il software %s è protetto da copyright %s 1999-2026 %s Team."
 
-#. i18n-hint Audacity's name substitutes for %s
+#. i18n-hint Wavacity's name substitutes for %s
 #: src/AboutDialog.cpp
 #, c-format
 msgid "The name %s is a registered trademark."
@@ -8280,7 +8280,7 @@ msgstr "Informazioni sulla versione"
 msgid "Enabled"
 msgstr "Abilitato"
 
-#. i18n-hint: Information about when audacity was compiled follows
+#. i18n-hint: Information about when wavacity was compiled follows
 #: src/AboutDialog.cpp
 msgid "The Build"
 msgstr "La compilazione"
@@ -8321,7 +8321,7 @@ msgstr "Tipo di versione:"
 msgid "Compiler:"
 msgstr "Compilatore:"
 
-#. i18n-hint: The directory audacity is installed into (on *nix systems)
+#. i18n-hint: The directory wavacity is installed into (on *nix systems)
 #: src/AboutDialog.cpp
 msgid "Installation Prefix:"
 msgstr "Prefisso installazione:"
@@ -8342,7 +8342,7 @@ msgstr "Cartella dati:"
 msgid "State folder:"
 msgstr "Cartella stato:"
 
-#. i18n-hint: Libraries that are essential to audacity
+#. i18n-hint: Libraries that are essential to wavacity
 #: src/AboutDialog.cpp
 msgid "Core Libraries"
 msgstr "Librerie principali"
@@ -8435,7 +8435,7 @@ msgstr "Note legali"
 msgid "GPL License"
 msgstr "Licenza GPL"
 
-#. i18n-hint: For "About Audacity...": Title for Privacy Policy section
+#. i18n-hint: For "About Wavacity...": Title for Privacy Policy section
 #: src/AboutDialog.cpp
 msgctxt "about dialog"
 msgid "PRIVACY POLICY"
@@ -8568,16 +8568,16 @@ msgstr "Scorri la vista al punto di riproduzione"
 msgid "Continuous scrolling"
 msgstr "Scorrimento continuo"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid "Failed to remove %s"
 msgstr "Impossibile eliminare %s"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Failed!"
 msgstr "Fallito!"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "%s could not be found.\n"
@@ -8588,109 +8588,109 @@ msgstr ""
 "\n"
 "È stato rimosso dall'elenco dei file recenti."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is starting up..."
-msgstr "Audacity si sta avviando..."
+#: src/WavacityApp.cpp
+msgid "Wavacity is starting up..."
+msgstr "Wavacity si sta avviando..."
 
-#: src/AudacityApp.cpp
-msgid "SQLite library failed to initialize.  Audacity cannot continue."
-msgstr "L'inizializzazione della libreria SQLite è fallita. Audacity non può procedere."
+#: src/WavacityApp.cpp
+msgid "SQLite library failed to initialize.  Wavacity cannot continue."
+msgstr "L'inizializzazione della libreria SQLite è fallita. Wavacity non può procedere."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Block size must be within 256 to 100000000\n"
 msgstr "La dimensione del blocco deve essere compresa tra 256 e 100000000\n"
 
 #. i18n-hint: "New" is an action (verb) to create a NEW project
-#: src/AudacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
 msgid "&New"
 msgstr "&Nuovo"
 
 #. i18n-hint: (verb)
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&Open..."
 msgstr "&Apri..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Open &Recent..."
 msgstr "Apri &recenti..."
 
-#: src/AudacityApp.cpp
-msgid "&About Audacity..."
-msgstr "Informazioni su &Audacity..."
+#: src/WavacityApp.cpp
+msgid "&About Wavacity..."
+msgstr "Informazioni su &Wavacity..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "&Preferences..."
 msgstr "&Preferenze..."
 
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&File"
 msgstr "&File"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a safe place to store temporary files.\n"
-"Audacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
+"Wavacity could not find a safe place to store temporary files.\n"
+"Wavacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
 "Non è stato possibile trovare una posizione sicura dove salvare i file temporanei.\n"
-"Audacity ha bisogno di una posizione in cui i programmi automatici di pulizia non eliminano i file temporanei.\n"
+"Wavacity ha bisogno di una posizione in cui i programmi automatici di pulizia non eliminano i file temporanei.\n"
 "Specificare un'appropriata cartella nella finestra di dialogo delle preferenze."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a place to store temporary files.\n"
+"Wavacity could not find a place to store temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
 "Impossibile trovare una posizione dove salvare i file temporanei.\n"
 "Specificare una cartella adatta nella finestra di dialogo delle preferenze."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is now going to exit. Please launch Audacity again to use the new temporary directory."
-msgstr "Si sta uscendo da Audacity. Riavviare Audacity per usare la nuova cartella temporanea."
+#: src/WavacityApp.cpp
+msgid "Wavacity is now going to exit. Please launch Wavacity again to use the new temporary directory."
+msgstr "Si sta uscendo da Wavacity. Riavviare Wavacity per usare la nuova cartella temporanea."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Running two copies of Audacity simultaneously may cause\n"
+"Running two copies of Wavacity simultaneously may cause\n"
 "data loss or cause your system to crash.\n"
 "\n"
 msgstr ""
-"L'esecuzione contemporanea di due copie di Audacity può causare\n"
+"L'esecuzione contemporanea di due copie di Wavacity può causare\n"
 "perdita di dati o un blocco del sistema.\n"
 "\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity was not able to lock the temporary files directory.\n"
-"This folder may be in use by another copy of Audacity.\n"
+"Wavacity was not able to lock the temporary files directory.\n"
+"This folder may be in use by another copy of Wavacity.\n"
 msgstr ""
 "Non è stato possibile bloccare la cartella dei file temporanei.\n"
-"Questa cartella potrebbe essere in uso in un'altra copia di Audacity.\n"
+"Questa cartella potrebbe essere in uso in un'altra copia di Wavacity.\n"
 
-#: src/AudacityApp.cpp
-msgid "Do you still want to start Audacity?"
-msgstr "Si desidera ancora avviare Audacity?"
+#: src/WavacityApp.cpp
+msgid "Do you still want to start Wavacity?"
+msgstr "Si desidera ancora avviare Wavacity?"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Error Locking Temporary Folder"
 msgstr "Errore bloccando la cartella dei file temporanei"
 
-#: src/AudacityApp.cpp
-msgid "The system has detected that another copy of Audacity is running.\n"
-msgstr "Il sistema ha rilevato che un'altra copia di Audacity è in esecuzione.\n"
+#: src/WavacityApp.cpp
+msgid "The system has detected that another copy of Wavacity is running.\n"
+msgstr "Il sistema ha rilevato che un'altra copia di Wavacity è in esecuzione.\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Use the New or Open commands in the currently running Audacity\n"
+"Use the New or Open commands in the currently running Wavacity\n"
 "process to open multiple projects simultaneously.\n"
 msgstr ""
-"Usa i comandi Nuovo o Apri nel processo di Audacity attualmente\n"
+"Usa i comandi Nuovo o Apri nel processo di Wavacity attualmente\n"
 "in esecuzione per aprire più progetti contemporaneamente.\n"
 
-#: src/AudacityApp.cpp
-msgid "Audacity is already running"
-msgstr "Audacity è già in esecuzione"
+#: src/WavacityApp.cpp
+msgid "Wavacity is already running"
+msgstr "Wavacity è già in esecuzione"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "Unable to create shared memory segment.\n"
@@ -8701,11 +8701,11 @@ msgstr ""
 "\n"
 "codice errore=%d : \"%s\"."
 
-#: src/AudacityApp.cpp
-msgid "Audacity Startup Failure"
-msgstr "Avvio di Audacity fallito"
+#: src/WavacityApp.cpp
+msgid "Wavacity Startup Failure"
+msgstr "Avvio di Wavacity fallito"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire semaphores.\n"
 "\n"
@@ -8717,7 +8717,7 @@ msgstr ""
 "Ciò è probabilmente dovuto a scarsità di risorse\n"
 "e potrebbe essere necessario un riavvio."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to create semaphores.\n"
 "\n"
@@ -8729,7 +8729,7 @@ msgstr ""
 "Ciò è probabilmente dovuto a scarsità di risorse\n"
 "e potrebbe essere necessario un riavvio."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire lock semaphore.\n"
 "\n"
@@ -8741,7 +8741,7 @@ msgstr ""
 "Ciò è probabilmente dovuto a scarsità di risorse\n"
 "e potrebbe essere necessario un riavvio."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire server semaphore.\n"
 "\n"
@@ -8753,82 +8753,82 @@ msgstr ""
 "Ciò è probabilmente dovuto a scarsità di risorse\n"
 "e potrebbe essere necessario un riavvio."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"The Audacity IPC server failed to initialize.\n"
+"The Wavacity IPC server failed to initialize.\n"
 "\n"
 "This is likely due to a resource shortage\n"
 "and a reboot may be required."
 msgstr ""
-"Impossibile inizializzare il server ICP di Audacity .\n"
+"Impossibile inizializzare il server ICP di Wavacity .\n"
 "\n"
 "Ciò è probabilmente dovuto a scarsità di risorse\n"
 "e potrebbe essere necessario un riavvio."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "An unrecoverable error has occurred during startup"
 msgstr "Si è verificato un errore irreversibile durante l'avvio"
 
-#. i18n-hint: This controls the number of bytes that Audacity will
+#. i18n-hint: This controls the number of bytes that Wavacity will
 #. *           use when writing files to the disk
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "set max disk block size in bytes"
 msgstr "imposta massima dimensione blocchi disco in byte"
 
-#. i18n-hint: brief help message for Audacity's command-line options
+#. i18n-hint: brief help message for Wavacity's command-line options
 #. A journal contains a sequence of user interface interactions to be repeated
 #. "log," "trail," "trace" have somewhat similar meanings
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "replay a journal file"
 msgstr "riesegui un file journal"
 
 #. i18n-hint: This displays a list of available options
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "this help message"
 msgstr "questo messaggio di aiuto"
 
-#. i18n-hint: This runs a set of automatic tests on Audacity itself
-#: src/AudacityApp.cpp
+#. i18n-hint: This runs a set of automatic tests on Wavacity itself
+#: src/WavacityApp.cpp
 msgid "run self diagnostics"
 msgstr "avvia autodiagnosi"
 
-#. i18n-hint: This displays the Audacity version
-#: src/AudacityApp.cpp
-msgid "display Audacity version"
-msgstr "mostra versione Audacity"
+#. i18n-hint: This displays the Wavacity version
+#: src/WavacityApp.cpp
+msgid "display Wavacity version"
+msgstr "mostra versione Wavacity"
 
-#. i18n-hint: This is a list of one or more files that Audacity
+#. i18n-hint: This is a list of one or more files that Wavacity
 #. *           should open upon startup
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "audio or project file name"
 msgstr "nome file audio o progetto"
 
-#. i18n-hint: This option is used to handle custom URLs in Audacity
-#: src/AudacityApp.cpp
+#. i18n-hint: This option is used to handle custom URLs in Wavacity
+#: src/WavacityApp.cpp
 msgid "Handle 'audacity://' url"
 msgstr "Gestisci gli url 'audacity://'"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity project (.aup3) files are not currently \n"
-"associated with Audacity. \n"
+"Wavacity project (.aup3) files are not currently \n"
+"associated with Wavacity. \n"
 "\n"
 "Associate them, so they open on double-click?"
 msgstr ""
-"I file del progetto Audacity (.aup3) non solo al\n"
-"momento associati ad Audacity.\n"
+"I file del progetto Wavacity (.aup3) non solo al\n"
+"momento associati ad Wavacity.\n"
 "\n"
 "Associarli, in modo da poterli aprire con un doppio clic?"
 
-#: src/AudacityApp.cpp
-msgid "Audacity Project Files"
-msgstr "File di progetto di Audacity"
+#: src/WavacityApp.cpp
+msgid "Wavacity Project Files"
+msgstr "File di progetto di Wavacity"
 
-#: src/AudacityFileConfig.cpp
-msgid "Audacity Configuration Error"
-msgstr "Errore di configurazione di Audacity"
+#: src/WavacityFileConfig.cpp
+msgid "Wavacity Configuration Error"
+msgstr "Errore di configurazione di Wavacity"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 #, c-format
 msgid ""
 "The following configuration file could not be accessed:\n"
@@ -8839,7 +8839,7 @@ msgid ""
 "\n"
 "You can attempt to correct the issue and then click \"Retry\" to continue.\n"
 "\n"
-"If you choose to \"Quit Audacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
+"If you choose to \"Quit Wavacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
 msgstr ""
 "Non è stato possibile accedere al seguente file di configurazione:\n"
 "\n"
@@ -8849,45 +8849,45 @@ msgstr ""
 "\n"
 "È possibile tentare di correggere il problema e quindi fare clic su \"Riprova\" per continuare.\n"
 "\n"
-"Se si scegle \"Esci da Audacity\", il progetto potrebbe rimanere in uno stato non salvato che verrà ripristinato la prossima volta che verrà aperto."
+"Se si scegle \"Esci da Wavacity\", il progetto potrebbe rimanere in uno stato non salvato che verrà ripristinato la prossima volta che verrà aperto."
 
 #. i18n-hint: (verb) It's item on a menu.
-#: src/AudacityFileConfig.cpp src/AutoRecoveryDialog.cpp
+#: src/WavacityFileConfig.cpp src/AutoRecoveryDialog.cpp
 #: src/menus/FileMenus.cpp
-msgid "&Quit Audacity"
-msgstr "E&sci da Audacity"
+msgid "&Quit Wavacity"
+msgstr "E&sci da Wavacity"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 msgid "&Retry"
 msgstr "&Riprova"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Configure Project from Music File"
 msgstr "Configura progetto da file musicale"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Automatic Music Configuration"
 msgstr "Configurazione automatica della musica"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected this file to be %s bpm.\n"
+"Wavacity detected this file to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
-"Audacity ha rilevato che questo file usa %s bpm.\n"
+"Wavacity ha rilevato che questo file usa %s bpm.\n"
 "Abilitare la vista Musica e imposatre il tempo del progetto su %s?"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected one or more files to be %s bpm.\n"
+"Wavacity detected one or more files to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
-"Audacity ha rilevato che uno o più file usano %s bpm.\n"
+"Wavacity ha rilevato che uno o più file usano %s bpm.\n"
 "Abilitare la vista Musica e impostare il tempo del progetto su %s?"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Music Import"
 msgstr "Importa musica"
 
@@ -8933,11 +8933,11 @@ msgstr "Ripristino automatico da crash"
 
 #: src/AutoRecoveryDialog.cpp
 msgid ""
-"The following projects were not saved properly the last time Audacity was run and can be automatically recovered.\n"
+"The following projects were not saved properly the last time Wavacity was run and can be automatically recovered.\n"
 "\n"
 "After recovery, save the projects to ensure changes are written to disk."
 msgstr ""
-"I seguenti progetti non sono stati salvati correttamente l'ultima volta che Audacity è stato eseguito e possono essere ripristinati.\n"
+"I seguenti progetti non sono stati salvati correttamente l'ultima volta che Wavacity è stato eseguito e possono essere ripristinati.\n"
 "\n"
 "Dopo il ripristino, salvare i progetti per assicurarsi che le modifiche vengano scritte su disco."
 
@@ -9534,8 +9534,8 @@ msgstr ""
 "(La selezione di altri tipi di tracce non va bene)."
 
 #: src/CrashReport.cpp
-msgid "Audacity Support Data"
-msgstr "Dati assistenza Audacity"
+msgid "Wavacity Support Data"
+msgstr "Dati assistenza Wavacity"
 
 #: src/CrashReport.cpp
 msgid "Report generated to:"
@@ -9609,20 +9609,20 @@ msgstr "Copia tutti i file (più sicuro)"
 msgid "Whenever a project depends on other files:"
 msgstr "Ogni volta che un progetto dipende da altri file:"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Ask me"
 msgstr "Chiedi"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Always copy all files (safest)"
 msgstr "Copia sempre tutti i file (più sicuro)"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Never copy any files"
 msgstr "Non copiare mai alcun file"
@@ -9653,13 +9653,13 @@ msgstr "Se si procede il progetto non verrà salvato su disco. Si è sicuri di v
 msgid ""
 "Your project is self-contained; it does not depend on any external audio files. \n"
 "\n"
-"Some older Audacity projects may not be self-contained, and care \n"
+"Some older Wavacity projects may not be self-contained, and care \n"
 "is needed to keep their external dependencies in the right place.\n"
 "New projects will be self-contained and are less risky."
 msgstr ""
 "Il progetto è attualmente auto-contenuto: non dipende da file audio esterni. \n"
 "\n"
-"Alcuni progetti di Audacity più vecchi potrebbero non essere auto-contenuti,\n"
+"Alcuni progetti di Wavacity più vecchi potrebbero non essere auto-contenuti,\n"
 "ed è necessario mantenerene le dipendenze esterne nella corretta posizione.\n"
 "I nuovi progetti saranno auto-contenuti e meno rischiosi."
 
@@ -9680,13 +9680,13 @@ msgstr "Perdite"
 msgid ""
 "Recorded audio was lost at the labeled locations. Possible causes:\n"
 "\n"
-"Other applications are competing with Audacity for processor time\n"
+"Other applications are competing with Wavacity for processor time\n"
 "\n"
 "You are saving directly to a slow external storage device\n"
 msgstr ""
 "L'audio registrato è andato perso nelle posizioni etichettate. Cause possibili:\n"
 "\n"
-"Altre applicazioni condividono con Audacity la potenza di calcolo del processore\n"
+"Altre applicazioni condividono con Wavacity la potenza di calcolo del processore\n"
 "\n"
 "Si sta salvando direttamente su un dispositivo di archiviazione esterno lento\n"
 
@@ -9950,13 +9950,13 @@ msgstr "&Gestisci estensioni"
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
-msgstr "Audacity ha trovato %d estensioni incompatibili che non possono essere caricate. Queste estensioni sono state disabilitate per evitare blocchi o arresti anomali. Per provare a utilizzare comunque queste estensioni, è possibile abilitarle utilizzando \"Gestisci estensioni\". In caso contrario, selezionare \"Continua\"."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
+msgstr "Wavacity ha trovato %d estensioni incompatibili che non possono essere caricate. Queste estensioni sono state disabilitate per evitare blocchi o arresti anomali. Per provare a utilizzare comunque queste estensioni, è possibile abilitarle utilizzando \"Gestisci estensioni\". In caso contrario, selezionare \"Continua\"."
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
-msgstr "Audacity ha trovato %d estensioni incompatibili che non possono essere caricate. Queste estensioni sono state disabilitate per evitare blocchi o arresti anomali."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
+msgstr "Wavacity ha trovato %d estensioni incompatibili che non possono essere caricate. Queste estensioni sono state disabilitate per evitare blocchi o arresti anomali."
 
 #: src/JournalEvents.cpp
 msgid "Journal recording failed"
@@ -10032,14 +10032,14 @@ msgid "Enter track name"
 msgstr "Inserire nome traccia"
 
 #. i18n-hint: Title on a dialog indicating that this is the first
-#. * time Audacity has been run.
+#. * time Wavacity has been run.
 #: src/LangChoice.cpp
-msgid "Audacity First Run"
-msgstr "Primo avvio di Audacity"
+msgid "Wavacity First Run"
+msgstr "Primo avvio di Wavacity"
 
 #: src/LangChoice.cpp
-msgid "Choose Language for Audacity to use:"
-msgstr "Selezionare la lingua da usare per Audacity:"
+msgid "Choose Language for Wavacity to use:"
+msgstr "Selezionare la lingua da usare per Wavacity:"
 
 #. i18n-hint: The %s's are replaced by translated and untranslated
 #. * versions of language names.
@@ -10062,8 +10062,8 @@ msgstr ""
 "Il vecchio file è stato salvato come '%s'"
 
 #: src/Legacy.cpp
-msgid "Opening Audacity Project"
-msgstr "Apertura progetto di Audacity"
+msgid "Opening Wavacity Project"
+msgstr "Apertura progetto di Wavacity"
 
 #: src/MenuCreator.cpp
 msgid "The following commands have had their shortcuts removed, because their default shortcut is new or changed, and is the same shortcut that you have assigned to another command."
@@ -10075,8 +10075,8 @@ msgstr "Le combinazioni di tasti sono state rimosse"
 
 #: src/MixerBoard.cpp
 #, c-format
-msgid "Audacity Mixer%s"
-msgstr "Mixer di Audacity %s"
+msgid "Wavacity Mixer%s"
+msgstr "Mixer di Wavacity %s"
 
 #. i18n-hint: title of the Volume slider, used to adjust the volume
 #. i18n-hint: Title of the Volume slider, used to adjust the volume
@@ -10188,8 +10188,8 @@ msgid "Manage Plugins"
 msgstr "Gestisci estensioni"
 
 #: src/PluginRegistrationDialog.cpp
-msgid "Native Audacity"
-msgstr "Audacity nativo"
+msgid "Native Wavacity"
+msgstr "Wavacity nativo"
 
 #: src/PluginRegistrationDialog.cpp
 msgid "&Show:"
@@ -10249,11 +10249,11 @@ msgstr "Frequenze di campionamento non corrispondenti"
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
 msgid ""
 "Too few tracks are selected for recording at this sample rate.\n"
-"(Audacity requires two channels at the same sample rate for\n"
+"(Wavacity requires two channels at the same sample rate for\n"
 "each stereo track)"
 msgstr ""
 "Sono state selezionate troppo poche tracce a questa frequenza di campionamento.\n"
-"(Audacity richiede due canali alla stessa frequenza di campionamento per\n"
+"(Wavacity richiede due canali alla stessa frequenza di campionamento per\n"
 "ciascuna traccia stereo)"
 
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
@@ -10275,7 +10275,7 @@ msgstr "Audio registrato"
 msgid "Record"
 msgstr "Registra"
 
-#. i18n-hint: The audacity project file is XML and has 'tags' in it,
+#. i18n-hint: The wavacity project file is XML and has 'tags' in it,
 #. rather like html tags <something>some stuff</something>.
 #. This error message is about the tags that hold the sequence information.
 #. The error message is confusing to users in English, and could just say
@@ -10305,7 +10305,7 @@ msgstr "Analisi dei dati del file del progetto"
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing external audio file(s) \n"
-"('aliased files'). There is no way for Audacity \n"
+"('aliased files'). There is no way for Wavacity \n"
 "to recover these files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10321,7 +10321,7 @@ msgid ""
 msgstr ""
 "Il controllo del progetto della cartella \"%s\" \n"
 "ha rilevato %lld file audio esterni mancanti \n"
-"('File alias'). Audacity non è in grado \n"
+"('File alias'). Wavacity non è in grado \n"
 "di recuperare questi file in modo automatico. \n"
 "\n"
 "Se si seleziona la prima o la seconda opzione seguente, \n"
@@ -10352,12 +10352,12 @@ msgstr "Attenzione - File alias mancanti"
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing alias (.auf) blockfile(s). \n"
-"Audacity can fully regenerate these files \n"
+"Wavacity can fully regenerate these files \n"
 "from the current audio in the project."
 msgstr ""
 "Il controllo del progetto nella cartella \"%s\" \n"
 "ha rilevato %lld blocchi di file alias (.auf) mancanti. \n"
-"Audacity può rigenerare completamente questi file \n"
+"Wavacity può rigenerare completamente questi file \n"
 "partendo dall'audio attualmente nel progetto."
 
 #: src/ProjectFSCK.cpp
@@ -10382,7 +10382,7 @@ msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing audio data (.au) blockfile(s), \n"
 "probably due to a bug, system crash, or accidental \n"
-"deletion. There is no way for Audacity to recover \n"
+"deletion. There is no way for Wavacity to recover \n"
 "these missing files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10395,7 +10395,7 @@ msgstr ""
 "Il controllo del progetto della cartella \"%s\" \n"
 "ha rilevato %lld blocchi di file dati audio (.au) mancanti, \n"
 "probabilmente a causa di un errore, di un crash di sistema, o di\n"
-"una cancellazione accidentale. Audacity non è in grado di\n"
+"una cancellazione accidentale. Wavacity non è in grado di\n"
 "recuperare questi file mancanti in modo automatico. \n"
 "\n"
 "Se si seleziona la prima o la seconda opzione seguente, \n"
@@ -10457,44 +10457,44 @@ msgid "Warning: Problems in Automatic Recovery"
 msgstr "Attenzione: problemi nel recupero automatico"
 
 #. i18n-hint: Text of the message dialog that may appear on attempt
-#. to open a project created by Audacity version prior to 3.4.
+#. to open a project created by Wavacity version prior to 3.4.
 #. %s will be replaced with an explanation of the actual reason of
 #. project modification.
 #: src/ProjectFileManager.cpp
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "As a result, some realtime effects may be missing.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 "%s\n"
-"Questa funzionalità non è supportata nelle versioni di Audacity successive alla 3.3.3.\n"
+"Questa funzionalità non è supportata nelle versioni di Wavacity successive alla 3.3.3.\n"
 "Queste tracce stereo sono state divise in tracce mono.\n"
 "Di conseguenza alcuni effetti in tempo reale potrebbero mancare.\n"
 "Verificare che tutto funzioni come previsto prima di salvare."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot."
 msgstr ""
 "Questo progetto non è stato salvato correttamente\n"
-"l'ultima volta che Audacity è stato eseguito.\n"
+"l'ultima volta che Wavacity è stato eseguito.\n"
 "\n"
 "È stato ripristinato l'ultimo snapshot."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot, but you must save it\n"
 "to preserve its contents."
 msgstr ""
 "Questo progetto non è stato salvato correttamente\n"
-"l'ultima volta che Audacity è stato eseguito.\n"
+"l'ultima volta che Wavacity è stato eseguito.\n"
 "\n"
 "È stato ripristinato l'ultimo snapshot, ma è necessario salvarlo per mantenerne il contenuto."
 
@@ -10609,12 +10609,12 @@ msgid ""
 "You are trying to open an automatically created backup file.\n"
 "Doing this may result in severe data loss.\n"
 "\n"
-"Please open the actual Audacity project file instead."
+"Please open the actual Wavacity project file instead."
 msgstr ""
 "Si sta cercando di aprire un file di backup creato automaticamente.\n"
 "In questo modo si può avere una grave perdita di dati.\n"
 "\n"
-"Aprire invece il vero file di progetto di Audacity."
+"Aprire invece il vero file di progetto di Wavacity."
 
 #: src/ProjectFileManager.cpp
 msgid "Warning - Backup File Detected"
@@ -10759,8 +10759,8 @@ msgstr "[Progetto %02i] "
 
 #: src/ProjectManager.cpp
 #, c-format
-msgid "Welcome to Audacity version %s"
-msgstr "Benvenuto nella versione %s di Audacity"
+msgid "Welcome to Wavacity version %s"
+msgstr "Benvenuto nella versione %s di Wavacity"
 
 #. i18n-hint: The first %s numbers the project, the second %s is the project name.
 #: src/ProjectManager.cpp
@@ -11155,7 +11155,7 @@ msgid "Duration"
 msgstr "Durata"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record"
+msgid "Wavacity Timer Record"
 msgstr "Programma registrazione"
 
 #: src/TimerRecordDialog.cpp
@@ -11251,8 +11251,8 @@ msgid "Action after Timer Recording:"
 msgstr "Azione al termine della registrazione programmata:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record Progress"
-msgstr "Avanzamento registrazione programmata di Audacity"
+msgid "Wavacity Timer Record Progress"
+msgstr "Avanzamento registrazione programmata di Wavacity"
 
 #: src/TimerRecordDialog.cpp src/export/ExportAudioDialog.cpp
 #: src/menus/FileMenus.cpp
@@ -11411,8 +11411,8 @@ msgid "Do nothing"
 msgstr "Non fare nulla"
 
 #: src/TimerRecordDialog.cpp
-msgid "Exit Audacity"
-msgstr "Chiudi Audacity"
+msgid "Exit Wavacity"
+msgstr "Chiudi Wavacity"
 
 #: src/TimerRecordDialog.cpp
 msgid "Restart system"
@@ -11435,8 +11435,8 @@ msgid "Scheduled to stop at:"
 msgstr "Arresto pianificato il:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting for Start"
-msgstr "Registrazione programmata di Audacity - In attesa di iniziare"
+msgid "Wavacity Timer Record - Waiting for Start"
+msgstr "Registrazione programmata di Wavacity - In attesa di iniziare"
 
 #. i18n-hint: "in" means after a duration of time,
 #. which is shown below this string
@@ -11444,7 +11444,7 @@ msgstr "Registrazione programmata di Audacity - In attesa di iniziare"
 msgid "Recording will commence in:"
 msgstr "La registrazione inizierà tra:"
 
-#. i18n-hint: %s is one of "Do nothing", "Exit Audacity", "Restart system",
+#. i18n-hint: %s is one of "Do nothing", "Exit Wavacity", "Restart system",
 #. or "Shutdown system", and
 #. "in" means after a duration of time, shown below this string
 #: src/TimerRecordDialog.cpp
@@ -11461,8 +11461,8 @@ msgid "Recording Exported:"
 msgstr "Registrazione esportata:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting"
-msgstr "Registrazione programmata di Audacity - In attesa"
+msgid "Wavacity Timer Record - Waiting"
+msgstr "Registrazione programmata di Wavacity - In attesa"
 
 #: src/TimerRecordDialog.cpp
 msgid ""
@@ -11626,14 +11626,14 @@ msgstr "Sposta traccia in alto"
 msgid "Move Track Down"
 msgstr "Sposta traccia in basso"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/toolbars/ControlToolBar.cpp
 msgid "Playing"
 msgstr "Riproduzione"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/prefs/MidiIOPrefs.cpp
@@ -11675,12 +11675,12 @@ msgid "Calibration Complete"
 msgstr "Calibrazione completa"
 
 #: src/WhatsNewDialog.cpp
-msgid "Welcome to Audacity!"
-msgstr "Benvenuto in Audacity!"
+msgid "Welcome to Wavacity!"
+msgstr "Benvenuto in Wavacity!"
 
 #: src/WhatsNewDialog.cpp
-msgid "Complete your Audacity cloud setup with audio.com"
-msgstr "Completa la configurazione del cloud Audacity con audio.com"
+msgid "Complete your Wavacity cloud setup with audio.com"
+msgstr "Completa la configurazione del cloud Wavacity con audio.com"
 
 #: src/WhatsNewDialog.cpp
 msgid "Soap Voice Cleaner: studio-quality voice-over sound"
@@ -11695,8 +11695,8 @@ msgid "View free plugins"
 msgstr "Vedi estensioni gratuite"
 
 #: src/WhatsNewDialog.cpp
-msgid "Help us decide the future of Audacity"
-msgstr "Aiutaci a decidere il futuro di Audacity"
+msgid "Help us decide the future of Wavacity"
+msgstr "Aiutaci a decidere il futuro di Wavacity"
 
 #: src/WhatsNewDialog.cpp
 msgid "Take part in survey"
@@ -11715,7 +11715,7 @@ msgid "&Don't show this again at start up"
 msgstr "&Non mostrare più all'avvio"
 
 #. i18n-hint: An item name followed by a value, with appropriate separating punctuation
-#: src/commands/AudacityCommand.cpp src/effects/EffectUIServices.cpp
+#: src/commands/WavacityCommand.cpp src/effects/EffectUIServices.cpp
 #: src/effects/EqualizationCurvesDialog.cpp src/effects/vamp/VampEffect.cpp
 #: src/import/ImportRaw.cpp src/menus/MenuHelper.cpp
 #: src/tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
@@ -11725,7 +11725,7 @@ msgstr "&Non mostrare più all'avvio"
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: src/commands/AudacityCommand.h
+#: src/commands/WavacityCommand.h
 msgid "FAIL"
 msgstr "FALLITO"
 
@@ -11961,8 +11961,8 @@ msgid "Builtin Commands"
 msgstr "Comandi incorporati"
 
 #: src/commands/LoadCommands.cpp
-msgid "Provides builtin commands to Audacity"
-msgstr "Fornisce ad Audacity i comandi incorporati"
+msgid "Provides builtin commands to Wavacity"
+msgstr "Fornisce ad Wavacity i comandi incorporati"
 
 #: src/commands/LoadCommands.cpp
 msgid "Unknown built-in command name"
@@ -13839,10 +13839,10 @@ msgstr "Passo 1"
 
 #: src/effects/NoiseReduction.cpp
 msgid ""
-"Select a few seconds of just noise so Audacity knows what to filter out,\n"
+"Select a few seconds of just noise so Wavacity knows what to filter out,\n"
 "then click Get Noise Profile:"
 msgstr ""
-"Selezionare pochi secondi del rumore in modo che Audacity riconosca quello va filtrato,\n"
+"Selezionare pochi secondi del rumore in modo che Wavacity riconosca quello va filtrato,\n"
 "quindi fare clic su Elabora profilo rumore:"
 
 #: src/effects/NoiseReduction.cpp
@@ -14374,8 +14374,8 @@ msgid "Standard VST program file"
 msgstr "File di programma VST standard"
 
 #: src/effects/VST/VSTEffect.cpp
-msgid "Audacity VST preset file"
-msgstr "File di combinazioni VST di Audacity"
+msgid "Wavacity VST preset file"
+msgstr "File di combinazioni VST di Wavacity"
 
 #: src/effects/VST/VSTEffect.cpp
 msgid "Unrecognized file extension."
@@ -14424,8 +14424,8 @@ msgid "Latency Compensation"
 msgstr "Compensazione latenza"
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
-msgid "As part of their processing, some VST effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
-msgstr "Come parte del loro processo, alcuni effetti VST ritardano l'audio restituito ad Audacity. Quando questo ritardo non è compensato verranno inseriti dei silenzi di breve durata nell'audio. Abilitare questa opzione per fornire questa compensazione; notare che tuttavia potrebbe non funzionare con tutti gli effetti VST."
+msgid "As part of their processing, some VST effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
+msgstr "Come parte del loro processo, alcuni effetti VST ritardano l'audio restituito ad Wavacity. Quando questo ritardo non è compensato verranno inseriti dei silenzi di breve durata nell'audio. Abilitare questa opzione per fornire questa compensazione; notare che tuttavia potrebbe non funzionare con tutti gli effetti VST."
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
 #: src/effects/VST3/VST3OptionsDialog.cpp
@@ -14464,8 +14464,8 @@ msgid "Load VST3 preset:"
 msgstr "Carica combinazione VST3:"
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
-msgid "As part of their processing, some VST3 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
-msgstr "Come parte della loro elaborazione, alcuni effetti VST3 devono ritardare la restituzione dell'audio ad Audacity. Quando questo ritardo non viene compensato, si noterà che nell'audio vengono inseriti dei brevi silenzi. Abilitare questa opzione per applicare tale compensazione, che tuttavia potrebbe non funzionare con tutti gli effetti VST3."
+msgid "As part of their processing, some VST3 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
+msgstr "Come parte della loro elaborazione, alcuni effetti VST3 devono ritardare la restituzione dell'audio ad Wavacity. Quando questo ritardo non viene compensato, si noterà che nell'audio vengono inseriti dei brevi silenzi. Abilitare questa opzione per applicare tale compensazione, che tuttavia potrebbe non funzionare con tutti gli effetti VST3."
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
 msgid "Most VST3 effects have a graphical interface for setting parameter values. A basic text-only method is also available.  Reopen the effect for this to take effect."
@@ -14540,8 +14540,8 @@ msgid "Audio Unit Effect Options"
 msgstr "Opzioni effetti unità audio"
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
-msgid "As part of their processing, some Audio Unit effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
-msgstr "Come parte del loro processo, alcuni effetti Audio Unit ritardano l'audio restituito ad Audacity. Quando questo ritardo non è compensato verranno inseriti dei silenzi di breve durata nell'audio. Abilitare questa opzione per fornire questa compensazione; notare che tuttavia potrebbe non funzionare con tutti gli effetti Audio Unit."
+msgid "As part of their processing, some Audio Unit effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
+msgstr "Come parte del loro processo, alcuni effetti Audio Unit ritardano l'audio restituito ad Wavacity. Quando questo ritardo non è compensato verranno inseriti dei silenzi di breve durata nell'audio. Abilitare questa opzione per fornire questa compensazione; notare che tuttavia potrebbe non funzionare con tutti gli effetti Audio Unit."
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
 msgid "User Interface"
@@ -14586,8 +14586,8 @@ msgid "LADSPA Effect Options"
 msgstr "Opzioni effetti LADSPA"
 
 #: src/effects/ladspa/LadspaEffectOptionsDialog.cpp
-msgid "As part of their processing, some LADSPA effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
-msgstr "Come parte del loro processo, alcuni effetti LADSPA ritardano l'audio restituito ad Audacity. Quando questo ritardo non è compensato verranno inseriti dei silenzi di breve durata nell'audio. Abilitare questa opzione per fornire questa compensazione; notare che tuttavia potrebbe non funzionare con tutti gli effetti LADSPA."
+msgid "As part of their processing, some LADSPA effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
+msgstr "Come parte del loro processo, alcuni effetti LADSPA ritardano l'audio restituito ad Wavacity. Quando questo ritardo non è compensato verranno inseriti dei silenzi di breve durata nell'audio. Abilitare questa opzione per fornire questa compensazione; notare che tuttavia potrebbe non funzionare con tutti gli effetti LADSPA."
 
 #: src/effects/lv2/LV2Effect.cpp
 msgid "Couldn't instantiate effect"
@@ -14603,8 +14603,8 @@ msgid "&Buffer Size (8 to %d) samples:"
 msgstr "Dimensione &buffer (8 to %d) in campioni:"
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
-msgid "As part of their processing, some LV2 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
-msgstr "Come parte del loro processo, alcuni effetti LV2 ritardano l'audio restituito ad Audacity. Quando questo ritardo non è compensato verranno inseriti dei silenzi di breve durata nell'audio. Abilitare questa opzione per fornire questa compensazione; notare che tuttavia potrebbe non funzionare con tutti gli effetti LV2."
+msgid "As part of their processing, some LV2 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
+msgstr "Come parte del loro processo, alcuni effetti LV2 ritardano l'audio restituito ad Wavacity. Quando questo ritardo non è compensato verranno inseriti dei silenzi di breve durata nell'audio. Abilitare questa opzione per fornire questa compensazione; notare che tuttavia potrebbe non funzionare con tutti gli effetti LV2."
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
 msgid "LV2 effects can have a graphical interface for setting parameter values. A basic text-only method is also available.  Reopen the effect for this to take effect."
@@ -14689,8 +14689,8 @@ msgid "Vamp Effects"
 msgstr "Effetti Vamp"
 
 #: src/effects/vamp/LoadVamp.cpp
-msgid "Provides Vamp Effects support to Audacity"
-msgstr "Fornisce ad Audacity il supporto agli effetti Vamp"
+msgid "Provides Vamp Effects support to Wavacity"
+msgstr "Fornisce ad Wavacity il supporto agli effetti Vamp"
 
 #: src/effects/vamp/VampEffect.cpp
 msgid "Sorry, failed to load Vamp Plug-in."
@@ -15510,8 +15510,8 @@ msgid "&Manual"
 msgstr "&Manuale"
 
 #: src/menus/HelpMenus.cpp
-msgid "Audacity &Support"
-msgstr "&Supporto di Audacity"
+msgid "Wavacity &Support"
+msgstr "&Supporto di Wavacity"
 
 #: src/menus/HelpMenus.cpp
 msgid "&Diagnostics"
@@ -15530,8 +15530,8 @@ msgid "&Check for Updates..."
 msgstr "&Controlla aggiornamenti..."
 
 #: src/menus/HelpMenus.cpp
-msgid "&About Audacity"
-msgstr "&Informazioni su Audacity"
+msgid "&About Wavacity"
+msgstr "&Informazioni su Wavacity"
 
 #: src/menus/LabelMenus.cpp src/toolbars/TranscriptionToolBar.cpp
 #: src/tracks/labeltrack/ui/LabelTrackView.cpp
@@ -15542,7 +15542,7 @@ msgstr "Etichetta aggiunta"
 msgid "Paste Text to New Label"
 msgstr "Incolla testo in nuova etichetta"
 
-#. i18n-hint: (verb) past tense.  Audacity has just cut the labeled audio
+#. i18n-hint: (verb) past tense.  Wavacity has just cut the labeled audio
 #. regions.
 #: src/menus/LabelMenus.cpp
 msgid "Cut labeled audio regions to clipboard"
@@ -15553,7 +15553,7 @@ msgstr "Regioni audio con etichette tagliate negli appunti"
 msgid "Cut Labeled Audio"
 msgstr "Taglia audio con etichette"
 
-#. i18n-hint: (verb) Audacity has just deleted the labeled audio regions
+#. i18n-hint: (verb) Wavacity has just deleted the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Deleted labeled audio regions"
 msgstr "Regioni audio con etichette eliminate"
@@ -15571,7 +15571,7 @@ msgstr "Taglia le regioni audio etichettate negli appunti e lascia vuoto"
 msgid "Cut labeled audio and leave gap"
 msgstr "Taglia audio etichettato e lascia vuoto"
 
-#. i18n-hint: (verb) Audacity has just done a special kind of DELETE on
+#. i18n-hint: (verb) Wavacity has just done a special kind of DELETE on
 #. the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Split Deleted labeled audio regions"
@@ -15602,7 +15602,7 @@ msgstr "Regioni audio con etichette copiate negli appunti"
 msgid "Copy Labeled Audio"
 msgstr "Copia audio con etichette"
 
-#. i18n-hint: (verb) past tense.  Audacity has just split the labeled
+#. i18n-hint: (verb) past tense.  Wavacity has just split the labeled
 #. audio (a point or a region)
 #: src/menus/LabelMenus.cpp
 msgid "Split labeled audio (points or regions)"
@@ -15613,7 +15613,7 @@ msgstr "Dividi audio con etichette (punti o regioni)"
 msgid "Split Labeled Audio"
 msgstr "Dividi audio con etichette"
 
-#. i18n-hint: (verb) Audacity has just joined the labeled audio (points or
+#. i18n-hint: (verb) Wavacity has just joined the labeled audio (points or
 #. regions)
 #: src/menus/LabelMenus.cpp
 msgid "Joined labeled audio (points or regions)"
@@ -15624,9 +15624,9 @@ msgstr "Audio con etichette uniti (punti o regioni)"
 msgid "Join Labeled Audio"
 msgstr "Unisci audio con etichette"
 
-#. i18n-hint: (verb) Audacity has just detached the labeled audio regions.
+#. i18n-hint: (verb) Wavacity has just detached the labeled audio regions.
 #. This message appears in history and tells you about something
-#. Audacity has done.
+#. Wavacity has done.
 #: src/menus/LabelMenus.cpp
 msgid "Detached labeled audio regions"
 msgstr "Regioni audio con etichette separate"
@@ -15801,14 +15801,14 @@ msgstr "Commuta traccia evi&denziata"
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "A journal will be recorded after Audacity restarts."
-msgstr "Un journal verrà registrato dopo il riavvio di Audacity."
+msgid "A journal will be recorded after Wavacity restarts."
+msgstr "Un journal verrà registrato dopo il riavvio di Wavacity."
 
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "No journal will be recorded after Audacity restarts."
-msgstr "Nessun giornale di registrazione verrà salvato dopo il riavvio di Audacity."
+msgid "No journal will be recorded after Wavacity restarts."
+msgstr "Nessun giornale di registrazione verrà salvato dopo il riavvio di Wavacity."
 
 #: src/menus/PluginMenus.cpp
 msgid "Plugin Manager"
@@ -16836,8 +16836,8 @@ msgid "&Check for updates"
 msgstr "&Verifica aggiornamenti"
 
 #: src/prefs/ApplicationPrefs.cpp
-msgid "App update checking requires network access. In order to protect your privacy, Audacity does not store any personal information."
-msgstr "Il controllo degli aggiornamenti dell'app richiede l'accesso alla rete. Per proteggere la tua privacy, Audacity non memorizza alcuna informazione personale."
+msgid "App update checking requires network access. In order to protect your privacy, Wavacity does not store any personal information."
+msgstr "Il controllo degli aggiornamenti dell'app richiede l'accesso alla rete. Per proteggere la tua privacy, Wavacity non memorizza alcuna informazione personale."
 
 #: src/prefs/ApplicationPrefs.cpp
 msgid "UUID"
@@ -16851,8 +16851,8 @@ msgstr "Informazioni sull'&utilizzo (UUID)"
 
 #. i18n-hint: The second paragraph of app update notice dialog
 #: src/prefs/ApplicationPrefs.cpp src/update/UpdateNoticeDialog.cpp
-msgid "To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
-msgstr "Per aiutarci a capire quanto spesso le persone usano Audacity, generiamo un identificativo casuale (UUID) per ogni installazione. Questo ci aiuta a migliorare le funzionalità e a pianificare gli aggiornamenti futuri. Questo ID non contiene alcuna informazione personale identificabile."
+msgid "To help us understand how often people use Wavacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
+msgstr "Per aiutarci a capire quanto spesso le persone usano Wavacity, generiamo un identificativo casuale (UUID) per ogni installazione. Questo ci aiuta a migliorare le funzionalità e a pianificare gli aggiornamenti futuri. Questo ID non contiene alcuna informazione personale identificabile."
 
 #: src/prefs/BatchPrefs.cpp src/prefs/BatchPrefs.h
 msgid "Batch"
@@ -17089,8 +17089,8 @@ msgid "Directory %s is not writable"
 msgstr "La cartella %s non è scrivibile"
 
 #: src/prefs/DirectoriesPrefs.cpp
-msgid "Changes to temporary directory will not take effect until Audacity is restarted"
-msgstr "I cambiamenti della cartella temporanea non avranno effetto finché Audacity non viene riavviato"
+msgid "Changes to temporary directory will not take effect until Wavacity is restarted"
+msgstr "I cambiamenti della cartella temporanea non avranno effetto finché Wavacity non viene riavviato"
 
 #: src/prefs/DirectoriesPrefs.cpp
 msgid "Temp Directory Update"
@@ -17253,7 +17253,7 @@ msgid "Unused filters:"
 msgstr "Filtri inutilizzati:"
 
 #: src/prefs/ExtImportPrefs.cpp
-msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Audacity to trim spaces for you?"
+msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Wavacity to trim spaces for you?"
 msgstr "Sono presenti caratteri spazio (spazi, nuove linee, tabulazioni o avanzamenti di riga) in uno degli elementi. Questi sono in grado di interrompere il processo di confronto. In caso di incertezza, si consiglia di eliminare gli spazi. Rimuovere automaticamente gli spazi?"
 
 #: src/prefs/ExtImportPrefs.cpp
@@ -17272,7 +17272,7 @@ msgstr "Conferma eliminazione regola"
 msgid "Ext Import"
 msgstr "Importa est"
 
-#. i18n-hint: refers to Audacity's user interface settings
+#. i18n-hint: refers to Wavacity's user interface settings
 #: src/prefs/GUIPrefs.cpp
 msgctxt "GUI"
 msgid "Interface"
@@ -17373,12 +17373,12 @@ msgid "Music Imports"
 msgstr "Importazioni musica"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an empty project, Audacity will:"
-msgstr "Quando si importa un loop musicale in un progetto vuoto, Audacity:"
+msgid "When importing a music loop into an empty project, Wavacity will:"
+msgstr "Quando si importa un loop musicale in un progetto vuoto, Wavacity:"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an existing (non-empty) project, Audacity will:"
-msgstr "Quando si importa un loop musicale in un progetto esistente (non vuoto), Audacity:"
+msgid "When importing a music loop into an existing (non-empty) project, Wavacity will:"
+msgstr "Quando si importa un loop musicale in un progetto esistente (non vuoto), Wavacity:"
 
 #: src/prefs/ImportExportPrefs.h
 msgid "IMPORT EXPORT"
@@ -17471,8 +17471,8 @@ msgstr ""
 "   *   \"%s\"  (poiché la combinazione '%s' è usata da \"%s\")\n"
 
 #: src/prefs/KeyConfigPrefs.cpp
-msgid "Select an XML file containing Audacity keyboard shortcuts..."
-msgstr "Selezionare un file XML contenente le combinazioni di tasti di Audacity..."
+msgid "Select an XML file containing Wavacity keyboard shortcuts..."
+msgstr "Selezionare un file XML contenente le combinazioni di tasti di Wavacity..."
 
 #: src/prefs/KeyConfigPrefs.cpp
 msgid "Error Importing Keyboard Shortcuts"
@@ -17598,7 +17598,7 @@ msgstr "La latenza del sintetizzatore MIDI deve essere un numero intero"
 msgid "Midi IO"
 msgstr "IO MIDI"
 
-#. i18n-hint: Modules are optional extensions to Audacity that add NEW features.
+#. i18n-hint: Modules are optional extensions to Wavacity that add NEW features.
 #: src/prefs/ModulePrefs.cpp
 msgid "Modules"
 msgstr "Moduli"
@@ -17609,15 +17609,15 @@ msgstr "Preferenze per modulo"
 
 #: src/prefs/ModulePrefs.cpp
 msgid ""
-"Modules are optional components of Audacity that enable some functionality, such as importing and exporting. \n"
+"Modules are optional components of Wavacity that enable some functionality, such as importing and exporting. \n"
 "It is generally not necessary to change these settings."
 msgstr ""
-"I moduli sono componenti opzionali di Audacity che abilitano alcune funzionalità, come l'importazione e l'esportazione.\n"
+"I moduli sono componenti opzionali di Wavacity che abilitano alcune funzionalità, come l'importazione e l'esportazione.\n"
 "Generalmente non è necessario modificare queste impostazioni."
 
 #: src/prefs/ModulePrefs.cpp
-msgid "Changes to these settings only take effect when restarting Audacity.\n"
-msgstr "Le modifiche a queste impostazioni hanno effetto solo dopo il riavvio di Audacity.\n"
+msgid "Changes to these settings only take effect when restarting Wavacity.\n"
+msgstr "Le modifiche a queste impostazioni hanno effetto solo dopo il riavvio di Wavacity.\n"
 
 #: src/prefs/ModulePrefs.cpp
 msgid "Always ask"
@@ -17685,8 +17685,8 @@ msgid "Always scrub un&pinned"
 msgstr "Scorrimento sempre s&bloccato"
 
 #: src/prefs/PrefsDialog.cpp
-msgid "Audacity Preferences"
-msgstr "Preferenze di Audacity"
+msgid "Wavacity Preferences"
+msgstr "Preferenze di Wavacity"
 
 #: src/prefs/PrefsDialog.cpp
 msgid "Category"
@@ -17994,7 +17994,7 @@ msgstr "Il numero massimo di note deve essere compreso tra 1 e 128"
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: src/prefs/ThemePrefs.cpp src/prefs/ThemePrefs.h
 msgid "Theme"
@@ -18015,14 +18015,14 @@ msgid ""
 "To try it out, click \"Save Theme Cache\" then find and modify the images and colors in\n"
 "ImageCacheVxx.png using an image editor such as the Gimp.\n"
 "\n"
-"Click \"Load Theme Cache\" to load the changed images and colors back into Audacity."
+"Click \"Load Theme Cache\" to load the changed images and colors back into Wavacity."
 msgstr ""
 "Il tema è una funzione sperimentale.\n"
 "\n"
 "Per provarlo, fare clic su \"Salva cache tema\" quindi trovare e modificare immagini e colori\n"
 "in ImageCacheVxx.png usando un editor di immagini come Gimp.\n"
 "\n"
-"Fare clic su \"Carica cache tema\" per caricare in Audacity le immagini e i colori modificati."
+"Fare clic su \"Carica cache tema\" per caricare in Wavacity le immagini e i colori modificati."
 
 #: src/prefs/ThemePrefs.cpp
 msgid ""
@@ -18111,8 +18111,8 @@ msgid "Pasted audio"
 msgstr "Audio incollato"
 
 #: src/prefs/TracksBehaviorsPrefs.cpp
-msgid "Paste audio from other Audacity project as"
-msgstr "Incolla l'audio da un altro progetto Audacity come"
+msgid "Paste audio from other Wavacity project as"
+msgstr "Incolla l'audio da un altro progetto Wavacity come"
 
 #: src/prefs/TracksPrefs.cpp src/prefs/WaveformPrefs.h
 msgid "Waveform"
@@ -18288,7 +18288,7 @@ msgstr "2 (stereo) canali di registrazione"
 msgid "&Audio Setup Toolbar"
 msgstr "Barra degli strumenti di configurazione dell'&audio"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/toolbars/ControlToolBar.cpp
@@ -18335,7 +18335,7 @@ msgstr "Seleziona fino alla fine"
 msgid "Select to Start"
 msgstr "Seleziona fino all'inizio"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused.
 #: src/toolbars/ControlToolBar.cpp src/tracks/ui/Scrubbing.cpp
 #, c-format
@@ -18696,8 +18696,8 @@ msgstr "Barra &temporale"
 #. i18n-hint: %s will be replaced by the name of the kind of toolbar.
 #: src/toolbars/ToolBar.cpp
 #, c-format
-msgid "Audacity %s Toolbar"
-msgstr "Barra degli strumenti %s di Audacity"
+msgid "Wavacity %s Toolbar"
+msgstr "Barra degli strumenti %s di Wavacity"
 
 #: src/toolbars/ToolBar.cpp
 msgid "Click and drag to resize toolbar"
@@ -19643,7 +19643,7 @@ msgstr "Fare clic e trascinare per deformare il tempo di riproduzione"
 msgid "Click and drag to edit the amplitude envelope"
 msgstr "Fare clic e trascinare per modificare l'ampiezza dell'inviluppo"
 
-#. i18n-hint: (verb) Audacity has just adjusted the envelope .
+#. i18n-hint: (verb) Wavacity has just adjusted the envelope .
 #: src/tracks/ui/EnvelopeHandle.cpp
 msgid "Adjusted envelope."
 msgstr "Inviluppo regolato."
@@ -19848,8 +19848,8 @@ msgstr ""
 "e più facile da usare che mai."
 
 #: src/update/Audacity40PromoDialog.cpp
-msgid "Installation does not affect Audacity 3, so your existing setup remains untouched."
-msgstr "L'installazione non influisce su Audacity 3, quindi la configurazione esistente rimane invariata."
+msgid "Installation does not affect Wavacity 3, so your existing setup remains untouched."
+msgstr "L'installazione non influisce su Wavacity 3, quindi la configurazione esistente rimane invariata."
 
 #: src/update/Audacity40PromoDialog.cpp
 msgid "Discover what's new in our full feature breakdown."
@@ -19865,11 +19865,11 @@ msgstr "Ricordamelo più tardi"
 
 #: src/update/Audacity40PromoDialog.cpp
 msgid "Unable to fetch Audacity 4 release information. Please try again later."
-msgstr "Impossibile recuperare le informazioni sulla versione 4 di Audacity. Riprova più tardi."
+msgstr "Impossibile recuperare le informazioni sulla versione 4 di Wavacity. Riprova più tardi."
 
 #: src/update/Audacity40PromoDialog.cpp
 msgid "Unable to parse Audacity 4 release information. Please try again later."
-msgstr "Impossibile analizzare le informazioni sulla versione 4 di Audacity. Riprova più tardi."
+msgstr "Impossibile analizzare le informazioni sulla versione 4 di Wavacity. Riprova più tardi."
 
 #: src/update/Audacity40PromoDialog.cpp
 msgid "No Audacity 4 installer available for your platform."
@@ -19880,8 +19880,8 @@ msgid "Unable to create installer file. Please check write permissions."
 msgstr "Impossibile creare il file di installazione. Verificare i permessi di scrittura."
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
-msgid "Audacity update"
-msgstr "Aggiornamento di Audacity"
+msgid "Wavacity update"
+msgstr "Aggiornamento di Wavacity"
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
 #, c-format
@@ -19924,8 +19924,8 @@ msgstr "Errore durante la verifica di aggiornamenti"
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Unable to connect to Audacity update server."
-msgstr "Non è stato possibile collegarsi al server degli aggiornamenti di Audacity."
+msgid "Unable to connect to Wavacity update server."
+msgstr "Non è stato possibile collegarsi al server degli aggiornamenti di Wavacity."
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
@@ -19939,8 +19939,8 @@ msgstr "Errore durante lo scaricamento dell'aggiornamento"
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Can't open the Audacity download link."
-msgstr "Non è stato possibile aprire il collegamento al download di Audacity."
+msgid "Can't open the Wavacity download link."
+msgstr "Non è stato possibile aprire il collegamento al download di Wavacity."
 
 #. i18n-hint: Window title of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19954,8 +19954,8 @@ msgstr "Aggiornamenti applicazione"
 
 #. i18n-hint: The first paragraph of app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
-msgid "Audacity notifies you in-app when a new version is available to download."
-msgstr "Audacity ti avvisa nell'app quando una nuova versione è disponibile per il download."
+msgid "Wavacity notifies you in-app when a new version is available to download."
+msgstr "Wavacity ti avvisa nell'app quando una nuova versione è disponibile per il download."
 
 #. i18n-hint: Subtitle of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19996,8 +19996,8 @@ msgstr "&Chiudi"
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
-msgid "Update Audacity"
-msgstr "Aggiorna Audacity"
+msgid "Update Wavacity"
+msgstr "Aggiorna Wavacity"
 
 #: src/update/UpdatePopupDialog.cpp
 msgid "Don't show this again at start up"
@@ -20017,8 +20017,8 @@ msgstr "&Installa aggiornamento"
 #: src/update/UpdatePopupDialog.cpp
 #, c-format
 msgctxt "update dialog"
-msgid "Audacity %s is available!"
-msgstr "È disponibile Audacity %s!"
+msgid "Wavacity %s is available!"
+msgstr "È disponibile Wavacity %s!"
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
@@ -21602,11 +21602,11 @@ msgstr "Destra (dB)"
 #, lisp-format
 msgid ""
 "Produced with <span>Sample Data Export</span> for\n"
-"<a href=\"~a\">Audacity</a> by Steve\n"
+"<a href=\"~a\">Wavacity</a> by Steve\n"
 "Daulton"
 msgstr ""
 "Prodotto con <span>Esporta dati campione</span> per\n"
-"<a href=\"~a\">Audacity</a> da Steve\n"
+"<a href=\"~a\">Wavacity</a> da Steve\n"
 "Daulton"
 
 #: plug-ins/sample-data-export.ny

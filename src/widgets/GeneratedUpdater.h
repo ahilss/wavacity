@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_GENERATED_UPDATER__
-#define __AUDACITY_GENERATED_UPDATER__
+#ifndef __WAVACITY_GENERATED_UPDATER__
+#define __WAVACITY_GENERATED_UPDATER__
 
 #include "RulerUpdater.h"
 

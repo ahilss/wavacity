@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LOAD_THEME_RESOURCES__
-#define __AUDACITY_LOAD_THEME_RESOURCES__
+#ifndef __WAVACITY_LOAD_THEME_RESOURCES__
+#define __WAVACITY_LOAD_THEME_RESOURCES__
 
 namespace ThemeResources {
    THEME_RESOURCES_API void Load();

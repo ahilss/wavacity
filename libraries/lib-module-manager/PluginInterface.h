@@ -39,8 +39,8 @@
    
 **********************************************************************/
 
-#ifndef __AUDACITY_PLUGININTERFACE_H__
-#define __AUDACITY_PLUGININTERFACE_H__
+#ifndef __WAVACITY_PLUGININTERFACE_H__
+#define __WAVACITY_PLUGININTERFACE_H__
 
 #include "EffectInterface.h"
 #include "ComponentInterface.h"
@@ -104,7 +104,7 @@ public:
 
    static const PluginID &DefaultRegistrationCallback(
       PluginProvider *provider, ComponentInterface *ident );
-   static const PluginID &AudacityCommandRegistrationCallback(
+   static const PluginID &WavacityCommandRegistrationCallback(
       PluginProvider *provider, ComponentInterface *ident );
 
    //! Was the plugin registry already populated for a path (maybe from loading the config file)?
@@ -154,4 +154,4 @@ public:
    virtual const PluginRegistryVersion &GetRegistryVersion() const = 0;
 };
 
-#endif // __AUDACITY_PLUGININTERFACE_H__
+#endif // __WAVACITY_PLUGININTERFACE_H__

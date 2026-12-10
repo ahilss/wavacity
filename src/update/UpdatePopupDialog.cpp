@@ -29,7 +29,7 @@ END_EVENT_TABLE()
 IMPLEMENT_CLASS (UpdatePopupDialog, wxDialogWrapper)
 
 UpdatePopupDialog::UpdatePopupDialog (wxWindow* parent, const VersionPatch& versionPatch, bool configurableNotification)
-    : wxDialogWrapper (parent, -1, XC("Update Audacity", "update dialog"),
+    : wxDialogWrapper (parent, -1, XC("Update Wavacity", "update dialog"),
         wxDefaultPosition, wxDefaultSize,
         wxCAPTION),
       mVersionPatch(versionPatch)
@@ -97,9 +97,9 @@ HtmlWindow* UpdatePopupDialog::AddHtmlContent (wxWindow* parent)
     wxStringOutputStream o;
     wxTextOutputStream informationStr (o);
 
-#if AUDACITY_BUILD_LEVEL == 0
+#if WAVACITY_BUILD_LEVEL == 0
     const auto versionPostfix = " Alpha";
-#elif AUDACITY_BUILD_LEVEL == 1
+#elif WAVACITY_BUILD_LEVEL == 1
     const auto versionPostfix = " Beta";
 #else
     const auto versionPostfix = "";
@@ -108,7 +108,7 @@ HtmlWindow* UpdatePopupDialog::AddHtmlContent (wxWindow* parent)
     informationStr
         << wxT("<html><body><h3>")
         // i18n-hint Substitution of version number for %s.
-                   << XC("Audacity %s is available!", "update dialog")
+                   << XC("Wavacity %s is available!", "update dialog")
                          .Format(
                             mVersionPatch.version.GetString() + versionPostfix)
                          .Translation()

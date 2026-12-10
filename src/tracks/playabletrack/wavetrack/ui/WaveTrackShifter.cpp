@@ -200,7 +200,7 @@ private:
 
 using MakeWaveTrackShifter = MakeTrackShifter::Override<WaveTrack>;
 DEFINE_ATTACHED_VIRTUAL_OVERRIDE(MakeWaveTrackShifter) {
-   return [](WaveTrack &track, AudacityProject&) {
+   return [](WaveTrack &track, WavacityProject&) {
       return std::make_unique<WaveTrackShifter>(track);
    };
 }

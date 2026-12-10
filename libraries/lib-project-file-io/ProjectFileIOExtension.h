@@ -14,7 +14,7 @@
 #include <functional>
 #include <string>
 
-class AudacityProject;
+class WavacityProject;
 class ProjectSerializer;
 
 using ProjectSaveCallback =
@@ -57,21 +57,21 @@ public:
 
    //! This hook is called before the project is opened
    virtual OnOpenAction
-   OnOpen(AudacityProject& project, const std::string& path) = 0;
+   OnOpen(WavacityProject& project, const std::string& path) = 0;
    //! This hook is called after the project is loaded
-   virtual void OnLoad(AudacityProject& project)             = 0;
+   virtual void OnLoad(WavacityProject& project)             = 0;
    //! This hook is called before the project is saved
    virtual OnSaveAction OnSave(
-      AudacityProject& project,
+      WavacityProject& project,
       const ProjectSaveCallback& projectSaveCallback)      = 0;
    //! This hook is called before the project is closed
-   virtual OnCloseAction OnClose(AudacityProject& project) = 0;
+   virtual OnCloseAction OnClose(WavacityProject& project) = 0;
    //! This hook is called after the project blob is saved
    virtual void OnUpdateSaved(
-      AudacityProject& project, const ProjectSerializer& serializer) = 0;
+      WavacityProject& project, const ProjectSerializer& serializer) = 0;
    //! This hook is called to check if a block is locked
    virtual bool
-   IsBlockLocked(const AudacityProject& project, int64_t blockId) const = 0;
+   IsBlockLocked(const WavacityProject& project, int64_t blockId) const = 0;
 };
 
 //! Extension registry for project file I/O extensions
@@ -83,12 +83,12 @@ struct PROJECT_FILE_IO_API ProjectFileIOExtensionRegistry final
    };
 
    static OnOpenAction
-   OnOpen(AudacityProject& project, const std::string& path);
-   static void OnLoad(AudacityProject& project);
+   OnOpen(WavacityProject& project, const std::string& path);
+   static void OnLoad(WavacityProject& project);
    static OnSaveAction OnSave(
-      AudacityProject& project, const ProjectSaveCallback& projectSaveCallback);
-   static OnCloseAction OnClose(AudacityProject& project);
+      WavacityProject& project, const ProjectSaveCallback& projectSaveCallback);
+   static OnCloseAction OnClose(WavacityProject& project);
    static void
-   OnUpdateSaved(AudacityProject& project, const ProjectSerializer& serializer);
-   static bool IsBlockLocked(const AudacityProject& project, int64_t blockId);
+   OnUpdateSaved(WavacityProject& project, const ProjectSerializer& serializer);
+   static bool IsBlockLocked(const WavacityProject& project, int64_t blockId);
 };

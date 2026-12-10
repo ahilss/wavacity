@@ -54,7 +54,7 @@
 #include "TagsEditor.h"
 #include "widgets/NumericTextCtrl.h"
 #include "HelpSystem.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "ExportPluginRegistry.h"
 #include "ExportUtils.h"
 #include "ProgressDialog.h"
@@ -97,7 +97,7 @@ const int kSlowTimerInterval = 1000; // ms
 // This timer interval is used in some busy-wait loops and is much shorter.
 constexpr auto kTimerInterval = std::chrono::milliseconds{50};
 
-static double wxDateTime_to_AudacityTime(wxDateTime& dateTime)
+static double wxDateTime_to_WavacityTime(wxDateTime& dateTime)
 {
    return (dateTime.GetHour() * 3600.0) + (dateTime.GetMinute() * 60.0) + dateTime.GetSecond();
 };
@@ -166,8 +166,8 @@ BEGIN_EVENT_TABLE(TimerRecordDialog, wxDialogWrapper)
 END_EVENT_TABLE()
 
 TimerRecordDialog::TimerRecordDialog(
-   wxWindow* parent, AudacityProject &project, bool bAlreadySaved)
-: wxDialogWrapper(parent, -1, XO("Audacity Timer Record"), wxDefaultPosition,
+   wxWindow* parent, WavacityProject &project, bool bAlreadySaved)
+: wxDialogWrapper(parent, -1, XO("Wavacity Timer Record"), wxDefaultPosition,
            wxDefaultSize, wxCAPTION)
 , mProject{ project }
 {
@@ -236,7 +236,7 @@ void TimerRecordDialog::UpdateStart()
    if (m_DateTime_Start < dateTime_UNow) {
       m_DateTime_Start = dateTime_UNow;
       m_pDatePickerCtrl_Start->SetValue(m_DateTime_Start);
-      m_pTimeTextCtrl_Start->SetValue(wxDateTime_to_AudacityTime(m_DateTime_Start));
+      m_pTimeTextCtrl_Start->SetValue(wxDateTime_to_WavacityTime(m_DateTime_Start));
       this->UpdateEnd(); // Keep Duration constant and update End for changed Start.
    }
 }
@@ -303,7 +303,7 @@ void TimerRecordDialog::OnDatePicker_End(wxDateEvent& WXUNUSED(event))
    if (m_DateTime_End < m_DateTime_Start) {
       m_DateTime_End = m_DateTime_Start;
       m_pDatePickerCtrl_End->SetValue(m_DateTime_End);
-      m_pTimeTextCtrl_End->SetValue(wxDateTime_to_AudacityTime(m_DateTime_End));
+      m_pTimeTextCtrl_End->SetValue(wxDateTime_to_WavacityTime(m_DateTime_End));
    }
 
    this->UpdateDuration(); // Keep Start constant and update Duration for changed End.
@@ -350,7 +350,7 @@ void TimerRecordDialog::OnAutoSavePathButton_Click(wxCommandEvent& WXUNUSED(even
       m_fnAutoSaveFile.GetPath(),
       m_fnAutoSaveFile.GetFullName(),
       wxT("aup3"),
-      { FileNames::AudacityProjects },
+      { FileNames::WavacityProjects },
       wxFD_SAVE | wxRESIZE_BORDER,
       this);
 
@@ -360,7 +360,7 @@ void TimerRecordDialog::OnAutoSavePathButton_Click(wxCommandEvent& WXUNUSED(even
    // If project already exists then abort - we do not allow users to overwrite an existing project
    // unless it is the current project.
    if (wxFileExists(fName) && (projectFileIO.GetFileName() != fName)) {
-      AudacityMessageDialog m(
+      WavacityMessageDialog m(
          nullptr,
          XO("The selected file name could not be used\nfor Timer Recording because it \
 would overwrite another project.\nPlease try again and select an original name."),
@@ -417,7 +417,7 @@ void TimerRecordDialog::OnOK(wxCommandEvent& WXUNUSED(event))
    this->TransferDataFromWindow();
    if (!m_TimeSpan_Duration.IsPositive())
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Duration is zero. Nothing will be recorded."),
          XO("Error in Duration"),
          wxICON_EXCLAMATION | wxOK);
@@ -428,7 +428,7 @@ void TimerRecordDialog::OnOK(wxCommandEvent& WXUNUSED(event))
    wxString sTemp = m_fnAutoSaveFile.GetFullPath();
    if (m_pTimerAutoSaveCheckBoxCtrl->IsChecked()) {
       if (!m_fnAutoSaveFile.IsOk() || m_fnAutoSaveFile.IsDir()) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("Automatic Save path is invalid."),
             XO("Error in Automatic Save"),
             wxICON_EXCLAMATION | wxOK);
@@ -437,7 +437,7 @@ void TimerRecordDialog::OnOK(wxCommandEvent& WXUNUSED(event))
    }
    if (m_pTimerAutoExportCheckBoxCtrl->IsChecked()) {
       if (!m_fnAutoExportFile.IsOk() || m_fnAutoExportFile.IsDir()) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("Automatic Export path is invalid."),
             XO("Error in Automatic Export"),
             wxICON_EXCLAMATION | wxOK);
@@ -472,7 +472,7 @@ void TimerRecordDialog::OnOK(wxCommandEvent& WXUNUSED(event))
 "You may not have enough free disk space to complete this Timer Recording, based on your current settings.\n\nDo you wish to continue?\n\nPlanned recording duration:   %s\nRecording time remaining on disk:   %s")
          .Format( sPlannedTime, sRemainingTime );
 
-      AudacityMessageDialog dlgMessage(
+      WavacityMessageDialog dlgMessage(
          nullptr,
          sMessage,
          XO("Timer Recording Disk Space Warning"),
@@ -570,7 +570,7 @@ int TimerRecordDialog::RunWaitDialog()
 
          TimerProgressDialog
             progress(m_TimeSpan_Duration.GetMilliseconds().GetValue(),
-                     XO("Audacity Timer Record Progress"),
+                     XO("Wavacity Timer Record Progress"),
                      columns,
                      pdlgHideCancelButton | pdlgConfirmStopCancel);
 
@@ -603,7 +603,7 @@ int TimerRecordDialog::ExecutePostRecordActions(bool bWasStopped) {
    // MY: We no longer automatically (and silently) call ->Save() when the
    // timer recording is completed.  We can now Save and/or Export depending
    // on the options selected by the user.
-   // Once completed, we can also close Audacity, restart the system or
+   // Once completed, we can also close Wavacity, restart the system or
    // shutdown the system.
    // If there was any error with the auto save or export then we will not do
    // the actions requested and instead present an error mesasge to the user.
@@ -709,7 +709,7 @@ int TimerRecordDialog::ExecutePostRecordActions(bool bWasStopped) {
          }
 
          // Show Error Message Box
-         AudacityMessageBox(
+         WavacityMessageBox(
             sMessage,
             XO("Error"),
             wxICON_EXCLAMATION | wxOK);
@@ -721,7 +721,7 @@ int TimerRecordDialog::ExecutePostRecordActions(bool bWasStopped) {
                             m_pTimerAfterCompleteChoiceCtrl->GetString(iOverriddenAction));
          }
 
-         AudacityMessageBox(
+         WavacityMessageBox(
             sMessage,
             XO("Timer Recording"),
             wxICON_INFORMATION | wxOK);
@@ -860,7 +860,7 @@ void TimerRecordDialog::PopulateOrExchange(ShuttleGui& S)
                Options{}
                   .MenuEnabled(false)
                   .CustomFormat(strFormat)
-                  .Value(true, wxDateTime_to_AudacityTime(m_DateTime_Start)));
+                  .Value(true, wxDateTime_to_WavacityTime(m_DateTime_Start)));
             S.Name(XO("Start Time"))
                .AddWindow(m_pTimeTextCtrl_Start);
          }
@@ -889,7 +889,7 @@ void TimerRecordDialog::PopulateOrExchange(ShuttleGui& S)
                Options{}
                   .MenuEnabled(false)
                   .CustomFormat(strFormat)
-                  .Value(true, wxDateTime_to_AudacityTime(m_DateTime_End)));
+                  .Value(true, wxDateTime_to_WavacityTime(m_DateTime_End)));
             S.Name(XO("End Time"))
                .AddWindow(m_pTimeTextCtrl_End);
          }
@@ -973,7 +973,7 @@ void TimerRecordDialog::PopulateOrExchange(ShuttleGui& S)
                m_pTimerAfterCompleteChoiceCtrl = S.AddChoice(XXO("After Recording completes:"),
                      {
                         XO("Do nothing") ,
-                        XO("Exit Audacity") ,
+                        XO("Exit Wavacity") ,
                   #ifdef __WINDOWS__
                         XO("Restart system") ,
                         XO("Shutdown system") ,
@@ -1055,7 +1055,7 @@ void TimerRecordDialog::UpdateDuration()
 // Update m_DateTime_End and ctrls based on m_DateTime_Start and m_TimeSpan_Duration.
 void TimerRecordDialog::UpdateEnd()
 {
-   //v Use remaining disk -> record time calcs from AudacityProject::OnTimer to set range?
+   //v Use remaining disk -> record time calcs from WavacityProject::OnTimer to set range?
    m_DateTime_End = m_DateTime_Start + m_TimeSpan_Duration;
    //wxLogDebug( "Time start %s end %s",
    //   m_DateTime_Start.FormatISOCombined(' '),
@@ -1068,7 +1068,7 @@ void TimerRecordDialog::UpdateEnd()
    // Re-enable range limitation to constrain user input.
    m_pDatePickerCtrl_End->SetRange(m_DateTime_Start, wxInvalidDateTime); // No backdating.
    m_pDatePickerCtrl_End->Refresh();
-   m_pTimeTextCtrl_End->SetValue(wxDateTime_to_AudacityTime(m_DateTime_End));
+   m_pTimeTextCtrl_End->SetValue(wxDateTime_to_WavacityTime(m_DateTime_End));
 }
 
 ProgressResult TimerRecordDialog::WaitForStart()
@@ -1102,7 +1102,7 @@ ProgressResult TimerRecordDialog::WaitForStart()
    wxDateTime startWait_DateTime = wxDateTime::UNow();
    wxTimeSpan waitDuration = m_DateTime_Start - startWait_DateTime;
    TimerProgressDialog progress(waitDuration.GetMilliseconds().GetValue(),
-      XO("Audacity Timer Record - Waiting for Start"),
+      XO("Wavacity Timer Record - Waiting for Start"),
       columns,
       pdlgHideStopButton | pdlgConfirmStopCancel | pdlgHideElapsedTime,
       /* i18n-hint: "in" means after a duration of time,
@@ -1126,7 +1126,7 @@ ProgressResult TimerRecordDialog::PreActionDelay(int iActionIndex, TimerRecordCo
    auto sAction = Verbatim( m_pTimerAfterCompleteChoiceCtrl
       ->GetString(iActionIndex) );
 
-   /* i18n-hint: %s is one of "Do nothing", "Exit Audacity", "Restart system",
+   /* i18n-hint: %s is one of "Do nothing", "Exit Wavacity", "Restart system",
       or "Shutdown system", and
       "in" means after a duration of time, shown below this string */
    auto sCountdownLabel = XO("%s in:").Format( sAction );
@@ -1155,7 +1155,7 @@ ProgressResult TimerRecordDialog::PreActionDelay(int iActionIndex, TimerRecordCo
    wxDateTime dtActionTime = dtNow.Add(tsWait);
 
    TimerProgressDialog dlgAction(tsWait.GetMilliseconds().GetValue(),
-                          XO("Audacity Timer Record - Waiting"),
+                          XO("Wavacity Timer Record - Waiting"),
                           columns,
                           pdlgHideStopButton | pdlgHideElapsedTime,
                           sCountdownLabel);
@@ -1194,7 +1194,7 @@ void OnTimerRecord(const CommandContext &context)
    // it is now safer to disable Timer Recording when there is more than
    // one open project.
    if (AllProjects{}.size() > 1) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO(
 "Timer Recording cannot be used with more than one open project.\n\nPlease close any additional projects and try again."),
          XO("Timer Recording"),
@@ -1207,7 +1207,7 @@ void OnTimerRecord(const CommandContext &context)
    // preventing issues surrounding "dirty" projects when Automatic Save/Export
    // is used in Timer Recording.
    if ((undoManager.UnsavedChanges()) && (!TrackList::Get(project).empty() )) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO(
 "Timer Recording cannot be used while you have unsaved changes.\n\nPlease save or close this project and try again."),
          XO("Timer Recording"),
@@ -1225,7 +1225,7 @@ void OnTimerRecord(const CommandContext &context)
    const bool allSameRate{ selectedTracks.allSameRate };
 
    if (!allSameRate) {
-      AudacityMessageBox(XO("The tracks selected "
+      WavacityMessageBox(XO("The tracks selected "
          "for recording must all have the same sampling rate"),
          XO("Mismatched Sampling Rates"),
          wxICON_ERROR | wxCENTRE);
@@ -1240,9 +1240,9 @@ void OnTimerRecord(const CommandContext &context)
    if (existingTracks.empty()) {
       if (anySelected && rateOfSelected !=
           ProjectRate::Get(project).GetRate()) {
-         AudacityMessageBox(XO(
+         WavacityMessageBox(XO(
             "Too few tracks are selected for recording at this sample rate.\n"
-            "(Audacity requires two channels at the same sample rate for\n"
+            "(Wavacity requires two channels at the same sample rate for\n"
             "each stereo track)"),
             XO("Too Few Compatible Tracks Selected"),
             wxICON_ERROR | wxCENTRE);

@@ -28,7 +28,7 @@ enum {
    TBActEnableDisable = 2,
 };
 
-ToolBarButtons::ToolBarButtons(ToolBar *const parent, AudacityProject & project, ButtonList buttonList, int size, int firstButtonId)
+ToolBarButtons::ToolBarButtons(ToolBar *const parent, WavacityProject & project, ButtonList buttonList, int size, int firstButtonId)
    : mParent(parent)
    , mProject(project)
    , mFirstButtonId(firstButtonId)

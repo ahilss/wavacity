@@ -14,8 +14,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_TRUNC_SILENCE__
-#define __AUDACITY_EFFECT_TRUNC_SILENCE__
+#ifndef __WAVACITY_EFFECT_TRUNC_SILENCE__
+#define __WAVACITY_EFFECT_TRUNC_SILENCE__
 
 #include "TruncSilenceBase.h"
 #include "StatefulEffectUIServices.h"

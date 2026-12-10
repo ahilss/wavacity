@@ -14,17 +14,17 @@
 #include "SpectrumAnalyst.h"
 #include <memory>
 
-class AudacityProject;
+class WavacityProject;
 
 class BUILTIN_EFFECTS_API PlotSpectrumBase
 {
 public:
-   PlotSpectrumBase(AudacityProject& project);
+   PlotSpectrumBase(WavacityProject& project);
 
 protected:
    bool GetAudio();
 
-   AudacityProject* mProject;
+   WavacityProject* mProject;
    std::unique_ptr<SpectrumAnalyst> mAnalyst;
 
    bool mDrawGrid;

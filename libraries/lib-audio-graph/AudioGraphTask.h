@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_GRAPH_TASK__
-#define __AUDACITY_AUDIO_GRAPH_TASK__
+#ifndef __WAVACITY_AUDIO_GRAPH_TASK__
+#define __WAVACITY_AUDIO_GRAPH_TASK__
 
 namespace AudioGraph {
 

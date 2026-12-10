@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef AUDACITY_VSTCONTROLGTK_H
-#define AUDACITY_VSTCONTROLGTK_H
+#ifndef WAVACITY_VSTCONTROLGTK_H
+#define WAVACITY_VSTCONTROLGTK_H
 
 #include <memory>
 #include "VSTControl.h"

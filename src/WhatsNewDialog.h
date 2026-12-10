@@ -16,7 +16,7 @@
 
 class wxCheckBox;
 class ShuttleGui;
-class AudacityProject;
+class WavacityProject;
 
 class WhatsNewDialog final : public wxDialogWrapper
 {
@@ -25,7 +25,7 @@ public:
    WhatsNewDialog(wxWindow* parent, wxWindowID id);
    ~WhatsNewDialog() override;
 
-   static void Show(AudacityProject& project);
+   static void Show(WavacityProject& project);
 
 private:
    void Populate(ShuttleGui& S);

@@ -60,7 +60,7 @@ Audacity40PromoDialog::Audacity40PromoDialog(wxWindow* parent, const Notificatio
         _("Audacity 4 is here! Packed with hundreds of upgrades that make it faster and\neasier to use than ever."));
     mainSizer->Add(descText, 0, wxALL, 15);
 
-    wxBitmap bitmap = LoadEmbeddedPNG(Audacity_4_0_Promo_png, Audacity_4_0_Promo_png_len);
+    wxBitmap bitmap = LoadEmbeddedPNG(Wavacity_4_0_Promo_png, Wavacity_4_0_Promo_png_len);
     if (bitmap.IsOk())
     {
         auto bitmapCtrl = safenew wxStaticBitmap(this, wxID_ANY, bitmap);
@@ -69,7 +69,7 @@ Audacity40PromoDialog::Audacity40PromoDialog(wxWindow* parent, const Notificatio
     }
 
     auto footerText = safenew wxStaticText(this, wxID_ANY,
-        _("Installation does not affect Audacity 3, so your existing setup remains untouched."));
+        _("Installation does not affect Wavacity 3, so your existing setup remains untouched."));
     mainSizer->Add(footerText, 0, wxLEFT | wxRIGHT, 15);
 
     mainSizer->AddSpacer(5);
@@ -121,9 +121,9 @@ Audacity40PromoDialog::~Audacity40PromoDialog()
 
 std::string Audacity40PromoDialog::GetUpdatesUrl() const
 {
-   #if AUDACITY_BUILD_LEVEL == 0
+   #if WAVACITY_BUILD_LEVEL == 0
       std::string url = "https://updates.audacityteam.org/builds/alpha.json";
-   #elif AUDACITY_BUILD_LEVEL == 1
+   #elif WAVACITY_BUILD_LEVEL == 1
       std::string url = "https://updates.audacityteam.org/builds/beta.json";
    #else
       std::string url = "https://updates.audacityteam.org/feed/latest.json";
@@ -131,7 +131,7 @@ std::string Audacity40PromoDialog::GetUpdatesUrl() const
 
    if (SendAnonymousUsageInfo->Read())
    {
-      url += "?audacity-instance-id=" + InstanceId->Read().ToStdString();
+      url += "?wavacity-instance-id=" + InstanceId->Read().ToStdString();
 
       if (!perfAudioComUserId.Read().IsEmpty())
       {
@@ -247,7 +247,7 @@ void Audacity40PromoDialog::StartDownload()
         return;
     }
 
-    mProgressDialog = BasicUI::MakeProgress(XO("Audacity update"), XO("Downloading %s").Format(filename));
+    mProgressDialog = BasicUI::MakeProgress(XO("Wavacity update"), XO("Downloading %s").Format(filename));
     wxASSERT(mProgressDialog);
 
     const Request downloadRequest(mReleaseInfo.fileUrl);

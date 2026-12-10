@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ENVELOPE__
-#define __AUDACITY_ENVELOPE__
+#ifndef __WAVACITY_ENVELOPE__
+#define __WAVACITY_ENVELOPE__
 
 #include <stdlib.h>
 #include <algorithm>

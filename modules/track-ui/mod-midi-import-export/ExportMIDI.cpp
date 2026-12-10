@@ -21,7 +21,7 @@
 #include "Project.h"
 #include "ProjectWindows.h"
 #include "SelectFile.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "FileDialog/FileDialog.h"
 
 #include "ShuttleGui.h"
@@ -64,7 +64,7 @@ ImportExportPrefs::RegisteredControls reg{
 namespace {
 const ReservedCommandFlag&
    NoteTracksExistFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return !TrackList::Get(project).Any<const NoteTrack>().empty();
       }
    }; return flag; }  //gsw
@@ -83,12 +83,12 @@ void OnExportMIDI(const CommandContext &context)
    const auto numNoteTracksSelected = range.size();
 
    if(numNoteTracksSelected > 1) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Please select only one Note Track at a time.") );
       return;
    }
    else if(numNoteTracksSelected < 1) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Please select a Note Track.") );
       return;
    }
@@ -146,7 +146,7 @@ void OnExportMIDI(const CommandContext &context)
          auto msg = XO(
 "You have selected a filename with an unrecognized file extension.\nDo you want to continue?");
          auto title = XO("Export MIDI");
-         int id = AudacityMessageBox( msg, title, wxYES_NO );
+         int id = WavacityMessageBox( msg, title, wxYES_NO );
          if (id == wxNO) {
             continue;
          } else if (id == wxYES) {

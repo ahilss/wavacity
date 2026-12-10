@@ -13,7 +13,7 @@
 *******************************************************************//**
 
 \class PerTrackEffect
-\brief Base class for many of the effects in Audacity.
+\brief Base class for many of the effects in Wavacity.
 
 *//*******************************************************************/
 
@@ -104,7 +104,7 @@ bool PerTrackEffect::ProcessPass(TrackList &outputs,
    bool clear = false;
 
    // It's possible that the number of channels the effect expects changed based on
-   // the parameters (the Audacity Reverb effect does when the stereo width is 0).
+   // the parameters (the Wavacity Reverb effect does when the stereo width is 0).
    const auto numAudioIn = instance.GetAudioInCount();
    const auto numAudioOut = instance.GetAudioOutCount();
    if (numAudioOut < 1)

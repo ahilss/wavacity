@@ -13,8 +13,8 @@
 
 ********************************************************************/
 
-#ifndef __AUDACITY_SOUND_ACTIVATED_RECORD__
-#define __AUDACITY_SOUND_ACTIVATED_RECORD__
+#ifndef __WAVACITY_SOUND_ACTIVATED_RECORD__
+#define __WAVACITY_SOUND_ACTIVATED_RECORD__
 
 #include "wxPanelWrapper.h" // to inherit
 

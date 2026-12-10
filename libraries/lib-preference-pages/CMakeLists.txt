@@ -13,6 +13,6 @@ set( LIBRARIES
    lib-shuttlegui-interface
    lib-wx-wrappers-interface
 )
-audacity_library( lib-preference-pages "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-preference-pages "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

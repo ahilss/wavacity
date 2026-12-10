@@ -21,6 +21,6 @@ set( SOURCES
 set( LIBRARIES
    lib-strings-interface
 )
-audacity_library( lib-basic-ui "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-basic-ui "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

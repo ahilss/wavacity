@@ -7,8 +7,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_PAULSTRETCH__
-#define __AUDACITY_EFFECT_PAULSTRETCH__
+#ifndef __WAVACITY_EFFECT_PAULSTRETCH__
+#define __WAVACITY_EFFECT_PAULSTRETCH__
 
 #include "PaulstretchBase.h"
 #include "StatefulEffectUIServices.h"

@@ -26,8 +26,8 @@ flicker-free use.
 
 *//**********************************************************************/
 
-#ifndef __AUDACITY_WIDGETS_GRABBER__
-#define __AUDACITY_WIDGETS_GRABBER__
+#ifndef __WAVACITY_WIDGETS_GRABBER__
+#define __WAVACITY_WIDGETS_GRABBER__
 
 #include "Identifier.h"
 
@@ -42,7 +42,7 @@ class TranslatableString;
 
 // Custom events
 
-DECLARE_EXPORTED_EVENT_TYPE(AUDACITY_DLL_API, EVT_GRABBER_CLICKED, -1)
+DECLARE_EXPORTED_EVENT_TYPE(WAVACITY_DLL_API, EVT_GRABBER_CLICKED, -1)
 
 class GrabberEvent final : public wxCommandEvent
 {
@@ -103,7 +103,7 @@ typedef void (wxEvtHandler::*GrabberEventFunction)(GrabberEvent &);
 
 #define grabberWidth 10
 
-class AUDACITY_DLL_API Grabber final : public wxWindow
+class WAVACITY_DLL_API Grabber final : public wxWindow
 {
 
  public:
@@ -151,8 +151,8 @@ class AUDACITY_DLL_API Grabber final : public wxWindow
 };
 
 // Piggy back in same source file as Grabber.
-// Audacity Flicker-free StaticBitmap.
-class AUDACITY_DLL_API AStaticBitmap : public wxStaticBitmap {
+// Wavacity Flicker-free StaticBitmap.
+class WAVACITY_DLL_API AStaticBitmap : public wxStaticBitmap {
   public:
     AStaticBitmap(wxWindow *parent,
                    wxWindowID id,

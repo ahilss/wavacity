@@ -18,27 +18,27 @@ Paul Licameli split from ProjectManager.cpp
 #include "Snap.h"
 #include "ViewInfo.h"
 
-static AudacityProject::AttachedObjects::RegisteredFactory
+static WavacityProject::AttachedObjects::RegisteredFactory
 sProjectSelectionManagerKey {
-   []( AudacityProject &project ) {
+   []( WavacityProject &project ) {
       return std::make_shared< ProjectSelectionManager >( project );
    }
 };
 
 ProjectSelectionManager &ProjectSelectionManager::Get(
-   AudacityProject &project )
+   WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectSelectionManager >(
       sProjectSelectionManagerKey );
 }
 
 const ProjectSelectionManager &ProjectSelectionManager::Get(
-   const AudacityProject &project )
+   const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-ProjectSelectionManager::ProjectSelectionManager(AudacityProject& project)
+ProjectSelectionManager::ProjectSelectionManager(WavacityProject& project)
     : mProject { project }
     , mSnappingChangedSubscription { ProjectSnap::Get(project).Subscribe(
          [this](auto&)

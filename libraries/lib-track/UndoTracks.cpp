@@ -15,7 +15,7 @@
 // Undo/redo handling of selection changes
 namespace {
 struct TrackListRestorer final : UndoStateExtension {
-   TrackListRestorer(AudacityProject &project)
+   TrackListRestorer(WavacityProject &project)
       : mpTracks{ TrackList::Create(nullptr) }
    {
       for (auto pTrack : TrackList::Get(project)) {
@@ -25,20 +25,20 @@ struct TrackListRestorer final : UndoStateExtension {
          mpTracks->Add(pTrack->Duplicate());
       }
    }
-   void RestoreUndoRedoState(AudacityProject &project) override {
+   void RestoreUndoRedoState(WavacityProject &project) override {
       auto &dstTracks = TrackList::Get(project);
       dstTracks.Clear();
       for (auto pTrack : *mpTracks)
          dstTracks.Add(pTrack->Duplicate());
    }
-   bool CanUndoOrRedo(const AudacityProject &project) override {
+   bool CanUndoOrRedo(const WavacityProject &project) override {
       return !PendingTracks::Get(project).HasPendingTracks();
    }
    const std::shared_ptr<TrackList> mpTracks;
 };
 
 UndoRedoExtensionRegistry::Entry sEntry {
-   [](AudacityProject &project) -> std::shared_ptr<UndoStateExtension> {
+   [](WavacityProject &project) -> std::shared_ptr<UndoStateExtension> {
       return std::make_shared<TrackListRestorer>(project);
    }
 };

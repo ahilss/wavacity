@@ -47,7 +47,7 @@ using namespace audacity::cloud::audiocom::sync;
 class IOExtension final : public ProjectFileIOExtension
 {
    OnOpenAction
-   OnOpen(AudacityProject& project, const std::string& path) override
+   OnOpen(WavacityProject& project, const std::string& path) override
    {
       return SyncCloudProject(
                 project, path, AudiocomTrace::OpenFromCloudMenu) ?
@@ -55,7 +55,7 @@ class IOExtension final : public ProjectFileIOExtension
                 OnOpenAction::Cancel;
    }
 
-   void OnLoad(AudacityProject& project) override
+   void OnLoad(WavacityProject& project) override
    {
       auto& projectCloudExtenstion = ProjectCloudExtension::Get(project);
       projectCloudExtenstion.OnLoad();
@@ -68,7 +68,7 @@ class IOExtension final : public ProjectFileIOExtension
    }
 
    OnSaveAction PerformCloudSave(
-      AudacityProject& project, std::string name, std::string filePath,
+      WavacityProject& project, std::string name, std::string filePath,
       const ProjectSaveCallback& projectSaveCallback, bool fileRenamed,
       AudiocomTrace trace)
    {
@@ -115,7 +115,7 @@ class IOExtension final : public ProjectFileIOExtension
    }
 
    OnSaveAction SaveCloudProject(
-      AudacityProject& project, const ProjectSaveCallback& projectSaveCallback,
+      WavacityProject& project, const ProjectSaveCallback& projectSaveCallback,
       AudiocomTrace trace)
    {
       auto authResult = PerformBlockingAuth(&project, trace);
@@ -144,7 +144,7 @@ class IOExtension final : public ProjectFileIOExtension
    }
 
    OnSaveAction OnSave(
-      AudacityProject& project,
+      WavacityProject& project,
       const ProjectSaveCallback& projectSaveCallback) override
    {
       auto& projectCloudExtension = ProjectCloudExtension::Get(project);
@@ -209,7 +209,7 @@ class IOExtension final : public ProjectFileIOExtension
          projectSaveCallback, true, mAudiocomTrace);
    }
 
-   OnCloseAction OnClose(AudacityProject& project) override
+   OnCloseAction OnClose(WavacityProject& project) override
    {
       auto& projectCloudExtension = ProjectCloudExtension::Get(project);
 
@@ -221,7 +221,7 @@ class IOExtension final : public ProjectFileIOExtension
    }
 
    void OnUpdateSaved(
-      AudacityProject& project, const ProjectSerializer& serializer) override
+      WavacityProject& project, const ProjectSerializer& serializer) override
    {
       auto& projectCloudExtension = ProjectCloudExtension::Get(project);
 
@@ -271,7 +271,7 @@ class IOExtension final : public ProjectFileIOExtension
    }
 
    bool
-   IsBlockLocked(const AudacityProject& project, int64_t blockId) const override
+   IsBlockLocked(const WavacityProject& project, int64_t blockId) const override
    {
       return ProjectCloudExtension::Get(project).IsBlockLocked(blockId);
    }
@@ -313,7 +313,7 @@ ProjectFileIOExtensionRegistry::Extension extension { GetExtension() };
 namespace audacity::cloud::audiocom::sync
 {
 void SaveToCloud(
-   AudacityProject& project, UploadMode mode,
+   WavacityProject& project, UploadMode mode,
    CreateSnapshotCallback snapshotCallback)
 {
    ASSERT_MAIN_THREAD();
@@ -329,7 +329,7 @@ void SaveToCloud(
    ProjectFileManager::Get(project).Save();
 }
 
-bool ResaveLocally(AudacityProject& project)
+bool ResaveLocally(WavacityProject& project)
 {
    // TODO: Delete the old file immediately?
    return ProjectFileManager::Get(project).SaveAs();

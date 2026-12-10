@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_DISTORTION__
-#define __AUDACITY_EFFECT_DISTORTION__
+#ifndef __WAVACITY_EFFECT_DISTORTION__
+#define __WAVACITY_EFFECT_DISTORTION__
 
 #include "DistortionBase.h"
 #include "StatelessPerTrackEffect.h"

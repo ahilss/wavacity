@@ -6,8 +6,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CONTRAST_DIALOG__
-#define __AUDACITY_CONTRAST_DIALOG__
+#ifndef __WAVACITY_CONTRAST_DIALOG__
+#define __WAVACITY_CONTRAST_DIALOG__
 
 #include "wxPanelWrapper.h" // to inherit
 #include "ContrastBase.h"
@@ -58,7 +58,7 @@ private:
    wxTextCtrl *mPassFailText;
    wxTextCtrl *mDiffText;
 
-   AudacityProject& GetProject() override;
+   WavacityProject& GetProject() override;
 
    DECLARE_EVENT_TABLE()
 

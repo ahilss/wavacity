@@ -26,7 +26,7 @@
 #include "WindowAccessible.h"
 #endif
 
-wxDEFINE_EVENT(AUDACITY_FILE_SUFFIX_EVENT, wxCommandEvent);
+wxDEFINE_EVENT(WAVACITY_FILE_SUFFIX_EVENT, wxCommandEvent);
 
 ExportOptionsHandler::~ExportOptionsHandler() = default;
 

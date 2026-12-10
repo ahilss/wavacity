@@ -9,8 +9,8 @@ Also the global logger which can save to a file.
 ]]
 
 set( SOURCES
-   AudacityLogger.cpp
-   AudacityLogger.h
+   WavacityLogger.cpp
+   WavacityLogger.h
    FileException.cpp
    FileException.h
    FileIO.cpp
@@ -32,6 +32,6 @@ set( LIBRARIES
 )
 set(DEFINES
    PRIVATE
-      -DAUDACITY_VERSION=${AUDACITY_VERSION}
+      -DWAVACITY_VERSION=${WAVACITY_VERSION}
 )
-audacity_library( lib-files "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "")
+wavacity_library( lib-files "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "")

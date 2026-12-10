@@ -19,24 +19,24 @@
 
 static const AttachedProjectObjects::RegisteredFactory manager
 {
-   [](AudacityProject &project)
+   [](WavacityProject &project)
    {
       return std::make_shared<RealtimeEffectManager>(project);
    }
 };
 
-RealtimeEffectManager &RealtimeEffectManager::Get(AudacityProject &project)
+RealtimeEffectManager &RealtimeEffectManager::Get(WavacityProject &project)
 {
    return project.AttachedObjects::Get<RealtimeEffectManager&>(manager);
 }
 
 const RealtimeEffectManager &
-RealtimeEffectManager::Get(const AudacityProject &project)
+RealtimeEffectManager::Get(const WavacityProject &project)
 {
-   return Get(const_cast<AudacityProject &>(project));
+   return Get(const_cast<WavacityProject &>(project));
 }
 
-RealtimeEffectManager::RealtimeEffectManager(AudacityProject &project)
+RealtimeEffectManager::RealtimeEffectManager(WavacityProject &project)
    : mProject(project)
 {
 }
@@ -228,7 +228,7 @@ RealtimeEffectManager::MakeNewState(
 
 namespace {
 RealtimeEffectList &
-FindStates(AudacityProject &project, ChannelGroup *pGroup) {
+FindStates(WavacityProject &project, ChannelGroup *pGroup) {
    return pGroup
       ? RealtimeEffectList::Get(*pGroup)
       : RealtimeEffectList::Get(project);

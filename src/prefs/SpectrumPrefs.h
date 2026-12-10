@@ -18,8 +18,8 @@
 */
 
 
-#ifndef __AUDACITY_SPECTRUM_PREFS__
-#define __AUDACITY_SPECTRUM_PREFS__
+#ifndef __WAVACITY_SPECTRUM_PREFS__
+#define __WAVACITY_SPECTRUM_PREFS__
 
 #include <vector>
 #include <wx/defs.h>
@@ -42,7 +42,7 @@ class SpectrumPrefs final : public PrefsPanel
 {
  public:
    SpectrumPrefs(wxWindow * parent, wxWindowID winid,
-      AudacityProject *pProject, WaveChannel *wc);
+      WavacityProject *pProject, WaveChannel *wc);
    virtual ~SpectrumPrefs();
    ComponentInterfaceSymbol GetSymbol() const override;
    TranslatableString GetDescription() const override;
@@ -67,7 +67,7 @@ class SpectrumPrefs final : public PrefsPanel
 
    void EnableDisableSTFTOnlyControls();
 
-   AudacityProject *mProject{};
+   WavacityProject *mProject{};
 
    WaveChannel *const mWc;
    bool mDefaulted, mOrigDefaulted;

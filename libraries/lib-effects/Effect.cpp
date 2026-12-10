@@ -11,7 +11,7 @@
 *******************************************************************//**
 
 \class Effect
-\brief Base class for many of the effects in Audacity.
+\brief Base class for many of the effects in Wavacity.
 
 *//*******************************************************************/
 #include "Effect.h"
@@ -53,12 +53,12 @@ ComponentInterfaceSymbol Effect::GetSymbol() const
 
 VendorSymbol Effect::GetVendor() const
 {
-   return XO("Audacity");
+   return XO("Wavacity");
 }
 
 wxString Effect::GetVersion() const
 {
-   return AUDACITY_VERSION_STRING;
+   return WAVACITY_VERSION_STRING;
 }
 
 TranslatableString Effect::GetDescription() const
@@ -70,7 +70,7 @@ EffectFamilySymbol Effect::GetFamily() const
 {
    // Unusually, the internal and visible strings differ for the built-in
    // effect family.
-   return { wxT("Audacity"), XO("Built-in") };
+   return { wxT("Wavacity"), XO("Built-in") };
 }
 
 bool Effect::IsInteractive() const

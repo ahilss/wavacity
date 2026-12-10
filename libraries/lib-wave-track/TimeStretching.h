@@ -10,8 +10,8 @@
   @brief Various operations on WaveTrack, related to time stretching
 
 **********************************************************************/
-#ifndef __AUDACITY_TIME_STRETCHING__
-#define __AUDACITY_TIME_STRETCHING__
+#ifndef __WAVACITY_TIME_STRETCHING__
+#define __WAVACITY_TIME_STRETCHING__
 
 #include "Internat.h"
 #include "IteratorX.h"

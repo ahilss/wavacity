@@ -105,7 +105,7 @@ std::string_view AVDictionaryWrapper::Get(
    if (mAVDictionary == nullptr)
       return defaultValue;
 
-   AudacityAVDictionaryEntry* entry =
+   WavacityAVDictionaryEntry* entry =
       mFFmpeg.av_dict_get(mAVDictionary, key.data(), nullptr, flags);
 
    if (entry != nullptr)
@@ -120,7 +120,7 @@ bool AVDictionaryWrapper::HasValue(
    if (mAVDictionary == nullptr)
       return false;
 
-   AudacityAVDictionaryEntry* entry =
+   WavacityAVDictionaryEntry* entry =
       mFFmpeg.av_dict_get(mAVDictionary, key.data(), nullptr, flags);
 
    return entry != nullptr;

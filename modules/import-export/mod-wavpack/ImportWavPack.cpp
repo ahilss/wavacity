@@ -49,7 +49,7 @@ public:
    wxString GetPluginStringID() override;
    TranslatableString GetPluginFormatDescription() override;
    std::unique_ptr<ImportFileHandle> Open(
-     const FilePath &Filename, AudacityProject*) override;
+     const FilePath &Filename, WavacityProject*) override;
 };
 
 class WavPackImportFileHandle final : public ImportFileHandleEx
@@ -103,7 +103,7 @@ TranslatableString WavPackImportPlugin::GetPluginFormatDescription()
    return DESC;
 }
 
-std::unique_ptr<ImportFileHandle> WavPackImportPlugin::Open(const FilePath &filename, AudacityProject*)
+std::unique_ptr<ImportFileHandle> WavPackImportPlugin::Open(const FilePath &filename, WavacityProject*)
 {
    char errMessage[100]; // To hold possible error message
    int flags = OPEN_WVC | OPEN_FILE_UTF8 | OPEN_TAGS | OPEN_DSD_AS_PCM | OPEN_NORMALIZE;

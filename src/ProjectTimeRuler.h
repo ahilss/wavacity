@@ -14,7 +14,7 @@
 
 #include "ClientData.h"
 
-class AudacityProject;
+class WavacityProject;
 class LinearUpdater;
 class BeatsFormat;
 class Ruler;
@@ -22,10 +22,10 @@ class Ruler;
 class ProjectTimeRuler final : public ClientData::Base
 {
 public:
-   explicit ProjectTimeRuler(AudacityProject& project);
+   explicit ProjectTimeRuler(WavacityProject& project);
    
-   static ProjectTimeRuler& Get(AudacityProject& project);
-   static const ProjectTimeRuler& Get(const AudacityProject& project);
+   static ProjectTimeRuler& Get(WavacityProject& project);
+   static const ProjectTimeRuler& Get(const WavacityProject& project);
 
    LinearUpdater& GetUpdater();
    const LinearUpdater& GetUpdater() const;

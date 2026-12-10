@@ -8,8 +8,8 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_WAVEFORM_APPEARANCE__
-#define __AUDACITY_WAVEFORM_APPEARANCE__
+#ifndef __WAVACITY_WAVEFORM_APPEARANCE__
+#define __WAVACITY_WAVEFORM_APPEARANCE__
 
 #include "WaveClip.h"
 #include "WaveTrack.h"

@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MODULEMANAGER_H__
-#define __AUDACITY_MODULEMANAGER_H__
+#ifndef __WAVACITY_MODULEMANAGER_H__
+#define __WAVACITY_MODULEMANAGER_H__
 
 #include "IteratorX.h"
 #include <functional>
@@ -93,7 +93,7 @@ public:
    static ModuleManager & Get();
 
    // This string persists in configuration files
-   // So config compatibility will break if it is changed across Audacity versions
+   // So config compatibility will break if it is changed across Wavacity versions
    static wxString GetPluginTypeString();
 
    static PluginID GetID(const PluginProvider *provider);
@@ -171,4 +171,4 @@ void UnregisterProviderFactory(PluginProviderFactory factory);
 static struct Init{
    Init() { RegisterProviderFactory(nullptr); } } sInitBuiltinModules;
 
-#endif /* __AUDACITY_MODULEMANAGER_H__ */
+#endif /* __WAVACITY_MODULEMANAGER_H__ */

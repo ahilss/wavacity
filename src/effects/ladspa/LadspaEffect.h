@@ -7,8 +7,8 @@
   Dominic Mazzoni
 
 **********************************************************************/
-#ifndef __AUDACITY_LADSPA_EFFECT__
-#define __AUDACITY_LADSPA_EFFECT__
+#ifndef __WAVACITY_LADSPA_EFFECT__
+#define __WAVACITY_LADSPA_EFFECT__
 
 #include "LadspaEffectBase.h"
 

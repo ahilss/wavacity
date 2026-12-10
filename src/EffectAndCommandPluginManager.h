@@ -9,9 +9,9 @@
    Yet another "manager".
    This one extends the functionality of `EffectManager` from plugins of type
    `PluginTypeEffect` to also include plugins of type
-   `PluginTypeAudacityCommand`.
+   `PluginTypeWavacityCommand`.
 
-   Motivation for this split was remove references to audacity commands from
+   Motivation for this split was remove references to wavacity commands from
    `EffectManager` and be able to make `DoEffect` UI-framework-agnostic.
 
 **********************************************************************/
@@ -29,9 +29,9 @@
 class Effect;
 class EffectSettings;
 class EffectInstance;
-class AudacityProject;
+class WavacityProject;
 class CommandContext;
-class AudacityCommand;
+class WavacityCommand;
 
 using PluginID = wxString;
 
@@ -45,7 +45,7 @@ public:
 
    /** Run a command given the plugin ID */
    // Returns true on success.
-   bool DoAudacityCommand(
+   bool DoWavacityCommand(
       const PluginID& ID, const CommandContext&, bool shouldPrompt = true);
 
    // flags control which commands are included.
@@ -56,7 +56,7 @@ public:
    wxString GetEffectParameters(const PluginID& ID);
    bool SetEffectParameters(const PluginID& ID, const wxString& params);
    bool PromptUser(
-      const PluginID& ID, AudacityProject& project,
+      const PluginID& ID, WavacityProject& project,
       DialogInvoker dialogInvoker);
 
 private:
@@ -89,12 +89,12 @@ public:
    }
 
 private:
-   using AudacityCommandMap = std::unordered_map<wxString, AudacityCommand*>;
+   using WavacityCommandMap = std::unordered_map<wxString, WavacityCommand*>;
 
    // Used by GetCommandDefinition
    ManualPageID GetCommandUrl(const PluginID& ID);
    TranslatableString GetCommandTip(const PluginID& ID);
 
-   AudacityCommand* GetAudacityCommand(const PluginID& ID);
-   AudacityCommandMap mCommands;
+   WavacityCommand* GetWavacityCommand(const PluginID& ID);
+   WavacityCommandMap mCommands;
 };

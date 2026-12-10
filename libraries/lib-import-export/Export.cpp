@@ -82,7 +82,7 @@ ExportTaskBuilder& ExportTaskBuilder::SetTags(const Tags *tags) noexcept
    return *this;
 }
 
-ExportTask ExportTaskBuilder::Build(AudacityProject& project)
+ExportTask ExportTaskBuilder::Build(WavacityProject& project)
 {
    //File rename stuff should be moved out to somewhere else...
    auto filename = mFileName;

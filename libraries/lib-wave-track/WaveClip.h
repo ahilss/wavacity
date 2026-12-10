@@ -8,8 +8,8 @@
   ?? Markus Meyer
 
 *******************************************************************/
-#ifndef __AUDACITY_WAVECLIP__
-#define __AUDACITY_WAVECLIP__
+#ifndef __WAVACITY_WAVECLIP__
+#define __WAVACITY_WAVECLIP__
 
 #include "Channel.h"
 #include "ClientData.h"

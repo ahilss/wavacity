@@ -34,7 +34,7 @@ struct SnapRegistryGroup;
 struct SnapRegistryItem;
 struct SnapFunctionSuperGroup;
 
-class AudacityProject;
+class WavacityProject;
 
 struct SNAPPING_API SnapResult final
 {
@@ -81,15 +81,15 @@ struct SNAPPING_API SnapRegistryItem : public Registry::SingleItem
 
    const TranslatableString label;
 
-   virtual SnapResult Snap(const AudacityProject& project, double time, bool nearest) const = 0;
-   virtual SnapResult SingleStep(const AudacityProject& project, double time, bool upwards) const = 0;
+   virtual SnapResult Snap(const WavacityProject& project, double time, bool nearest) const = 0;
+   virtual SnapResult SingleStep(const WavacityProject& project, double time, bool upwards) const = 0;
 };
 
 std::unique_ptr<SnapRegistryItem> TimeInvariantSnapFunction(
    const Identifier& functionId, const TranslatableString& label,
    double multiplier);
 
-using MultiplierFunctor = std::function<double(const AudacityProject&)>;
+using MultiplierFunctor = std::function<double(const WavacityProject&)>;
 
 std::unique_ptr<SnapRegistryItem> TimeInvariantSnapFunction(
    const Identifier& functionId, const TranslatableString& label,
@@ -105,9 +105,9 @@ struct SNAPPING_API SnapFunctionsRegistry final {
 
    static const SnapRegistryItem* Find(const Identifier& id);
 
-   static SnapResult Snap(const Identifier& id, const AudacityProject& project, double time, bool nearest);
+   static SnapResult Snap(const Identifier& id, const WavacityProject& project, double time, bool nearest);
    static SnapResult SingleStep(
-      const Identifier& id, const AudacityProject& project, double time,
+      const Identifier& id, const WavacityProject& project, double time,
       bool upwards);
 };
 

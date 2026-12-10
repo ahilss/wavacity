@@ -14,6 +14,6 @@ RUN useradd -m user
 USER user
 WORKDIR /home/user
 
-COPY ["audacity.spec", "/home/user/audacity.spec"]
+COPY ["wavacity.spec", "/home/user/wavacity.spec"]
 
 ENTRYPOINT ["bash", "-ex", "/entrypoint.sh"]

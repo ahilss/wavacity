@@ -72,7 +72,7 @@ HitTestPreview WaveChannelVZoomHandle::HitPreview(const bool bVZoom)
 }
 
 UIHandle::Result WaveChannelVZoomHandle::DoDrag(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject,
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject,
    const int zoomStart, int &zoomEnd, bool hasDragZooming)
 {
    using namespace RefreshCode;
@@ -87,7 +87,7 @@ UIHandle::Result WaveChannelVZoomHandle::DoDrag(
 }
 
 UIHandle::Result WaveChannelVZoomHandle::DoRelease(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject,
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject,
    wxWindow *pParent, WaveChannel &wc, const wxRect &rect,
    DoZoomFunction doZoom, PopupMenuTable &table,
    int zoomStart, int zoomEnd)

@@ -13,7 +13,7 @@
 
 namespace audacity::cloud::audiocom::sync
 {
-NotCloudProjectDialog::NotCloudProjectDialog(const AudacityProject* project)
+NotCloudProjectDialog::NotCloudProjectDialog(const WavacityProject* project)
     : AudioComDialogBase { project }
 {
    AddTitle(XO("This project is no longer saved to the Cloud"));

@@ -23,7 +23,7 @@
 
 #include "concurrency/CancellationContext.h"
 
-class AudacityProject;
+class WavacityProject;
 
 namespace audacity::cloud::audiocom
 {
@@ -140,7 +140,7 @@ public:
       sync::ProgressCallback callback);
 
    [[nodiscard]] SyncFuture SyncProject(
-      AudacityProject& project, const std::string& path, bool forceSync,
+      WavacityProject& project, const std::string& path, bool forceSync,
       sync::ProgressCallback callback);
 
    static bool IsCloudProject(const std::string& path);

@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_STATEFUL_PER_TRACK_EFFECT__
-#define __AUDACITY_STATEFUL_PER_TRACK_EFFECT__
+#ifndef __WAVACITY_STATEFUL_PER_TRACK_EFFECT__
+#define __WAVACITY_STATEFUL_PER_TRACK_EFFECT__
 
 #include "PerTrackEffect.h" // to inherit
 #include "StatefulEffectBase.h" // to inherit

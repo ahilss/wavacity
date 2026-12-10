@@ -8,8 +8,8 @@ Paul Licameli split from class NoteTrack
 
 **********************************************************************/
 
-#ifndef __AUDACITY_NOTE_TRACK_VIEW__
-#define __AUDACITY_NOTE_TRACK_VIEW__
+#ifndef __WAVACITY_NOTE_TRACK_VIEW__
+#define __WAVACITY_NOTE_TRACK_VIEW__
 
 #include "../../../ui/CommonChannelView.h"
 
@@ -29,7 +29,7 @@ private:
 
    std::vector<UIHandlePtr> DetailedHitTest
       (const TrackPanelMouseState &state,
-       const AudacityProject *pProject, int currentTool, bool bMultiTool)
+       const WavacityProject *pProject, int currentTool, bool bMultiTool)
       override;
 
    // TrackPanelDrawable implementation

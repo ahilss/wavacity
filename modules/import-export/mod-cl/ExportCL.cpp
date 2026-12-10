@@ -6,7 +6,7 @@
 
   Joshua Haberman
 
-  This code allows Audacity to export data by piping it to an external
+  This code allows Wavacity to export data by piping it to an external
   program.
 
 **********************************************************************/
@@ -78,8 +78,8 @@ struct ExtendPath
    ExtendPath()
    {
       // Give Windows a chance at finding lame command in the default location.
-      wxString paths[] = {wxT("HKEY_LOCAL_MACHINE\\Software\\Lame for Audacity"),
-                          wxT("HKEY_LOCAL_MACHINE\\Software\\FFmpeg for Audacity")};
+      wxString paths[] = {wxT("HKEY_LOCAL_MACHINE\\Software\\Lame for Wavacity"),
+                          wxT("HKEY_LOCAL_MACHINE\\Software\\FFmpeg for Wavacity")};
       wxString npath;
       wxRegKey reg;
 
@@ -432,7 +432,7 @@ class CLExportProcessor : public ExportProcessor
    } context;
 public:
 
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -489,7 +489,7 @@ std::unique_ptr<ExportProcessor> ExportCL::CreateProcessor(int format) const
    return std::make_unique<CLExportProcessor>();
 }
 
-bool CLExportProcessor::Initialize(AudacityProject& project,
+bool CLExportProcessor::Initialize(WavacityProject& project,
    const Parameters& parameters,
    const wxFileNameWrapper& fName,
    double t0, double t1, bool selectionOnly,

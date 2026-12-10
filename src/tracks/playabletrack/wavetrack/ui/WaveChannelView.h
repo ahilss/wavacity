@@ -8,8 +8,8 @@ Paul Licameli split from class WaveTrack
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVE_TRACK_VIEW__
-#define __AUDACITY_WAVE_TRACK_VIEW__
+#ifndef __WAVACITY_WAVE_TRACK_VIEW__
+#define __WAVACITY_WAVE_TRACK_VIEW__
 
 #include "../../../ui/CommonChannelView.h"
 #include "ClientData.h"
@@ -36,7 +36,7 @@ class SubViewRearrangeHandle;
 
 class wxDC;
 
-class AUDACITY_DLL_API WaveChannelSubView : public CommonChannelView
+class WAVACITY_DLL_API WaveChannelSubView : public CommonChannelView
 {
 public:
 
@@ -59,7 +59,7 @@ public:
       std::vector<UIHandlePtr>
    > DoDetailedHitTest(
       const TrackPanelMouseState &state,
-      const AudacityProject *pProject, int currentTool, bool bMultiTool,
+      const WavacityProject *pProject, int currentTool, bool bMultiTool,
       const std::shared_ptr<WaveChannel> &wt);
 
 protected:
@@ -70,7 +70,7 @@ protected:
    std::weak_ptr<WaveChannelView> GetWaveChannelView() const;
 
    std::vector<MenuItem> GetMenuItems(
-      const wxRect &rect, const wxPoint *pPosition, AudacityProject *pProject )
+      const wxRect &rect, const wxPoint *pPosition, WavacityProject *pProject )
    override;
 
 private:
@@ -94,7 +94,7 @@ using WaveChannelSubViews = ClientData::Site<
    WaveChannelView, WaveChannelSubView, ClientData::SkipCopying, std::shared_ptr
 >;
 
-class AUDACITY_DLL_API WaveChannelView final
+class WAVACITY_DLL_API WaveChannelView final
    : public CommonChannelView
    , public WaveChannelSubViews
 {
@@ -142,7 +142,7 @@ public:
       std::vector<UIHandlePtr>
    > DoDetailedHitTest(
       const TrackPanelMouseState &state,
-      const AudacityProject *pProject, int currentTool, bool bMultiTool,
+      const WavacityProject *pProject, int currentTool, bool bMultiTool,
       const std::shared_ptr<WaveChannel> &wt,
       CommonChannelView &view);
 
@@ -181,16 +181,16 @@ public:
 
    unsigned CaptureKey
    (wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-       AudacityProject* project) override;
+       WavacityProject* project) override;
 
    unsigned KeyDown(wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-       AudacityProject* project) override;
+       WavacityProject* project) override;
 
    unsigned Char
    (wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-       AudacityProject* project) override;
+       WavacityProject* project) override;
 
-   unsigned LoseFocus(AudacityProject *project) override;
+   unsigned LoseFocus(WavacityProject *project) override;
 
    static bool ClipDetailsVisible(
       const ClipTimes& clip, const ZoomInfo& zoomInfo, const wxRect& viewRect);
@@ -203,17 +203,17 @@ public:
    //turn finalizes text editing (state is saved after text
    //editing was intentionally finished instead)
 
-   bool CutSelectedText(AudacityProject& project);
-   bool CopySelectedText(AudacityProject& project);
-   bool PasteText(AudacityProject& project);
-   bool SelectAllText(AudacityProject& project);
+   bool CutSelectedText(WavacityProject& project);
+   bool CopySelectedText(WavacityProject& project);
+   bool PasteText(WavacityProject& project);
+   bool SelectAllText(WavacityProject& project);
 
    std::shared_ptr<CommonTrackCell> GetAffordanceControls() override;
 
 private:
    void BuildSubViews() const;
    void DoSetDisplay(Display display, bool exclusive = true);
-   bool SelectNextClip(ViewInfo& viewInfo, AudacityProject* project, bool forward);
+   bool SelectNextClip(ViewInfo& viewInfo, WavacityProject* project, bool forward);
 
    // TrackPanelDrawable implementation
    void Draw(
@@ -222,7 +222,7 @@ private:
 
    std::vector<UIHandlePtr> DetailedHitTest
       (const TrackPanelMouseState &state,
-       const AudacityProject *pProject, int currentTool, bool bMultiTool)
+       const WavacityProject *pProject, int currentTool, bool bMultiTool)
       override;
 
    // ChannelView implementation

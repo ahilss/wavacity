@@ -12,7 +12,7 @@
 /*
 This file contains strings and comments put into the source code tree for the
 string freeze of a release, but while not yet in feature freeze.  This allows
-the translation catalog template, locale/audacity.pot, to stabilize long enough
+the translation catalog template, locale/wavacity.pot, to stabilize long enough
 in advance of the release, that translators have enough opportunity to update
 the language-specific catalogs.
 

@@ -46,13 +46,13 @@ void BuiltinEffectsModule::DoRegistration(
 // ============================================================================
 // Module registration entry point
 //
-// This is the symbol that Audacity looks for when the module is built as a
+// This is the symbol that Wavacity looks for when the module is built as a
 // dynamic library.
 //
-// When the module is builtin to Audacity, we use the same function, but it is
+// When the module is builtin to Wavacity, we use the same function, but it is
 // declared static so as not to clash with other builtin modules.
 // ============================================================================
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(WavacityModule)
 {
    // Create and register the importer
    // Trust the module manager not to leak this
@@ -100,12 +100,12 @@ VendorSymbol BuiltinEffectsModule::GetVendor() const
 wxString BuiltinEffectsModule::GetVersion() const
 {
    // This "may" be different if this were to be maintained as a separate DLL
-   return AUDACITY_VERSION_STRING;
+   return WAVACITY_VERSION_STRING;
 }
 
 TranslatableString BuiltinEffectsModule::GetDescription() const
 {
-   return XO("Provides builtin effects to Audacity");
+   return XO("Provides builtin effects to Wavacity");
 }
 
 // ============================================================================

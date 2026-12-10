@@ -8,8 +8,8 @@ Paul Licameli split from class Track
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_VIEW__
-#define __AUDACITY_TRACK_VIEW__
+#ifndef __WAVACITY_TRACK_VIEW__
+#define __WAVACITY_TRACK_VIEW__
 
 #include <memory>
 #include "CommonTrackPanelCell.h" // to inherit
@@ -20,7 +20,7 @@ class ChannelGroup;
 class TrackList;
 class ChannelVRulerControls;
 
-class AUDACITY_DLL_API ChannelView /* not final */ : public CommonChannelCell
+class WAVACITY_DLL_API ChannelView /* not final */ : public CommonChannelCell
    , public std::enable_shared_from_this<ChannelView>
 {
    ChannelView(const ChannelView&) = delete;
@@ -175,7 +175,7 @@ AttachedVirtualFunction<
    Track,
    size_t// channel index
 >;
-DECLARE_EXPORTED_ATTACHED_VIRTUAL(AUDACITY_DLL_API, DoGetView);
+DECLARE_EXPORTED_ATTACHED_VIRTUAL(WAVACITY_DLL_API, DoGetView);
 
 struct GetDefaultTrackHeightTag;
 
@@ -185,6 +185,6 @@ AttachedVirtualFunction<
    int,
    Channel
 >;
-DECLARE_EXPORTED_ATTACHED_VIRTUAL(AUDACITY_DLL_API, GetDefaultTrackHeight);
+DECLARE_EXPORTED_ATTACHED_VIRTUAL(WAVACITY_DLL_API, GetDefaultTrackHeight);
 
 #endif

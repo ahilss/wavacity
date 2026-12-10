@@ -12,7 +12,7 @@
 
 **********************************************************************/
 #include "EffectStage.h"
-#include "AudacityException.h"
+#include "WavacityException.h"
 #include "AudioGraphBuffers.h"
 #include <cassert>
 
@@ -328,7 +328,7 @@ bool EffectStage::Process(EffectInstance &instance,
       processed = instance.ProcessBlock(mSettings,
          inPositions.data(), advancedOutPositions.data(), curBlockSize);
    }
-   catch (const AudacityException &) {
+   catch (const WavacityException &) {
       // PRL: Bug 437:
       // Pass this along to our application-level handler
       throw;

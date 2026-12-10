@@ -1,7 +1,7 @@
 #[[
 Toolkit neutral library for exceptions.
 
-Abstract class AudacityException with a member function for a delayed
+Abstract class WavacityException with a member function for a delayed
 handler action, enqueued in the main thread;
 
 Some commonly useful subclasses, with delayed handlers that are no-ops or
@@ -16,8 +16,8 @@ level code.
 ]]
 
 set( SOURCES
-   AudacityException.cpp
-   AudacityException.h
+   WavacityException.cpp
+   WavacityException.h
    InconsistencyException.cpp
    InconsistencyException.h
    UserException.cpp
@@ -35,6 +35,6 @@ if( APPLE AND MIN_MACOS_VERSION VERSION_LESS "10.12")
    )
 endif()
 
-audacity_library( lib-exceptions "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-exceptions "${SOURCES}" "${LIBRARIES}"
    "${DEFINITIONS}" ""
 )

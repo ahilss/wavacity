@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECTMANAGER__
-#define __AUDACITY_EFFECTMANAGER__
+#ifndef __WAVACITY_EFFECTMANAGER__
+#define __WAVACITY_EFFECTMANAGER__
 
 #include "EffectInterface.h"
 #include "Identifier.h"
@@ -21,7 +21,7 @@
 #include <variant>
 #include <vector>
 
-class AudacityProject;
+class WavacityProject;
 class CommandContext;
 class ComponentInterfaceSymbol;
 class wxString;

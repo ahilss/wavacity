@@ -9,8 +9,8 @@
  Paul Licameli split from MemoryX.h
  
  **********************************************************************/
-#ifndef __AUDACITY_ITERATOR_X__
-#define __AUDACITY_ITERATOR_X__
+#ifndef __WAVACITY_ITERATOR_X__
+#define __WAVACITY_ITERATOR_X__
 
 #include <algorithm>
 #include <functional>
@@ -277,4 +277,4 @@ template<typename Integral> struct IotaRange
    {}
 };
 
-#endif // __AUDACITY_MEMORY_X_H__
+#endif // __WAVACITY_MEMORY_X_H__

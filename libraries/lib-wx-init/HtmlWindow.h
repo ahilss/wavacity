@@ -20,8 +20,8 @@ around to NEW positions.
 
 *//**********************************************************************/
 
-#ifndef __AUDACITY_WIDGETS_HtmlWindow__
-#define __AUDACITY_WIDGETS_HtmlWindow__
+#ifndef __WAVACITY_WIDGETS_HtmlWindow__
+#define __WAVACITY_WIDGETS_HtmlWindow__
 
 
 

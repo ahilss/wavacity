@@ -14,7 +14,7 @@ Paul Licameli split from HelpMenus.cpp
 #include "ProjectWindows.h"
 #include "SelectFile.h"
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "wxPanelWrapper.h"
 
 #include <wx/button.h>
@@ -22,7 +22,7 @@ Paul Licameli split from HelpMenus.cpp
 #include <wx/textctrl.h>
 
 void ShowDiagnostics(
-   AudacityProject &project, const wxString &info,
+   WavacityProject &project, const wxString &info,
    const TranslatableString &description, const wxString &defaultPath,
    bool fixedWidth)
 {
@@ -68,7 +68,7 @@ void ShowDiagnostics(
       {
          if (!text->SaveFile(fName))
          {
-            AudacityMessageBox(
+            WavacityMessageBox(
                XO("Unable to save %s").Format( description ),
                fileDialogTitle);
          }

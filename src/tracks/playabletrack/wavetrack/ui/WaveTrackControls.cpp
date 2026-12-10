@@ -37,7 +37,7 @@ Paul Licameli split from TrackPanel.cpp
 #include "RealtimeEffectManager.h"
 #include "../../../../prefs/PrefsDialog.h"
 #include "../../../../prefs/ThemePrefs.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "ProgressDialog.h"
 #include "UserException.h"
 #include "Identifier.h"
@@ -53,7 +53,7 @@ WaveTrackControls::~WaveTrackControls() = default;
 
 std::vector<UIHandlePtr> WaveTrackControls::HitTest
 (const TrackPanelMouseState & st,
- const AudacityProject *pProject)
+ const WavacityProject *pProject)
 {
    // Hits are mutually exclusive, results single
    const wxMouseState &state = st.state;
@@ -256,7 +256,7 @@ void FormatMenuTable::OnFormatChange(wxCommandEvent & event)
    if (newFormat == track.GetSampleFormat())
       return; // Nothing to do.
 
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
 
    ProgressDialog progress{ XO("Changing sample format"),
                             XO("Processing...   0%%"),
@@ -318,7 +318,7 @@ struct RateMenuTable : PopupMenuTable
    static int IdOfRate(int rate);
    /// Sets the sample rate for a track
    static void SetRate(
-      AudacityProject &project,
+      WavacityProject &project,
       WaveTrack &track,
       double rate);
 
@@ -383,7 +383,7 @@ int RateMenuTable::IdOfRate(int rate)
 }
 
 void RateMenuTable::SetRate(
-   AudacityProject &project,
+   WavacityProject &project,
    WaveTrack &track,
    double rate)
 {
@@ -490,7 +490,7 @@ void RateMenuTable::OnRateOther(wxCommandEvent &)
                GetProjectPanel(*project).Refresh();
             }
             else {
-               AudacityMessageBox(
+               WavacityMessageBox(
                   XO("The entered value is invalid"), XO("Error"),
                   wxICON_ERROR, &GetProjectFrame(*project));
             }
@@ -651,7 +651,7 @@ BEGIN_POPUP_MENU(WaveTrackMenuTable)
          []( PopupMenuHandler &handler, wxMenu &menu, int id ){
             bool canMakeStereo = !isUnsafe( handler ) && isMono( handler );
             if ( canMakeStereo ) {
-               AudacityProject &project =
+               WavacityProject &project =
                   static_cast< WaveTrackMenuTable& >( handler ).mpData->project;
                auto &tracks = TrackList::Get( project );
                auto &table = static_cast< WaveTrackMenuTable& >( handler );
@@ -743,7 +743,7 @@ void WaveTrackMenuTable::OnSetDisplay(wxCommandEvent & event)
       if (wrongType) {
          WaveChannelView::GetFirst(track).SetDisplay(WaveChannelView::Display{ id });
 
-         AudacityProject *const project = &mpData->project;
+         WavacityProject *const project = &mpData->project;
          ProjectHistory::Get( *project ).ModifyState(true);
 
          using namespace RefreshCode;
@@ -755,7 +755,7 @@ void WaveTrackMenuTable::OnSetDisplay(wxCommandEvent & event)
 /// Merge two tracks into one stereo track ??
 void WaveTrackMenuTable::OnMergeStereo(wxCommandEvent &)
 {
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
    auto &tracks = TrackList::Get( *project );
 
    const auto first = tracks.Any<WaveTrack>().find(&mpData->track);
@@ -867,7 +867,7 @@ void WaveTrackMenuTable::OnMergeStereo(wxCommandEvent &)
 /// Split a stereo track (or more-than-stereo?) into two (or more) tracks...
 void WaveTrackMenuTable::SplitStereo(bool stereo)
 {
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
 
    int totalHeight = 0;
    int nChannels = 0;
@@ -899,7 +899,7 @@ void WaveTrackMenuTable::SplitStereo(bool stereo)
 /// Swap the left and right channels of a stero track...
 void WaveTrackMenuTable::OnSwapChannels(wxCommandEvent &)
 {
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
 
    auto &trackFocus = TrackFocus::Get( *project );
    auto &track = static_cast<WaveTrack&>(mpData->track);
@@ -917,7 +917,7 @@ void WaveTrackMenuTable::OnSplitStereo(wxCommandEvent &)
 {
    SplitStereo(true);
    auto &track = static_cast<WaveTrack&>(mpData->track);
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
    ProjectHistory::Get( *project ).PushState(
    /* i18n-hint: The string names a track  */
       XO("Split stereo track '%s'").Format(track.GetName()),
@@ -932,7 +932,7 @@ void WaveTrackMenuTable::OnSplitStereoMono(wxCommandEvent &)
 {
    SplitStereo(false);
    auto &track = static_cast<WaveTrack&>(mpData->track);
-   AudacityProject *const project = &mpData->project;
+   WavacityProject *const project = &mpData->project;
    ProjectHistory::Get( *project ).PushState(
    /* i18n-hint: The string names a track  */
       XO("Split Stereo to Mono '%s'").Format(track.GetName()),

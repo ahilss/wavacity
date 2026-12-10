@@ -8,13 +8,13 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_BENCHMARK__
-#define __AUDACITY_BENCHMARK__
+#ifndef __WAVACITY_BENCHMARK__
+#define __WAVACITY_BENCHMARK__
 
 class wxWindow;
-class AudacityProject;
+class WavacityProject;
 
-AUDACITY_DLL_API
-void RunBenchmark( wxWindow *parent, AudacityProject &project );
+WAVACITY_DLL_API
+void RunBenchmark( wxWindow *parent, WavacityProject &project );
 
-#endif // define __AUDACITY_BENCHMARK__
+#endif // define __WAVACITY_BENCHMARK__

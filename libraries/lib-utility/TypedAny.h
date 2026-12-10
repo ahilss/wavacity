@@ -8,8 +8,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPED_ANY__
-#define __AUDACITY_TYPED_ANY__
+#ifndef __WAVACITY_TYPED_ANY__
+#define __WAVACITY_TYPED_ANY__
 
 #include <any>
 #include <type_traits>

@@ -109,7 +109,7 @@ struct PopupMenuBuilder {
 class SnapModePopup final : public wxComboPopup
 {
 public:
-   explicit SnapModePopup(AudacityProject& project)
+   explicit SnapModePopup(WavacityProject& project)
        : mProject { project }
        , mSnappingModeChangedSubscription(ProjectSnap::Get(project).Subscribe(
             [this](auto& msg) {
@@ -141,7 +141,7 @@ public:
 
       // This call cannot happen in Init(), because the combobox is not yet in a valid
       // state. Doing a deferred call from Init() is unsafe,
-      // as in some cases Audacity recreates the combobox multiple times before the next
+      // as in some cases Wavacity recreates the combobox multiple times before the next
       // event loop iteration.
       GetComboCtrl()->SetValue(GetStringValue());
 
@@ -235,7 +235,7 @@ public:
    }
 
 private:
-   AudacityProject& mProject;
+   WavacityProject& mProject;
    wxWeakRef<wxWindow> mControl;
 
    std::vector<Identifier> mSnapToList;
@@ -256,7 +256,7 @@ Identifier SnappingToolBar::ID()
    return wxT("Snapping");
 }
 
-SnappingToolBar::SnappingToolBar(AudacityProject& project)
+SnappingToolBar::SnappingToolBar(WavacityProject& project)
     : ToolBar(project, XO("Snapping"), ID())
     , mSnappingModeChangedSubscription(ProjectSnap::Get(mProject).Subscribe(
          [this](auto settings)
@@ -294,15 +294,15 @@ ToolBar::DockID SnappingToolBar::DefaultDockID() const
    return BotDockID;
 }
 
-SnappingToolBar& SnappingToolBar::Get(AudacityProject& project)
+SnappingToolBar& SnappingToolBar::Get(WavacityProject& project)
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<SnappingToolBar*>(toolManager.GetToolBar(ID()));
 }
 
-const SnappingToolBar& SnappingToolBar::Get(const AudacityProject& project)
+const SnappingToolBar& SnappingToolBar::Get(const WavacityProject& project)
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 void SnappingToolBar::Create(wxWindow* parent)
@@ -469,7 +469,7 @@ void SnappingToolBar::OnSnapModeChanged()
 void RegisterSnappingToolBar() {}
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
    return ToolBar::Holder { safenew SnappingToolBar { project } };
 } };
 

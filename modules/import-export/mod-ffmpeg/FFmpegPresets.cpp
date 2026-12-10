@@ -25,7 +25,7 @@
 #include "ExportFFmpegOptions.h"
 
 #include "XMLFileReader.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 
 FFmpegPreset::FFmpegPreset()
@@ -123,7 +123,7 @@ bool FFmpegPresets::OverwriteIsOk( wxString &name )
    if (preset)
    {
       auto query = XO("Overwrite preset '%s'?").Format(name);
-      int action = AudacityMessageBox(
+      int action = WavacityMessageBox(
          query,
          XO("Confirm Overwrite"),
          wxYES_NO | wxCENTRE);
@@ -147,7 +147,7 @@ bool FFmpegPresets::SavePreset(ExportFFmpegOptions *parent, wxString &name)
       lb = dynamic_cast<wxListBox*>(wnd);
       if (lb->GetSelection() < 0)
       {
-         AudacityMessageBox( XO("Please select format before saving a profile") );
+         WavacityMessageBox( XO("Please select format before saving a profile") );
          return false;
       }
       format = lb->GetStringSelection();
@@ -157,7 +157,7 @@ bool FFmpegPresets::SavePreset(ExportFFmpegOptions *parent, wxString &name)
       if (lb->GetSelection() < 0)
       {
          /* i18n-hint: "codec" is short for a "coder-decoder" algorithm */
-         AudacityMessageBox( XO("Please select codec before saving a profile") );
+         WavacityMessageBox( XO("Please select codec before saving a profile") );
          return false;
       }
       codec = lb->GetStringSelection();
@@ -232,7 +232,7 @@ void FFmpegPresets::LoadPreset(ExportFFmpegOptions *parent, wxString &name)
    FFmpegPreset *preset = FindPreset(name);
    if (!preset)
    {
-      AudacityMessageBox( XO("Preset '%s' does not exist." ).Format(name));
+      WavacityMessageBox( XO("Preset '%s' does not exist." ).Format(name));
       return;
    }
 
@@ -333,7 +333,7 @@ bool FFmpegPresets::HandleXMLTag(const std::string_view& tag, const AttributesLi
             if (mPreset)
             {
                auto query = XO("Replace preset '%s'?").Format( strValue );
-               int action = AudacityMessageBox(
+               int action = WavacityMessageBox(
                   query,
                   XO("Confirm Overwrite"),
                   wxYES_NO | wxCANCEL | wxCENTRE);
@@ -412,14 +412,14 @@ void FFmpegPresets::WriteXMLHeader(XMLWriter &xmlFile) const
    xmlFile.Write(wxT("standalone=\"no\" "));
    xmlFile.Write(wxT("?>\n"));
 
-   wxString dtdName = wxT("-//audacityffmpegpreset-1.0.0//DTD//EN");
+   wxString dtdName = wxT("-//wavacityffmpegpreset-1.0.0//DTD//EN");
    wxString dtdURI =
       wxT("http://audacity.sourceforge.net/xml/audacityffmpegpreset-1.0.0.dtd");
 
    xmlFile.Write(wxT("<!DOCTYPE "));
    xmlFile.Write(wxT("project "));
    xmlFile.Write(wxT("PUBLIC "));
-   xmlFile.Write(wxT("\"-//audacityffmpegpreset-1.0.0//DTD//EN\" "));
+   xmlFile.Write(wxT("\"-//wavacityffmpegpreset-1.0.0//DTD//EN\" "));
    xmlFile.Write(wxT("\"http://audacity.sourceforge.net/xml/audacityffmpegpreset-1.0.0.dtd\" "));
    xmlFile.Write(wxT(">\n"));
 }

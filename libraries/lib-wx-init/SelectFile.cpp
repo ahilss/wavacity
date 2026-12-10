@@ -11,7 +11,7 @@
 #include "SelectFile.h"
 #include "FileNames.h"
 #include "FileDialog/FileDialog.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 FilePath
 SelectFile(FileNames::Operation op,
@@ -84,7 +84,7 @@ char *VerifyFilename(const wxString &s, bool input)
       wxFileName ff(name);
       FileExtension ext;
       while ((char *) (const char *)name.mb_str() == NULL) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO(
 "The specified filename could not be converted due to Unicode character use."));
 

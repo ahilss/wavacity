@@ -52,7 +52,7 @@ struct HitClip
 };
 
 std::optional<HitClip>
-GetHitClip(AudacityProject& project, const TrackPanelMouseEvent& event)
+GetHitClip(WavacityProject& project, const TrackPanelMouseEvent& event)
 {
    const auto pos = event.event.GetPosition();
    const auto& viewInfo = ViewInfo::Get(project);
@@ -76,7 +76,7 @@ GetHitClip(AudacityProject& project, const TrackPanelMouseEvent& event)
    return {};
 }
 
-bool IsExactlySelected(AudacityProject& project, const ClipTimes& clip)
+bool IsExactlySelected(WavacityProject& project, const ClipTimes& clip)
 {
    auto& viewInfo = ViewInfo::Get(project);
    return clip.GetPlayStartTime() == viewInfo.selectedRegion.t0() &&
@@ -135,24 +135,24 @@ PitchAndSpeedDialog::PitchShift GetClipShift(const WaveClip& clip)
 }
 
 static const AttachedWindows::RegisteredFactory key {
-   [](AudacityProject& project) -> wxWeakRef<wxWindow> {
+   [](WavacityProject& project) -> wxWeakRef<wxWindow> {
       return safenew PitchAndSpeedDialog(project);
    }
 };
 } // namespace
 
-PitchAndSpeedDialog& PitchAndSpeedDialog::Get(AudacityProject& project)
+PitchAndSpeedDialog& PitchAndSpeedDialog::Get(WavacityProject& project)
 {
    return GetAttachedWindows(project).Get<PitchAndSpeedDialog>(key);
 }
 
 const PitchAndSpeedDialog&
-PitchAndSpeedDialog::Get(const AudacityProject& project)
+PitchAndSpeedDialog::Get(const WavacityProject& project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
-void PitchAndSpeedDialog::Destroy(AudacityProject& project)
+void PitchAndSpeedDialog::Destroy(WavacityProject& project)
 {
    auto& attachedWindows = GetAttachedWindows(project);
    auto* pPanel = attachedWindows.Find(key);
@@ -163,7 +163,7 @@ void PitchAndSpeedDialog::Destroy(AudacityProject& project)
    }
 }
 
-PitchAndSpeedDialog::PitchAndSpeedDialog(AudacityProject& project)
+PitchAndSpeedDialog::PitchAndSpeedDialog(WavacityProject& project)
     : wxDialogWrapper(
          FindProjectFrame(&project), wxID_ANY, XO("Pitch and Speed"), wxDefaultPosition,
          { 480, 250 }, wxDEFAULT_DIALOG_STYLE)

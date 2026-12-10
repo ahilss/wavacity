@@ -15,7 +15,7 @@
 
 namespace
 {
-double SnapToSamples(const AudacityProject& project)
+double SnapToSamples(const WavacityProject& project)
 {
    return ProjectRate::Get(project).GetRate();
 }

@@ -3,7 +3,7 @@
 #include "wxPanelWrapper.h"
 #include "ExportPlugin.h"
 
-class AudacityProject;
+class WavacityProject;
 class ShuttleGui;
 class ExportFilePanel;
 
@@ -15,7 +15,7 @@ class TimerRecordExportDialog final : public wxDialogWrapper
       EditMetadataID
    };
 public:
-   TimerRecordExportDialog(AudacityProject& project,
+   TimerRecordExportDialog(WavacityProject& project,
                      wxWindow* parent = nullptr,
                      wxWindowID = wxID_ANY);
    
@@ -32,7 +32,7 @@ private:
    void OnEditMetadata(wxCommandEvent&);
    void OnFormatChanged(wxCommandEvent&);
 
-   AudacityProject& mProject;
+   WavacityProject& mProject;
 
    wxButton* mEditMetadata{};
    ExportFilePanel* mExportFilePanel{nullptr};

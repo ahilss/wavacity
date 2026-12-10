@@ -145,7 +145,7 @@ Identifier MeterToolBar::RecordID()
 }
 
 //Standard constructor
-MeterToolBar::MeterToolBar(AudacityProject &project,
+MeterToolBar::MeterToolBar(WavacityProject &project,
    unsigned whichMeters,
    const TranslatableString &label, Identifier ID)
 : ToolBar(project, label, ID, true)
@@ -157,7 +157,7 @@ MeterToolBar::~MeterToolBar()
 {
 }
 
-MeterToolBars MeterToolBar::GetToolBars(AudacityProject &project)
+MeterToolBars MeterToolBar::GetToolBars(WavacityProject &project)
 {
    return MeterToolBars{
       Get(project, true),
@@ -165,7 +165,7 @@ MeterToolBars MeterToolBar::GetToolBars(AudacityProject &project)
    };
 }
 
-ConstMeterToolBars MeterToolBar::GetToolBars(const AudacityProject &project)
+ConstMeterToolBars MeterToolBar::GetToolBars(const WavacityProject &project)
 {
    return ConstMeterToolBars{
       Get(project, true),
@@ -173,16 +173,16 @@ ConstMeterToolBars MeterToolBar::GetToolBars(const AudacityProject &project)
    };
 }
 
-MeterToolBar & MeterToolBar::Get(AudacityProject &project, bool forPlayMeterToolBar)
+MeterToolBar & MeterToolBar::Get(WavacityProject &project, bool forPlayMeterToolBar)
 {
    auto& toolManager = ToolManager::Get(project);
    const auto &toolBarID = forPlayMeterToolBar ? PlayID() : RecordID();
    return *static_cast<MeterToolBar*>(toolManager.GetToolBar(toolBarID));
 }
 
-const MeterToolBar & MeterToolBar::Get(const AudacityProject &project, bool forPlayMeterToolBar)
+const MeterToolBar & MeterToolBar::Get(const WavacityProject &project, bool forPlayMeterToolBar)
 {
-   return Get(const_cast<AudacityProject&>(project), forPlayMeterToolBar);
+   return Get(const_cast<WavacityProject&>(project), forPlayMeterToolBar);
 }
 
 bool MeterToolBar::ShownByDefault() const
@@ -511,19 +511,19 @@ void MeterToolBar::AdjustInputGain(int adj)
 }
 
 static RegisteredToolbarFactory factory1{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{
          safenew MeterToolBar{ project, kWithRecordMeter,
             XO("Recording Meter"), MeterToolBar::RecordID() } }; }
 };
 static RegisteredToolbarFactory factory2{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{
          safenew MeterToolBar{ project, kWithPlayMeter,
             XO("Playback Meter"), MeterToolBar::PlayID() } }; }
 };
 static RegisteredToolbarFactory factory3{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{
          safenew MeterToolBar{ project,
             (kWithPlayMeter|kWithRecordMeter),

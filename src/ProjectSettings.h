@@ -4,12 +4,12 @@ Audacity: A Digital Audio Editor
 
 ProjectSettings.h
 
-Paul Licameli split from AudacityProject.h
+Paul Licameli split from WavacityProject.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_SETTINGS__
-#define __AUDACITY_PROJECT_SETTINGS__
+#ifndef __WAVACITY_PROJECT_SETTINGS__
+#define __WAVACITY_PROJECT_SETTINGS__
 
 #include <atomic>
 #include <wx/event.h> // to declare custom event type
@@ -17,9 +17,9 @@ Paul Licameli split from AudacityProject.h
 #include "ClientData.h" // to inherit
 #include "Observer.h"
 #include "Prefs.h" // to inherit
-#include "audacity/Types.h"
+#include "wavacity/Types.h"
 
-class AudacityProject;
+class WavacityProject;
 
 namespace ToolCodes {
 enum : int {
@@ -49,16 +49,16 @@ struct ProjectSettingsEvent {
 
 ///\brief Holds various per-project settings values,
 /// and sends events to the project when certain values change
-class AUDACITY_DLL_API ProjectSettings final
+class WAVACITY_DLL_API ProjectSettings final
    : public ClientData::Base
    , public Observer::Publisher<ProjectSettingsEvent>
    , private PrefsListener
 {
 public:
-   static ProjectSettings &Get( AudacityProject &project );
-   static const ProjectSettings &Get( const AudacityProject &project );
+   static ProjectSettings &Get( WavacityProject &project );
+   static const ProjectSettings &Get( const WavacityProject &project );
    
-   explicit ProjectSettings( AudacityProject &project );
+   explicit ProjectSettings( WavacityProject &project );
    ProjectSettings( const ProjectSettings & ) = delete;
    ProjectSettings &operator=( const ProjectSettings & ) = delete;
 
@@ -82,7 +82,7 @@ public:
 private:
    void UpdatePrefs() override;
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    int mCurrentTool;
    int mCurrentBrushRadius;

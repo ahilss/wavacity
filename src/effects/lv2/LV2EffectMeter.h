@@ -12,8 +12,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_EFFECT_METER__
-#define __AUDACITY_LV2_EFFECT_METER__
+#ifndef __WAVACITY_LV2_EFFECT_METER__
+#define __WAVACITY_LV2_EFFECT_METER__
 
 #include <wx/window.h>
 #include "LV2Ports.h"

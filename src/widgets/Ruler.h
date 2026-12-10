@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_RULER__
-#define __AUDACITY_RULER__
+#ifndef __WAVACITY_RULER__
+#define __WAVACITY_RULER__
 
 #include "RulerUpdater.h" // member variable
 #include "NumberScale.h" // member variable
@@ -29,7 +29,7 @@ class RulerFormat;
 
 struct RulerInvalidatedMessage {};
 
-class AUDACITY_DLL_API Ruler :
+class WAVACITY_DLL_API Ruler :
     public Observer::Publisher<RulerInvalidatedMessage>
 {
  public:
@@ -175,4 +175,4 @@ private:
    bool         mTwoTone;
 };
 
-#endif //define __AUDACITY_RULER__
+#endif //define __WAVACITY_RULER__

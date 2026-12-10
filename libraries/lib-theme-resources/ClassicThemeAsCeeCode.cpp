@@ -18,6 +18,6 @@ static const std::vector<unsigned char> ImageCacheAsData {
 
 static ThemeBase::RegisteredTheme theme{
    /* i18n-hint: describing the "classic" or traditional
-      appearance of older versions of Audacity */
+      appearance of older versions of Wavacity */
    { "classic", XO("Classic") }, PreferredSystemAppearance::Light, ImageCacheAsData
 };

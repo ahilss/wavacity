@@ -35,7 +35,7 @@ class TrackList;
 
 //Handles clip movement, selection, navigation and
 //allow name change
-class AUDACITY_DLL_API WaveTrackAffordanceControls :
+class WAVACITY_DLL_API WaveTrackAffordanceControls :
     public CommonTrackCell,
     public TextEditDelegate,
     public std::enable_shared_from_this<WaveTrackAffordanceControls>
@@ -63,7 +63,7 @@ class AUDACITY_DLL_API WaveTrackAffordanceControls :
 public:
     WaveTrackAffordanceControls(const std::shared_ptr<Track>& pTrack);
 
-    std::vector<UIHandlePtr> HitTest(const TrackPanelMouseState& state, const AudacityProject* pProject) override;
+    std::vector<UIHandlePtr> HitTest(const TrackPanelMouseState& state, const WavacityProject* pProject) override;
 
     void Draw(TrackPanelDrawingContext& context, const wxRect& rect, unsigned iPass) override;
 
@@ -71,44 +71,44 @@ public:
 
     unsigned CaptureKey
     (wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-        AudacityProject* project) override;
+        WavacityProject* project) override;
 
     unsigned KeyDown (wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-        AudacityProject* project) override;
+        WavacityProject* project) override;
 
     unsigned Char
     (wxKeyEvent& event, ViewInfo& viewInfo, wxWindow* pParent,
-        AudacityProject* project) override;
+        WavacityProject* project) override;
 
-    unsigned LoseFocus(AudacityProject *project) override;
+    unsigned LoseFocus(WavacityProject *project) override;
 
-    void OnTextEditFinished(AudacityProject* project, const wxString& text) override;
-    void OnTextEditCancelled(AudacityProject* project) override;
-    void OnTextModified(AudacityProject* project, const wxString& text) override;
-    void OnTextContextMenu(AudacityProject* project, const wxPoint& position) override;
+    void OnTextEditFinished(WavacityProject* project, const wxString& text) override;
+    void OnTextEditCancelled(WavacityProject* project) override;
+    void OnTextModified(WavacityProject* project, const wxString& text) override;
+    void OnTextContextMenu(WavacityProject* project, const wxPoint& position) override;
 
-    unsigned OnAffordanceClick(const TrackPanelMouseEvent& event, AudacityProject* project);
+    unsigned OnAffordanceClick(const TrackPanelMouseEvent& event, WavacityProject* project);
 
-    bool OnTextCopy(AudacityProject& project);
-    bool OnTextCut(AudacityProject& project);
-    bool OnTextPaste(AudacityProject& project);
-    bool OnTextSelect(AudacityProject& project);
+    bool OnTextCopy(WavacityProject& project);
+    bool OnTextCut(WavacityProject& project);
+    bool OnTextPaste(WavacityProject& project);
+    bool OnTextSelect(WavacityProject& project);
 
-    void StartEditSelectedClipName(AudacityProject& project);
+    void StartEditSelectedClipName(WavacityProject& project);
 
-    void StartEditSelectedClipSpeed(AudacityProject& project);
+    void StartEditSelectedClipSpeed(WavacityProject& project);
 
-    void OnRenderClipStretching(AudacityProject& project) const;
+    void OnRenderClipStretching(WavacityProject& project) const;
 
     std::vector<MenuItem> GetMenuItems(
-       const wxRect &rect, const wxPoint *pPosition, AudacityProject *pProject )
+       const wxRect &rect, const wxPoint *pPosition, WavacityProject *pProject )
     override;
 private:
 
     bool IsIntervalVisible(const IntervalIterator& it) const noexcept;
     ///@brief Starts in-place clip name editing or shows a Clip Name Edit dialog, depending on prefs
     ///@param clip to be edited. Should belong to the same `WaveTrack` as returned by `FindTrack()`
-    bool StartEditClipName(AudacityProject& project, IntervalIterator it);
+    bool StartEditClipName(WavacityProject& project, IntervalIterator it);
 
     void ResetClipNameEdit();
 

@@ -25,7 +25,7 @@ class wxStaticText;
 class wxBitmapButton;
 
 class RealtimeEffectListWindow;
-class AudacityProject;
+class WavacityProject;
 
 /**
  * \brief UI Panel that displays realtime effects from the effect stack of
@@ -42,7 +42,7 @@ class RealtimeEffectPanel : public wxSplitterWindow
    RealtimeEffectListWindow* mTrackEffectList{nullptr};
    RealtimeEffectListWindow* mMasterEffectList{nullptr};
    wxWindow* mTrackEffectsHeader{nullptr};
-   AudacityProject& mProject;
+   WavacityProject& mProject;
 
    std::weak_ptr<SampleTrack> mCurrentTrack;
 
@@ -58,11 +58,11 @@ class RealtimeEffectPanel : public wxSplitterWindow
    std::unique_ptr<PrefsListenerHelper> mPrefsListenerHelper;
 
 public:
-   static RealtimeEffectPanel &Get(AudacityProject &project);
-   static const RealtimeEffectPanel &Get(const AudacityProject &project);
+   static RealtimeEffectPanel &Get(WavacityProject &project);
+   static const RealtimeEffectPanel &Get(const WavacityProject &project);
 
    RealtimeEffectPanel(
-      AudacityProject& project, wxWindow* parent,
+      WavacityProject& project, wxWindow* parent,
                 wxWindowID id,
                 const wxPoint& pos = wxDefaultPosition,
                 const wxSize& size = wxDefaultSize,

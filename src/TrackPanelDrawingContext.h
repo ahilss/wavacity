@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_PANEL_DRAWING_CONTEXT__
-#define __AUDACITY_TRACK_PANEL_DRAWING_CONTEXT__
+#ifndef __WAVACITY_TRACK_PANEL_DRAWING_CONTEXT__
+#define __WAVACITY_TRACK_PANEL_DRAWING_CONTEXT__
 
 #include <memory>
 

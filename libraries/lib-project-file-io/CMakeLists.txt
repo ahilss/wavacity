@@ -39,7 +39,7 @@ list( APPEND LIBRARIES
       lib-sqlite-helpers-interface
 )
 
-audacity_library( lib-project-file-io "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-project-file-io "${SOURCES}" "${LIBRARIES}"
    ""
    ""
 )

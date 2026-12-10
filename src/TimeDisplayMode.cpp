@@ -11,7 +11,7 @@
 #include "TimeDisplayMode.h"
 
 TimeDisplayModeSetting TimeDisplayModePreference {
-   // Keep for the compatibility with old Audacity versions
+   // Keep for the compatibility with old Wavacity versions
    L"/GUI/RulerType",
    {
       { wxT("MinutesAndSeconds"), XO("Minutes and Seconds") },

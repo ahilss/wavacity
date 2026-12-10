@@ -10,13 +10,13 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_RULER_PANEL__
-#define __AUDACITY_RULER_PANEL__
+#ifndef __WAVACITY_RULER_PANEL__
+#define __WAVACITY_RULER_PANEL__
 
 #include "Ruler.h"
 #include "wxPanelWrapper.h" // to inherit
 
-class AUDACITY_DLL_API RulerPanel final : public wxPanelWrapper {
+class WAVACITY_DLL_API RulerPanel final : public wxPanelWrapper {
    DECLARE_DYNAMIC_CLASS(RulerPanel)
 
  public:
@@ -82,4 +82,4 @@ private:
    DECLARE_EVENT_TABLE()
 };
 
-#endif //define __AUDACITY_RULER_PANEL__
+#endif //define __WAVACITY_RULER_PANEL__

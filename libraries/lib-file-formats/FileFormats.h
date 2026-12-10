@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_FILE_FORMATS__
-#define __AUDACITY_FILE_FORMATS__
+#ifndef __WAVACITY_FILE_FORMATS__
+#define __WAVACITY_FILE_FORMATS__
 
 
 

@@ -15,7 +15,7 @@
 #include "Observer.h"
 #include "TranslatableString.h"
 
-class AudacityProject;
+class WavacityProject;
 enum class AudiocomTrace;
 
 namespace audacity::cloud::audiocom
@@ -55,6 +55,6 @@ struct AuthResult final
 };
 
 AuthResult PerformBlockingAuth(
-   AudacityProject* project, AudiocomTrace trace,
+   WavacityProject* project, AudiocomTrace trace,
    const TranslatableString& alternativeActionLabel = {});
 } // namespace audacity::cloud::audiocom

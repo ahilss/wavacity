@@ -29,7 +29,7 @@
 #include "ProjectWindows.h"
 #include "SelectFile.h"
 #include "SelectUtilities.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "widgets/FileHistory.h"
 #include "ProgressDialog.h"
 
@@ -38,7 +38,7 @@ namespace {
 bool ImportMIDI(const FilePath &fName, NoteTrack * dest);
 
 // Given an existing project, try to import into it, return true on success
-bool DoImportMIDI( AudacityProject &project, const FilePath &fileName )
+bool DoImportMIDI( WavacityProject &project, const FilePath &fileName )
 {
    auto &projectFileIO = ProjectFileIO::Get( project );
    auto &tracks = TrackList::Get( project );
@@ -85,7 +85,7 @@ bool DoImportMIDI( AudacityProject &project, const FilePath &fileName )
 bool ImportMIDI(const FilePath &fName, NoteTrack * dest)
 {
    if (fName.length() <= 4){
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Could not open file %s: Filename too short.").Format( fName ) );
       return false;
    }
@@ -94,14 +94,14 @@ bool ImportMIDI(const FilePath &fName, NoteTrack * dest)
    if (fName.Right(4).CmpNoCase(wxT(".mid")) == 0 || fName.Right(5).CmpNoCase(wxT(".midi")) == 0)
       is_midi = true;
    else if(fName.Right(4).CmpNoCase(wxT(".gro")) != 0) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Could not open file %s: Incorrect filetype.").Format( fName ) );
       return false;
    }
 
    wxFFile mf(fName, wxT("rb"));
    if (!mf.IsOpened()) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Could not open file %s.").Format( fName ) );
       return false;
    }
@@ -111,7 +111,7 @@ bool ImportMIDI(const FilePath &fName, NoteTrack * dest)
 
    //Should we also check if(seq->tracks() == 0) ?
    if(new_seq->get_read_error() == alg_error_open){
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Could not open file %s.").Format( fName ) );
       mf.Close();
       return false;
@@ -246,7 +246,7 @@ public:
    TranslatableString GetPluginFormatDescription() override { return DESC; }
 
    std::unique_ptr<ImportFileHandle> Open(const FilePath &fileName,
-                     AudacityProject *project) override
+                     WavacityProject *project) override
    {
       return std::make_unique<MIDIImportFileHandle>(fileName);
    }

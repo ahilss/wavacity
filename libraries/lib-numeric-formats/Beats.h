@@ -8,8 +8,8 @@ Paul Licameli
 Michael Papadopoulos split from Decibels.h
 
 **********************************************************************/
-#ifndef __AUDACITY_BEATS__
-#define __AUDACITY_BEATS__
+#ifndef __WAVACITY_BEATS__
+#define __WAVACITY_BEATS__
 
 #include "Prefs.h"
 

@@ -4,7 +4,7 @@ Audacity: A Digital Audio Editor
 
 ProjectFileManager.cpp
 
-Paul Licameli split from AudacityProject.cpp
+Paul Licameli split from WavacityProject.cpp
 
 **********************************************************************/
 
@@ -18,8 +18,8 @@ Paul Licameli split from AudacityProject.cpp
 
 #include "AdornedRulerPanel.h"
 #include "AnalyzedWaveClip.h"
-#include "AudacityMessageBox.h"
-#include "AudacityMirProject.h"
+#include "WavacityMessageBox.h"
+#include "WavacityMirProject.h"
 #include "BasicUI.h"
 #include "ClipMirAudioReader.h"
 #include "CodeConversions.h"
@@ -73,21 +73,21 @@ Paul Licameli split from AudacityProject.cpp
 #include <wx/frame.h>
 #include <wx/log.h>
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sFileManagerKey{
-   []( AudacityProject &parent ){
+static const WavacityProject::AttachedObjects::RegisteredFactory sFileManagerKey{
+   []( WavacityProject &parent ){
       auto result = std::make_shared< ProjectFileManager >( parent );
       return result;
    }
 };
 
-ProjectFileManager &ProjectFileManager::Get( AudacityProject &project )
+ProjectFileManager &ProjectFileManager::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectFileManager >( sFileManagerKey );
 }
 
-const ProjectFileManager &ProjectFileManager::Get( const AudacityProject &project )
+const ProjectFileManager &ProjectFileManager::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
 void ProjectFileManager::DiscardAutosave(const FilePath &filename)
@@ -108,7 +108,7 @@ void ProjectFileManager::DiscardAutosave(const FilePath &filename)
    // closes the temporary project properly
 }
 
-ProjectFileManager::ProjectFileManager( AudacityProject &project )
+ProjectFileManager::ProjectFileManager( WavacityProject &project )
 : mProject{ project }
 {
 }
@@ -237,11 +237,11 @@ auto ProjectFileManager::ReadProjectFile(
          {
             BasicUI::ShowMessageBox(XO(
 //i18n-hint: Text of the message dialog that may appear on attempt
-//to open a project created by Audacity version prior to 3.4.
+//to open a project created by Wavacity version prior to 3.4.
 //%s will be replaced with an explanation of the actual reason of
 //project modification.
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "As a result, some realtime effects may be missing.\n"
 "Please verify that everything works as intended before saving."
@@ -263,13 +263,13 @@ auto ProjectFileManager::ReadProjectFile(
                resaved = projectFileIO.SaveProject(fileName, nullptr);
             }
 
-            AudacityMessageBox(
+            WavacityMessageBox(
                resaved
                   ? XO(
-"This project was not saved properly the last time Audacity ran.\n\n"
+"This project was not saved properly the last time Wavacity ran.\n\n"
 "It has been recovered to the last snapshot.")
                   : XO(
-"This project was not saved properly the last time Audacity ran.\n\n"
+"This project was not saved properly the last time Wavacity ran.\n\n"
 "It has been recovered to the last snapshot, but you must save it\n"
 "to preserve its contents."),
                XO("Project Recovered"),
@@ -452,7 +452,7 @@ bool ProjectFileManager::SaveAs(const FilePath &newFileName, bool addToHistory /
    //We should only overwrite it if this project already has the same name, where the user
    //simply chose to use the save as command although the save command would have the effect.
    if( !bOwnsNewName && wxFileExists(newFileName)) {
-      AudacityMessageDialog m(
+      WavacityMessageDialog m(
          nullptr,
          XO("The project was not saved because the file name provided would overwrite another project.\nPlease try again and select an original name."),
          XO("Error Saving Project"),
@@ -507,7 +507,7 @@ bool ProjectFileManager::SaveAs(bool allowOverwrite /* = false */)
             filename.GetPath(),
             filename.GetFullName(),
             wxT("aup3"),
-            { FileNames::AudacityProjects },
+            { FileNames::WavacityProjects },
             wxFD_SAVE | wxRESIZE_BORDER,
             &window);
 
@@ -521,7 +521,7 @@ bool ProjectFileManager::SaveAs(bool allowOverwrite /* = false */)
 
       if ((!bPrompt || !allowOverwrite) && filename.FileExists()) {
          // Saving a copy of the project should never overwrite an existing project.
-         AudacityMessageDialog m(
+         WavacityMessageDialog m(
             nullptr,
             XO("The project was not saved because the file name provided would overwrite another project.\nPlease try again and select an original name."),
             XO("Error Saving Project"),
@@ -562,7 +562,7 @@ bool ProjectFileManager::SaveAs(bool allowOverwrite /* = false */)
    will be irreversibly overwritten.").Format( fName, fName );
 
             // For safety, there should NOT be an option to hide this warning.
-            int result = AudacityMessageBox(
+            int result = WavacityMessageBox(
                Message,
                /* i18n-hint: Heading: A warning that a project is about to be overwritten.*/
                XO("Overwrite Project Warning"),
@@ -577,7 +577,7 @@ bool ProjectFileManager::SaveAs(bool allowOverwrite /* = false */)
          }
          else {
             // Overwrite disallowed. The destination project is open in another window.
-            AudacityMessageDialog m(
+            WavacityMessageDialog m(
                nullptr,
                XO("The project was not saved because the selected project is open in another window.\nPlease try again and select an original name."),
                XO("Error Saving Project"),
@@ -656,7 +656,7 @@ bool ProjectFileManager::SaveCopy(const FilePath &fileName /* = wxT("") */)
                                        filename.GetPath(),
                                        filename.GetFullName(),
                                        wxT("aup3"),
-                                       { FileNames::AudacityProjects },
+                                       { FileNames::WavacityProjects },
                                        wxFD_SAVE | wxRESIZE_BORDER,
                                        &window);
 
@@ -683,7 +683,7 @@ bool ProjectFileManager::SaveCopy(const FilePath &fileName /* = wxT("") */)
       if (filename.FileExists())
       {
          // Saving a copy of the project should never overwrite an existing project.
-         AudacityMessageDialog m(nullptr,
+         WavacityMessageDialog m(nullptr,
                                  XO("Saving a copy must not overwrite an existing saved project.\nPlease try again and select an original name."),
                                  XO("Error Saving Copy of Project"),
                                  wxOK | wxICON_ERROR);
@@ -741,7 +741,7 @@ bool ProjectFileManager::SaveCopy(const FilePath &fileName /* = wxT("") */)
    if (!projectFileIO.SaveCopy(fName))
    {
       auto msg = FileException::WriteFailureMessage(fName);
-      AudacityMessageDialog m(
+      WavacityMessageDialog m(
          nullptr, msg, XO("Error Saving Project"), wxOK | wxICON_ERROR);
 
       m.ShowModal();
@@ -916,7 +916,7 @@ bool ProjectFileManager::IsAlreadyOpen(const FilePath &projPathName)
       XO("%s is already open in another window.")
          .Format( newProjPathName.GetName() );
       wxLogError(errMsg.Translation()); //Debug?
-      AudacityMessageBox(
+      WavacityMessageBox(
          errMsg,
          XO("Error Opening Project"),
          wxOK | wxCENTRE);
@@ -925,7 +925,7 @@ bool ProjectFileManager::IsAlreadyOpen(const FilePath &projPathName)
    return false;
 }
 
-AudacityProject *ProjectFileManager::OpenFile( const ProjectChooserFn &chooser,
+WavacityProject *ProjectFileManager::OpenFile( const ProjectChooserFn &chooser,
    const FilePath &fileNameArg, bool addtohistory)
 {
    // On Win32, we may be given a short (DOS-compatible) file name on rare
@@ -934,8 +934,8 @@ AudacityProject *ProjectFileManager::OpenFile( const ProjectChooserFn &chooser,
    auto fileName = PlatformCompatibility::GetLongFileName(fileNameArg);
 
    // Make sure it isn't already open.
-   // Vaughan, 2011-03-25: This was done previously in AudacityProject::OpenFiles()
-   //    and AudacityApp::MRUOpen(), but if you open an aup file by double-clicking it
+   // Vaughan, 2011-03-25: This was done previously in WavacityProject::OpenFiles()
+   //    and WavacityApp::MRUOpen(), but if you open an aup file by double-clicking it
    //    from, e.g., Win Explorer, it would bypass those, get to here with no check,
    //    then open a NEW project from the same data with no warning.
    //    This was reported in http://bugzilla.audacityteam.org/show_bug.cgi?id=137#c17,
@@ -944,13 +944,13 @@ AudacityProject *ProjectFileManager::OpenFile( const ProjectChooserFn &chooser,
       return nullptr;
 
    // Data loss may occur if users mistakenly try to open ".aup3.bak" files
-   // left over from an unsuccessful save or by previous versions of Audacity.
+   // left over from an unsuccessful save or by previous versions of Wavacity.
    // So we always refuse to open such files.
    if (fileName.Lower().EndsWith(wxT(".aup3.bak")))
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO(
-"You are trying to open an automatically created backup file.\nDoing this may result in severe data loss.\n\nPlease open the actual Audacity project file instead."),
+"You are trying to open an automatically created backup file.\nDoing this may result in severe data loss.\n\nPlease open the actual Wavacity project file instead."),
          XO("Warning - Backup File Detected"),
          wxOK | wxCENTRE,
          nullptr);
@@ -958,7 +958,7 @@ AudacityProject *ProjectFileManager::OpenFile( const ProjectChooserFn &chooser,
    }
 
    if (!::wxFileExists(fileName)) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Could not open file: %s").Format( fileName ),
          XO("Error Opening File"),
          wxOK | wxCENTRE,
@@ -979,7 +979,7 @@ AudacityProject *ProjectFileManager::OpenFile( const ProjectChooserFn &chooser,
       });
 
       if (!ff.IsOpened()) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("Could not open file: %s").Format( fileName ),
             XO("Error opening file"),
             wxOK | wxCENTRE,
@@ -990,7 +990,7 @@ AudacityProject *ProjectFileManager::OpenFile( const ProjectChooserFn &chooser,
       char buf[7];
       auto numRead = ff.Read(buf, 6);
       if (numRead != 6) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("File may be invalid or corrupted: \n%s").Format( fileName ),
             XO("Error Opening File or Project"),
             wxOK | wxCENTRE,
@@ -1104,7 +1104,7 @@ void ProjectFileManager::FixTracks(TrackList& tracks,
    }
 }
 
-AudacityProject *ProjectFileManager::OpenProjectFile(
+WavacityProject *ProjectFileManager::OpenProjectFile(
    const FilePath &fileName, bool addtohistory)
 {
    // Allow extensions to update the project before opening it.
@@ -1268,7 +1268,7 @@ ProjectFileManager::AddImportedTracks(const FilePath &fileName,
 }
 
 namespace {
-bool ImportProject(AudacityProject &dest, const FilePath &fileName)
+bool ImportProject(WavacityProject &dest, const FilePath &fileName)
 {
    InvisibleTemporaryProject temp;
    auto &project = temp.Project();
@@ -1288,10 +1288,10 @@ bool ImportProject(AudacityProject &dest, const FilePath &fileName)
 class ImportProgress final
    : public ImportProgressListener
 {
-   wxWeakRef<AudacityProject> mProject;
+   wxWeakRef<WavacityProject> mProject;
 public:
 
-   ImportProgress(AudacityProject& project)
+   ImportProgress(WavacityProject& project)
       : mProject(&project)
    {
 
@@ -1338,7 +1338,7 @@ public:
          auto message = mImportFileHandle->GetErrorMessage();
          if(!message.empty())
          {
-            AudacityMessageBox(message, XO("Import"), wxOK | wxCENTRE | wxICON_ERROR,
+            WavacityMessageBox(message, XO("Import"), wxOK | wxCENTRE | wxICON_ERROR,
                                mProject ? &GetProjectFrame(*mProject) : nullptr);
          }
       }
@@ -1469,7 +1469,7 @@ bool ProjectFileManager::ImportWithTempoDetection(
    {
       const auto pProj = mProject.shared_from_this();
       BasicUI::CallAfter([=] {
-         auto mirInterface = std::make_shared<AudacityMirProject>(*pProj);
+         auto mirInterface = std::make_shared<WavacityMirProject>(*pProj);
          const auto analyzedClips =
             RunTempoDetection(resultingReaders, *mirInterface, projectWasEmpty);
          MIR::SynchronizeProject(analyzedClips, *mirInterface, projectWasEmpty);
@@ -1750,7 +1750,7 @@ void ProjectFileManager::Compact()
 
       if (!isBatch)
       {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("Compacting actually freed %s of disk space.")
             .Format(Internat::FormatSize((before - after).GetValue())),
             XO("Compact Project"));
@@ -1773,7 +1773,7 @@ static void RefreshAllTitles(bool bShowProjectNumbers )
 }
 
 TitleRestorer::TitleRestorer(
-   wxTopLevelWindow &window, AudacityProject &project )
+   wxTopLevelWindow &window, WavacityProject &project )
 {
    if( window.IsIconized() )
       window.Restore();

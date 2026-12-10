@@ -8,8 +8,8 @@ Paul Licameli split from class WaveTrack
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVE_TRACK_VIEW_CONSTANTS__
-#define __AUDACITY_WAVE_TRACK_VIEW_CONSTANTS__
+#ifndef __WAVACITY_WAVE_TRACK_VIEW_CONSTANTS__
+#define __WAVACITY_WAVE_TRACK_VIEW_CONSTANTS__
 
 #include "ComponentInterfaceSymbol.h" // for EnumValueSymbol
 

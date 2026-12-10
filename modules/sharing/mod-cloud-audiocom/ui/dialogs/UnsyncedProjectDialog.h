@@ -17,7 +17,7 @@ namespace audacity::cloud::audiocom::sync
 class UnsyncedProjectDialog final : public AudioComDialogBase
 {
 public:
-   UnsyncedProjectDialog(const AudacityProject* project, bool hasValidSnapshot);
+   UnsyncedProjectDialog(const WavacityProject* project, bool hasValidSnapshot);
 
    static DialogButtonIdentifier VisitAudioComButtonIdentifier();
    static DialogButtonIdentifier LoadLatestButtonIdentifier();

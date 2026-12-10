@@ -1,5 +1,5 @@
 #[[
-Import of older Audacity project files, in .aup format, saved before version 3.0
+Import of older Wavacity project files, in .aup format, saved before version 3.0
 ]]
 
 set( TARGET mod-aup )
@@ -11,7 +11,7 @@ set( SOURCES
 
 set( LIBRARIES
    PRIVATE
-      Audacity
+      Wavacity
 )
 
-audacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )
+wavacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )

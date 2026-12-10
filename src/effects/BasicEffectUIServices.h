@@ -11,14 +11,14 @@
   Paul Licameli split from Effect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_BASIC_EFFECT_UI_SERVICES__
-#define __AUDACITY_BASIC_EFFECT_UI_SERVICES__
+#ifndef __WAVACITY_BASIC_EFFECT_UI_SERVICES__
+#define __WAVACITY_BASIC_EFFECT_UI_SERVICES__
 
 #include "EffectUIServices.h"
 
 //! Supplies implementations of all pure virtual functions of the base class
 //! except PopulateUI
-class AUDACITY_DLL_API BasicEffectUIServices
+class WAVACITY_DLL_API BasicEffectUIServices
    : public EffectUIServices
 {
 public:

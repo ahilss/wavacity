@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ADORNED_RULER_PANEL__
-#define __AUDACITY_ADORNED_RULER_PANEL__
+#ifndef __WAVACITY_ADORNED_RULER_PANEL__
+#define __WAVACITY_ADORNED_RULER_PANEL__
 
 #include "CellularPanel.h"
 #include "widgets/Ruler.h" // member variable
@@ -20,22 +20,22 @@
 #include "ViewInfo.h" // for PlayRegion
 #include "TimeDisplayMode.h"
 
-class AudacityProject;
+class WavacityProject;
 struct AudioIOEvent;
 class LinearUpdater;
 class TrackList;
 
-// This is an Audacity Specific ruler panel.
-class AUDACITY_DLL_API AdornedRulerPanel final
+// This is a Wavacity Specific ruler panel.
+class WAVACITY_DLL_API AdornedRulerPanel final
 : public CellularPanel
 , private PrefsListener
 {
 public:
-   static AdornedRulerPanel &Get( AudacityProject &project );
-   static const AdornedRulerPanel &Get( const AudacityProject &project );
-   static void Destroy( AudacityProject &project );
+   static AdornedRulerPanel &Get( WavacityProject &project );
+   static const AdornedRulerPanel &Get( const WavacityProject &project );
+   static void Destroy( WavacityProject &project );
 
-   AdornedRulerPanel(AudacityProject *project,
+   AdornedRulerPanel(WavacityProject *project,
                      wxWindow* parent,
                      wxWindowID id,
                      const wxPoint& pos = wxDefaultPosition,
@@ -135,7 +135,7 @@ private:
    bool IsWithinMarker(int mousePosX, double markerTime);
 
 private:
-   AudacityProject* const mProject;
+   WavacityProject* const mProject;
    
    LinearUpdater& mUpdater;
    Ruler& mRuler;
@@ -167,7 +167,7 @@ private:
    //
    void ShowMenu(const wxPoint & pos);
    void ShowScrubMenu(const wxPoint & pos);
-   static void DragSelection(AudacityProject &project);
+   static void DragSelection(WavacityProject &project);
    void HandleSnapping(size_t index);
    void OnTimelineFormatChange(wxCommandEvent& evt);
    void OnSyncSelToQuickPlay(wxCommandEvent &evt);
@@ -207,7 +207,7 @@ private:
    // area into cells
    std::shared_ptr<TrackPanelNode> Root() override;
 public:
-   AudacityProject * GetProject() const override;
+   WavacityProject * GetProject() const override;
 private:
    std::shared_ptr<TrackPanelCell> GetFocusedCell() override;
    void SetFocusedCell() override;
@@ -266,4 +266,4 @@ private:
    TimeDisplayMode mTimeDisplayMode;
 };
 
-#endif //define __AUDACITY_ADORNED_RULER_PANEL__
+#endif //define __WAVACITY_ADORNED_RULER_PANEL__

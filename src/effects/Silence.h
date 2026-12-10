@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_SILENCE__
-#define __AUDACITY_EFFECT_SILENCE__
+#ifndef __WAVACITY_EFFECT_SILENCE__
+#define __WAVACITY_EFFECT_SILENCE__
 
 #include "SilenceBase.h"
 #include "StatefulEffectUIServices.h"

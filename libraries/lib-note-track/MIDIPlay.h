@@ -3,14 +3,14 @@
 Audacity: A Digital Audio Editor
 
 @file MIDIPlay.h
-@brief Inject added MIDI playback capability into Audacity's audio engine
+@brief Inject added MIDI playback capability into Wavacity's audio engine
  
 Paul Licameli split from AudIOBase.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MIDI_PLAY__
-#define __AUDACITY_MIDI_PLAY__
+#ifndef __WAVACITY_MIDI_PLAY__
+#define __WAVACITY_MIDI_PLAY__
 
 #include "AudioIOExt.h"
 #include <optional>

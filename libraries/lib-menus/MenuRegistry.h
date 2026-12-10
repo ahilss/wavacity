@@ -10,8 +10,8 @@
   Paul Licameli split from CommandManager.h
 
 **********************************************************************/
-#ifndef __AUDACITY_MENU_REGISTRY__
-#define __AUDACITY_MENU_REGISTRY__
+#ifndef __WAVACITY_MENU_REGISTRY__
+#define __WAVACITY_MENU_REGISTRY__
 
 #include "Callable.h"
 #include "MemoryX.h"
@@ -20,7 +20,7 @@
 #include "Registry.h"
 #include <functional>
 
-class AudacityProject;
+class WavacityProject;
 using CommandParameter = CommandID;
 
 // Define items that populate tables that specifically describe menu trees
@@ -31,7 +31,7 @@ namespace MenuRegistry {
    template<typename MenuTraits> struct Visitor;
 
    // type of a function that determines checkmark state
-   using CheckFn = std::function< bool(AudacityProject&) >;
+   using CheckFn = std::function< bool(WavacityProject&) >;
 
    struct MENUS_API Options
    {
@@ -186,7 +186,7 @@ namespace MenuRegistry {
    struct MenuPart;
 
    struct Traits : Registry::DefaultTraits {
-      using ComputedItemContextType = AudacityProject;
+      using ComputedItemContextType = WavacityProject;
       using LeafTypes = List<
          CommandItem, CommandGroupItem, SpecialItem>;
       using NodeTypes = List<
@@ -422,7 +422,7 @@ namespace  MenuRegistry {
     Items are spliced into the enclosing menu.
     The name is untranslated and may be empty, to make the group transparent
     in identification of items by path.  Otherwise try to keep the name
-    stable across Audacity versions.
+    stable across Wavacity versions.
     */
    constexpr auto Items = Callable::UniqueMaker<MenuItems>();
 
@@ -437,7 +437,7 @@ namespace  MenuRegistry {
    
    //! Items will appear in a main toolbar menu or in a sub-menu.
    /*!
-    The name is untranslated.  Try to keep the name stable across Audacity
+    The name is untranslated.  Try to keep the name stable across Wavacity
     versions.
     If the name of a menu is empty, then subordinate items cannot be located
     by path.
@@ -447,7 +447,7 @@ namespace  MenuRegistry {
    //! These items register in the CommandManager but are not shown in menus
    //! if the condition evaluates false.
    /*!
-    The name is untranslated.  Try to keep the name stable across Audacity
+    The name is untranslated.  Try to keep the name stable across Wavacity
     versions.
     Name for conditional group must be non-empty.
     */
@@ -469,7 +469,7 @@ namespace  MenuRegistry {
    // pItem can be specified by an expression using the inline functions above.
    using AttachedItem = RegisteredItem<ItemRegistry>;
 
-   MENUS_API void Visit(Visitor<Traits> &visitor, AudacityProject &project);
+   MENUS_API void Visit(Visitor<Traits> &visitor, WavacityProject &project);
 }
 
 #endif

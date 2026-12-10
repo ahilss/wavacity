@@ -30,7 +30,7 @@ ProjectFileIOExtensionRegistry::Extension::Extension(
 }
 
 OnOpenAction ProjectFileIOExtensionRegistry::OnOpen(
-   AudacityProject& project, const std::string& path)
+   WavacityProject& project, const std::string& path)
 {
    for (auto& extension : GetExtensions())
       if (extension->OnOpen(project, path) == OnOpenAction::Cancel)
@@ -39,14 +39,14 @@ OnOpenAction ProjectFileIOExtensionRegistry::OnOpen(
    return OnOpenAction::Continue;
 }
 
-void ProjectFileIOExtensionRegistry::OnLoad(AudacityProject& project)
+void ProjectFileIOExtensionRegistry::OnLoad(WavacityProject& project)
 {
    for (auto& extension : GetExtensions())
       extension->OnLoad(project);
 }
 
 OnSaveAction ProjectFileIOExtensionRegistry::OnSave(
-   AudacityProject& project, const ProjectSaveCallback& projectSaveCallback)
+   WavacityProject& project, const ProjectSaveCallback& projectSaveCallback)
 {
    for (auto& extension : GetExtensions())
    {
@@ -58,7 +58,7 @@ OnSaveAction ProjectFileIOExtensionRegistry::OnSave(
    return OnSaveAction::Continue;
 }
 
-OnCloseAction ProjectFileIOExtensionRegistry::OnClose(AudacityProject& project)
+OnCloseAction ProjectFileIOExtensionRegistry::OnClose(WavacityProject& project)
 {
    for (auto& extension : GetExtensions())
    {
@@ -70,14 +70,14 @@ OnCloseAction ProjectFileIOExtensionRegistry::OnClose(AudacityProject& project)
 }
 
 void ProjectFileIOExtensionRegistry::OnUpdateSaved(
-   AudacityProject& project, const ProjectSerializer& serializer)
+   WavacityProject& project, const ProjectSerializer& serializer)
 {
    for (auto& extension : GetExtensions())
       extension->OnUpdateSaved(project, serializer);
 }
 
 bool ProjectFileIOExtensionRegistry::IsBlockLocked(
-   const AudacityProject& project, int64_t blockId)
+   const WavacityProject& project, int64_t blockId)
 {
    for (auto& extension : GetExtensions())
    {

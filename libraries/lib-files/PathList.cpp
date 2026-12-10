@@ -4,7 +4,7 @@
 
   @file PathList.cpp
 
-  Paul Licameli split from AudacityApp.cpp
+  Paul Licameli split from WavacityApp.cpp
 
 **********************************************************************/
 
@@ -42,15 +42,15 @@ void FileNames::InitializePathList()
    //
    // Paths: set search path and temp dir path
    //
-   FilePaths audacityPathList;
+   FilePaths wavacityPathList;
    auto &standardPaths = wxStandardPaths::Get();
 
 #ifdef __WXGTK__
    const auto portablePrefix = wxPathOnly(wxPathOnly(programPath));
 
    // Make sure install prefix is set so wxStandardPath resolves paths properly
-   if (wxDirExists(portablePrefix + L"/share/audacity")) {
-      // use prefix relative to executable location to make Audacity portable
+   if (wxDirExists(portablePrefix + L"/share/wavacity")) {
+      // use prefix relative to executable location to make Wavacity portable
       standardPaths.SetInstallPrefix(portablePrefix);
    } else {
       // fallback to hard-coded prefix set during configuration
@@ -59,10 +59,10 @@ void FileNames::InitializePathList()
    wxString installPrefix = standardPaths.GetInstallPrefix();
 
    /* Search path (for plug-ins, translations etc) is (in this order):
-      * The AUDACITY_PATH environment variable
+      * The WAVACITY_PATH environment variable
       * The current directory
-      * The user's "~/.audacity-data" or "Portable Settings" directory
-      * The user's "~/.audacity-files" directory
+      * The user's "~/.wavacity-data" or "Portable Settings" directory
+      * The user's "~/.wavacity-files" directory
       * The "share" and "share/doc" directories in their install path */
    wxString home = wxGetHomeDir();
 
@@ -71,24 +71,24 @@ void FileNames::InitializePathList()
       /* On Unix systems, the environment variable TMPDIR may point to
          an unusual path when /tmp and /var/tmp are not desirable. */
       TempDirectory::SetDefaultTempDir( wxString::Format(
-         wxT("%s/audacity-%s"), envTempDir, wxGetUserId() ) );
+         wxT("%s/wavacity-%s"), envTempDir, wxGetUserId() ) );
    } else {
       /* On Unix systems, the default temp dir is in /var/tmp. */
       TempDirectory::SetDefaultTempDir( wxString::Format(
-         wxT("/var/tmp/audacity-%s"), wxGetUserId() ) );
+         wxT("/var/tmp/wavacity-%s"), wxGetUserId() ) );
    }
 
-   wxString pathVar = wxGetenv(wxT("AUDACITY_PATH"));
+   wxString pathVar = wxGetenv(wxT("WAVACITY_PATH"));
 
    if (!pathVar.empty())
-      FileNames::AddMultiPathsToPathList(pathVar, audacityPathList);
-   FileNames::AddUniquePathToPathList(::wxGetCwd(), audacityPathList);
+      FileNames::AddMultiPathsToPathList(pathVar, wavacityPathList);
+   FileNames::AddUniquePathToPathList(::wxGetCwd(), wavacityPathList);
 
    const auto progPath = wxPathOnly(programPath);
 
-   FileNames::AddUniquePathToPathList(progPath, audacityPathList);
+   FileNames::AddUniquePathToPathList(progPath, wavacityPathList);
    // Add the path to modules:
-   FileNames::AddUniquePathToPathList(progPath + L"/lib/audacity", audacityPathList);
+   FileNames::AddUniquePathToPathList(progPath + L"/lib/wavacity", wavacityPathList);
 
 #if !defined(__WXMSW__)
    // On Unix systems, the common directory structure is
@@ -98,46 +98,46 @@ void FileNames::InitializePathList()
 
    if (!progParentPath.IsEmpty())
    {
-      FileNames::AddUniquePathToPathList(progParentPath + L"/lib/audacity", audacityPathList);
-      FileNames::AddUniquePathToPathList(progParentPath + L"/lib", audacityPathList);
+      FileNames::AddUniquePathToPathList(progParentPath + L"/lib/wavacity", wavacityPathList);
+      FileNames::AddUniquePathToPathList(progParentPath + L"/lib", wavacityPathList);
    }
 
 #if HAVE_GET_LIBRARY_PATH
    const wxString thisLibPath = GetLibraryPath();
    if (!thisLibPath.IsEmpty())
-      FileNames::AddUniquePathToPathList(wxPathOnly(thisLibPath), audacityPathList);
+      FileNames::AddUniquePathToPathList(wxPathOnly(thisLibPath), wavacityPathList);
 #endif
 #endif
 
-   FileNames::AddUniquePathToPathList(FileNames::DataDir(), audacityPathList);
+   FileNames::AddUniquePathToPathList(FileNames::DataDir(), wavacityPathList);
 
-#ifdef AUDACITY_NAME
+#ifdef WAVACITY_NAME
    FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/.%s-files"),
-      home, wxT(AUDACITY_NAME)),
-      audacityPathList);
+      home, wxT(WAVACITY_NAME)),
+      wavacityPathList);
    FileNames::AddUniquePathToPathList(FileNames::ModulesDir(),
-      audacityPathList);
-   FileNames::AddUniquePathToPathList(wxString::Format(installPrefix + L"/share/%s", wxT(AUDACITY_NAME)),
-      audacityPathList);
-   FileNames::AddUniquePathToPathList(wxString::Format(installPrefix + L"/share/doc/%s", wxT(AUDACITY_NAME)),
-      audacityPathList);
-#else //AUDACITY_NAME
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/.audacity-files"),
+      wavacityPathList);
+   FileNames::AddUniquePathToPathList(wxString::Format(installPrefix + L"/share/%s", wxT(WAVACITY_NAME)),
+      wavacityPathList);
+   FileNames::AddUniquePathToPathList(wxString::Format(installPrefix + L"/share/doc/%s", wxT(WAVACITY_NAME)),
+      wavacityPathList);
+#else //WAVACITY_NAME
+   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/.wavacity-files"),
       home),
-      audacityPathList);
+      wavacityPathList);
    FileNames::AddUniquePathToPathList(FileNames::ModulesDir(),
-      audacityPathList);
-   FileNames::AddUniquePathToPathList(installPrefix + L"/share/audacity",
-      audacityPathList);
-   FileNames::AddUniquePathToPathList(installPrefix + L"/share/doc/audacity",
-      audacityPathList);
-#endif //AUDACITY_NAME
+      wavacityPathList);
+   FileNames::AddUniquePathToPathList(installPrefix + L"/share/wavacity",
+      wavacityPathList);
+   FileNames::AddUniquePathToPathList(installPrefix + L"/share/doc/wavacity",
+      wavacityPathList);
+#endif //WAVACITY_NAME
 
    FileNames::AddUniquePathToPathList(installPrefix + L"/share/locale",
-      audacityPathList);
+      wavacityPathList);
 
    FileNames::AddUniquePathToPathList(wxString::Format(wxT("./locale")),
-      audacityPathList);
+      wavacityPathList);
 
 #endif //__WXGTK__
 
@@ -155,12 +155,12 @@ void FileNames::InitializePathList()
 
 
 
-   // On Mac and Windows systems, use the directory which contains Audacity.
+   // On Mac and Windows systems, use the directory which contains Wavacity.
 #ifdef __WXMSW__
-   // On Windows, the path to the Audacity program is programPath
+   // On Windows, the path to the Wavacity program is programPath
    const auto progPath = wxPathOnly(programPath);
-   FileNames::AddUniquePathToPathList(progPath, audacityPathList);
-   FileNames::AddUniquePathToPathList(progPath + wxT("\\Languages"), audacityPathList);
+   FileNames::AddUniquePathToPathList(progPath, wavacityPathList);
+   FileNames::AddUniquePathToPathList(progPath + wxT("\\Languages"), wavacityPathList);
 
    // See bug #1271 for explanation of location
    tmpDirLoc = FileNames::MkDir(wxStandardPaths::Get().GetUserLocalDataDir());
@@ -169,40 +169,40 @@ void FileNames::InitializePathList()
 #endif //__WXWSW__
 
 #ifdef __WXMAC__
-   // On Mac OS X, the path to the Audacity program is programPath
+   // On Mac OS X, the path to the Wavacity program is programPath
    const auto progPath = wxPathOnly(programPath);
 
-   FileNames::AddUniquePathToPathList(progPath, audacityPathList);
-   // If Audacity is a "bundle" package, then the root directory is
+   FileNames::AddUniquePathToPathList(progPath, wavacityPathList);
+   // If Wavacity is a "bundle" package, then the root directory is
    // the great-great-grandparent of the directory containing the executable.
-   //FileNames::AddUniquePathToPathList(progPath + wxT("/../../../"), audacityPathList);
+   //FileNames::AddUniquePathToPathList(progPath + wxT("/../../../"), wavacityPathList);
 
    // These allow for searching the "bundle"
    FileNames::AddUniquePathToPathList(
-      progPath + wxT("/../"), audacityPathList);
+      progPath + wxT("/../"), wavacityPathList);
    FileNames::AddUniquePathToPathList(
-      progPath + wxT("/../Resources"), audacityPathList);
+      progPath + wxT("/../Resources"), wavacityPathList);
 
    // Add system Library directory to allow loading third-party modules installed for all users
    const wxString modulesPath = wxString::Format(
-      wxT("/Library/Application Support/audacity"));
-   FileNames::AddUniquePathToPathList(modulesPath, audacityPathList);
+      wxT("/Library/Application Support/wavacity"));
+   FileNames::AddUniquePathToPathList(modulesPath, wavacityPathList);
 
    // JKC Bug 1220: Using an actual temp directory for session data on Mac was
    // wrong because it would get cleared out on a reboot.
    TempDirectory::SetDefaultTempDir( wxString::Format(
-      wxT("%s/Library/Application Support/audacity/SessionData"), tmpDirLoc) );
+      wxT("%s/Library/Application Support/wavacity/SessionData"), tmpDirLoc) );
 
    //TempDirectory::SetDefaultTempDir( wxString::Format(
-   //   wxT("%s/audacity-%s"),
+   //   wxT("%s/wavacity-%s"),
    //   tmpDirLoc,
    //   wxGetUserId() ) );
 #endif //__WXMAC__
 
 #ifdef __WXWASM__
-   FileNames::AddUniquePathToPathList(wxT("locale"), audacityPathList);
-   FileNames::AddUniquePathToPathList(wxT("share/audacity"), audacityPathList);
+   FileNames::AddUniquePathToPathList(wxT("locale"), wavacityPathList);
+   FileNames::AddUniquePathToPathList(wxT("share/wavacity"), wavacityPathList);
 #endif
 
-   FileNames::SetAudacityPathList( std::move( audacityPathList ) );
+   FileNames::SetWavacityPathList( std::move( wavacityPathList ) );
 }

@@ -6,7 +6,7 @@
 
   @author Vitaly Sverchinsky
 
-  @brief Part of Audacity VST3 module
+  @brief Part of Wavacity VST3 module
 
 **********************************************************************/
 
@@ -31,7 +31,7 @@ namespace Steinberg
 }
 
 /**
- * \brief Provides a set of useful functions, used across the Audacity VST3 module
+ * \brief Provides a set of useful functions, used across the Wavacity VST3 module
  */
 class VST3_API VST3Utils final
 {
@@ -49,7 +49,7 @@ public:
    
    static wxString ToWxString(const Steinberg::Vst::TChar* str);
 
-   //Builds a string key suitable to use as an Audacity macro param
+   //Builds a string key suitable to use as a Wavacity macro param
    //key, which is guaranteed to be unique, and most likely be in
    //a human-readable form.
    static wxString MakeAutomationParameterKey(const Steinberg::Vst::ParameterInfo& info);

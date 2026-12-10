@@ -13,6 +13,6 @@ set( LIBRARIES
    lib-project-interface
    lib-transactions-interface
 )
-audacity_library( lib-project-history "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-project-history "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

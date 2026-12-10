@@ -11,7 +11,7 @@
 
 class ExportOptionsHandlerEvent;
 class ShuttleGui;
-class AudacityProject;
+class WavacityProject;
 
 class Exporter;
 class ExportOptionsHandler;
@@ -21,15 +21,15 @@ class wxChoice;
 class wxTextCtrl;
 class wxRadioButton;
 
-wxDECLARE_EXPORTED_EVENT(AUDACITY_DLL_API,
-   AUDACITY_EXPORT_FORMAT_CHANGE_EVENT, wxCommandEvent);
+wxDECLARE_EXPORTED_EVENT(WAVACITY_DLL_API,
+   WAVACITY_EXPORT_FORMAT_CHANGE_EVENT, wxCommandEvent);
 
 class ExportFilePanel final : public wxPanelWrapper
 {
    constexpr static auto MaxExportChannels = 32u;
 public:
 
-   ExportFilePanel(AudacityProject& project,
+   ExportFilePanel(WavacityProject& project,
                       bool monoStereoMode = false,
                       wxWindow* parent = nullptr,
                       wxWindowID winid = wxID_ANY);
@@ -90,7 +90,7 @@ private:
    void UpdateSampleRateList();
    void UpdateMaxChannels(unsigned maxChannels);
 
-   AudacityProject& mProject;
+   WavacityProject& mProject;
 
    bool mMonoStereoMode{false};
 

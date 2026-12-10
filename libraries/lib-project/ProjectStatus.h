@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_STATUS__
-#define __AUDACITY_PROJECT_STATUS__
+#ifndef __WAVACITY_PROJECT_STATUS__
+#define __WAVACITY_PROJECT_STATUS__
 #endif
 
 #include <utility>
@@ -20,7 +20,7 @@ Paul Licameli
 #include "Observer.h"
 #include "Registry.h"
 
-class AudacityProject;
+class WavacityProject;
 class wxWindow;
 
 using StatusBarField = Identifier;
@@ -46,7 +46,7 @@ public:
     * Returning -1 means that the field is expandable.In this case StatusWidthFunctions
     * have no effect.
     */
-   virtual int GetDefaultWidth(const AudacityProject& project) const = 0;
+   virtual int GetDefaultWidth(const WavacityProject& project) const = 0;
 
    /*! Called when the status bar associated with the project is resized.
     * Could be used to update the position of the custom status bar field.
@@ -55,19 +55,19 @@ public:
     * @param project The project whose status bar has been resized. The reference is non constant, as
     *                the field is likely implemented as a client site. 
     */
-   virtual void OnSize(AudacityProject& project);
+   virtual void OnSize(WavacityProject& project);
 
    //! Sets the current text of the field.
-   virtual void SetText(AudacityProject& project, const TranslatableString& msg) = 0;
+   virtual void SetText(WavacityProject& project, const TranslatableString& msg) = 0;
    //! Retrieves the current text of the field.
-   virtual TranslatableString GetText(const AudacityProject& project) const = 0;
+   virtual TranslatableString GetText(const WavacityProject& project) const = 0;
 
    //! Returns true if the field is visible in the status bar of the given project.
-   virtual bool IsVisible(const AudacityProject& project) const = 0;
+   virtual bool IsVisible(const WavacityProject& project) const = 0;
 
 protected:
    //! Derived classes should call this method to notify the status bar that the field has changed.
-   void DispatchFieldChanged(const AudacityProject& project);
+   void DispatchFieldChanged(const WavacityProject& project);
 };
 
 struct PROJECT_API StatusBarFieldRegistryTraits final
@@ -86,17 +86,17 @@ struct PROJECT_API ProjectStatusFieldsRegistry final
    //! Visits all fields in the registry in order
    static void Visit(const StatusBarFieldRegistryVisitor& visitor);
    //! Returns the number of fields in the registry. If project is no null, only visible fields are counted.
-   static std::size_t Count(const AudacityProject* project);
+   static std::size_t Count(const WavacityProject* project);
    //! Returns the field with the given identifier or nullptr if field is not present
    static StatusBarFieldItem* Get(const StatusBarField& identifier);
    //! Returns the zero based index of the field or -1 if field is not present 
    static int GetFieldIndex(
-      const AudacityProject& project, const StatusBarField& identifier);
+      const WavacityProject& project, const StatusBarField& identifier);
    //! Handle OnSize event for all fields in the registry
-   static void OnSize(AudacityProject& project);
+   static void OnSize(WavacityProject& project);
 
    static Observer::Subscription
-   Subscribe(std::function<void(const AudacityProject&, const StatusBarField&)>
+   Subscribe(std::function<void(const WavacityProject&, const StatusBarField&)>
                 handler);
 };
 
@@ -109,10 +109,10 @@ class PROJECT_API ProjectStatus final
    , public Observer::Publisher<StatusBarField>
 {
 public:
-   static ProjectStatus &Get( AudacityProject &project );
-   static const ProjectStatus &Get( const AudacityProject &project );
+   static ProjectStatus &Get( WavacityProject &project );
+   static const ProjectStatus &Get( const WavacityProject &project );
 
-   explicit ProjectStatus( AudacityProject &project );
+   explicit ProjectStatus( WavacityProject &project );
    ProjectStatus( const ProjectStatus & ) = delete;
    ProjectStatus &operator= ( const ProjectStatus & ) = delete;
    ~ProjectStatus() override;
@@ -122,7 +122,7 @@ public:
    // be wide enough to contain any of those strings plus the margin.
    using StatusWidthResult = std::pair< std::vector<TranslatableString>, unsigned >;
    using StatusWidthFunction = std::function<
-      StatusWidthResult( const AudacityProject &, StatusBarField )
+      StatusWidthResult( const WavacityProject &, StatusBarField )
    >;
    using StatusWidthFunctions = std::vector< StatusWidthFunction >;
 
@@ -149,7 +149,7 @@ private:
       DefaultFieldsRegistrator();
    } sDefaultFieldsRegistrator;
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    std::unordered_map<StatusBarField, TranslatableString> mCurrentStatus;
    Observer::Subscription mFieldChangedSubscription;
 };

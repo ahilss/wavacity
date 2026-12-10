@@ -267,10 +267,10 @@ CurlHandleManager::CurlHandleManager ()
 {
     std::ostringstream ss;
 
-    ss << "Audacity/" << 
-        AUDACITY_VERSION << "." << 
-        AUDACITY_RELEASE << "." << 
-        AUDACITY_REVISION << 
+    ss << "Wavacity/" <<
+        WAVACITY_VERSION << "." <<
+        WAVACITY_RELEASE << "." <<
+        WAVACITY_REVISION <<
         " (";
 
     GetOSString (ss, wxPlatformInfo::Get ());

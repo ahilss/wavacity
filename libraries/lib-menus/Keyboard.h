@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_KEYBOARD__
-#define __AUDACITY_KEYBOARD__
+#ifndef __WAVACITY_KEYBOARD__
+#define __WAVACITY_KEYBOARD__
 
 #include "Identifier.h"
 

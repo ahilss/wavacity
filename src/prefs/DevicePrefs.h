@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_DEVICE_PREFS__
-#define __AUDACITY_DEVICE_PREFS__
+#ifndef __WAVACITY_DEVICE_PREFS__
+#define __WAVACITY_DEVICE_PREFS__
 
 #include <wx/defs.h>
 
@@ -27,7 +27,7 @@ class ShuttleGui;
 class DevicePrefs final : public PrefsPanel
 {
  public:
-   DevicePrefs(wxWindow * parent, wxWindowID winid, AudacityProject* project);
+   DevicePrefs(wxWindow * parent, wxWindowID winid, WavacityProject* project);
    virtual ~DevicePrefs();
    ComponentInterfaceSymbol GetSymbol() const override;
    TranslatableString GetDescription() const override;
@@ -49,7 +49,7 @@ class DevicePrefs final : public PrefsPanel
    void OnAsioControlPanel(wxCommandEvent& e);
 #endif
 
-   AudacityProject* mProject;
+   WavacityProject* mProject;
 
    TranslatableStrings mHostNames;
    wxArrayStringEx mHostLabels;
@@ -85,6 +85,6 @@ class DevicePrefs final : public PrefsPanel
    DECLARE_EVENT_TABLE()
 };
 
-PrefsPanel *DevicePrefsFactory(wxWindow *parent, wxWindowID winid, AudacityProject *);
+PrefsPanel *DevicePrefsFactory(wxWindow *parent, wxWindowID winid, WavacityProject *);
 
 #endif

@@ -60,7 +60,7 @@ static const auto loadingPluginsTabText = XO("Loading...");
 static const auto loadingPluginsText = XO("Please wait...");
 
 static const auto connectionErrorTitleText = XO("Connection error");
-static const auto connectionErrorDescriptionText = XO("Audacity is unable to connect to MuseHub.com. Please check your connection and try again.");
+static const auto connectionErrorDescriptionText = XO("Wavacity is unable to connect to MuseHub.com. Please check your connection and try again.");
 static const auto tryAgainText = XO("Try again");
 
 static const auto getItOnMusehubButtonText = XO("Get it on MuseHub");

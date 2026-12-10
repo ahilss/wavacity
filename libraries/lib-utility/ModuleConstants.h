@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MODULE_CONSTANTS__
-#define __AUDACITY_MODULE_CONSTANTS__
+#ifndef __WAVACITY_MODULE_CONSTANTS__
+#define __WAVACITY_MODULE_CONSTANTS__
 
 #include <string>
 
@@ -35,17 +35,17 @@ enum ModuleDispatchTypes
 
 // Macro generates one of the required entry points of a module
 // GetVersionString
-// REQUIRED for the module to be accepted by Audacity.
-// Without it Audacity will see a version number mismatch.
+// REQUIRED for the module to be accepted by Wavacity.
+// Without it Wavacity will see a version number mismatch.
 #define DEFINE_VERSION_CHECK                                           \
 extern "C" {                                                           \
    DLL_API const wchar_t * GetVersionString()                          \
    {                                                                   \
      /* Make sure that this version of the module requires the version \
-      of Audacity it is built with.                                    \
-      For now, the versions must match exactly for Audacity to         \
+      of Wavacity it is built with.                                    \
+      For now, the versions must match exactly for Wavacity to         \
       agree to load the module. */                                     \
-      return AUDACITY_VERSION_STRING;                                  \
+      return WAVACITY_VERSION_STRING;                                  \
    }                                                                   \
 }
 

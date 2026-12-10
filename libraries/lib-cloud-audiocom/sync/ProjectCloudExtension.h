@@ -27,7 +27,7 @@
 #include "CloudSyncDTO.h"
 #include "ProjectUploadOperation.h"
 
-class AudacityProject;
+class WavacityProject;
 class ProjectSerializer;
 
 enum class AudiocomTrace;
@@ -58,11 +58,11 @@ struct CLOUD_AUDIOCOM_API CloudStatusChangedMessage final
 class CLOUD_AUDIOCOM_API ProjectCloudExtension final : public ClientData::Base
 {
 public:
-   explicit ProjectCloudExtension(AudacityProject& project);
+   explicit ProjectCloudExtension(WavacityProject& project);
    ~ProjectCloudExtension() override;
 
-   static ProjectCloudExtension& Get(AudacityProject& project);
-   static const ProjectCloudExtension& Get(const AudacityProject& project);
+   static ProjectCloudExtension& Get(WavacityProject& project);
+   static const ProjectCloudExtension& Get(const WavacityProject& project);
 
    bool IsCloudProject() const;
 
@@ -105,7 +105,7 @@ public:
 
    void OnUpdateSaved(const ProjectSerializer& serializer);
 
-   std::weak_ptr<AudacityProject> GetProject() const;
+   std::weak_ptr<WavacityProject> GetProject() const;
 
    int64_t GetSavesCount() const;
 
@@ -140,7 +140,7 @@ private:
 
    void OnProjectPathChanged();
 
-   AudacityProject& mProject;
+   WavacityProject& mProject;
 
    Observer::Subscription mProjectPathChangedSubscription;
 

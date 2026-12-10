@@ -60,13 +60,13 @@ void TextEditHelper::SetTextSelectionColor(const wxColor& textSelectionColor)
     mTextSelectionColor = textSelectionColor;
 }
 
-void TextEditHelper::Cancel(AudacityProject* project)
+void TextEditHelper::Cancel(WavacityProject* project)
 {
     if (auto lock = mDelegate.lock())
         lock->OnTextEditCancelled(project);
 }
 
-void TextEditHelper::Finish(AudacityProject* project)
+void TextEditHelper::Finish(WavacityProject* project)
 {
     if (auto lock = mDelegate.lock())
         lock->OnTextEditFinished(project, mText);
@@ -112,7 +112,7 @@ bool TextEditHelper::CaptureKey(int, int mods)
    return (mods & wxMOD_ALTGR) != wxMOD_CONTROL;
 }
 
-bool TextEditHelper::OnKeyDown(int keyCode, int mods, AudacityProject* project)
+bool TextEditHelper::OnKeyDown(int keyCode, int mods, WavacityProject* project)
 {
     auto delegate = mDelegate.lock();
     if (!delegate)
@@ -257,7 +257,7 @@ bool TextEditHelper::OnKeyDown(int keyCode, int mods, AudacityProject* project)
     return false;
 }
 
-bool TextEditHelper::OnChar(int charCode, AudacityProject* project)
+bool TextEditHelper::OnChar(int charCode, WavacityProject* project)
 {
     auto delegate = mDelegate.lock();
     if (!delegate)
@@ -293,7 +293,7 @@ bool TextEditHelper::OnChar(int charCode, AudacityProject* project)
     return true;
 }
 
-bool TextEditHelper::OnClick(const wxMouseEvent& event, AudacityProject*)
+bool TextEditHelper::OnClick(const wxMouseEvent& event, WavacityProject*)
 {
     if (event.ButtonDown())
     {
@@ -348,12 +348,12 @@ bool TextEditHelper::OnClick(const wxMouseEvent& event, AudacityProject*)
     return false;
 }
 
-bool TextEditHelper::OnDrag(const wxMouseEvent& event, AudacityProject* project)
+bool TextEditHelper::OnDrag(const wxMouseEvent& event, WavacityProject* project)
 {
     return HandleDragRelease(event, project);
 }
 
-bool TextEditHelper::OnRelease(const wxMouseEvent& event, AudacityProject* project)
+bool TextEditHelper::OnRelease(const wxMouseEvent& event, WavacityProject* project)
 {
     return HandleDragRelease(event, project);
 }
@@ -437,7 +437,7 @@ bool TextEditHelper::Draw(wxDC& dc, const wxRect& rect)
     return true;
 }
 
-bool TextEditHelper::HandleDragRelease(const wxMouseEvent& event, AudacityProject* project)
+bool TextEditHelper::HandleDragRelease(const wxMouseEvent& event, WavacityProject* project)
 {
     if (event.Dragging())
     {
@@ -461,7 +461,7 @@ bool TextEditHelper::HandleDragRelease(const wxMouseEvent& event, AudacityProjec
     return false;
 }
 
-void TextEditHelper::RemoveSelectedText(AudacityProject* project)
+void TextEditHelper::RemoveSelectedText(WavacityProject* project)
 {
     auto delegate = mDelegate.lock();
     if (!delegate)
@@ -592,7 +592,7 @@ const wxRect& TextEditHelper::GetBBox() const
 
 /// Cut the selected text in the text box
 ///  @return true if text is selected in text box, false otherwise
-bool TextEditHelper::CutSelectedText(AudacityProject& project)
+bool TextEditHelper::CutSelectedText(WavacityProject& project)
 {
     auto delegate = mDelegate.lock();
     if (!delegate)
@@ -637,7 +637,7 @@ bool TextEditHelper::CutSelectedText(AudacityProject& project)
 
 /// Copy the selected text in the text box
 ///  @return true if text is selected in text box, false otherwise
-bool TextEditHelper::CopySelectedText(AudacityProject& project)
+bool TextEditHelper::CopySelectedText(WavacityProject& project)
 {
     if (mCurrentCursorPos == mInitialCursorPos)
         return false;
@@ -666,7 +666,7 @@ bool TextEditHelper::CopySelectedText(AudacityProject& project)
 // PRL:  should this set other fields of the label selection?
 /// Paste the text on the clipboard to text box
 ///  @return true if mouse is clicked in text box, false otherwise
-bool TextEditHelper::PasteSelectedText(AudacityProject& project)
+bool TextEditHelper::PasteSelectedText(WavacityProject& project)
 {
     auto delegate = mDelegate.lock();
     if (!delegate)

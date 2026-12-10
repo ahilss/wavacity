@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef  __AUDACITY_TRACK_PANEL_CONSTANTS__
-#define  __AUDACITY_TRACK_PANEL_CONSTANTS__
+#ifndef  __WAVACITY_TRACK_PANEL_CONSTANTS__
+#define  __WAVACITY_TRACK_PANEL_CONSTANTS__
 
 #include "ZoomInfo.h"
 

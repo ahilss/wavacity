@@ -17,7 +17,7 @@
 
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 
 struct NUMERIC_FORMATS_API NumericField final
 {

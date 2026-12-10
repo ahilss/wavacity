@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_JOURNAL_WINDOW_PATHS__
-#define __AUDACITY_JOURNAL_WINDOW_PATHS__
+#ifndef __WAVACITY_JOURNAL_WINDOW_PATHS__
+#define __WAVACITY_JOURNAL_WINDOW_PATHS__
 
 class Identifier;
 class wxWindow;

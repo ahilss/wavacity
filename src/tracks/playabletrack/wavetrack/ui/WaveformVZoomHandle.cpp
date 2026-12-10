@@ -36,7 +36,7 @@ std::shared_ptr<const Track> WaveformVZoomHandle::FindTrack() const
    return TrackFromChannel(mpChannel.lock());
 }
 
-void WaveformVZoomHandle::Enter( bool, AudacityProject* )
+void WaveformVZoomHandle::Enter( bool, WavacityProject* )
 {
 #ifdef EXPERIMENTAL_TRACK_PANEL_HIGHLIGHTING
    mChangeHighlight = RefreshCode::RefreshCell;
@@ -49,13 +49,13 @@ bool WaveformVZoomHandle::HandlesRightClick()
 }
 
 UIHandle::Result WaveformVZoomHandle::Click
-(const TrackPanelMouseEvent &, AudacityProject *)
+(const TrackPanelMouseEvent &, WavacityProject *)
 {
    return RefreshCode::RefreshNone;
 }
 
 UIHandle::Result WaveformVZoomHandle::Drag(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    const auto pChannel = mpChannel.lock();
@@ -65,13 +65,13 @@ UIHandle::Result WaveformVZoomHandle::Drag(
 }
 
 HitTestPreview WaveformVZoomHandle::Preview
-(const TrackPanelMouseState &st, AudacityProject *)
+(const TrackPanelMouseState &st, WavacityProject *)
 {
    return WaveChannelVZoomHandle::HitPreview(false);
 }
 
 UIHandle::Result WaveformVZoomHandle::Release(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject,
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject,
    wxWindow *pParent)
 {
    const auto pChannel = mpChannel.lock();
@@ -83,7 +83,7 @@ UIHandle::Result WaveformVZoomHandle::Release(
       mZoomStart, mZoomEnd);
 }
 
-UIHandle::Result WaveformVZoomHandle::Cancel(AudacityProject*)
+UIHandle::Result WaveformVZoomHandle::Cancel(WavacityProject*)
 {
    // Cancel is implemented!  And there is no initial state to restore,
    // so just return a code.
@@ -112,7 +112,7 @@ wxRect WaveformVZoomHandle::DrawingArea(
 // If ZoomStart and ZoomEnd are not equal, this may override
 // the zoomKind and cause a drag-zoom-in.
 void WaveformVZoomHandle::DoZoom(
-   AudacityProject *pProject,
+   WavacityProject *pProject,
    WaveChannel &wc,
    WaveChannelViewConstants::ZoomActions ZoomKind,
    const wxRect &rect, int zoomStart, int zoomEnd,
@@ -154,8 +154,8 @@ void WaveformVZoomHandle::DoZoom(
    {
    default:
       // If we have covered all the cases, this won't happen.
-      // In release builds Audacity will ignore the zoom.
-      wxFAIL_MSG("Zooming Case not implemented by Audacity");
+      // In release builds Wavacity will ignore the zoom.
+      wxFAIL_MSG("Zooming Case not implemented by Wavacity");
       break;
    case kZoomReset:
    case kZoom1to1:
@@ -275,7 +275,7 @@ void WaveformVRulerMenuTable::OnWaveformScaleType(wxCommandEvent &evt)
    if (scaleType != newScaleType) {
       scaleType = newScaleType;
 
-      AudacityProject *const project = &mpData->project;
+      WavacityProject *const project = &mpData->project;
       ProjectHistory::Get( *project ).ModifyState(true);
 
       using namespace RefreshCode;

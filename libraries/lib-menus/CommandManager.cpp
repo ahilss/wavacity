@@ -82,7 +82,7 @@ const TranslatableString CommandManager::COMMAND = XO("Command");
 
 CommandManager::CommandListEntry::~CommandListEntry() = default;
 
-CommandManager::Populator::Populator(AudacityProject &project,
+CommandManager::Populator::Populator(WavacityProject &project,
    LeafVisitor leafVisitor,
    std::function<void()> doSeparator
 )  : Visitor{
@@ -102,25 +102,25 @@ CommandManager::Populator::Populator(AudacityProject &project,
 
 CommandManager::Populator::~Populator() = default;
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-  [](AudacityProject &project){
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+  [](WavacityProject &project){
      return CommandManager::Factory::Call(project); }
 };
 
-CommandManager &CommandManager::Get(AudacityProject &project)
+CommandManager &CommandManager::Get(WavacityProject &project)
 {
    return project.AttachedObjects::Get<CommandManager>(key);
 }
 
-const CommandManager &CommandManager::Get(const AudacityProject &project)
+const CommandManager &CommandManager::Get(const WavacityProject &project)
 {
-   return Get(const_cast<AudacityProject &>(project));
+   return Get(const_cast<WavacityProject &>(project));
 }
 
 ///
 ///  Standard Constructor
 ///
-CommandManager::CommandManager(AudacityProject &project)
+CommandManager::CommandManager(WavacityProject &project)
    : mProject{ project }
    , mUndoSubscription{ UndoManager::Get(project)
       .Subscribe(*this, &CommandManager::OnUndoRedo) }
@@ -135,7 +135,7 @@ void CommandManager::UpdatePrefs()
    bool bSelectAllIfNone;
    gPrefs->Read(wxT("/GUI/SelectAllOnNone"), &bSelectAllIfNone, false);
    // 0 is grey out, 1 is Autoselect, 2 is Give warnings.
-   // Audacity autoselects or warns.
+   // Wavacity autoselects or warns.
    mWhatIfNoSelection = bSelectAllIfNone ? 1 : 2;
 }
 
@@ -342,7 +342,7 @@ void CommandManager::UpdateCheckmarks()
       entry->UpdateCheckmark(mProject);
 }
 
-void CommandManager::CommandListEntry::UpdateCheckmark(AudacityProject &)
+void CommandManager::CommandListEntry::UpdateCheckmark(WavacityProject &)
 {
 }
 
@@ -1161,7 +1161,7 @@ void CommandManager::HandleXMLEndTag(const std::string_view& tag)
 {
    /*
    if (tag == "audacitykeyboard") {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Loaded %d keyboard shortcuts\n")
             .Format( mXMLKeysRead ),
          XO("Loading Keyboard Shortcuts"),
@@ -1179,7 +1179,7 @@ void CommandManager::WriteXML(XMLWriter &xmlFile) const
 // may throw
 {
    xmlFile.StartTag(wxT("audacitykeyboard"));
-   xmlFile.WriteAttr(wxT("audacityversion"), AUDACITY_VERSION_STRING);
+   xmlFile.WriteAttr(wxT("audacityversion"), WAVACITY_VERSION_STRING);
 
    for(const auto &entry : mCommandList) {
 
@@ -1250,8 +1250,8 @@ void CommandManager::CheckDups()
 // must both be in either the first or the second group, so there is no need
 // to test for this case.
 // Note that if a user is using the full set of default shortcuts, and one
-// of these is changed, then if /GUI/Shortcuts/FullDefaults is not set in audacity.cfg,
-// because the defaults appear as user assigned shortcuts in audacity.cfg,
+// of these is changed, then if /GUI/Shortcuts/FullDefaults is not set in wavacity.cfg,
+// because the defaults appear as user assigned shortcuts in wavacity.cfg,
 // the previous default overrides the changed default, and no duplicate can
 // be introduced.
 TranslatableString CommandManager::ReportDuplicateShortcuts()

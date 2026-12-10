@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACKSBEHAVIORS_PREFS__
-#define __AUDACITY_TRACKSBEHAVIORS_PREFS__
+#ifndef __WAVACITY_TRACKSBEHAVIORS_PREFS__
+#define __WAVACITY_TRACKSBEHAVIORS_PREFS__
 
 #include "PrefsPanel.h"
 
@@ -21,7 +21,7 @@ class ShuttleGui;
 
 #define TRACKS_BEHAVIORS_PREFS_PLUGIN_SYMBOL ComponentInterfaceSymbol{ XO("Tracks Behaviors") }
 
-class AUDACITY_DLL_API TracksBehaviorsPrefs final : public PrefsPanel
+class WAVACITY_DLL_API TracksBehaviorsPrefs final : public PrefsPanel
 {
  public:
    TracksBehaviorsPrefs(wxWindow * parent, wxWindowID winid);
@@ -37,6 +37,6 @@ class AUDACITY_DLL_API TracksBehaviorsPrefs final : public PrefsPanel
    void PopulateOrExchange(ShuttleGui & S) override;
 };
 
-extern AUDACITY_DLL_API ChoiceSetting TracksBehaviorsAudioTrackPastePolicy;
+extern WAVACITY_DLL_API ChoiceSetting TracksBehaviorsAudioTrackPastePolicy;
 
 #endif

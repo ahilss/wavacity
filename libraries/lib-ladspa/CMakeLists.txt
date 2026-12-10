@@ -16,7 +16,7 @@ set( SOURCES
 set( LIBRARIES
    lib-effects-interface
 )
-audacity_library( lib-ladspa "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-ladspa "${SOURCES}" "${LIBRARIES}"
    "" ""
 )
 

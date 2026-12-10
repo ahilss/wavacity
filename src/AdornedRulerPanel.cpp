@@ -9,7 +9,7 @@
 *******************************************************************//**
 
 \class AdornedRulerPanel
-\brief This is an Audacity Specific ruler panel which additionally
+\brief This is a Wavacity Specific ruler panel which additionally
   has border, selection markers, play marker.
 
   Once TrackPanel uses wxSizers, we will derive it from some
@@ -60,7 +60,7 @@ extern wxMenu *wxCurrentPopupMenu;
 #include "tracks/ui/Scrubbing.h"
 #include "tracks/ui/ChannelView.h"
 #include "widgets/AButton.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "widgets/Grabber.h"
 #include "widgets/LinearUpdater.h"
 #include "widgets/BeatsFormat.h"
@@ -151,7 +151,7 @@ protected:
    bool HandlesRightClick() override { return true; }
 
    Result Click(
-      const TrackPanelMouseEvent &event, AudacityProject *) override
+      const TrackPanelMouseEvent &event, WavacityProject *) override
    {
       mClicked = event.event.LeftIsDown() ? Button::Left : Button::Right;
       mClickedX = event.event.GetX();
@@ -159,13 +159,13 @@ protected:
    }
 
    Result Drag(
-      const TrackPanelMouseEvent &, AudacityProject *) override
+      const TrackPanelMouseEvent &, WavacityProject *) override
    {
       return RefreshCode::DrawOverlays;
    }
 
    Result Release(
-      const TrackPanelMouseEvent &event, AudacityProject *,
+      const TrackPanelMouseEvent &event, WavacityProject *,
       wxWindow *) override
    {
       if ( mParent && mClicked == Button::Right ) {
@@ -175,14 +175,14 @@ protected:
       return RefreshCode::DrawOverlays;
    }
 
-   double Time(AudacityProject &project) const
+   double Time(WavacityProject &project) const
    {
       auto &viewInfo = ViewInfo::Get(project);
       return viewInfo.PositionToTime(mX, viewInfo.GetLeftOffset());
    }
 
    // Danger!  `this` may be deleted!
-   void StartPlay(AudacityProject &project, const wxMouseEvent &event)
+   void StartPlay(WavacityProject &project, const wxMouseEvent &event)
    {
       auto &ruler = AdornedRulerPanel::Get(project);
 
@@ -196,12 +196,12 @@ protected:
       ruler.StartQPPlay(!event.ShiftDown(), false, &startTime);
    }
 
-   Result Cancel(AudacityProject *) override
+   Result Cancel(WavacityProject *) override
    {
       return RefreshCode::DrawOverlays;
    }
 
-   void Enter(bool, AudacityProject *) override
+   void Enter(bool, WavacityProject *) override
    {
       mChangeHighlight = RefreshCode::DrawOverlays;
    }
@@ -246,7 +246,7 @@ public:
    }
 
    HitTestPreview Preview(
-      const TrackPanelMouseState &state, AudacityProject *pProject)
+      const TrackPanelMouseState &state, WavacityProject *pProject)
    override
    {
       mParent->SetNumGuides(mNumGuides);
@@ -259,7 +259,7 @@ public:
    }
 
    Result Drag(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject) override
+      const TrackPanelMouseEvent &event, WavacityProject *pProject) override
    {
       using namespace RefreshCode;
       auto result = CommonRulerHandle::Drag(event, pProject);
@@ -290,7 +290,7 @@ public:
 
    Result Release(
       const TrackPanelMouseEvent &event,
-      AudacityProject *pProject, wxWindow *pParent)
+      WavacityProject *pProject, wxWindow *pParent)
    override
    {
       using namespace RefreshCode;
@@ -310,7 +310,7 @@ public:
       return result;
    }
 
-   Result Cancel(AudacityProject *pProject) override
+   Result Cancel(WavacityProject *pProject) override
    {
       using namespace RefreshCode;
       auto result = CommonRulerHandle::Cancel(pProject);
@@ -330,7 +330,7 @@ public:
 
    // Compare with class SelectHandle.  Perhaps a common base class for that
    // class too should be defined.
-   bool HasEscape(AudacityProject *pProject) const override
+   bool HasEscape(WavacityProject *pProject) const override
    {
       auto &ruler = AdornedRulerPanel::Get(*pProject);
       auto values = ruler.mIsSnapped;
@@ -338,7 +338,7 @@ public:
       return std::any_of( values, values + ruler.mNumGuides, identity );
    }
 
-   bool Escape(AudacityProject *pProject) override
+   bool Escape(WavacityProject *pProject) override
    {
       if (HasEscape(pProject)) {
          Unsnap(false, pProject);
@@ -349,7 +349,7 @@ public:
 
 protected:
 
-   double SnappedTime( AudacityProject &project, size_t ii )
+   double SnappedTime( WavacityProject &project, size_t ii )
    {
       const auto &ruler = AdornedRulerPanel::Get(project);
       bool isSnapped = ruler.mIsSnapped[ii];
@@ -358,7 +358,7 @@ protected:
          : ruler.mQuickPlayPosUnsnapped[ii];
    }
 
-   std::pair<double, double> SnappedTimes( AudacityProject &project )
+   std::pair<double, double> SnappedTimes( WavacityProject &project )
    {
       const auto &ruler = AdornedRulerPanel::Get(project);
       for (size_t ii = 0; ii < ruler.mNumGuides; ++ii)
@@ -375,7 +375,7 @@ protected:
       return { ruler.mQuickPlayPos[0], ruler.mQuickPlayPos[1] };
    }
 
-   void Unsnap(bool use, AudacityProject *pProject)
+   void Unsnap(bool use, WavacityProject *pProject)
    {
       auto &ruler = AdornedRulerPanel::Get(*pProject);
       std::fill( ruler.mIsSnapped, ruler.mIsSnapped + ruler.mNumGuides, false );
@@ -385,10 +385,10 @@ protected:
          DoAdjust(*pProject);
    }
 
-   virtual void DoStartAdjust(AudacityProject &, double) = 0;
-   virtual void DoAdjust(AudacityProject &) = 0;
+   virtual void DoStartAdjust(WavacityProject &, double) = 0;
+   virtual void DoAdjust(WavacityProject &) = 0;
 
-   void SavePlayRegion(AudacityProject &project)
+   void SavePlayRegion(WavacityProject &project)
    {
       auto &viewInfo = ViewInfo::Get(project);
       mOldSelectedRegion = viewInfo.selectedRegion;
@@ -467,7 +467,7 @@ class AdornedRulerPanel::TrackPanelGuidelineOverlay final : public Overlay
    friend AdornedRulerPanel;
 
 public:
-   TrackPanelGuidelineOverlay(AudacityProject *project);
+   TrackPanelGuidelineOverlay(WavacityProject *project);
 
 private:
    void Update();
@@ -476,7 +476,7 @@ private:
    std::pair<wxRect, bool> DoGetRectangle(wxSize size) override;
    void Draw(OverlayPanel &panel, wxDC &dc) override;
 
-   AudacityProject *mProject;
+   WavacityProject *mProject;
 
    std::shared_ptr<ScrubbingRulerOverlay> mPartner
       { std::make_shared<ScrubbingRulerOverlay>(*this) };
@@ -604,7 +604,7 @@ void AdornedRulerPanel::ScrubbingRulerOverlay::Draw(
  **********************************************************************/
 
 AdornedRulerPanel::TrackPanelGuidelineOverlay::TrackPanelGuidelineOverlay(
-   AudacityProject *project)
+   WavacityProject *project)
    : mProject(project)
 {
 }
@@ -740,7 +740,7 @@ public:
    {}
 
    HitTestPreview DefaultPreview(
-      const TrackPanelMouseState &, const AudacityProject *)
+      const TrackPanelMouseState &, const WavacityProject *)
       override
    {
       // May come here when recording is in progress, so hit tests are turned
@@ -757,7 +757,7 @@ public:
 
    unsigned DoContextMenu(
       const wxRect &,
-      wxWindow *, const wxPoint *pPosition, AudacityProject*) final
+      wxWindow *, const wxPoint *pPosition, WavacityProject*) final
    {
       mParent->ShowContextMenu(mMenuChoice, pPosition);
       return 0;
@@ -781,20 +781,20 @@ public:
 
 private:
    Result Click(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview(
-      const TrackPanelMouseState &state, AudacityProject *pProject)
+      const TrackPanelMouseState &state, WavacityProject *pProject)
    override;
 
    Result Release(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      const TrackPanelMouseEvent &event, WavacityProject *pProject,
       wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject *pProject) override;
+   Result Cancel(WavacityProject *pProject) override;
 
    SelectedRegion mOldSelection;
 };
@@ -820,7 +820,7 @@ public:
    }
 
 private:
-   void DoStartAdjust(AudacityProject &project, double) override
+   void DoStartAdjust(WavacityProject &project, double) override
    {
       // Ignore the snapping of the time at the mouse
       const auto time = Time(project);
@@ -829,7 +829,7 @@ private:
       mParent->mQuickPlayOffset[1] = playRegion.GetEnd() - time;
    }
 
-   void DoAdjust(AudacityProject &project) override
+   void DoAdjust(WavacityProject &project) override
    {
       // Move the whole play region rigidly (usually)
       // though the length might change slightly if only one edge snaps
@@ -850,11 +850,11 @@ public:
    }
 
 private:
-   void DoStartAdjust(AudacityProject &project, double time) override
+   void DoStartAdjust(WavacityProject &project, double time) override
    {
    }
 
-   void DoAdjust(AudacityProject &project) override
+   void DoAdjust(WavacityProject &project) override
    {
       const auto time = SnappedTime(project, 0);
 
@@ -880,13 +880,13 @@ public:
    }
 
 private:
-   void DoStartAdjust(AudacityProject &project, double time) override
+   void DoStartAdjust(WavacityProject &project, double time) override
    {
       auto &playRegion = ViewInfo::Get(project).playRegion;
       playRegion.SetTimes(time, time);
    }
 
-   void DoAdjust(AudacityProject &project) override
+   void DoAdjust(WavacityProject &project) override
    {
       const auto time = SnappedTime(project, 0);
 
@@ -902,7 +902,7 @@ private:
 namespace
 {
 
-wxCoord GetPlayHeadX( const AudacityProject *pProject )
+wxCoord GetPlayHeadX( const WavacityProject *pProject )
 {
    const auto &viewInfo = ViewInfo::Get( *pProject );
    auto width = viewInfo.GetTracksUsableWidth();
@@ -910,7 +910,7 @@ wxCoord GetPlayHeadX( const AudacityProject *pProject )
       + width * TracksPrefs::GetPinnedHeadPositionPreference();
 }
 
-double GetPlayHeadFraction( const AudacityProject *pProject, wxCoord xx )
+double GetPlayHeadFraction( const WavacityProject *pProject, wxCoord xx )
 {
    const auto &viewInfo = ViewInfo::Get( *pProject );
    auto width = viewInfo.GetTracksUsableWidth();
@@ -941,7 +941,7 @@ public:
 
    static std::shared_ptr<PlayheadHandle>
    HitTest(
-      const AudacityProject *pProject, AdornedRulerPanel &parent, wxCoord xx )
+      const WavacityProject *pProject, AdornedRulerPanel &parent, wxCoord xx )
    {
       if( Scrubber::Get( *pProject )
          .IsTransportingPinned() &&
@@ -956,7 +956,7 @@ public:
 
 protected:
    Result Click(
-      const TrackPanelMouseEvent &event, AudacityProject *) override
+      const TrackPanelMouseEvent &event, WavacityProject *) override
    {
       if (event.event.LeftDClick()) {
          // Restore default position on double click
@@ -975,7 +975,7 @@ protected:
    }
 
    Result Drag(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject) override
+      const TrackPanelMouseEvent &event, WavacityProject *pProject) override
    {
 
       auto value = GetPlayHeadFraction(pProject, event.event.m_x );
@@ -984,7 +984,7 @@ protected:
    }
 
    HitTestPreview Preview(
-      const TrackPanelMouseState &, AudacityProject *)
+      const TrackPanelMouseState &, WavacityProject *)
       override
    {
       mpParent->SetNumGuides(1);
@@ -999,7 +999,7 @@ protected:
    }
 
    Result Release(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      const TrackPanelMouseEvent &event, WavacityProject *pProject,
       wxWindow *) override
    {
       auto value = GetPlayHeadFraction(pProject, event.event.m_x );
@@ -1007,13 +1007,13 @@ protected:
       return RefreshCode::DrawOverlays;
    }
 
-   Result Cancel(AudacityProject *) override
+   Result Cancel(WavacityProject *) override
    {
       TracksPrefs::SetPinnedHeadPositionPreference( mOrigPreference );
       return RefreshCode::DrawOverlays;
    }
 
-   void Enter(bool, AudacityProject *) override
+   void Enter(bool, WavacityProject *) override
    {
       mChangeHighlight = RefreshCode::DrawOverlays;
    }
@@ -1035,7 +1035,7 @@ public:
 
    std::vector<UIHandlePtr> HitTest(
       const TrackPanelMouseState &state,
-      const AudacityProject *pProject) override;
+      const WavacityProject *pProject) override;
 
    // Return shared_ptr to self, stored in parent
    std::shared_ptr<TrackPanelCell> ContextMenuDelegate() override
@@ -1061,7 +1061,7 @@ public:
 
 std::vector<UIHandlePtr> AdornedRulerPanel::QPCell::HitTest(
    const TrackPanelMouseState &state,
-   const AudacityProject *pProject)
+   const WavacityProject *pProject)
 {
    // Creation of overlays on demand here -- constructor of AdornedRulerPanel
    // is too early to do it
@@ -1138,7 +1138,7 @@ public:
 
 private:
    Result Click(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject) override
+      const TrackPanelMouseEvent &event, WavacityProject *pProject) override
    {
       auto result = CommonRulerHandle::Click(event, pProject);
       if (!( result & RefreshCode::Cancelled )) {
@@ -1163,7 +1163,7 @@ private:
    }
 
    Result Drag(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject) override
+      const TrackPanelMouseEvent &event, WavacityProject *pProject) override
    {
       auto result = CommonRulerHandle::Drag(event, pProject);
       if (!( result & RefreshCode::Cancelled )) {
@@ -1174,11 +1174,11 @@ private:
    }
 
    HitTestPreview Preview(
-      const TrackPanelMouseState &state, AudacityProject *pProject)
+      const TrackPanelMouseState &state, WavacityProject *pProject)
    override;
 
    Result Release(
-      const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      const TrackPanelMouseEvent &event, WavacityProject *pProject,
       wxWindow *pParent) override {
       auto result = CommonRulerHandle::Release(event, pProject, pParent);
       if (!( result & RefreshCode::Cancelled )) {
@@ -1189,7 +1189,7 @@ private:
       return result;
    }
 
-   Result Cancel(AudacityProject *pProject) override
+   Result Cancel(WavacityProject *pProject) override
    {
       auto result = CommonRulerHandle::Cancel(pProject);
 
@@ -1214,7 +1214,7 @@ public:
 
    std::vector<UIHandlePtr> HitTest(
       const TrackPanelMouseState &state,
-      const AudacityProject *pProject) override;
+      const WavacityProject *pProject) override;
 
    // Return shared_ptr to self, stored in parent
    std::shared_ptr<TrackPanelCell> ContextMenuDelegate() override
@@ -1232,7 +1232,7 @@ private:
 };
 
 std::vector<UIHandlePtr> AdornedRulerPanel::ScrubbingCell::HitTest(
-   const TrackPanelMouseState &state, const AudacityProject *)
+   const TrackPanelMouseState &state, const WavacityProject *)
 {
    // Creation of overlays on demand here -- constructor of AdornedRulerPanel
    // is too early to do it
@@ -1254,7 +1254,7 @@ std::vector<UIHandlePtr> AdornedRulerPanel::ScrubbingCell::HitTest(
 
 namespace{
 AttachedWindows::RegisteredFactory sKey{
-[]( AudacityProject &project ) -> wxWeakRef< wxWindow > {
+[]( WavacityProject &project ) -> wxWeakRef< wxWindow > {
    auto &viewInfo = ViewInfo::Get( project );
    auto &window = ProjectWindow::Get( project );
 
@@ -1267,18 +1267,18 @@ AttachedWindows::RegisteredFactory sKey{
 };
 }
 
-AdornedRulerPanel &AdornedRulerPanel::Get( AudacityProject &project )
+AdornedRulerPanel &AdornedRulerPanel::Get( WavacityProject &project )
 {
    return GetAttachedWindows(project).Get< AdornedRulerPanel >( sKey );
 }
 
 const AdornedRulerPanel &AdornedRulerPanel::Get(
-   const AudacityProject &project )
+   const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-void AdornedRulerPanel::Destroy( AudacityProject &project )
+void AdornedRulerPanel::Destroy( WavacityProject &project )
 {
    auto *pPanel = GetAttachedWindows(project).Find( sKey );
    if (pPanel) {
@@ -1287,7 +1287,7 @@ void AdornedRulerPanel::Destroy( AudacityProject &project )
    }
 }
 
-AdornedRulerPanel::AdornedRulerPanel(AudacityProject* project,
+AdornedRulerPanel::AdornedRulerPanel(WavacityProject* project,
    wxWindow *parent,
    wxWindowID id,
    const wxPoint& pos,
@@ -1729,7 +1729,7 @@ bool AdornedRulerPanel::IsWithinMarker(int mousePosX, double markerTime)
 
 #ifdef QUICK_PLAY_HANDLE
 auto AdornedRulerPanel::QPHandle::Click(
-   const TrackPanelMouseEvent &event, AudacityProject *pProject) -> Result
+   const TrackPanelMouseEvent &event, WavacityProject *pProject) -> Result
 {
    auto result = CommonRulerHandle::Click(event, pProject);
    if (!( result & RefreshCode::Cancelled )) {
@@ -1798,7 +1798,7 @@ void AdornedRulerPanel::HandleQPClick(wxMouseEvent &evt, wxCoord mousePosX)
 }
 
 auto AdornedRulerPanel::QPHandle::Drag(
-   const TrackPanelMouseEvent &event, AudacityProject *pProject) -> Result
+   const TrackPanelMouseEvent &event, WavacityProject *pProject) -> Result
 {
    auto result = CommonRulerHandle::Drag(event, pProject);
    if (!( result & RefreshCode::Cancelled )) {
@@ -1894,7 +1894,7 @@ void AdornedRulerPanel::HandleQPDrag(wxMouseEvent &/*event*/, wxCoord mousePosX)
 #endif
 
 auto AdornedRulerPanel::ScrubbingHandle::Preview(
-   const TrackPanelMouseState &, AudacityProject *pProject)
+   const TrackPanelMouseState &, WavacityProject *pProject)
       -> HitTestPreview
 {
    auto &scrubber = Scrubber::Get( *pProject );
@@ -1911,7 +1911,7 @@ auto AdornedRulerPanel::ScrubbingHandle::Preview(
 
 #ifdef QUICK_PLAY_HANDLE
 auto AdornedRulerPanel::QPHandle::Preview(
-   const TrackPanelMouseState &state, AudacityProject *pProject)
+   const TrackPanelMouseState &state, WavacityProject *pProject)
       -> HitTestPreview
 {
    mParent->SetNumGuides(1);
@@ -1955,7 +1955,7 @@ auto AdornedRulerPanel::QPHandle::Preview(
 }
 
 auto AdornedRulerPanel::QPHandle::Release(
-   const TrackPanelMouseEvent &event, AudacityProject *pProject,
+   const TrackPanelMouseEvent &event, WavacityProject *pProject,
    wxWindow *pParent)
       -> Result
 {
@@ -2033,7 +2033,7 @@ void AdornedRulerPanel::HandleQPRelease(wxMouseEvent &evt)
    StartQPPlay(!evt.ShiftDown(), evt.ControlDown());
 }
 
-auto AdornedRulerPanel::QPHandle::Cancel(AudacityProject *pProject) -> Result
+auto AdornedRulerPanel::QPHandle::Cancel(WavacityProject *pProject) -> Result
 {
    auto result = CommonRulerHandle::Cancel(pProject);
 
@@ -2291,7 +2291,7 @@ void AdornedRulerPanel::ShowScrubMenu(const wxPoint & pos)
    });
 }
 
-void AdornedRulerPanel::DragSelection(AudacityProject &project)
+void AdornedRulerPanel::DragSelection(WavacityProject &project)
 {
    auto &viewInfo = ViewInfo::Get( project );
    const auto &playRegion = viewInfo.playRegion;
@@ -2674,7 +2674,7 @@ void AdornedRulerPanel::DoDrawScrubIndicator(
 void AdornedRulerPanel::SetPlayRegion(
    double playRegionStart, double playRegionEnd)
 {
-   // This is called by AudacityProject to make the play region follow
+   // This is called by WavacityProject to make the play region follow
    // the current selection. But while the user is selecting a play region
    // with the mouse directly in the ruler, changes from outside are blocked.
    if (mMouseEventState != mesNone)
@@ -2775,7 +2775,7 @@ std::shared_ptr<TrackPanelNode> AdornedRulerPanel::Root()
    return std::make_shared< MainGroup >( *this );
 }
 
-AudacityProject * AdornedRulerPanel::GetProject() const
+WavacityProject * AdornedRulerPanel::GetProject() const
 {
    return mProject;
 }
@@ -2868,7 +2868,7 @@ AttachedItem sAttachment{
       // Switching of scrolling on and off is permitted
       // even during transport
       AlwaysEnabledFlag,
-      Options{}.CheckTest([](const AudacityProject&){
+      Options{}.CheckTest([](const WavacityProject&){
          return TracksPrefs::GetPinnedHeadPreference(); } ) ),
    { wxT("Transport/Other/Options/Part2"), { OrderingHint::Begin, {} } }
 };

@@ -108,7 +108,7 @@ class FLACImportPlugin final : public ImportPlugin
    wxString GetPluginStringID() override { return wxT("libflac"); }
    TranslatableString GetPluginFormatDescription() override;
    std::unique_ptr<ImportFileHandle> Open(
-      const FilePath &Filename, AudacityProject*)  override;
+      const FilePath &Filename, WavacityProject*)  override;
 };
 
 
@@ -286,7 +286,7 @@ TranslatableString FLACImportPlugin::GetPluginFormatDescription()
 
 
 std::unique_ptr<ImportFileHandle> FLACImportPlugin::Open(
-   const FilePath &filename, AudacityProject*)
+   const FilePath &filename, WavacityProject*)
 {
    // First check if it really is a FLAC file
 

@@ -37,7 +37,7 @@ void OnSetBeatsAndMeasures(const CommandContext& context)
    SetTimeDisplayMode(context, TimeDisplayMode::BeatsAndMeasures);
 }
 
-TimeDisplayMode GetTimeDisplayMode(const AudacityProject& project)
+TimeDisplayMode GetTimeDisplayMode(const WavacityProject& project)
 {
    auto& panel = AdornedRulerPanel::Get(project);
    return panel.GetTimeDisplayMode();
@@ -53,7 +53,7 @@ auto ExtraSelectionMenu()
          wxT("MinutesAndSeconds"), XXO("Minutes and Seconds"),
          OnSetMinutesSeconds, AlwaysEnabledFlag,
          Options{}.CheckTest(
-            [](const AudacityProject& project) {
+            [](const WavacityProject& project) {
                return GetTimeDisplayMode(project) ==
                       TimeDisplayMode::MinutesAndSeconds;
             })),
@@ -61,7 +61,7 @@ auto ExtraSelectionMenu()
          wxT("BeatsAndMeasures"), XXO("Beats and Measures"),
          OnSetBeatsAndMeasures, AlwaysEnabledFlag,
          Options{}.CheckTest(
-            [](const AudacityProject& project) {
+            [](const WavacityProject& project) {
                return GetTimeDisplayMode(project) ==
                       TimeDisplayMode::BeatsAndMeasures;
             }))) };

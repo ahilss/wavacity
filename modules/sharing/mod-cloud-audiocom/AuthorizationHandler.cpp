@@ -35,7 +35,7 @@ AuthorizationHandler handler;
 
 std::optional<AuthResult> WaitForAuth(
    std::future<std::optional<AuthResult>> future,
-   const AudacityProject* project)
+   const WavacityProject* project)
 {
    using namespace sync;
 
@@ -77,7 +77,7 @@ AuthorizationHandler& GetAuthorizationHandler()
 }
 
 AuthResult PerformBlockingAuth(
-   AudacityProject* project, AudiocomTrace trace,
+   WavacityProject* project, AudiocomTrace trace,
    const TranslatableString& alternativeActionLabel)
 {
    using namespace sync;

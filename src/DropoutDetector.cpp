@@ -22,7 +22,7 @@ Paul Licameli split from ProjectAudioManager.cpp
 
 namespace {
 struct DropoutSubscription : ClientData::Base {
-   DropoutSubscription(AudacityProject &project)
+   DropoutSubscription(WavacityProject &project)
    {
       mSubscription = ProjectAudioManager::Get(project).Subscribe(
       [&project](const RecordingDropoutEvent &evt){
@@ -53,7 +53,7 @@ struct DropoutSubscription : ClientData::Base {
             ShowWarningDialog(&window, wxT("DropoutDetected"), XO("\
 Recorded audio was lost at the labeled locations. Possible causes:\n\
 \n\
-Other applications are competing with Audacity for processor time\n\
+Other applications are competing with Wavacity for processor time\n\
 \n\
 You are saving directly to a slow external storage device\n\
 "
@@ -67,8 +67,8 @@ You are saving directly to a slow external storage device\n\
 };
 }
 
-static AudacityProject::AttachedObjects::RegisteredFactory sKey {
-   []( AudacityProject &project ) {
+static WavacityProject::AttachedObjects::RegisteredFactory sKey {
+   []( WavacityProject &project ) {
       return std::make_shared<DropoutSubscription>(project);
    }
 };

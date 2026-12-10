@@ -29,7 +29,7 @@
 #include "../tracks/playabletrack/wavetrack/ui/WaveTrackControls.h"
 #include "../toolbars/ToolManager.h"
 #include "../widgets/ASlider.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "ProgressDialog.h"
 #include "DoEffect.h"
 
@@ -45,7 +45,7 @@
 // private helper classes and functions
 namespace {
 
-void DoMixAndRender(AudacityProject &project, bool toNewTrack)
+void DoMixAndRender(WavacityProject &project, bool toNewTrack)
 {
    auto &tracks = TrackList::Get(project);
    auto &trackFactory = WaveTrackFactory::Get(project);
@@ -124,7 +124,7 @@ void DoMixAndRender(AudacityProject &project, bool toNewTrack)
    }
 }
 
-void DoPanTracks(AudacityProject &project, float PanValue)
+void DoPanTracks(WavacityProject &project, float PanValue)
 {
    auto &tracks = TrackList::Get( project );
 
@@ -166,7 +166,7 @@ static const std::vector< ComponentInterfaceSymbol >
 
 const size_t kAlignLabelsCount(){ return alignLabels().size(); }
 
-void DoAlign(AudacityProject &project, int index, bool moveSel)
+void DoAlign(WavacityProject &project, int index, bool moveSel)
 {
    auto &tracks = TrackList::Get( project );
    auto &selectedRegion = ViewInfo::Get( project ).selectedRegion;
@@ -299,7 +299,7 @@ void DoAlign(AudacityProject &project, int index, bool moveSel)
 #ifdef USE_MIDI
 static const ReservedCommandFlag&
    NoteTracksSelectedFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return !TrackList::Get( project ).Selected<const NoteTrack>().empty();
       }
    }; return flag; }  //gsw
@@ -317,10 +317,10 @@ static const ReservedCommandFlag&
 // Write timing data to a file; useful for calibrating AUDIO_WORK_UNIT,
 // MIDI_WORK_UNIT, MATRIX_WORK_UNIT, and SMOOTHING_WORK_UNIT coefficients
 // Data is written to timing-data.txt; look in
-//     audacity-src/win/Release/modules/
+//     wavacity-src/win/Release/modules/
 #define COLLECT_TIMING_DATA
 
-// Audacity Score Align Progress class -- progress reports come here
+// Wavacity Score Align Progress class -- progress reports come here
 class ASAProgress final : public SAProgress {
  private:
    float mTotalWork;
@@ -454,11 +454,11 @@ long mixer_process(void *mixer, float **buffer, long n)
 #endif // EXPERIMENTAL_SCOREALIGN
 
 enum{
-   kAudacitySortByTime = (1 << 1),
-   kAudacitySortByName = (1 << 2),
+   kWavacitySortByTime = (1 << 1),
+   kWavacitySortByName = (1 << 2),
 };
 
-void DoSortTracks( AudacityProject &project, int flags )
+void DoSortTracks( WavacityProject &project, int flags )
 {
    auto GetTime = [](const Track &t) {
       return t.TypeSwitch<double>(
@@ -491,7 +491,7 @@ void DoSortTracks( AudacityProject &project, int flags )
       size_t ndx = 0;
       for (; ndx < size; ++ndx) {
          Track &arrTrack = *arr[ndx];
-         if (flags & kAudacitySortByName) {
+         if (flags & kWavacitySortByName) {
             //do case insensitive sort - cmpNoCase returns less than zero if
             // the string is 'less than' its argument
             //also if we have case insensitive equality, then we need to sort
@@ -506,7 +506,7 @@ void DoSortTracks( AudacityProject &project, int flags )
                break;
          }
          //sort by time otherwise
-         else if (flags & kAudacitySortByTime)
+         else if (flags & kWavacitySortByTime)
             if (GetTime(track) < GetTime(arrTrack))
                break;
       }
@@ -517,7 +517,7 @@ void DoSortTracks( AudacityProject &project, int flags )
    tracks.Permute(arr);
 }
 
-void SetTrackGain(AudacityProject &project, WaveTrack * wt, LWSlider * slider)
+void SetTrackGain(WavacityProject &project, WaveTrack * wt, LWSlider * slider)
 {
    wxASSERT(wt);
    float newValue = slider->Get();
@@ -530,7 +530,7 @@ void SetTrackGain(AudacityProject &project, WaveTrack * wt, LWSlider * slider)
    TrackPanel::Get( project ).RefreshTrack(wt);
 }
 
-void SetTrackPan(AudacityProject &project, WaveTrack * wt, LWSlider * slider)
+void SetTrackPan(WavacityProject &project, WaveTrack * wt, LWSlider * slider)
 {
    wxASSERT(wt);
    float newValue = slider->Get();
@@ -793,7 +793,7 @@ void OnScoreAlign(const CommandContext &context)
    if(numWaveTracksSelected == 0 ||
       numNoteTracksSelected != 1 ||
       numOtherTracksSelected != 0){
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Please select at least one audio track and one MIDI track.") );
       return;
    }
@@ -864,7 +864,7 @@ void OnScoreAlign(const CommandContext &context)
 
    if (result == SA_SUCCESS) {
       tracks->Replace(nt, holder);
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Alignment completed: MIDI from %.2f to %.2f secs, Audio from %.2f to %.2f secs.")
             .Format(
                params.mMidiStart, params.mMidiEnd,
@@ -872,7 +872,7 @@ void OnScoreAlign(const CommandContext &context)
       ProjectHistory::Get( project )
          .PushState(XO("Sync MIDI with Audio"), XO("Sync MIDI with Audio"));
    } else if (result == SA_TOOSHORT) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO(
 "Alignment error: input too short: MIDI from %.2f to %.2f secs, Audio from %.2f to %.2f secs.")
             .Format(
@@ -884,7 +884,7 @@ void OnScoreAlign(const CommandContext &context)
       return; // no message when user cancels alignment
    } else {
       //project.OnUndo(); // recover any changes to note track
-      AudacityMessageBox( XO("Internal error reported by alignment process.") );
+      WavacityMessageBox( XO("Internal error reported by alignment process.") );
    }
 }
 #endif /* EXPERIMENTAL_SCOREALIGN */
@@ -892,7 +892,7 @@ void OnScoreAlign(const CommandContext &context)
 void OnSortTime(const CommandContext &context)
 {
    auto &project = context.project;
-   DoSortTracks(project, kAudacitySortByTime);
+   DoSortTracks(project, kWavacitySortByTime);
 
    ProjectHistory::Get( project )
       .PushState(XO("Tracks sorted by time"), XO("Sort by Time"));
@@ -901,7 +901,7 @@ void OnSortTime(const CommandContext &context)
 void OnSortName(const CommandContext &context)
 {
    auto &project = context.project;
-   DoSortTracks(project, kAudacitySortByName);
+   DoSortTracks(project, kWavacitySortByName);
 
    ProjectHistory::Get( project )
       .PushState(XO("Tracks sorted by name"), XO("Sort by Name"));
@@ -1152,7 +1152,7 @@ auto TracksMenu()
             // Stereo to Mono is an oddball command that is also subject to control
             // by the plug-in manager, as if an effect.  Decide whether to show or
             // hide it.
-            [](AudacityProject&) -> std::unique_ptr<CommandItem> {
+            [](WavacityProject&) -> std::unique_ptr<CommandItem> {
                const PluginID ID =
                   PluginManager::Get().GetByCommandIdentifier(wxT("StereoToMono"));
                const PluginDescriptor *plug = PluginManager::Get().GetPlugin(ID);

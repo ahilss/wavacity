@@ -17,7 +17,7 @@ namespace audacity::cloud::audiocom::sync
 class UploadCanceledDialog final : public AudioComDialogBase
 {
 public:
-   explicit UploadCanceledDialog(const AudacityProject* project);
+   explicit UploadCanceledDialog(const WavacityProject* project);
 
    static DialogButtonIdentifier OkButtonIdentifier();
 

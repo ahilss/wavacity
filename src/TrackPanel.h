@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_PANEL__
-#define __AUDACITY_TRACK_PANEL__
+#ifndef __WAVACITY_TRACK_PANEL__
+#define __WAVACITY_TRACK_PANEL__
 
 #include <chrono>
 #include <vector>
@@ -56,15 +56,15 @@ static constexpr auto  kTimerInterval = std::chrono::milliseconds{50};
 
 const int DragThreshold = 3;// Anything over 3 pixels is a drag, else a click.
 
-class AUDACITY_DLL_API TrackPanel final
+class WAVACITY_DLL_API TrackPanel final
    : public CellularPanel
    , public NonKeystrokeInterceptingWindow
    , private PrefsListener
 {
  public:
-   static TrackPanel &Get( AudacityProject &project );
-   static const TrackPanel &Get( const AudacityProject &project );
-   static void Destroy( AudacityProject &project );
+   static TrackPanel &Get( WavacityProject &project );
+   static const TrackPanel &Get( const WavacityProject &project );
+   static void Destroy( WavacityProject &project );
  
    TrackPanel(wxWindow * parent,
               wxWindowID id,
@@ -72,7 +72,7 @@ class AUDACITY_DLL_API TrackPanel final
               const wxSize & size,
               const std::shared_ptr<TrackList> &tracks,
               ViewInfo * viewInfo,
-              AudacityProject * project,
+              WavacityProject * project,
               AdornedRulerPanel * ruler );
 
    virtual ~ TrackPanel();
@@ -107,7 +107,7 @@ class AUDACITY_DLL_API TrackPanel final
 
    void HandlePageUpKey();
    void HandlePageDownKey();
-   AudacityProject * GetProject() const override;
+   WavacityProject * GetProject() const override;
 
    void OnTrackMenu(Track *t = NULL);
 
@@ -194,7 +194,7 @@ protected:
 
    std::unique_ptr<TrackArtist> mTrackArtist;
 
-   class AUDACITY_DLL_API AudacityTimer final : public wxTimer {
+   class WAVACITY_DLL_API WavacityTimer final : public wxTimer {
    public:
      void Notify() override{
        // (From Debian)

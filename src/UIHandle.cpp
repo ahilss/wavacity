@@ -16,7 +16,7 @@ UIHandle::~UIHandle()
 {
 }
 
-void UIHandle::Enter(bool, AudacityProject *)
+void UIHandle::Enter(bool, WavacityProject *)
 {
 }
 
@@ -30,12 +30,12 @@ bool UIHandle::Rotate(bool)
    return false;
 }
 
-bool UIHandle::HasEscape(AudacityProject *) const
+bool UIHandle::HasEscape(WavacityProject *) const
 {
    return false;
 }
 
-bool UIHandle::Escape(AudacityProject *)
+bool UIHandle::Escape(WavacityProject *)
 {
    return false;
 }
@@ -50,7 +50,7 @@ bool UIHandle::StopsOnKeystroke()
    return false;
 }
 
-void UIHandle::OnProjectChange(AudacityProject *)
+void UIHandle::OnProjectChange(WavacityProject *)
 {
 }
 

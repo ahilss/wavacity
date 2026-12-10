@@ -20,7 +20,7 @@
 #include <rapidjson/document.h>
 #include <rapidjson/writer.h>
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 
 #include "OAuthService.h"
 #include "ServiceConfig.h"
@@ -620,7 +620,7 @@ wxString GetUploadTempPath()
    if (!wxDirExists(tempPath))
    {
       // Temp directory was not created yet.
-      // Is it a first run of Audacity?
+      // Is it a first run of Wavacity?
       // In any case, let's wait for some better time
       return {};
    }

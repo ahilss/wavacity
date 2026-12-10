@@ -7,13 +7,13 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_PENDING_TRACKS__
-#define __AUDACITY_PENDING_TRACKS__
+#ifndef __WAVACITY_PENDING_TRACKS__
+#define __WAVACITY_PENDING_TRACKS__
 
 #include "ClientData.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 class Channel;
 class Track;
 class TrackId;
@@ -25,10 +25,10 @@ class TRACK_API PendingTracks final
    , public Observer::Publisher<TrackListEvent>
 {
 public:
-   static PendingTracks &Get(AudacityProject &project);
-   static const PendingTracks &Get(const AudacityProject &project);
+   static PendingTracks &Get(WavacityProject &project);
+   static const PendingTracks &Get(const WavacityProject &project);
 
-   explicit PendingTracks(AudacityProject &project);
+   explicit PendingTracks(WavacityProject &project);
    PendingTracks(const PendingTracks&) = delete;
    PendingTracks &operator=(const PendingTracks&) = delete;
    ~PendingTracks();

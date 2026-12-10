@@ -6,9 +6,9 @@ LABEL version="3.0"
 
 RUN apt-get update && apt-get install -y dos2unix
 
-WORKDIR /audacity
+WORKDIR /wavacity
 
-COPY ["dependencies.sh", "/audacity/"]
+COPY ["dependencies.sh", "/wavacity/"]
 # pkg-config is so broken
 COPY ["pkgconfig/*", "/usr/local/lib/pkgconfig/"]
 
@@ -17,7 +17,7 @@ RUN dos2unix dependencies.sh && \
 
 RUN ["bash", "-ex", "dependencies.sh"]
 
-COPY ["entrypoint.sh", "/audacity/"]
+COPY ["entrypoint.sh", "/wavacity/"]
 RUN dos2unix entrypoint.sh
 
 CMD ["bash", "-ex", "./entrypoint.sh"]

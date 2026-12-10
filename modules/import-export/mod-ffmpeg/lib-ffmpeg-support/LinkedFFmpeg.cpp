@@ -46,7 +46,7 @@ void BindLinkedFFmpeg(
       CreateDefaultChannelLayout, CreateLegacyChannelLayout,
       CreateAVChannelLayout};
    functions.GetAVCodecID = GetAVCodeID;
-   functions.GetAudacityCodecID = GetAudacityCodecID;
+   functions.GetWavacityCodecID = GetWavacityCodecID;
    functions.AVFormatVersion = {LIBAVFORMAT_VERSION_MAJOR,
       LIBAVFORMAT_VERSION_MINOR, LIBAVFORMAT_VERSION_MICRO};
    functions.avformat_find_stream_info = ::avformat_find_stream_info;
@@ -113,7 +113,7 @@ void BindLinkedFFmpeg(
    functions.av_dict_get = [](auto dict, auto key, auto prev, int flags) {
       auto entry = ::av_dict_get(dict, key,
          reinterpret_cast<const AVDictionaryEntry *>(prev), flags);
-      return reinterpret_cast<AudacityAVDictionaryEntry *>(entry);
+      return reinterpret_cast<WavacityAVDictionaryEntry *>(entry);
    };
    functions.av_dict_set = ::av_dict_set;
    functions.av_dict_copy = ::av_dict_copy;
@@ -122,8 +122,8 @@ void BindLinkedFFmpeg(
    };
    functions.av_log_set_callback = ::av_log_set_callback;
    functions.av_log_default_callback = ::av_log_default_callback;
-   functions.av_rescale_q = [](int64_t value, AudacityAVRational from,
-      AudacityAVRational to) {
+   functions.av_rescale_q = [](int64_t value, WavacityAVRational from,
+      WavacityAVRational to) {
       return ::av_rescale_q(value, {from.num, from.den}, {to.num, to.den});
    };
    functions.av_frame_alloc = ::av_frame_alloc;

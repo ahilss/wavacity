@@ -7,8 +7,8 @@ Audacity: A Digital Audio Editor
 Paul Licameli split from GUIPrefs.h
 
 **********************************************************************/
-#ifndef __AUDACITY_GUI_SETTINGS__
-#define __AUDACITY_GUI_SETTINGS__
+#ifndef __WAVACITY_GUI_SETTINGS__
+#define __WAVACITY_GUI_SETTINGS__
 
 // Right to left languages fail in many wx3 dialogs with missing buttons.
 // The workaround is to use LTR in those dialogs.
@@ -26,7 +26,7 @@ namespace GUISettings {
 
 // If no input language given, defaults to system language.
 // Returns the language actually used which is not lang if lang cannot be found.
-AUDACITY_DLL_API wxString SetLang( const wxString & lang );
+WAVACITY_DLL_API wxString SetLang( const wxString & lang );
 
 }
 

@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_NOISE__
-#define __AUDACITY_EFFECT_NOISE__
+#ifndef __WAVACITY_EFFECT_NOISE__
+#define __WAVACITY_EFFECT_NOISE__
 
 #include "NoiseBase.h"
 #include "StatefulEffectUIServices.h"

@@ -8,7 +8,7 @@
 #include "../prefs/PrefsDialog.h"
 #include "../toolbars/SelectionBar.h"
 #include "../toolbars/ToolManager.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "AudioIO.h"
 #include "CommandContext.h"
 #include "CommandManager.h"
@@ -37,12 +37,12 @@
 // private helper classes and functions
 namespace {
 
-void DoManagePluginsMenu(AudacityProject &project, int effectsCategory)
+void DoManagePluginsMenu(WavacityProject &project, int effectsCategory)
 {
    PluginRegistrationDialog::Manage(&GetProjectFrame(project), effectsCategory);
 }
 
-void DoManageRealtimeEffectsSidePanel(AudacityProject &project)
+void DoManageRealtimeEffectsSidePanel(WavacityProject &project)
 {
    auto &trackFocus = TrackFocus::Get(project);
    auto &panel = RealtimeEffectPanel::Get(project);
@@ -101,12 +101,12 @@ void OnResetConfig(const CommandContext &context)
    // These are necessary to preserve the newly correctly laid out toolbars.
    // In particular the Device Toolbar ends up short on next restart,
    // if they are left out.
-   gPrefs->Write(wxT("/PrefsVersion"), wxString(wxT(AUDACITY_PREFS_VERSION_STRING)));
+   gPrefs->Write(wxT("/PrefsVersion"), wxString(wxT(WAVACITY_PREFS_VERSION_STRING)));
 
    // write out the version numbers to the prefs file for future checking
-   gPrefs->Write(wxT("/Version/Major"), AUDACITY_VERSION);
-   gPrefs->Write(wxT("/Version/Minor"), AUDACITY_RELEASE);
-   gPrefs->Write(wxT("/Version/Micro"), AUDACITY_REVISION);
+   gPrefs->Write(wxT("/Version/Major"), WAVACITY_VERSION);
+   gPrefs->Write(wxT("/Version/Minor"), WAVACITY_RELEASE);
+   gPrefs->Write(wxT("/Version/Micro"), WAVACITY_REVISION);
 
    gPrefs->Flush();
 
@@ -228,20 +228,20 @@ void OnWriteJournal(const CommandContext &)
    auto OnMessage =
       /* i18n-hint a "journal" is a text file that records
        the user's interactions with the application */
-      XO("A journal will be recorded after Audacity restarts.");
+      XO("A journal will be recorded after Wavacity restarts.");
    auto OffMessage =
       /* i18n-hint a "journal" is a text file that records
        the user's interactions with the application */
-      XO("No journal will be recorded after Audacity restarts.");
+      XO("No journal will be recorded after Wavacity restarts.");
 
    using namespace Journal;
    bool enabled = RecordEnabled();
    if ( SetRecordEnabled(!enabled) )
       enabled = !enabled;
    if ( enabled )
-      AudacityMessageBox( OnMessage );
+      WavacityMessageBox( OnMessage );
    else
-      AudacityMessageBox( OffMessage );
+      WavacityMessageBox( OffMessage );
 }
 
 }
@@ -254,7 +254,7 @@ using namespace MenuRegistry;
 namespace {
 const ReservedCommandFlag&
    HasLastGeneratorFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return !CommandManager::Get( project ).mLastGenerator.empty();
       }
    }; return flag; }
@@ -272,7 +272,7 @@ auto GenerateMenu()
 
       Section("RepeatLast",
          // Delayed evaluation:
-         [](AudacityProject &project)
+         [](WavacityProject &project)
          {
             const auto &lastGenerator =
                CommandManager::Get(project).mLastGenerator;
@@ -294,7 +294,7 @@ auto GenerateMenu()
 
       Section( "Generators",
          // Delayed evaluation:
-         [](AudacityProject &) {
+         [](WavacityProject &) {
             auto result = Items("");
             MenuHelper::PopulateEffectsMenu(
                *result,
@@ -311,7 +311,7 @@ auto GenerateMenu()
 
 static const ReservedCommandFlag
 &IsRealtimeNotActiveFlag() { static ReservedCommandFlag flag{
-   [](const AudacityProject &project){
+   [](const WavacityProject &project){
       return !RealtimeEffectManager::Get(project).IsActive();
    }
 }; return flag; }  //lll
@@ -320,7 +320,7 @@ AttachedItem sAttachment1{ Indirect(GenerateMenu()) };
 
 const ReservedCommandFlag&
    HasLastEffectFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project) {
+      [](const WavacityProject &project) {
          return !CommandManager::Get(project).mLastEffect.empty();
       }
    }; return flag;
@@ -328,8 +328,8 @@ const ReservedCommandFlag&
 
 static const ReservedCommandFlag&
    HasTrackFocusFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project) {
-         auto& trackFocus = TrackFocus::Get(const_cast<AudacityProject&>(project));
+      [](const WavacityProject &project) {
+         auto& trackFocus = TrackFocus::Get(const_cast<WavacityProject&>(project));
          return (trackFocus.Get() != nullptr);
       }
    };
@@ -364,7 +364,7 @@ auto EffectMenu()
       Section(
          "RepeatLast",
          // Delayed evaluation:
-         [](AudacityProject& project) {
+         [](WavacityProject& project) {
             const auto &lastEffect = CommandManager::Get(project).mLastEffect;
             TranslatableString buildMenuLabel;
             if (!lastEffect.empty())
@@ -384,7 +384,7 @@ auto EffectMenu()
       Section(
          "Effects",
          // Delayed evaluation:
-         [](AudacityProject&) {
+         [](WavacityProject&) {
             auto result = Items("");
             MenuHelper::PopulateEffectsMenu(
                *result,
@@ -402,7 +402,7 @@ AttachedItem sAttachment2{ Indirect(EffectMenu()) };
 
 const ReservedCommandFlag&
    HasLastAnalyzerFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project) {
+      [](const WavacityProject &project) {
          if (CommandManager::Get(project).mLastAnalyzerRegistration
             == CommandManager::repeattypeunique)
             return true;
@@ -424,7 +424,7 @@ auto AnalyzeMenu()
 
       Section("RepeatLast",
          // Delayed evaluation:
-         [](AudacityProject &project)
+         [](WavacityProject &project)
          {
             const auto &lastAnalyzer =
                CommandManager::Get(project).mLastAnalyzer;
@@ -448,7 +448,7 @@ auto AnalyzeMenu()
          Items( "Windows" ),
 
          // Delayed evaluation:
-         [](AudacityProject &) {
+         [](WavacityProject &) {
             auto result = Items("");
             MenuHelper::PopulateEffectsMenu(
                *result,
@@ -493,7 +493,7 @@ auto ToolsMenu()
 
       Section( "Tools",
          // Delayed evaluation:
-         [](AudacityProject &) {
+         [](WavacityProject &) {
             auto result = Items("");
             MenuHelper::PopulateEffectsMenu(
                *result,
@@ -513,14 +513,14 @@ auto ToolsMenu()
             OnSimulateRecordingErrors,
             AudioIONotBusyFlag(),
             Options{}.CheckTest(
-               [](AudacityProject&){
+               [](WavacityProject&){
                   return AudioIO::Get()->mSimulateRecordingErrors; } ) ),
          Command( wxT("DetectUpstreamDropouts"),
             XXO("Detect Upstream Dropouts"),
             OnDetectUpstreamDropouts,
             AudioIONotBusyFlag(),
             Options{}.CheckTest(
-               [](AudacityProject&){
+               [](WavacityProject&){
                   return AudioIO::Get()->mDetectUpstreamDropouts
                      .load(std::memory_order_relaxed); } ) )
       )
@@ -535,7 +535,7 @@ auto ToolsMenu()
             XXO("Write Journal"),
             OnWriteJournal,
             AlwaysEnabledFlag,
-            Options{}.CheckTest( [](AudacityProject&){
+            Options{}.CheckTest( [](WavacityProject&){
                return Journal::RecordEnabled(); } ) )
       )
 #endif

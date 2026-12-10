@@ -50,7 +50,7 @@ auto ExtraMiscItems()
    static auto items = std::shared_ptr{
    Items( wxT("Misc"),
       // Delayed evaluation
-      [](AudacityProject &) {
+      [](WavacityProject &) {
 
    static const auto key =
 #ifdef __WXMAC__
@@ -65,7 +65,7 @@ auto ExtraMiscItems()
          Command( wxT("FullScreenOnOff"), XXO("Enable &Full Screen"),
             OnFullScreen,
             AlwaysEnabledFlag,
-            Options{ key }.CheckTest( []( const AudacityProject &project ) {
+            Options{ key }.CheckTest( []( const WavacityProject &project ) {
                return GetProjectFrame( project )
                   .wxTopLevelWindow::IsFullScreen(); } ) )
         );

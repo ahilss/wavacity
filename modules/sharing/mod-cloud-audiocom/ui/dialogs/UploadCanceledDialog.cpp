@@ -13,7 +13,7 @@
 
 namespace audacity::cloud::audiocom::sync
 {
-UploadCanceledDialog::UploadCanceledDialog(const AudacityProject* project)
+UploadCanceledDialog::UploadCanceledDialog(const WavacityProject* project)
     : AudioComDialogBase { project }
 {
    AddParagraph(XO("You have canceled this upload to audio.com"));

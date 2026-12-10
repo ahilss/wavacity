@@ -4,12 +4,12 @@ Audacity: A Digital Audio Editor
 
 ProjectFileIO.h
 
-Paul Licameli split from AudacityProject.h
+Paul Licameli split from WavacityProject.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_FILE_IO__
-#define __AUDACITY_PROJECT_FILE_IO__
+#ifndef __WAVACITY_PROJECT_FILE_IO__
+#define __WAVACITY_PROJECT_FILE_IO__
 
 #include <memory>
 #include <optional>
@@ -27,7 +27,7 @@ struct sqlite3_context;
 struct sqlite3_stmt;
 struct sqlite3_value;
 
-class AudacityProject;
+class WavacityProject;
 class DBConnection;
 struct DBConnectionErrors;
 class ProjectSerializer;
@@ -56,7 +56,7 @@ enum class ProjectFileIOMessage : int {
 };
 
 ///\brief Object associated with a project that manages reading and writing
-/// of Audacity project file formats, and autosave
+/// of Wavacity project file formats, and autosave
 class PROJECT_FILE_IO_API ProjectFileIO final
    : public ClientData::Base
    , public XMLTagHandler
@@ -84,10 +84,10 @@ public:
    // class.  Reinvocations have no effect.  Return value is true for success.
    static bool InitializeSQL();
 
-   static ProjectFileIO &Get( AudacityProject &project );
-   static const ProjectFileIO &Get( const AudacityProject &project );
+   static ProjectFileIO &Get( WavacityProject &project );
+   static const ProjectFileIO &Get( const WavacityProject &project );
 
-   explicit ProjectFileIO( AudacityProject &project );
+   explicit ProjectFileIO( WavacityProject &project );
 
    ProjectFileIO( const ProjectFileIO & ) = delete;
    ProjectFileIO &operator=( const ProjectFileIO & ) = delete;
@@ -305,7 +305,7 @@ private:
    Connection &CurrConn();
 
    // non-static data members
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    wxString mTitle;
 
@@ -340,12 +340,12 @@ class PROJECT_FILE_IO_API InvisibleTemporaryProject
 public:
    InvisibleTemporaryProject();
    ~InvisibleTemporaryProject();
-   AudacityProject &Project()
+   WavacityProject &Project()
    {
       return *mpProject;
    }
 private:
-   std::shared_ptr<AudacityProject> mpProject;
+   std::shared_ptr<WavacityProject> mpProject;
 };
 
 #endif

@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WIDGETS_FILEHISTORY__
-#define __AUDACITY_WIDGETS_FILEHISTORY__
+#ifndef __WAVACITY_WIDGETS_FILEHISTORY__
+#define __WAVACITY_WIDGETS_FILEHISTORY__
 
 #include <vector>
 #include <algorithm>
@@ -26,7 +26,7 @@ namespace audacity
 
 class wxMenu;
 
-class AUDACITY_DLL_API FileHistory
+class WAVACITY_DLL_API FileHistory
 {
  public:
    FileHistory(size_t maxfiles = 12, wxWindowID idbase = wxID_FILE);

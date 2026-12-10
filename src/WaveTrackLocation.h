@@ -9,8 +9,8 @@ Paul Licameli -- split from WaveTrack.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVE_TRACK_LOCATION__
-#define __AUDACITY_WAVE_TRACK_LOCATION__
+#ifndef __WAVACITY_WAVE_TRACK_LOCATION__
+#define __WAVACITY_WAVE_TRACK_LOCATION__
 
 #include <vector>
 
@@ -50,7 +50,7 @@ bool operator != (const WaveTrackLocation &a, const WaveTrackLocation &b)
 
 using WaveTrackLocations = std::vector<WaveTrackLocation>;
 
-AUDACITY_DLL_API
+WAVACITY_DLL_API
 WaveTrackLocations FindWaveTrackLocations(const WaveTrack &track);
 
 #endif

@@ -4,7 +4,7 @@ Audacity: A Digital Audio Editor
 
 LogWindow.cpp
 
-Paul Licameli split from AudacityLogger.cpp
+Paul Licameli split from WavacityLogger.cpp
 
 **********************************************************************/
 #include "LogWindow.h"
@@ -17,8 +17,8 @@ Paul Licameli split from AudacityLogger.cpp
 #include <wx/textctrl.h>
 #include <wx/weakref.h>
 
-#include "AudacityLogger.h"
-#include "AudacityMessageBox.h"
+#include "WavacityLogger.h"
+#include "WavacityMessageBox.h"
 #include "FileNames.h"
 #include "Internat.h"
 #include "MemoryX.h"
@@ -26,10 +26,10 @@ Paul Licameli split from AudacityLogger.cpp
 #include "SelectFile.h"
 #include "ShuttleGui.h"
 
-#include "AudacityLogoAlpha.xpm"
+#include "WavacityLogoAlpha.xpm"
 
 // If wxLogWindow is used and initialized before the Mac's "root" window, then
-//     Audacity may crash when terminating.  It's not fully understood why this occurs
+//     Wavacity may crash when terminating.  It's not fully understood why this occurs
 //     but it probably has to do with the order of deletion.  However, deferring the
 //     creation of the log window until it is actually shown circumvents the problem.
 enum
@@ -69,7 +69,7 @@ void LogWindow::Show(bool show)
    }
 
    // If the frame already exists, refresh its contents and show it
-   auto pLogger = AudacityLogger::Get();
+   auto pLogger = WavacityLogger::Get();
    if (sFrame) {
       if (!sFrame->IsShown() && sText) {
          if (pLogger)
@@ -84,7 +84,7 @@ void LogWindow::Show(bool show)
 
    // This is the first use, so create the frame
    Destroy_ptr<wxFrame> frame
-      { safenew wxFrame(NULL, wxID_ANY, _("Audacity Log")) };
+      { safenew wxFrame(NULL, wxID_ANY, _("Wavacity Log")) };
    frame->SetName(frame->GetTitle());
    frame->SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_3DFACE));
 
@@ -92,12 +92,12 @@ void LogWindow::Show(bool show)
    {
 #if !defined(__WXMAC__) && !defined(__WXX11__)
 #if defined(__WXMSW__)
-      wxIcon ic{wxICON(AudacityLogo)};
+      wxIcon ic{wxICON(WavacityLogo)};
 #elif defined(__WXGTK__) || defined(__WXWASM__)
-      wxIcon ic{wxICON(AudacityLogoAlpha)};
+      wxIcon ic{wxICON(WavacityLogoAlpha)};
 #else
       wxIcon ic{};
-      ic.CopyFromBitmap(theTheme.Bitmap(bmpAudacityLogo48x48));
+      ic.CopyFromBitmap(theTheme.Bitmap(bmpWavacityLogo48x48));
 #endif
       frame->SetIcon(ic);
 #endif
@@ -160,7 +160,7 @@ void LogWindow::Show(bool show)
 
    if (pLogger) {
       pLogger->SetListener([]{
-         if (auto pLogger = AudacityLogger::Get()) {
+         if (auto pLogger = WavacityLogger::Get()) {
             if (sFrame && sFrame->IsShown()) {
                if (sText)
                   sText->ChangeValue(pLogger->GetBuffer());
@@ -201,7 +201,7 @@ void OnClose(wxCommandEvent & WXUNUSED(e))
 
 void OnClear(wxCommandEvent & WXUNUSED(e))
 {
-   auto pLogger = AudacityLogger::Get();
+   auto pLogger = WavacityLogger::Get();
    if (pLogger)
       pLogger->ClearLog();
 }
@@ -224,7 +224,7 @@ void OnSave(wxCommandEvent & WXUNUSED(e))
    }
 
    if (!(sText && sText->SaveFile(fName))) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Couldn't save log to file: %s").Format( fName ),
          XO("Warning"),
          wxICON_EXCLAMATION,

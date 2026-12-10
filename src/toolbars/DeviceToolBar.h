@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_DEVICE_TOOLBAR__
-#define __AUDACITY_DEVICE_TOOLBAR__
+#ifndef __WAVACITY_DEVICE_TOOLBAR__
+#define __WAVACITY_DEVICE_TOOLBAR__
 
 #include <vector>
 #include "ToolBar.h"
@@ -22,7 +22,7 @@ class wxPoint;
 class wxChoice;
 struct DeviceSourceMap;
 
-class AudacityProject;
+class WavacityProject;
 
 class DeviceToolBar final : public ToolBar {
 
@@ -30,13 +30,13 @@ class DeviceToolBar final : public ToolBar {
 
    static Identifier ID();
 
-   DeviceToolBar( AudacityProject &project );
+   DeviceToolBar( WavacityProject &project );
    virtual ~DeviceToolBar();
 
    bool ShownByDefault() const override;
 
-   static DeviceToolBar &Get( AudacityProject &project );
-   static const DeviceToolBar &Get( const AudacityProject &project );
+   static DeviceToolBar &Get( WavacityProject &project );
+   static const DeviceToolBar &Get( const WavacityProject &project );
 
    void Create(wxWindow * parent) override;
 
@@ -53,7 +53,7 @@ class DeviceToolBar final : public ToolBar {
    void OnChoice(wxCommandEvent & event);
 
    /// When the prefs don't exist this value is used.
-   /// 883 takes a complete row in the default initial size of Audacity.
+   /// 883 takes a complete row in the default initial size of Wavacity.
    int GetInitialWidth()  override{ return 883; }
    int GetMinToolbarWidth() override { return 350; }
 

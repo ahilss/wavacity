@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EXPORTMP3__
-#define __AUDACITY_EXPORTMP3__
+#ifndef __WAVACITY_EXPORTMP3__
+#define __WAVACITY_EXPORTMP3__
 
 /* --------------------------------------------------------------------------*/
 

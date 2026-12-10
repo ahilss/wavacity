@@ -15,22 +15,22 @@
 #include "XMLWriter.h"
 #include "XMLAttributeValueView.h"
 
-static const AudacityProject::AttachedObjects::RegisteredFactory
+static const WavacityProject::AttachedObjects::RegisteredFactory
 sKey{
-  []( AudacityProject &){
+  []( WavacityProject &){
      auto result = std::make_shared< ImportExport >();
      return result;
    }
 };
 
-ImportExport& ImportExport::Get(AudacityProject& project)
+ImportExport& ImportExport::Get(WavacityProject& project)
 {
    return project.AttachedObjects::Get<ImportExport>(sKey);
 }
 
-const ImportExport& ImportExport::Get(const AudacityProject &project)
+const ImportExport& ImportExport::Get(const WavacityProject &project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
 ImportExport::ImportExport() = default;
@@ -48,14 +48,14 @@ void ImportExport::SetPreferredExportRate(double rate)
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-[](const AudacityProject &project, XMLWriter &xmlFile){
+[](const WavacityProject &project, XMLWriter &xmlFile){
    xmlFile.WriteAttr(wxT("preferred_export_rate"), ImportExport::Get(project).GetPreferredExportRate());
 }
 };
 
 static ProjectFileIORegistry::AttributeReaderEntries entries {
 // Just a pointer to function, but needing overload resolution as non-const:
-(ImportExport& (*)(AudacityProject &)) &ImportExport::Get, {
+(ImportExport& (*)(WavacityProject &)) &ImportExport::Get, {
    { "preferred_export_rate", [](auto &settings, auto value){
       const double rate = value.Get(settings.GetPreferredExportRate());
       settings.SetPreferredExportRate( rate );

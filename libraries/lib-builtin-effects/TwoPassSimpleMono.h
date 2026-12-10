@@ -9,8 +9,8 @@
   This bit by Martyn Shaw.
 
 **********************************************************************/
-#ifndef __AUDACITY_EFFECT_TWOPASSSIMPLEMONO__
-#define __AUDACITY_EFFECT_TWOPASSSIMPLEMONO__
+#ifndef __WAVACITY_EFFECT_TWOPASSSIMPLEMONO__
+#define __WAVACITY_EFFECT_TWOPASSSIMPLEMONO__
 
 #include "StatefulEffect.h"
 

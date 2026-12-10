@@ -167,7 +167,7 @@ private:
 };
 
 ShareAudioDialog::ShareAudioDialog(
-   AudacityProject& project, AudiocomTrace trace, wxWindow* parent)
+   WavacityProject& project, AudiocomTrace trace, wxWindow* parent)
     : wxDialogWrapper(
          parent, wxID_ANY, XO("Share Audio"), wxDefaultPosition, { 480, 250 },
          wxDEFAULT_DIALOG_STYLE)
@@ -283,7 +283,7 @@ void ShareAudioDialog::OnCancel()
 {
    if (mInProgress)
    {
-      AudacityMessageDialog dlgMessage(
+      WavacityMessageDialog dlgMessage(
          this, XO("Are you sure you want to cancel?"), XO("Cancel upload to Audio.com"),
          wxYES_NO | wxICON_QUESTION | wxNO_DEFAULT | wxSTAY_ON_TOP);
 
@@ -700,7 +700,7 @@ namespace
 {
 auto hooked = [] {
    ExportUtils::RegisterExportHook(
-      [](AudacityProject& project, const FileExtension&, AudiocomTrace trace,
+      [](WavacityProject& project, const FileExtension&, AudiocomTrace trace,
          bool selectedOnly) {
          if(selectedOnly)
             return ExportUtils::ExportHookResult::Continue;

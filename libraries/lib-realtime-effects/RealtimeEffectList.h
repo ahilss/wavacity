@@ -6,8 +6,8 @@
 
  *********************************************************************/
 
-#ifndef __AUDACITY_REALTIMEEFFECTLIST_H__
-#define __AUDACITY_REALTIMEEFFECTLIST_H__
+#ifndef __WAVACITY_REALTIMEEFFECTLIST_H__
+#define __WAVACITY_REALTIMEEFFECTLIST_H__
 
 #include <atomic>
 #include <optional>
@@ -19,7 +19,7 @@
 #include "XMLTagHandler.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 class ChannelGroup;
 class RealtimeEffectState;
 
@@ -66,10 +66,10 @@ public:
    std::unique_ptr<ClientData::Cloneable<>> Clone() const override;
    std::unique_ptr<RealtimeEffectList> Duplicate(CopyDepth depth) const;
 
-   static RealtimeEffectList &Get(AudacityProject &project);
-   static const RealtimeEffectList &Get(const AudacityProject &project);
+   static RealtimeEffectList &Get(WavacityProject &project);
+   static const RealtimeEffectList &Get(const WavacityProject &project);
    static RealtimeEffectList &Set(
-      AudacityProject &project,
+      WavacityProject &project,
       const std::shared_ptr<RealtimeEffectList> &list);
 
    static RealtimeEffectList &Get(ChannelGroup &group);
@@ -174,4 +174,4 @@ private:
    std::atomic<bool> mActive{ true };
 };
 
-#endif // __AUDACITY_REALTIMEEFFECTLIST_H__
+#endif // __WAVACITY_REALTIMEEFFECTLIST_H__

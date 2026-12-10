@@ -9,6 +9,6 @@ set( SOURCES
 set( LIBRARIES
    lib-track-interface
 )
-audacity_library( lib-playable-track "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-playable-track "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

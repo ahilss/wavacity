@@ -101,7 +101,7 @@ Identifier TranscriptionToolBar::ID()
 }
 
 ////Standard Constructor
-TranscriptionToolBar::TranscriptionToolBar( AudacityProject &project )
+TranscriptionToolBar::TranscriptionToolBar( WavacityProject &project )
 : ToolBar( project, XO("Play-at-Speed"), ID(), true )
 {
    SetPlaySpeed( 1.0 * 1000.0 );
@@ -132,15 +132,15 @@ ToolBar::DockID TranscriptionToolBar::DefaultDockID() const
    return BotDockID;
 }
 
-TranscriptionToolBar &TranscriptionToolBar::Get( AudacityProject &project )
+TranscriptionToolBar &TranscriptionToolBar::Get( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<TranscriptionToolBar*>(toolManager.GetToolBar(ID()));
 }
 
-const TranscriptionToolBar &TranscriptionToolBar::Get( const AudacityProject &project )
+const TranscriptionToolBar &TranscriptionToolBar::Get( const WavacityProject &project )
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 void TranscriptionToolBar::Create(wxWindow * parent)
@@ -320,7 +320,7 @@ void TranscriptionToolBar::Populate()
 
 void TranscriptionToolBar::EnableDisableButtons()
 {
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
 
    auto gAudioIO = AudioIO::Get();
    bool canStopAudioStream = (!gAudioIO->IsStreamActive() ||
@@ -458,7 +458,7 @@ void TranscriptionToolBar::GetSamples(
    // GetSamples attempts to translate the start and end selection markers into sample indices
    // These selection numbers are doubles.
 
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
    if (!p) {
       return;
    }
@@ -501,7 +501,7 @@ void TranscriptionToolBar::GetSamples(
 void TranscriptionToolBar::PlayAtSpeed(bool newDefault, bool cutPreview)
 {
    // Can't do anything without an active project
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
    if (!p) {
       return;
    }
@@ -640,7 +640,7 @@ void TranscriptionToolBar::OnStartOff(wxCommandEvent & WXUNUSED(event))
       return;
    }
    mVk->AdjustThreshold(GetSensitivity());
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
 
    SetButton(false, mButtons[TTB_StartOff]);
    auto t = *TrackList::Get( mProject ).Any< const WaveTrack >().begin();
@@ -675,7 +675,7 @@ void TranscriptionToolBar::OnEndOn(wxCommandEvent & WXUNUSED(event))
    }
 
    mVk->AdjustThreshold(GetSensitivity());
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
    auto t = *TrackList::Get( mProject ).Any< const WaveTrack >().begin();
    if(t) {
       auto wt = static_cast<const WaveTrack*>(t);
@@ -711,7 +711,7 @@ void TranscriptionToolBar::OnEndOff(wxCommandEvent & WXUNUSED(event))
       return;
    }
    mVk->AdjustThreshold(GetSensitivity());
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
 
    auto t = *TrackList::Get( mProject ).Any< const WaveTrack >().begin();
    if(t) {
@@ -864,7 +864,7 @@ void TranscriptionToolBar::OnCalibrate(wxCommandEvent & WXUNUSED(event))
 #include "../tracks/labeltrack/ui/LabelTrackView.h"
 namespace {
 int DoAddLabel(
-   AudacityProject &project, const SelectedRegion &region )
+   WavacityProject &project, const SelectedRegion &region )
 {
    auto &tracks = TrackList::Get( project );
    auto &trackFocus = TrackFocus::Get( project );
@@ -1077,7 +1077,7 @@ void TranscriptionToolBar::AdjustPlaySpeed(float adj)
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew TranscriptionToolBar{ project } }; }
 };
 

@@ -205,17 +205,17 @@ static constexpr auto After_3_1_string = "00";
 wxString PluginDescriptor::SerializeRealtimeSupport() const
 {
    // Write a string value that converts to 0 or 1, therefore to a boolean,
-   // when read as a boolean from a config file by Audacity 3.1 or earlier
+   // when read as a boolean from a config file by Wavacity 3.1 or earlier
    switch (mEffectRealtime) {
    case EffectDefinitionInterface::RealtimeSince::Never:
    default:
-      // A value that earlier Audacity interprets as false
+      // A value that earlier Wavacity interprets as false
       return "0";
    case EffectDefinitionInterface::RealtimeSince::After_3_1:
-      // A different value that earlier Audacity interprets as false
+      // A different value that earlier Wavacity interprets as false
       return After_3_1_string;
    case EffectDefinitionInterface::RealtimeSince::Always:
-      // A value that earlier Audacity interprets as true
+      // A value that earlier Wavacity interprets as true
       return "1";
    }
 }
@@ -223,11 +223,11 @@ wxString PluginDescriptor::SerializeRealtimeSupport() const
 void PluginDescriptor::DeserializeRealtimeSupport(const wxString &value)
 {
    // Interpret the values stored by SerializeRealtimeSupport, or by previous
-   // versions of Audacity
+   // versions of Wavacity
    if (value == After_3_1_string)
       mEffectRealtime = EffectDefinitionInterface::RealtimeSince::After_3_1;
    else {
-      // This leaves some open-endedness for future versions of Audacity to
+      // This leaves some open-endedness for future versions of Wavacity to
       // define other string values they interpret one way, but we interpret
       // otherwise
       long number;

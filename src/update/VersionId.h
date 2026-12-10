@@ -43,9 +43,9 @@ private:
     int mPatch { 0 };
 };
 
-/// Return version (VersionId) object with current Audacity build version.
+/// Return version (VersionId) object with current Wavacity build version.
 static inline VersionId CurrentBuildVersion()
 {
-   return VersionId { AUDACITY_VERSION, AUDACITY_RELEASE, AUDACITY_REVISION,
-                      AUDACITY_MODLEVEL };
+   return VersionId { WAVACITY_VERSION, WAVACITY_RELEASE, WAVACITY_REVISION,
+                      WAVACITY_MODLEVEL };
 }

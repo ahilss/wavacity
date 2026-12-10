@@ -119,7 +119,7 @@ bool DragCommand::Apply(const CommandContext & context)
       pWin1 = pWin->FindWindowByName( mWinName );
    if( pWin1 )
       pWin = pWin1;
-   // Process twice - possible bug in Audacity being worked around
+   // Process twice - possible bug in Wavacity being worked around
    // where we need an event to enter AND an event to move.
    // AdornedRuler Quick-Play bug.
    pWin->GetEventHandler()->ProcessEvent( Evt );
@@ -159,7 +159,7 @@ AttachedItem sAttachment{
    // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
    // you would have to use "CompareAudio" here.)
    Command( wxT("Drag"), XXO("Move Mouse..."),
-      CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+      CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
    wxT("Optional/Extra/Part2/Scriptables2")
 };
 

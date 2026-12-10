@@ -6,8 +6,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_READONLYTEXT__
-#define __AUDACITY_READONLYTEXT__
+#ifndef __WAVACITY_READONLYTEXT__
+#define __WAVACITY_READONLYTEXT__
 
 #include <wx/wx.h>
 
@@ -133,4 +133,4 @@ public:
    }
 };
 
-#endif // __AUDACITY_READONLYTEXT__
+#endif // __WAVACITY_READONLYTEXT__

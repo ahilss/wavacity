@@ -18,7 +18,7 @@
 #include "Tags.h"
 
 class ExportFilePanel;
-class AudacityProject;
+class WavacityProject;
 class ShuttleGui;
 
 class Exporter;
@@ -59,7 +59,7 @@ public:
    };
 
    ExportAudioDialog(wxWindow* parent,
-                     AudacityProject& project,
+                     WavacityProject& project,
                      const wxString& defaultName,
                      const wxString& defaultFormat,
                      ExportMode mode = ExportMode::Auto);
@@ -111,7 +111,7 @@ private:
                          const Tags& tags,
                          FilePaths& exportedFiles);
    
-   AudacityProject& mProject;
+   WavacityProject& mProject;
 
    ExportFilePanel* mExportOptionsPanel{};
 

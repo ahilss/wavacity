@@ -20,8 +20,8 @@
 #include "CommandSignature.h"
 #include "ComponentInterfaceSymbol.h"
 
-class AudacityProject;
-class AudacityApp;
+class WavacityProject;
+class WavacityApp;
 class CommandContext;
 class CommandOutputTargets;
 
@@ -29,9 +29,9 @@ class CommandOutputTargets;
 class OldStyleCommand /* not final */
 {
 public:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
-   OldStyleCommand(AudacityProject &project) : mProject{ project } {};
+   OldStyleCommand(WavacityProject &project) : mProject{ project } {};
    virtual ~OldStyleCommand() { }
    virtual ComponentInterfaceSymbol GetSymbol() = 0;
    virtual CommandSignature &GetSignature() = 0;
@@ -73,7 +73,7 @@ public:
 
 };
 
-class AUDACITY_DLL_API CommandImplementation /* not final */
+class WAVACITY_DLL_API CommandImplementation /* not final */
    : public OldStyleCommand
 {
 private:
@@ -100,7 +100,7 @@ protected:
 public:
    /// Constructor should not be called directly; only by a factory which
    /// ensures name and params are set appropriately for the command.
-   CommandImplementation(AudacityProject &project, OldStyleCommandType &type);
+   CommandImplementation(WavacityProject &project, OldStyleCommandType &type);
 
    virtual ~CommandImplementation();
 

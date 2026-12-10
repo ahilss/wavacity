@@ -31,6 +31,6 @@ set( SOURCES
 set( LIBRARIES
    wxBase
 )
-audacity_library( lib-strings "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-strings "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

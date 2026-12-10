@@ -51,7 +51,7 @@ verify("ports compiler", os.environ["EMSCRIPTEN"] + "-wasm32/emscripten", em)
 verify("temporary directory", os.environ["TMPDIR"], build / "tmp" / version)
 verify("Pepper SDK", os.environ["NACL_SDK_ROOT"], sdk / "pepper_49")
 verify("download cache", os.environ["WAVACITY_DOWNLOAD_CACHE"], cache)
-verify("wrapper source", app / "AudacityApp.cpp", repo / "src/AudacityApp.cpp")
+verify("wrapper source", app / "WavacityApp.cpp", repo / "src/WavacityApp.cpp")
 print("checkout", output("git", "-C", str(repo), "rev-parse", "HEAD"))
 
 query = (

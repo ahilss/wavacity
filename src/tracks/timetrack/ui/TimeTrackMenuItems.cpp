@@ -19,7 +19,7 @@ Paul Licameli split from TrackMenus.cpp
 #include "Viewport.h"
 #include "CommandContext.h"
 #include "MenuRegistry.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 namespace {
 using namespace MenuRegistry;
@@ -45,7 +45,7 @@ void OnNewTimeTrack(const CommandContext &context)
 const ReservedCommandFlag &TimeTrackDoesNotExistFlag()
 {
    static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return TrackList::Get(project).Any<const TimeTrack>().empty();
       }
    };

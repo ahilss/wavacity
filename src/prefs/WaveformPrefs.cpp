@@ -31,7 +31,7 @@ Paul Licameli
 #include "WaveChannelViewConstants.h"
 
 WaveformPrefs::WaveformPrefs(wxWindow * parent, wxWindowID winid,
-   AudacityProject *pProject, WaveChannel *wc)
+   WavacityProject *pProject, WaveChannel *wc)
 /* i18n-hint: A waveform is a visual representation of vibration */
 : PrefsPanel(parent, winid, XO("Waveforms"))
 , mProject{ pProject }
@@ -252,7 +252,7 @@ END_EVENT_TABLE()
 PrefsPanel::Factory
 WaveformPrefsFactory(WaveChannel *wc)
 {
-   return [=](wxWindow *parent, wxWindowID winid, AudacityProject *pProject)
+   return [=](wxWindow *parent, wxWindowID winid, WavacityProject *pProject)
    {
       wxASSERT(parent); // to justify safenew
       return safenew WaveformPrefs(parent, winid, pProject, wc);

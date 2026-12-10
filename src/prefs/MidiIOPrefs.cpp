@@ -36,7 +36,7 @@ other settings.
 #include "NoteTrack.h"
 #include "Prefs.h"
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 enum {
    HostID = 10000,
@@ -287,7 +287,7 @@ bool MidiIOPrefs::Validate()
 {
    long latency;
    if (!mLatency->GetValue().ToLong(&latency)) {
-      AudacityMessageBox( XO(
+      WavacityMessageBox( XO(
 "The MIDI Synthesizer Latency must be an integer") );
       return false;
    }
@@ -296,7 +296,7 @@ bool MidiIOPrefs::Validate()
 
 namespace{
 PrefsPanel::Registration sAttachment{ "MidiIO",
-   [](wxWindow *parent, wxWindowID winid, AudacityProject *)
+   [](wxWindow *parent, wxWindowID winid, WavacityProject *)
    {
       wxASSERT(parent); // to justify safenew
       return safenew MidiIOPrefs(parent, winid);

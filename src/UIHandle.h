@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_UI_HANDLE__
-#define __AUDACITY_UI_HANDLE__
+#ifndef __WAVACITY_UI_HANDLE__
+#define __WAVACITY_UI_HANDLE__
 
 #include <utility>
 #include <memory>
@@ -21,7 +21,7 @@ class wxRect;
 class wxRegion;
 class wxWindow;
 
-class AudacityProject;
+class WavacityProject;
 class Channel;
 struct HitTestPreview;
 class Track;
@@ -33,7 +33,7 @@ struct TrackPanelMouseState;
 // A TrackPanelCell reports a handle object of some subclass, in response to a
 // hit test at a mouse position; then this handle processes certain events,
 // and maintains necessary state through click-drag-release event sequences.
-class AUDACITY_DLL_API UIHandle /* not final */ : public TrackPanelDrawable
+class WAVACITY_DLL_API UIHandle /* not final */ : public TrackPanelDrawable
 {
 public:
    // See RefreshCode.h for bit flags:
@@ -48,7 +48,7 @@ public:
    // This might put the handle into its first rotated state
    // (or last, if forward is false) or mark itself as needing a highlight.
    // Default does nothing.
-   virtual void Enter(bool forward, AudacityProject *pProject);
+   virtual void Enter(bool forward, WavacityProject *pProject);
 
    // Tell whether the handle has more than one TAB key rotation state.
    // Default is always false.
@@ -62,11 +62,11 @@ public:
    // Tell whether the handle has its own escape action.  In case it is already
    // clicked, it will not cancel on Escape key if true.
    // Default is always false.
-   virtual bool HasEscape(AudacityProject *pProject) const;
+   virtual bool HasEscape(WavacityProject *pProject) const;
 
    // The handle may change state and mark itself for highlight change.
    // Default does nothing and returns false
-   virtual bool Escape(AudacityProject *pProject);
+   virtual bool Escape(WavacityProject *pProject);
 
    //! Whether the handle has any special right-button handling
    /*! If not, then Click() will not be called for right click.
@@ -78,20 +78,20 @@ public:
    // Otherwise the framework will later call Release or Cancel after
    // some number of Drag calls.
    virtual Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) = 0;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) = 0;
 
    // Assume previously Clicked and not yet Released or Cancelled.
    // pCell may be other than for Click; may be NULL, and rect empty.
    // Return value may include the Cancelled return flag,
    // in which case the handle will not be invoked again.
    virtual Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) = 0;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) = 0;
 
    // Can be called when the handle has been hit but not yet clicked,
    // or called after Drag().
    // Specifies cursor and status bar message.
    virtual HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject) = 0;
+      (const TrackPanelMouseState &state, WavacityProject *pProject) = 0;
 
    // Assume previously Clicked and not yet Released or Cancelled.
    // event.pCell may be other than for Click; may be NULL, and rect empty.
@@ -99,12 +99,12 @@ public:
    // connecting and disconnecting event handlers for the menu items.
    // Cancelled in return flags has no effect.
    virtual Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
        wxWindow *pParent) = 0;
 
    // Assume previously Clicked and not yet Released or Cancelled.
    // Cancelled in return flags has no effect.
-   virtual Result Cancel(AudacityProject *pProject) = 0;
+   virtual Result Cancel(WavacityProject *pProject) = 0;
 
    // Whether to force Release (not Cancel!) of the drag when a
    // keystroke command is about to be dispatched.  Default is always false.
@@ -118,7 +118,7 @@ public:
    // PRL: all former uses of this are now accomplished with weak_ptr instead
    // to avoid dangling pointers to tracks.  But maybe there will be a future
    // use?
-   virtual void OnProjectChange(AudacityProject *pProject);
+   virtual void OnProjectChange(WavacityProject *pProject);
 
    //! @return pointer to associated track, if any
    virtual std::shared_ptr<const Track> FindTrack() const = 0;

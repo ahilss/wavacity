@@ -29,7 +29,7 @@ END_EVENT_TABLE()
 TimeDialog::TimeDialog(wxWindow *parent,
                        const TranslatableString &title,
                        const NumericFormatID &format,
-                       const AudacityProject &project,
+                       const WavacityProject &project,
                        double time,
                        const TranslatableString &prompt)
 :  wxDialogWrapper(parent, wxID_ANY, title),

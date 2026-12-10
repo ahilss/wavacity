@@ -17,14 +17,14 @@
 #include <wx/frame.h>
 
 //This is a pointer to the currently-active project.
-static std::weak_ptr<AudacityProject> gActiveProject;
+static std::weak_ptr<WavacityProject> gActiveProject;
 
-AUDACITY_DLL_API std::weak_ptr<AudacityProject> GetActiveProject()
+WAVACITY_DLL_API std::weak_ptr<WavacityProject> GetActiveProject()
 {
    return gActiveProject;
 }
 
-void SetActiveProject(AudacityProject * project)
+void SetActiveProject(WavacityProject * project)
 {
    auto pProject = project ? project->shared_from_this() : nullptr;
    if ( gActiveProject.lock() != pProject ) {

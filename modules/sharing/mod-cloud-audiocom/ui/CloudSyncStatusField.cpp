@@ -40,7 +40,7 @@ namespace
 const StatusBarField FieldId { L"CloudSyncStatus" };
 
 const AttachedProjectObjects::RegisteredFactory key {
-   [](AudacityProject& project)
+   [](WavacityProject& project)
    { return std::make_shared<CloudSyncStatusField>(project); }
 };
 
@@ -52,12 +52,12 @@ public:
    {
    }
 
-   int GetDefaultWidth(const AudacityProject& project) const override
+   int GetDefaultWidth(const WavacityProject& project) const override
    {
       return CloudSyncStatusField::Get(project).GetWidth();
    }
 
-   void OnSize(AudacityProject& project) override
+   void OnSize(WavacityProject& project) override
    {
       const auto index =
          ProjectStatusFieldsRegistry::GetFieldIndex(project, name);
@@ -71,21 +71,21 @@ public:
    }
 
    void
-   SetText(AudacityProject& project, const TranslatableString& msg) override
+   SetText(WavacityProject& project, const TranslatableString& msg) override
    {
    }
 
-   TranslatableString GetText(const AudacityProject& project) const override
+   TranslatableString GetText(const WavacityProject& project) const override
    {
       return CloudSyncStatusField::Get(project).GetText();
    }
 
-   bool IsVisible(const AudacityProject& project) const override
+   bool IsVisible(const WavacityProject& project) const override
    {
       return CloudSyncStatusField::Get(project).IsVisible();
    }
 
-   void MarkDirty(const AudacityProject& project)
+   void MarkDirty(const WavacityProject& project)
    {
       DispatchFieldChanged(project);
    }
@@ -336,7 +336,7 @@ private:
    int mCloudSyncProgressMessageWidth {};
 }; // class CloudSyncStatusField::StatusWidget
 
-CloudSyncStatusField::CloudSyncStatusField(AudacityProject& project)
+CloudSyncStatusField::CloudSyncStatusField(WavacityProject& project)
     : mProject { project }
     , mCloudExtension { ProjectCloudExtension::Get(project) }
     , mCloudStatusChangedSubscription { mCloudExtension.SubscribeStatusChanged(
@@ -347,15 +347,15 @@ CloudSyncStatusField::CloudSyncStatusField(AudacityProject& project)
 
 CloudSyncStatusField::~CloudSyncStatusField() = default;
 
-CloudSyncStatusField& CloudSyncStatusField::Get(AudacityProject& project)
+CloudSyncStatusField& CloudSyncStatusField::Get(WavacityProject& project)
 {
    return project.AttachedObjects::Get<CloudSyncStatusField&>(key);
 }
 
 const CloudSyncStatusField&
-CloudSyncStatusField::Get(const AudacityProject& project)
+CloudSyncStatusField::Get(const WavacityProject& project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
 int CloudSyncStatusField::GetWidth() const

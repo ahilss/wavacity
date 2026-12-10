@@ -134,7 +134,7 @@ static ProjectFileIORegistry::ObjectReaderEntry readerEntry{
    NoteTrack::New
 };
 
-NoteTrack *NoteTrack::New( AudacityProject &project )
+NoteTrack *NoteTrack::New( WavacityProject &project )
 {
    auto &tracks = TrackList::Get( project );
    auto result = tracks.Add( std::make_shared<NoteTrack>());
@@ -560,7 +560,7 @@ QuantizedTimeAndBeat NoteTrack::NearestBeatTime( double time ) const
    double beat;
    auto &seq = GetSeq();
    seq_time = seq.nearest_beat_time(seq_time, &beat);
-   // add the offset back in to get "actual" audacity track time
+   // add the offset back in to get "actual" wavacity track time
    return { seq_time + mOrigin, beat };
 }
 
@@ -582,7 +582,7 @@ auto NoteTrack::ClassTypeInfo() -> const TypeInfo &
    return typeInfo();
 }
 
-Track::Holder NoteTrack::PasteInto(AudacityProject &, TrackList &list) const
+Track::Holder NoteTrack::PasteInto(WavacityProject &, TrackList &list) const
 {
    auto pNewTrack = std::make_shared<NoteTrack>();
    pNewTrack->Init(*this);

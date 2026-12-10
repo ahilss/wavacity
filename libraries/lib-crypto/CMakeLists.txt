@@ -14,5 +14,5 @@ set( SOURCES
 set( LIBRARIES
    PUBLIC
 )
-audacity_library( lib-crypto "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-crypto "${SOURCES}" "${LIBRARIES}"
    "" "" )

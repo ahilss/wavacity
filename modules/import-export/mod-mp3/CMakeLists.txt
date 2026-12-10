@@ -25,4 +25,4 @@ endif()
 
 set (EXTRA_CLUSTER_NODES "${LIBRARIES}" PARENT_SCOPE)
 
-audacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )
+wavacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )

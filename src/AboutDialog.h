@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ABOUT_DLG__
-#define __AUDACITY_ABOUT_DLG__
+#ifndef __WAVACITY_ABOUT_DLG__
+#define __WAVACITY_ABOUT_DLG__
 
 #include <vector>
 #include "wxPanelWrapper.h" // to inherit
@@ -29,7 +29,7 @@ struct AboutDialogCreditItem {
 
 using AboutDialogCreditItemsList = std::vector<AboutDialogCreditItem>;
 
-class AUDACITY_DLL_API AboutDialog final : public wxDialogWrapper {
+class WAVACITY_DLL_API AboutDialog final : public wxDialogWrapper {
    DECLARE_DYNAMIC_CLASS(AboutDialog)
 
  public:
@@ -56,7 +56,7 @@ class AUDACITY_DLL_API AboutDialog final : public wxDialogWrapper {
    };
 
    AboutDialogCreditItemsList creditItems;
-   void PopulateAudacityPage( ShuttleGui & S );
+   void PopulateWavacityPage( ShuttleGui & S );
    void PopulateLicensePage( ShuttleGui & S );
    void PopulateInformationPage (ShuttleGui & S );
 

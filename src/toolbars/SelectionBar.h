@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SELECTION_BAR__
-#define __AUDACITY_SELECTION_BAR__
+#ifndef __WAVACITY_SELECTION_BAR__
+#define __WAVACITY_SELECTION_BAR__
 
 #include <wx/defs.h>
 
@@ -29,12 +29,12 @@ class wxDC;
 class wxSizeEvent;
 class wxStaticText;
 
-class AudacityProject;
+class WavacityProject;
 class NumericTextCtrl;
 
 extern IntSetting SelectionToolbarMode;
 
-class AUDACITY_DLL_API SelectionBar final : public ToolBar {
+class WAVACITY_DLL_API SelectionBar final : public ToolBar {
 
  public:
    enum class SelectionMode
@@ -47,14 +47,14 @@ class AUDACITY_DLL_API SelectionBar final : public ToolBar {
    
    static Identifier ID();
 
-   SelectionBar( AudacityProject &project );
+   SelectionBar( WavacityProject &project );
    virtual ~SelectionBar();
 
    bool ShownByDefault() const override;
    DockID DefaultDockID() const override;
 
-   static SelectionBar &Get( AudacityProject &project );
-   static const SelectionBar &Get( const AudacityProject &project );
+   static SelectionBar &Get( WavacityProject &project );
+   static const SelectionBar &Get( const WavacityProject &project );
 
    void Create(wxWindow *parent) override;
 

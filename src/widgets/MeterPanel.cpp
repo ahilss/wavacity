@@ -228,7 +228,7 @@ END_EVENT_TABLE()
 
 IMPLEMENT_CLASS(MeterPanel, wxPanelWrapper)
 
-MeterPanel::MeterPanel(AudacityProject *project,
+MeterPanel::MeterPanel(WavacityProject *project,
              wxWindow* parent, wxWindowID id,
              bool isInput,
              const wxPoint& pos /*= wxDefaultPosition*/,
@@ -1807,7 +1807,7 @@ void MeterPanel::StartMonitoring()
    }
 
    if (start && !gAudioIO->IsBusy()){
-      AudacityProject *p = mProject;
+      WavacityProject *p = mProject;
       if (p)
          gAudioIO->StartMonitoring(ProjectAudioIO::GetDefaultOptions(*p));
 
@@ -1833,7 +1833,7 @@ void MeterPanel::OnAudioIOStatus(AudioIOEvent evt)
    if (!mIsInput != (evt.type == AudioIOEvent::PLAYBACK))
       return;
 
-   AudacityProject *p = evt.pProject;
+   WavacityProject *p = evt.pProject;
    mActive = evt.on && (p == mProject);
    if( mActive ){
       mTimer.Start(1000 / mMeterRefreshRate);

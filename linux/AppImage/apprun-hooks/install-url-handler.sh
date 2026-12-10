@@ -16,7 +16,7 @@ error_handler() {
 install_url_handler() {
     trap 'error_handler ${LINENO} "$BASH_COMMAND"' ERR
     # we are deliberately overwriting any existing file
-    DESKTOP_FILENAME="audacity-url-handler.desktop"
+    DESKTOP_FILENAME="wavacity-url-handler.desktop"
     SOURCE_FILE="$(dirname "$0")/share/applications/${DESKTOP_FILENAME}"
 
     XDG_APP_PATH="${HOME}/.local/share/applications"

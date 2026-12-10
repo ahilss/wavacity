@@ -11,8 +11,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_FEATURES_LIST__
-#define __AUDACITY_LV2_FEATURES_LIST__
+#ifndef __WAVACITY_LV2_FEATURES_LIST__
+#define __WAVACITY_LV2_FEATURES_LIST__
 
 #if USE_LV2
 

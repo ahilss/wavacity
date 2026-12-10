@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_LOUDNESS__
-#define __AUDACITY_EFFECT_LOUDNESS__
+#ifndef __WAVACITY_EFFECT_LOUDNESS__
+#define __WAVACITY_EFFECT_LOUDNESS__
 
 #include <wx/checkbox.h>
 #include <wx/choice.h>

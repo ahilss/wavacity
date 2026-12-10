@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COLOR__
-#define __AUDACITY_COLOR__
+#ifndef __WAVACITY_COLOR__
+#define __WAVACITY_COLOR__
 
 #include <memory>
 #include <wx/brush.h> // member variable

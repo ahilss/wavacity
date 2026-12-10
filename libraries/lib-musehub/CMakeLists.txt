@@ -12,6 +12,6 @@ set( LIBRARIES
    rapidjson::rapidjson
 )
 
-audacity_library( lib-musehub "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-musehub "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

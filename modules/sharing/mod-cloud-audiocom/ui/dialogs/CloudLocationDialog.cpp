@@ -138,7 +138,7 @@ wxButton* CreateButton(
 CloudLocationDialog::CloudLocationDialog(
    wxWindow* parent, LocationDialogType type)
     : wxDialogWrapper { parent,         wxID_ANY,
-                        XO("Audacity"), wxDefaultPosition,
+                        XO("Wavacity"), wxDefaultPosition,
                         { 442, -1 },    wxDEFAULT_DIALOG_STYLE }
     , mType { type }
 {

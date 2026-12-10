@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CONTROL_TOOLBAR__
-#define __AUDACITY_CONTROL_TOOLBAR__
+#ifndef __WAVACITY_CONTROL_TOOLBAR__
+#define __WAVACITY_CONTROL_TOOLBAR__
 
 #include "ToolBar.h"
 
@@ -26,20 +26,20 @@ class wxWindow;
 class wxStatusBar;
 
 class AButton;
-class AudacityProject;
+class WavacityProject;
 
 // In the GUI, ControlToolBar appears as the "Transport Toolbar". "Control Toolbar" is historic.
-class AUDACITY_DLL_API ControlToolBar final : public ToolBar {
+class WAVACITY_DLL_API ControlToolBar final : public ToolBar {
 
  public:
    static Identifier ID();
 
-   ControlToolBar( AudacityProject &project );
+   ControlToolBar( WavacityProject &project );
    virtual ~ControlToolBar();
 
-   static ControlToolBar *Find( AudacityProject &project );
-   static ControlToolBar &Get( AudacityProject &project );
-   static const ControlToolBar &Get( const AudacityProject &project );
+   static ControlToolBar *Find( WavacityProject &project );
+   static ControlToolBar &Get( WavacityProject &project );
+   static const ControlToolBar &Get( const WavacityProject &project );
 
    void Create(wxWindow *parent) override;
 

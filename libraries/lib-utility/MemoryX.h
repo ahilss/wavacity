@@ -1,5 +1,5 @@
-#ifndef __AUDACITY_MEMORY_X_H__
-#define __AUDACITY_MEMORY_X_H__
+#ifndef __WAVACITY_MEMORY_X_H__
+#define __WAVACITY_MEMORY_X_H__
 
 // C++ standard header <memory> with a few extensions
 #include <memory>
@@ -401,4 +401,4 @@ constexpr IntType SwapIntBytes(IntType value) noexcept
    return value;
 }
 
-#endif // __AUDACITY_MEMORY_X_H__
+#endif // __WAVACITY_MEMORY_X_H__

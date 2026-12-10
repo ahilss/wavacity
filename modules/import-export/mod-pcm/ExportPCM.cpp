@@ -414,7 +414,7 @@ public:
       }
    }
 
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -533,7 +533,7 @@ std::unique_ptr<ExportProcessor> ExportPCM::CreateProcessor(int format) const
 }
 
 
-bool PCMExportProcessor::Initialize(AudacityProject& project,
+bool PCMExportProcessor::Initialize(WavacityProject& project,
    const Parameters& parameters,
    const wxFileNameWrapper& fName,
    double t0, double t1, bool selectionOnly,
@@ -665,7 +665,7 @@ bool PCMExportProcessor::Initialize(AudacityProject& project,
             //Temporary translation hack, to say 'WAV or AIFF' rather than 'WAV'
             const auto message =
                XO("You have attempted to Export a WAV or AIFF file which would be greater than 4GB.\n"
-               "Audacity cannot do this, the Export was abandoned.");
+               "Wavacity cannot do this, the Export was abandoned.");
             throw ExportErrorException(message,
                wxT("Size_limits_for_WAV_and_AIFF_files"));
          }
@@ -733,7 +733,7 @@ ExportResult PCMExportProcessor::Process(ExportProcessorDelegate& delegate)
             sf_error_str(context.sf, buffer2, 1000);
             //Used to give this error message
 #if 0
-            AudacityMessageBox(
+            WavacityMessageBox(
                XO(
                /* i18n-hint: %s will be the error message from libsndfile, which
                 * is usually something unhelpful (and untranslated) like "system

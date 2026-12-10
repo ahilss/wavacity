@@ -8,8 +8,8 @@
   Leland Lucius
 
 **********************************************************************/
-#ifndef AUDACITY_AUDIOUNIT_EFFECT_H
-#define AUDACITY_AUDIOUNIT_EFFECT_H
+#ifndef WAVACITY_AUDIOUNIT_EFFECT_H
+#define WAVACITY_AUDIOUNIT_EFFECT_H
 
 
 

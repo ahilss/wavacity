@@ -24,7 +24,7 @@ enum class ScanType
 };
 
 ///Used to display a list of found plugins that aren't compatible
-///with Audacity
+///with Wavacity
 class IncompatiblePluginsDialog final : public wxDialogWrapper
 {
    wxStaticText* mText{nullptr};

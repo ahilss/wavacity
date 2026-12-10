@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_ECHO__
-#define __AUDACITY_EFFECT_ECHO__
+#ifndef __WAVACITY_EFFECT_ECHO__
+#define __WAVACITY_EFFECT_ECHO__
 
 #include "EchoBase.h"
 #include "ShuttleAutomation.h"
@@ -34,4 +34,4 @@ class EffectEcho final : public EchoBase, public StatelessEffectUIServices
    std::shared_ptr<EffectInstance> MakeInstance() const override;
 };
 
-#endif // __AUDACITY_EFFECT_ECHO__
+#endif // __WAVACITY_EFFECT_ECHO__

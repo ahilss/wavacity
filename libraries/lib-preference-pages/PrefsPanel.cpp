@@ -31,10 +31,10 @@ PluginPath PrefsPanel::GetPath() const
 { return BUILTIN_PREFS_PANEL_PREFIX + GetSymbol().Internal(); }
 
 VendorSymbol PrefsPanel::GetVendor() const
-{  return XO("Audacity");}
+{  return XO("Wavacity");}
 
 wxString PrefsPanel::GetVersion() const
-{     return AUDACITY_VERSION_STRING;}
+{     return WAVACITY_VERSION_STRING;}
 
 PrefsPanel::Registration::Registration( const wxString &name,
    const Factory &factory, bool expanded,

@@ -45,6 +45,6 @@ set( LIBRARIES
    lib-audio-graph-interface
    lib-xml-interface
 )
-audacity_library( lib-mixer "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-mixer "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

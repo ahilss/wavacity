@@ -7,11 +7,11 @@
   Dominic Mazzoni
   Markus Meyer
 
-  Audacity uses wxWidgets' wxFileConfig class to handle preferences.
-  In Audacity versions prior to 1.3.1, it used wxConfig, which would
+  Wavacity uses wxWidgets' wxFileConfig class to handle preferences.
+  In Wavacity versions prior to 1.3.1, it used wxConfig, which would
   store the prefs in a platform-dependent way (e.g. in the registry
   on Windows). Now it always stores the settings in a configuration file
-  in the Audacity Data Directory.
+  in the Wavacity Data Directory.
 
   Every time we read a preference, we need to specify the default
   value for that preference, to be used if the preference hasn't
@@ -26,8 +26,8 @@
   track of...
 
 **********************************************************************/
-#ifndef __AUDACITY_PREFS__
-#define __AUDACITY_PREFS__
+#ifndef __WAVACITY_PREFS__
+#define __WAVACITY_PREFS__
 
 #include <functional>
 #include <set>
@@ -36,7 +36,7 @@
 // Increment this every time the prefs need to be reset
 // the first part (before the r) indicates the version the reset took place
 // the second part (after the r) indicates the number of times the prefs have been reset within the same version
-#define AUDACITY_PREFS_VERSION_STRING "1.1.1r1"
+#define WAVACITY_PREFS_VERSION_STRING "1.1.1r1"
 
 #include <functional>
 

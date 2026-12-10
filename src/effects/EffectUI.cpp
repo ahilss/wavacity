@@ -107,7 +107,7 @@ private:
 #include "ShuttleGui.h"
 #include "ViewInfo.h"
 #include "CommandContext.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "HelpSystem.h"
 #include "../widgets/AButton.h"
 
@@ -227,7 +227,7 @@ bool EffectSettingsAccessTee::IsSameAs(
 }
 
 EffectUIHost::EffectUIHost(wxWindow *parent,
-   AudacityProject &project, EffectBase &effect,
+   WavacityProject &project, EffectBase &effect,
    EffectUIServices &client, std::shared_ptr<EffectInstance> &pInstance,
    EffectSettingsAccess &access,
    const std::shared_ptr<RealtimeEffectState> &pPriorState)
@@ -817,7 +817,7 @@ void EffectUIHost::OnDeletePreset(wxCommandEvent & evt)
 {
    auto preset = mUserPresets[evt.GetId() - kDeletePresetID];
 
-   int res = AudacityMessageBox(
+   int res = WavacityMessageBox(
                                 XO("Are you sure you want to delete \"%s\"?").Format( preset ),
                                 XO("Delete Preset"),
                                 wxICON_QUESTION | wxYES_NO);
@@ -872,7 +872,7 @@ void EffectUIHost::OnSaveAs(wxCommandEvent & WXUNUSED(evt))
       name = text->GetValue();
       if (name.empty())
       {
-         AudacityMessageDialog md(
+         WavacityMessageDialog md(
                                   this,
                                   XO("You must specify a name"),
                                   XO("Save Preset") );
@@ -883,7 +883,7 @@ void EffectUIHost::OnSaveAs(wxCommandEvent & WXUNUSED(evt))
 
       if ( make_iterator_range( mUserPresets ).contains( name ) )
       {
-         AudacityMessageDialog md(
+         WavacityMessageDialog md(
                                   this,
                                   XO("Preset already exists.\n\nReplace?"),
                                   XO("Save Preset"),
@@ -927,7 +927,7 @@ void EffectUIHost::OnImport(wxCommandEvent & WXUNUSED(evt))
 void EffectUIHost::OnExport(wxCommandEvent & WXUNUSED(evt))
 {
    // may throw
-   // exceptions are handled in AudacityApp::OnExceptionInMainLoop
+   // exceptions are handled in WavacityApp::OnExceptionInMainLoop
    if (TransferDataFromWindow())
      mClient.ExportPresets(mEffectUIHost, mpAccess->Get());
 

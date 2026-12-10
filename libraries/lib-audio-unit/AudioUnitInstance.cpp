@@ -15,7 +15,7 @@
 #include "AudioUnitInstance.h"
 
 #include <AudioToolbox/AudioUnitUtilities.h>
-#include "AudacityException.h"
+#include "WavacityException.h"
 #include <wx/log.h>
 
 namespace {

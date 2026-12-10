@@ -55,7 +55,7 @@ std::shared_ptr<Track> ChannelVRulerControls::DoFindTrack()
 }
 
 std::vector<UIHandlePtr> ChannelVRulerControls::HitTest(
-   const TrackPanelMouseState &, const AudacityProject *)
+   const TrackPanelMouseState &, const WavacityProject *)
 {
    return std::vector<UIHandlePtr>{};
 }

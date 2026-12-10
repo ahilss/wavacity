@@ -420,7 +420,7 @@ bool TracksPrefs::Commit()
 
 namespace{
 PrefsPanel::Registration sAttachment{ "Tracks",
-   [](wxWindow *parent, wxWindowID winid, AudacityProject *)
+   [](wxWindow *parent, wxWindowID winid, WavacityProject *)
    {
       wxASSERT(parent); // to justify safenew
       return safenew TracksPrefs(parent, winid);
@@ -429,7 +429,7 @@ PrefsPanel::Registration sAttachment{ "Tracks",
 
 //! Observer attached to each project applies the vertical zoom fit preference
 struct Handler : ClientData::Base {
-   explicit Handler(AudacityProject &project) : mProject{ project }
+   explicit Handler(WavacityProject &project) : mProject{ project }
       , mUndoSubscription{ UndoManager::Get(mProject)
          .Subscribe([this](const UndoRedoMessage &message){
             if (message.type == UndoRedoMessage::Pushed &&
@@ -441,11 +441,11 @@ struct Handler : ClientData::Base {
    Handler(const Handler &) = delete;
    Handler &operator=(const Handler &) = delete;
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    const Observer::Subscription mUndoSubscription;
 }; // struct Handler
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-   Callable::UniqueMaker<Handler, AudacityProject &>()
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+   Callable::UniqueMaker<Handler, WavacityProject &>()
 };
 }

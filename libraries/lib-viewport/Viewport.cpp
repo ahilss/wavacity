@@ -22,25 +22,25 @@ Paul Licameli split from ProjectWindow.cpp
 
 ViewportCallbacks::~ViewportCallbacks() = default;
 
-static const AudacityProject::AttachedObjects::RegisteredFactory
+static const WavacityProject::AttachedObjects::RegisteredFactory
 sKey{
-  []( AudacityProject &project ){
+  []( WavacityProject &project ){
      auto result = std::make_shared<Viewport>(project);
      return result;
    }
 };
 
-Viewport &Viewport::Get(AudacityProject &project)
+Viewport &Viewport::Get(WavacityProject &project)
 {
    return project.AttachedObjects::Get<Viewport>(sKey);
 }
 
-const Viewport &Viewport::Get(const AudacityProject &project)
+const Viewport &Viewport::Get(const WavacityProject &project)
 {
-   return Get(const_cast<AudacityProject &>(project));
+   return Get(const_cast<WavacityProject &>(project));
 }
 
-Viewport::Viewport(AudacityProject &project)
+Viewport::Viewport(WavacityProject &project)
    : mProject{ project }
    , mSnappingChangedSubscription{
       ProjectSnap::Get(project).Subscribe([this](auto&){ Redraw(); }) }
@@ -330,7 +330,7 @@ void Viewport::UpdateScrollbarsForTracks()
    // Setting mVSbar earlier, in HandlXMLTag, didn't succeed in restoring
    // the vertical scrollbar to its saved position.  So defer that till now.
    // mbInitializingScrollbar should be true only at the start of the life
-   // of an AudacityProject reopened from disk.
+   // of a WavacityProject reopened from disk.
    if (!mbInitializingScrollbar)
       viewInfo.vpos =
          (mpCallbacks ? mpCallbacks->GetVerticalThumbPosition() : 0)

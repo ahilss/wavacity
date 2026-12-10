@@ -32,7 +32,7 @@ static const auto title =
 
 static const auto firstParagraph =
    /* i18n-hint: The first paragraph of app update notice dialog.*/
-   XO("Audacity notifies you in-app when a new version is available to download.");
+   XO("Wavacity notifies you in-app when a new version is available to download.");
 
 static const auto subTitle =
    /* i18n-hint: Subtitle of the app update notice dialog. */
@@ -40,7 +40,7 @@ static const auto subTitle =
 
 static const auto secondParagraph =
    /* i18n-hint: The second paragraph of app update notice dialog */
-   XO("To help us understand how often people use Audacity, "
+   XO("To help us understand how often people use Wavacity, "
       "we generate a random ID (UUID) for each installation. "
       "This helps us improve features and plan for future updates. "
       "This ID does not contain any personally identifiable information.");

@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_DIAGS__
-#define __AUDACITY_DIAGS__
+#ifndef __WAVACITY_DIAGS__
+#define __WAVACITY_DIAGS__
 
 typedef long t_diag_timer;
 

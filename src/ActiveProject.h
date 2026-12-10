@@ -9,16 +9,16 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_ACTIVE_PROJECT__
-#define __AUDACITY_ACTIVE_PROJECT__
+#ifndef __WAVACITY_ACTIVE_PROJECT__
+#define __WAVACITY_ACTIVE_PROJECT__
 
 #include <wx/event.h> // to declare custom event type
 #include <memory>
 
-class AudacityProject;
+class WavacityProject;
 
-AUDACITY_DLL_API std::weak_ptr<AudacityProject> GetActiveProject();
+WAVACITY_DLL_API std::weak_ptr<WavacityProject> GetActiveProject();
 // For use by ProjectManager only:
-AUDACITY_DLL_API void SetActiveProject(AudacityProject * project);
+WAVACITY_DLL_API void SetActiveProject(WavacityProject * project);
 
 #endif

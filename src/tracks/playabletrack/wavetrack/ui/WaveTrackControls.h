@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVE_TRACK_CONTROLS__
-#define __AUDACITY_WAVE_TRACK_CONTROLS__
+#ifndef __WAVACITY_WAVE_TRACK_CONTROLS__
+#define __WAVACITY_WAVE_TRACK_CONTROLS__
 
 #include "../../ui/PlayableTrackControls.h" // to inherit
 #include "Observer.h"
@@ -25,7 +25,7 @@ class WaveTrack;
 class wxEvent;
 class wxWindow;
 
-class AUDACITY_DLL_API WaveTrackControls final : public PlayableTrackControls
+class WAVACITY_DLL_API WaveTrackControls final : public PlayableTrackControls
 {
    WaveTrackControls(const WaveTrackControls&) = delete;
    WaveTrackControls &operator=(const WaveTrackControls&) = delete;
@@ -38,7 +38,7 @@ public:
 
    std::vector<UIHandlePtr> HitTest
       (const TrackPanelMouseState &state,
-       const AudacityProject *pProject) override;
+       const WavacityProject *pProject) override;
 
    PopupMenuTable *GetMenuExtension(Track *pTrack) override;
 
@@ -73,7 +73,7 @@ private:
 
 #include "../../../../widgets/PopupMenuTable.h"
 
-struct AUDACITY_DLL_API WaveTrackPopupMenuTable : public PopupMenuTable
+struct WAVACITY_DLL_API WaveTrackPopupMenuTable : public PopupMenuTable
 {
    using PopupMenuTable::PopupMenuTable;
    PlayableTrackControls::InitMenuData *mpData{};
@@ -84,7 +84,7 @@ protected:
 };
 
 // Expose the wave track menu table to registration of menu items
-AUDACITY_DLL_API
+WAVACITY_DLL_API
 WaveTrackPopupMenuTable &GetWaveTrackMenuTable();
 
 #endif

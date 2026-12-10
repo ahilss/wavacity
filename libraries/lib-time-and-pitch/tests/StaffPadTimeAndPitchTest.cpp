@@ -28,7 +28,7 @@ TEST_CASE("StaffPadTimeAndPitch")
       using TestParameter =
          std::pair<std::string, std::optional<std::chrono::seconds>>;
       const auto [filenameStem, upTo] = GENERATE(
-         TestParameter { "AudacitySpectral", std::nullopt },
+         TestParameter { "WavacitySpectral", std::nullopt },
          TestParameter { "FifeAndDrumsStereo", 3s });
       const auto inputPath = std::string(CMAKE_SOURCE_DIR) + "/tests/samples/" +
                              filenameStem + ".wav";
@@ -100,7 +100,7 @@ TEST_CASE("StaffPadTimeAndPitch")
       // which is what we want.
 
       const auto inputPath =
-         std::string(CMAKE_SOURCE_DIR) + "/tests/samples/AudacitySpectral.wav";
+         std::string(CMAKE_SOURCE_DIR) + "/tests/samples/WavacitySpectral.wav";
       std::vector<std::vector<float>> input;
       AudioFileInfo info;
       REQUIRE(WavFileIO::Read(inputPath, input, info));

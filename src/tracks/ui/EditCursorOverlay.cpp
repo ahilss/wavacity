@@ -31,8 +31,8 @@ namespace {
    }
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
-  []( AudacityProject &parent ){
+static const WavacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
+  []( WavacityProject &parent ){
      auto result = std::make_shared< EditCursorOverlay >( &parent );
      TrackPanel::Get( parent ).AddOverlay( result );
      return result;
@@ -41,7 +41,7 @@ static const AudacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
 
 void RegisterEditCursorOverlay() {}
 
-EditCursorOverlay::EditCursorOverlay(AudacityProject *project, bool isMaster)
+EditCursorOverlay::EditCursorOverlay(WavacityProject *project, bool isMaster)
    : mProject(project)
    , mIsMaster(isMaster)
    , mLastCursorX(-1)

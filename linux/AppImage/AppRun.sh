@@ -21,19 +21,19 @@ done
 
 export LD_LIBRARY_PATH="${APPDIR}/lib:${LD_LIBRARY_PATH}${fallback_libs}"
 
-export AUDACITY_PATH="${AUDACITY_PATH}:${APPDIR}/share/audacity"
-export AUDACITY_MODULES_PATH="${AUDACITY_MODULES_PATH}:${APPDIR}/lib/modules"
+export WAVACITY_PATH="${WAVACITY_PATH}:${APPDIR}/share/wavacity"
+export WAVACITY_MODULES_PATH="${WAVACITY_MODULES_PATH}:${APPDIR}/lib/modules"
 export UBUNTU_MENUPROXY=0
 
 function help()
 {
-    # Normal audacity help
-    "${APPDIR}/bin/audacity" --help
+    # Normal wavacity help
+    "${APPDIR}/bin/wavacity" --help
     # Special options handled by this script
     cat >&2 <<EOF
   --readme              display README
   --license             display LICENSE
-  --man[ual|page]       display audacity(1) manual page
+  --man[ual|page]       display wavacity(1) manual page
   --check-dependencies  check library dependency fulfillment (developer tool)
 
 EOF
@@ -47,19 +47,19 @@ case "$1" in
     help
     ;;
 --readme )
-    exec less "${APPDIR}/share/doc/audacity/README.md"
+    exec less "${APPDIR}/share/doc/wavacity/README.md"
     ;;
 --license )
-    exec less "${APPDIR}/share/doc/audacity/LICENSE.txt"
+    exec less "${APPDIR}/share/doc/wavacity/LICENSE.txt"
     ;;
 --man|--manual|--manpage )
-    exec man "${APPDIR}/share/man/man1/audacity.1"
+    exec man "${APPDIR}/share/man/man1/wavacity.1"
     ;;
 --check-depends|--check-dependencies )
     exec bash "${APPDIR}/bin/check_dependencies"
     ;;
 * )
-    # Other arguments go to Audacity
-    exec "${APPDIR}/bin/audacity" "$@"
+    # Other arguments go to Wavacity
+    exec "${APPDIR}/bin/wavacity" "$@"
     ;;
 esac

@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SEQUENCE__
-#define __AUDACITY_SEQUENCE__
+#ifndef __WAVACITY_SEQUENCE__
+#define __WAVACITY_SEQUENCE__
 
 #include <atomic>
 #include <deque>
@@ -337,5 +337,5 @@ private:
 
 };
 
-#endif // __AUDACITY_SEQUENCE__
+#endif // __WAVACITY_SEQUENCE__
 

@@ -9,8 +9,8 @@
   Paul Licameli split from VSTEffect.cpp
 
 **********************************************************************/
-#ifndef __AUDACITY_VST_EFFECT_OPTIONS_DIALOG__
-#define __AUDACITY_VST_EFFECT_OPTIONS_DIALOG__
+#ifndef __WAVACITY_VST_EFFECT_OPTIONS_DIALOG__
+#define __WAVACITY_VST_EFFECT_OPTIONS_DIALOG__
 
 #include "wxPanelWrapper.h"
 

@@ -21,7 +21,7 @@
 #include "Registry.h"
 
 class wxArrayString;
-class AudacityProject;
+class WavacityProject;
 class Tags;
 class WaveTrackFactory;
 class Track;
@@ -176,7 +176,7 @@ public:
 
    // if false, the import failed and errorMessage will be set.
     bool Import(
-       AudacityProject& project, const FilePath& fName,
+       WavacityProject& project, const FilePath& fName,
        ImportProgressListener* importProgressListener,
        WaveTrackFactory* trackFactory, TrackHolders& tracks, Tags* tags,
        std::optional<LibFileFormats::AcidizerTags>& outAcidTags,

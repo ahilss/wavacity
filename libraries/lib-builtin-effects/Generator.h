@@ -12,8 +12,8 @@
 **********************************************************************/
 
 
-#ifndef __AUDACITY_GENERATOR__
-#define __AUDACITY_GENERATOR__
+#ifndef __WAVACITY_GENERATOR__
+#define __WAVACITY_GENERATOR__
 
 #include "StatefulEffect.h"
 #include "SampleCount.h"

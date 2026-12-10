@@ -10,5 +10,5 @@ set( LIBRARIES
    lib-project-history-interface
    lib-file-formats-interface
 )
-audacity_library( lib-tags "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-tags "${SOURCES}" "${LIBRARIES}"
    "" "" )

@@ -27,7 +27,7 @@
 #include "concurrency/CancellationContext.h"
 #include "concurrency/ICancellable.h"
 
-class AudacityProject;
+class WavacityProject;
 
 namespace audacity::cloud::audiocom
 {
@@ -67,14 +67,14 @@ class CLOUD_AUDIOCOM_API MixdownUploader final :
 public:
    MixdownUploader(
       Tag, concurrency::CancellationContextPtr cancellationContext,
-      const ServiceConfig& config, const AudacityProject& project,
+      const ServiceConfig& config, const WavacityProject& project,
       MixdownProgressCallback progressCallback);
 
    ~MixdownUploader();
 
    static std::shared_ptr<MixdownUploader> Upload(
       concurrency::CancellationContextPtr cancellationContext,
-      const ServiceConfig& config, const AudacityProject& project,
+      const ServiceConfig& config, const WavacityProject& project,
       MixdownProgressCallback progressCallback);
 
    void SetUrls(const UploadUrls& urls);
@@ -90,7 +90,7 @@ private:
    void UploadMixdown();
 
    const ServiceConfig& mServiceConfig;
-   const AudacityProject& mProject;
+   const WavacityProject& mProject;
 
    std::mutex mUploadUrlsMutex;
    std::condition_variable mUploadUrlsSet;

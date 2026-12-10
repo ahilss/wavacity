@@ -148,7 +148,7 @@ public:
       }
    }
 
-   void UpdateFormat(const AudacityProject& project)
+   void UpdateFormat(const WavacityProject& project)
    {
       auto& timeSignature = ProjectTimeSignature::Get(project);
 

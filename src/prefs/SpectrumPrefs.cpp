@@ -32,10 +32,10 @@
 
 #include <algorithm>
 
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 SpectrumPrefs::SpectrumPrefs(wxWindow * parent, wxWindowID winid,
-   AudacityProject *pProject, WaveChannel *wc)
+   WavacityProject *pProject, WaveChannel *wc)
 :  PrefsPanel(parent, winid, wc ? XO("Spectrogram Settings") : XO("Spectrograms"))
 , mProject{ pProject }
 , mWc(wc)
@@ -335,48 +335,48 @@ bool SpectrumPrefs::Validate()
 
    long maxFreq;
    if (!mMaxFreq->GetValue().ToLong(&maxFreq)) {
-      AudacityMessageBox( XO("The maximum frequency must be an integer") );
+      WavacityMessageBox( XO("The maximum frequency must be an integer") );
       return false;
    }
 
    long minFreq;
    if (!mMinFreq->GetValue().ToLong(&minFreq)) {
-      AudacityMessageBox( XO("The minimum frequency must be an integer") );
+      WavacityMessageBox( XO("The minimum frequency must be an integer") );
       return false;
    }
 
    long gain;
    if (!mGain->GetValue().ToLong(&gain)) {
-      AudacityMessageBox( XO("The gain must be an integer") );
+      WavacityMessageBox( XO("The gain must be an integer") );
       return false;
    }
 
    long range;
    if (!mRange->GetValue().ToLong(&range)) {
-      AudacityMessageBox( XO("The range must be a positive integer") );
+      WavacityMessageBox( XO("The range must be a positive integer") );
       return false;
    }
 
    long frequencygain;
    if (!mFrequencyGain->GetValue().ToLong(&frequencygain)) {
-      AudacityMessageBox( XO("The frequency gain must be an integer") );
+      WavacityMessageBox( XO("The frequency gain must be an integer") );
       return false;
    }
 
 #ifdef EXPERIMENTAL_FIND_NOTES
    long findNotesMinA;
    if (!mFindNotesMinA->GetValue().ToLong(&findNotesMinA)) {
-      AudacityMessageBox( XO("The minimum amplitude (dB) must be an integer") );
+      WavacityMessageBox( XO("The minimum amplitude (dB) must be an integer") );
       return false;
    }
 
    long findNotesN;
    if (!mFindNotesN->GetValue().ToLong(&findNotesN)) {
-      AudacityMessageBox( XO("The maximum number of notes must be an integer") );
+      WavacityMessageBox( XO("The maximum number of notes must be an integer") );
       return false;
    }
    if (findNotesN < 1 || findNotesN > 128) {
-      AudacityMessageBox( XO(
+      WavacityMessageBox( XO(
 "The maximum number of notes must be in the range 1..128") );
       return false;
    }
@@ -606,7 +606,7 @@ END_EVENT_TABLE()
 
 PrefsPanel::Factory SpectrumPrefsFactory(WaveChannel *wc)
 {
-   return [=](wxWindow *parent, wxWindowID winid, AudacityProject *pProject)
+   return [=](wxWindow *parent, wxWindowID winid, WavacityProject *pProject)
    {
       wxASSERT(parent); // to justify safenew
       return safenew SpectrumPrefs(parent, winid, pProject, wc);

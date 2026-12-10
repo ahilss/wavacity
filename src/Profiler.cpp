@@ -32,11 +32,11 @@ Profiler::~Profiler()
    if(mTasks.size())
    {
       //print everything out.  append to a log.
-      FILE* log = fopen("AudacityProfilerLog.txt", "a");
+      FILE* log = fopen("WavacityProfilerLog.txt", "a");
       time_t now;
 
       time(&now);
-      wxFprintf(log,"Audacity Profiler Run, Ended at ");
+      wxFprintf(log,"Wavacity Profiler Run, Ended at ");
       wxFprintf(log,"%s",ctime(&now));
       wxFprintf(log,"****************************************\n");
       //print out the tasks

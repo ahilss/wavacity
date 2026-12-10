@@ -34,12 +34,12 @@ namespace audacity::cloud::audiocom::sync
 {
 namespace
 {
-wxWindow* GetProjectWindow(const AudacityProject* project)
+wxWindow* GetProjectWindow(const WavacityProject* project)
 {
    if (project == nullptr)
       return nullptr;
 
-   return &ProjectWindow::Get(*const_cast<AudacityProject*>(project));
+   return &ProjectWindow::Get(*const_cast<WavacityProject*>(project));
 }
 
 wxString GetOptionalPrefsIdentifier(const DialogIdentifier& identifier)
@@ -116,7 +116,7 @@ DialogButtonIdentifier AudioComDialogBase::CancelButtonIdentifier()
 }
 
 AudioComDialogBase::AudioComDialogBase(
-   const AudacityProject* project,
+   const WavacityProject* project,
    const DialogIdentifier& optionalPrefsIdentifier, DialogMode dialogMode)
     : wxDialogWrapper { GetProjectWindow(project), wxID_ANY,
                         dialogMode == DialogMode::Saving ?

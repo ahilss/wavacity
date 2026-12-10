@@ -81,7 +81,7 @@ void ApplicationPrefs::PopulateOrExchange(ShuttleGui & S)
          /* i18n-hint: Check-box title that configures periodic updates checking. */
          const auto checkBoxLabel = XXC("&Check for updates", "application preferences");
          const auto checkBoxDescription =
-            XO("App update checking requires network access. In order to protect your privacy, Audacity does not store any personal information.");
+            XO("App update checking requires network access. In order to protect your privacy, Wavacity does not store any personal information.");
 
          wxCheckBox* checkBox = S.Name(checkBoxLabel + Verbatim(", ") + checkBoxDescription)
             .TieCheckBox(checkBoxLabel, *DefaultUpdatesCheckingFlag);
@@ -113,7 +113,7 @@ void ApplicationPrefs::PopulateOrExchange(ShuttleGui & S)
          /* i18n-hint: Check-box title that enables anonymous usage info. */
          const auto checkBoxLabel = XXC("&Usage info (UUID)", "application preferences");
          const auto checkBoxDescription = XO(
-            "To help us understand how often people use Audacity, we generate a random ID (UUID) "
+            "To help us understand how often people use Wavacity, we generate a random ID (UUID) "
             "for each installation. This helps us improve features and plan for future updates. "
             "This ID does not contain any personally identifiable information.");
 
@@ -159,7 +159,7 @@ bool ApplicationPrefs::Commit()
 
 namespace{
 PrefsPanel::Registration sAttachment{ "Application",
-   [](wxWindow *parent, wxWindowID winid, AudacityProject *)
+   [](wxWindow *parent, wxWindowID winid, WavacityProject *)
    {
       wxASSERT(parent); // to justify safenew
       return safenew ApplicationPrefs(parent, winid);

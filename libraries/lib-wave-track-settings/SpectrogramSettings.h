@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SPECTROGRAM_SETTINGS__
-#define __AUDACITY_SPECTROGRAM_SETTINGS__
+#ifndef __WAVACITY_SPECTROGRAM_SETTINGS__
+#define __WAVACITY_SPECTROGRAM_SETTINGS__
 
 #include "ClientData.h" // to inherit
 #include "Prefs.h"

@@ -37,7 +37,7 @@
 
 *//*****************************************************************//**
 
-\class TrackPanel::AudacityTimer
+\class TrackPanel::WavacityTimer
 \brief Timer class dedicated to informing the TrackPanel that it
 is time to refresh some aspect of the screen.
 
@@ -208,7 +208,7 @@ std::unique_ptr<wxCursor> MakeCursor( int WXUNUSED(CursorId), const char * const
 namespace{
 
 AttachedWindows::RegisteredFactory sKey{
-   []( AudacityProject &project ) -> wxWeakRef< wxWindow > {
+   []( WavacityProject &project ) -> wxWeakRef< wxWindow > {
       auto &ruler = AdornedRulerPanel::Get( project );
       auto &viewInfo = ViewInfo::Get( project );
       auto &window = ProjectWindow::Get( project );
@@ -231,17 +231,17 @@ AttachedWindows::RegisteredFactory sKey{
 
 }
 
-TrackPanel &TrackPanel::Get( AudacityProject &project )
+TrackPanel &TrackPanel::Get( WavacityProject &project )
 {
    return GetAttachedWindows(project).Get< TrackPanel >( sKey );
 }
 
-const TrackPanel &TrackPanel::Get( const AudacityProject &project )
+const TrackPanel &TrackPanel::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-void TrackPanel::Destroy( AudacityProject &project )
+void TrackPanel::Destroy( WavacityProject &project )
 {
    auto *pPanel = GetAttachedWindows(project).Find<TrackPanel>( sKey );
    if (pPanel) {
@@ -259,7 +259,7 @@ TrackPanel::TrackPanel(wxWindow * parent, wxWindowID id,
                        const wxSize & size,
                        const std::shared_ptr<TrackList> &tracks,
                        ViewInfo * viewInfo,
-                       AudacityProject * project,
+                       WavacityProject * project,
                        AdornedRulerPanel * ruler)
    : CellularPanel(parent, id, pos, size, viewInfo,
                    wxWANTS_CHARS | wxNO_BORDER),
@@ -369,9 +369,9 @@ void TrackPanel::UpdatePrefs()
    Refresh();
 }
 
-/// Gets the pointer to the AudacityProject that
+/// Gets the pointer to the WavacityProject that
 /// goes with this track panel.
-AudacityProject * TrackPanel::GetProject() const
+WavacityProject * TrackPanel::GetProject() const
 {
    auto window = GetParent();
 
@@ -418,7 +418,7 @@ void TrackPanel::OnTimer(wxTimerEvent& )
 {
    mTimeCount++;
 
-   AudacityProject *const p = GetProject();
+   WavacityProject *const p = GetProject();
    auto &window = ProjectWindow::Get( *p );
    auto &viewport = Viewport::Get(*p);
 
@@ -630,7 +630,7 @@ void TrackPanel::HandlePageDownKey()
 
 bool TrackPanel::IsAudioActive()
 {
-   AudacityProject *p = GetProject();
+   WavacityProject *p = GetProject();
    return ProjectAudioIO::Get( *p ).IsAudioActive();
 }
 
@@ -1122,7 +1122,7 @@ wxRect GetTrackNameRect(
 
 struct EmptyCell final : CommonTrackPanelCell {
    std::vector< UIHandlePtr > HitTest(
-      const TrackPanelMouseState &, const AudacityProject *) override
+      const TrackPanelMouseState &, const WavacityProject *) override
    { return {}; }
    virtual std::shared_ptr< Track > DoFindTrack() override { return {}; }
    static std::shared_ptr<EmptyCell> Instance()

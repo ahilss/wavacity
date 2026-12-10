@@ -178,24 +178,24 @@ void Scrubber::ScrubPoller::Notify()
    mScrubber.ContinueScrubbingUI();
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-  []( AudacityProject &parent ){
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+  []( WavacityProject &parent ){
      return std::make_shared< Scrubber >( &parent ); }
 };
 
 void RegisterScrubber() {}
 
-Scrubber &Scrubber::Get( AudacityProject &project )
+Scrubber &Scrubber::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< Scrubber >( key );
 }
 
-const Scrubber &Scrubber::Get( const AudacityProject &project )
+const Scrubber &Scrubber::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-Scrubber::Scrubber(AudacityProject *project)
+Scrubber::Scrubber(WavacityProject *project)
    : mScrubToken(-1)
    , mScrubSpeedDisplayCountdown(0)
    , mScrubStartPosition(-1)
@@ -232,7 +232,7 @@ Scrubber::~Scrubber()
 }
 
 static const auto HasWaveDataPred =
-   [](const AudacityProject &project){
+   [](const WavacityProject &project){
       auto range = TrackList::Get(project).Any<const WaveTrack>()
          + [](const WaveTrack *pTrack){
             return pTrack->GetEndTime() > pTrack->GetStartTime();
@@ -1017,7 +1017,7 @@ wxString Scrubber::StatusMessageForWave() const
 
 static ProjectStatus::RegisteredStatusWidthFunction
 registeredStatusWidthFunction{
-   []( const AudacityProject &, StatusBarField field )
+   []( const WavacityProject &, StatusBarField field )
       -> ProjectStatus::StatusWidthResult
    {
       if ( field == StateStatusBarField() ) {
@@ -1120,7 +1120,7 @@ void Scrubber::OnKeyboardScrubForwards(const CommandContext &context)
 namespace {
 
 static const auto finder =
-   [](AudacityProject &project) -> CommandHandlerObject&
+   [](WavacityProject &project) -> CommandHandlerObject&
      { return Scrubber::Get( project ); };
 
 using namespace MenuRegistry;
@@ -1135,7 +1135,7 @@ auto ToolbarMenu()
             item.flags,
             item.StatusTest
                ? // a checkmark item
-                  Options{}.CheckTest([&item](AudacityProject &project){
+                  Options{}.CheckTest([&item](WavacityProject &project){
                   return (Scrubber::Get(project).*(item.StatusTest))(); } )
                : // not a checkmark item
                   Options{}

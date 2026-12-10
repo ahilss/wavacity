@@ -33,7 +33,7 @@ threshold of difference in two selected tracks
 
 #include "SettingsVisitor.h"
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "../widgets/valnum.h"
 #include "CommandContext.h"
 
@@ -72,7 +72,7 @@ void CompareAudioCommand::PopulateOrExchange(ShuttleGui & S)
 }
 
 // Update member variables with project selection data (and validate)
-bool CompareAudioCommand::GetSelection(const CommandContext &context, AudacityProject &proj)
+bool CompareAudioCommand::GetSelection(const CommandContext &context, WavacityProject &proj)
 {
    // Get the selected time interval
    auto &selectedRegion = ViewInfo::Get( proj ).selectedRegion;
@@ -183,7 +183,7 @@ AttachedItem sAttachment{
    // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
    // you would have to use "CompareAudio" here.)
    Command( wxT("CompareAudio"), XXO("Compare Audio..."),
-      CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+      CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
    wxT("Optional/Extra/Part2/Scriptables2")
 };
 }

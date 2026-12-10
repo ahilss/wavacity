@@ -936,7 +936,7 @@ static NyquistBase::YieldIfNeededHook::Scope yieldIfNeededHookScope { []() {
 //       really necessary on Linux and Windows.
 //
 //       However, on the Mac, the spinning cursor appears during longer
-//       Nyquist processing and that may cause the user to think Audacity
+//       Nyquist processing and that may cause the user to think Wavacity
 //       has crashed or hung.  In addition, yielding or not on the Mac
 //       doesn't seem to make much of a difference in execution time.
 //

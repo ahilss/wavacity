@@ -40,8 +40,8 @@
    
 **********************************************************************/
 
-#ifndef __AUDACITY_PLUGINPROVIDER_H__
-#define __AUDACITY_PLUGINPROVIDER_H__
+#ifndef __WAVACITY_PLUGINPROVIDER_H__
+#define __WAVACITY_PLUGINPROVIDER_H__
 
 #include <functional>
 #include <memory>
@@ -58,7 +58,7 @@ class PluginManagerInterface;
 //
 // Don't even think about adding provider types, like effect, importer, etc. in
 // here.  The provider interface should not have to change when new types of
-// plug-ins are added to Audacity.
+// plug-ins are added to Wavacity.
 //
 // In addition a single provider may want to provide multiple plug-in types.
 // ============================================================================
@@ -203,7 +203,7 @@ static std::unique_ptr<PluginProvider> name()
 
 // ----------------------------------------------------------------------------
 // This will create a class and instance that will register the provider entry
-// point during Audacity startup.  At the appropriate time, the entry point
+// point during Wavacity startup.  At the appropriate time, the entry point
 // will be called to create the provider instance.
 // ----------------------------------------------------------------------------
 
@@ -231,11 +231,11 @@ static name name ## _instance;
 DECLARE_BUILTIN_PROVIDER_BASE(name)                   \
 void name::Register()                                 \
 {                                                     \
-   RegisterProviderFactory(AudacityModule);                  \
+   RegisterProviderFactory(WavacityModule);                  \
 }                                                     \
 void name::Unregister()                               \
 {                                                     \
-   UnregisterProviderFactory(AudacityModule);                \
+   UnregisterProviderFactory(WavacityModule);                \
 }
 
-#endif // __AUDACITY_MODULEINTERFACE_H__
+#endif // __WAVACITY_MODULEINTERFACE_H__

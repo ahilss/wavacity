@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SENTRY__
-#define __AUDACITY_SENTRY__
+#ifndef __WAVACITY_SENTRY__
+#define __WAVACITY_SENTRY__
 
 #ifdef HAS_SENTRY_REPORTING
 #	include "SentryReport.h"
@@ -22,4 +22,4 @@
 #endif // HAS_SENTRY_REPORTING
 
 
-#endif /* __AUDACITY_SENTRY__ */
+#endif /* __WAVACITY_SENTRY__ */

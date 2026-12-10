@@ -10,7 +10,7 @@
 **********************************************************************/
 #include "Paulstretch.h"
 #include "../widgets/valnum.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "EffectEditor.h"
 #include "LoadEffects.h"
 #include "ShuttleGui.h"

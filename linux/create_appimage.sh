@@ -4,7 +4,7 @@
 
 set -euxo pipefail
 
-readonly appdir="$1" # input path (Audacity install directory)
+readonly appdir="$1" # input path (Wavacity install directory)
 readonly appimage="$2" # output path to use for created AppImage
 
 #============================================================================
@@ -42,7 +42,7 @@ function download_appimage_release()
 function download_linuxdeploy_component()
 {
     local -r component="$1" tag="$2"
-    download_appimage_release "audacity/$1" "$1" "$2"
+    download_appimage_release "wavacity/$1" "$1" "$2"
 }
 
 function create_path()
@@ -117,11 +117,11 @@ linuxdeploy --list-plugins
 # Create symlinks
 #============================================================================
 
-sed -i 's|env UBUNTU_MENUPROXY=0 ||' "${appdir}/share/applications/audacity.desktop"
+sed -i 's|env UBUNTU_MENUPROXY=0 ||' "${appdir}/share/applications/wavacity.desktop"
 ln -sf --no-dereference . "${appdir}/usr"
-ln -sf share/applications/audacity.desktop "${appdir}/audacity.desktop"
-ln -sf share/icons/hicolor/scalable/apps/audacity.svg "${appdir}/audacity.svg"
-ln -sf share/icons/hicolor/scalable/apps/audacity.svg "${appdir}/.DirIcon"
+ln -sf share/applications/wavacity.desktop "${appdir}/wavacity.desktop"
+ln -sf share/icons/hicolor/scalable/apps/wavacity.svg "${appdir}/wavacity.svg"
+ln -sf share/icons/hicolor/scalable/apps/wavacity.svg "${appdir}/.DirIcon"
 
 #============================================================================
 # Bundle dependencies
@@ -129,13 +129,13 @@ ln -sf share/icons/hicolor/scalable/apps/audacity.svg "${appdir}/.DirIcon"
 
 # HACK: Some wxWidget libraries depend on themselves. Add
 # them to LD_LIBRARY_PATH so that linuxdeploy can find them.
-export LD_LIBRARY_PATH="${appdir}/usr/lib:${appdir}/usr/lib/audacity:${LD_LIBRARY_PATH-}"
+export LD_LIBRARY_PATH="${appdir}/usr/lib:${appdir}/usr/lib/wavacity:${LD_LIBRARY_PATH-}"
 
 # When running on GitHub actions - libararies are sometimes installed into the DEB_HOST_MULTIARCH
 # based location
 if [ -f "/etc/debian_version" ]; then
    archDir=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
-   export LD_LIBRARY_PATH="${appdir}/usr/lib/${archDir}:${appdir}/usr/lib/${archDir}/audacity:${LD_LIBRARY_PATH-}"
+   export LD_LIBRARY_PATH="${appdir}/usr/lib/${archDir}:${appdir}/usr/lib/${archDir}/wavacity:${LD_LIBRARY_PATH-}"
 fi
 
 # Prevent linuxdeploy setting RUNPATH in binaries that shouldn't have it
@@ -147,13 +147,13 @@ echo "###########################################"
 echo "Cleaning up package"
 echo "###########################################"
 
-find "${appdir}/lib/audacity" -maxdepth 1 ! \( -type d \) -exec rm -v {} \;
+find "${appdir}/lib/wavacity" -maxdepth 1 ! \( -type d \) -exec rm -v {} \;
 
 if [ -f "/etc/debian_version" ]; then
    archDir=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
 
-   if [[ -d "${appdir}/lib/${archDir}/audacity" ]]; then
-      find "${appdir}/lib/${archDir}/audacity" -maxdepth 1 ! \( -type d \) -exec rm -v {} \;
+   if [[ -d "${appdir}/lib/${archDir}/wavacity" ]]; then
+      find "${appdir}/lib/${archDir}/wavacity" -maxdepth 1 ! \( -type d \) -exec rm -v {} \;
    fi
 fi
 
@@ -165,7 +165,7 @@ chmod +x "${appdir}/AppRun.wrapped"
 # Put the non-RUNPATH binaries back
 mv "${appdir}/../findlib" "${appdir}/bin/findlib"
 
-mv "${appdir}/share/metainfo/audacity.appdata.xml" "${appdir}/share/metainfo/org.audacityteam.Audacity.appdata.xml"
+mv "${appdir}/share/metainfo/wavacity.appdata.xml" "${appdir}/share/metainfo/org.audacityteam.Audacity.appdata.xml"
 ##########################################################################
 # BUNDLE REMAINING DEPENDENCIES MANUALLY
 ##########################################################################
@@ -242,9 +242,9 @@ appimagetool_args=(
     # none
 )
 
-if [[ "${AUDACITY_UPDATE_INFO-}" ]]; then
+if [[ "${WAVACITY_UPDATE_INFO-}" ]]; then
     # Enable updates. See https://github.com/AppImage/AppImageSpec/blob/master/draft.md#update-information
-    appimagetool_args+=( --updateinformation="${AUDACITY_UPDATE_INFO}" )
+    appimagetool_args+=( --updateinformation="${WAVACITY_UPDATE_INFO}" )
 else
     echo >&2 "$0: Automatic updates disabled"
 fi

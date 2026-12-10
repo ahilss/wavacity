@@ -124,7 +124,7 @@ void TracksBehaviorsPrefs::PopulateOrExchange(ShuttleGui & S)
    S.EndStatic();
    auto pastedAudioBox = S.StartStatic(XO("Pasted audio"));
    {
-      const auto header = S.AddVariableText(XO("Paste audio from other Audacity project as"));
+      const auto header = S.AddVariableText(XO("Paste audio from other Wavacity project as"));
 #if wxUSE_ACCESSIBILITY
       if(pastedAudioBox != nullptr)
       {
@@ -179,7 +179,7 @@ bool TracksBehaviorsPrefs::Commit()
 
 namespace{
 PrefsPanel::Registration sAttachment{ "TracksBehaviors",
-   [](wxWindow *parent, wxWindowID winid, AudacityProject *)
+   [](wxWindow *parent, wxWindowID winid, WavacityProject *)
    {
       wxASSERT(parent); // to justify safenew
       return safenew TracksBehaviorsPrefs(parent, winid);

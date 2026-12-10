@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_SCRUB_STATE__
-#define __AUDACITY_SCRUB_STATE__
+#ifndef __WAVACITY_SCRUB_STATE__
+#define __WAVACITY_SCRUB_STATE__
 
 #include "PlaybackSchedule.h" // to inherit
 #include "SampleCount.h"

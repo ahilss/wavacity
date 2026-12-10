@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIOUNIT_EFFECT_OPTIONS_DIALOG__
-#define __AUDACITY_AUDIOUNIT_EFFECT_OPTIONS_DIALOG__
+#ifndef __WAVACITY_AUDIOUNIT_EFFECT_OPTIONS_DIALOG__
+#define __WAVACITY_AUDIOUNIT_EFFECT_OPTIONS_DIALOG__
 
 #include "wxPanelWrapper.h"
 

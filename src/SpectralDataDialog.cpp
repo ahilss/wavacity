@@ -57,7 +57,7 @@
 #include "WaveTrack.h"
 
 #include "commands/CommandManagerWindowClasses.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "wxPanelWrapper.h" // to inherit
 
 // If defined, make a checkbox for smart selection of the fundamental
@@ -79,7 +79,7 @@ class wxListCtrl;
 class wxListEvent;
 class wxSpinCtrl;
 class wxTextCtrl;
-class AudacityProject;
+class WavacityProject;
 class ShuttleGui;
 class UndoManager;
 
@@ -90,10 +90,10 @@ class SpectralDataDialog final : public wxDialogWrapper,
 {
 
       public:
-         static SpectralDataDialog &Get(AudacityProject &project);
-         static SpectralDataDialog *Find(AudacityProject *pProject);
+         static SpectralDataDialog &Get(WavacityProject &project);
+         static SpectralDataDialog *Find(WavacityProject *pProject);
 
-         explicit SpectralDataDialog(AudacityProject &parent);
+         explicit SpectralDataDialog(WavacityProject &parent);
 
          void UpdateDisplayForClipboard(ClipboardChangeMessage);
          void UpdateDisplay(UndoRedoMessage);
@@ -122,7 +122,7 @@ class SpectralDataDialog final : public wxDialogWrapper,
             , mUndoSubscription
             , mClipboardSubscription
          ;
-         AudacityProject   &mProject;
+         WavacityProject   &mProject;
          wxToggleButton *mBrushButton = nullptr;
          bool              mAudioIOBusy { false };
 
@@ -132,17 +132,17 @@ class SpectralDataDialog final : public wxDialogWrapper,
          DECLARE_EVENT_TABLE()
 };
 
-class AUDACITY_DLL_API SpectralDataDialogWorker final
+class WAVACITY_DLL_API SpectralDataDialogWorker final
       : public ClientData::Base{
 public:
-   explicit SpectralDataDialogWorker( AudacityProject &project );
+   explicit SpectralDataDialogWorker( WavacityProject &project );
    ~SpectralDataDialogWorker();
 
    void OnToolChanged(ProjectSettingsEvent);
    void OnIdle(wxIdleEvent &evt);
 private:
    Observer::Subscription mSettingsSubscription;
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    unsigned mPrevNViews = 0;
 };
 
@@ -158,7 +158,7 @@ END_EVENT_TABLE()
 
 #define Title XO("Spectral Data Control Panel")
 
-SpectralDataDialog::SpectralDataDialog(AudacityProject &parent)
+SpectralDataDialog::SpectralDataDialog(WavacityProject &parent)
    : mProject(parent)
    , wxDialogWrapper(FindProjectFrame( &parent ), wxID_ANY, Title,
                          wxDefaultPosition, wxDefaultSize,
@@ -185,7 +185,7 @@ SpectralDataDialog::SpectralDataDialog(AudacityProject &parent)
 }
 
 static const AttachedWindows::RegisteredFactory key{
-      []( AudacityProject &project ){
+      []( WavacityProject &project ){
          return safenew SpectralDataDialog( project );
       }
 };
@@ -282,7 +282,7 @@ void SpectralDataDialog::UpdateControls( bool active )
       mBrushButton->SetValue(active);
 }
 
-static bool IsBrushToolActive(AudacityProject &project)
+static bool IsBrushToolActive(WavacityProject &project)
 {
    return ProjectSettings::Get(project).GetTool() == ToolCodes::brushTool;
 }
@@ -336,26 +336,26 @@ void SpectralDataDialog::OnBrushButton(wxCommandEvent &event) {
       mBrushButton->SetValue(true);
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sSpectralWorkerKey{
-   []( AudacityProject &project ){
+static const WavacityProject::AttachedObjects::RegisteredFactory sSpectralWorkerKey{
+   []( WavacityProject &project ){
       return std::make_shared< SpectralDataDialogWorker >( project );
    }
 };
 
 AttachedWindows::RegisteredFactory sSpectralDataDialogKey{
-      []( AudacityProject &parent ) -> wxWeakRef< wxWindow > {
+      []( WavacityProject &parent ) -> wxWeakRef< wxWindow > {
          return safenew SpectralDataDialog( parent );
       }
 };
 
-SpectralDataDialog &SpectralDataDialog::Get( AudacityProject &project )
+SpectralDataDialog &SpectralDataDialog::Get( WavacityProject &project )
 {
    // Ensure existence of the dialog
    return static_cast<SpectralDataDialog&>(
       GetAttachedWindows(project).Get( sSpectralDataDialogKey ) );
 }
 
-SpectralDataDialog *SpectralDataDialog::Find( AudacityProject *pProject )
+SpectralDataDialog *SpectralDataDialog::Find( WavacityProject *pProject )
 {
    // Return a pointer to the dialog only if it exists
    return pProject
@@ -368,7 +368,7 @@ SpectralDataDialog *SpectralDataDialog::Find( AudacityProject *pProject )
 // 1. ProjectSettings change event listened by Worker::OnToolChanged()
 // 2. In Worker::OnToolChanged(), get Dialog from AttachedWindows and invoke Show()
 // 3. Dialog::OnApply() listens to the apply button in Dialog, which calculates and applies the effect
-SpectralDataDialogWorker::SpectralDataDialogWorker(AudacityProject &project)
+SpectralDataDialogWorker::SpectralDataDialogWorker(WavacityProject &project)
    : mProject{ project }
 {
    mSettingsSubscription = ProjectSettings::Get(project)
@@ -425,7 +425,7 @@ static bool HasVisibleSpectralView(WaveTrack *wt)
    return false;
 }
 
-static unsigned CountVisibleSpectralViews( AudacityProject &project )
+static unsigned CountVisibleSpectralViews( WavacityProject &project )
 {
    const auto range = TrackList::Get(project).Any< WaveTrack >();
    return std::count_if( range.begin(), range.end(), HasVisibleSpectralView );
@@ -495,7 +495,7 @@ MenuRegistry::AttachedItem sAttachment{
       OnSpectralEditingPanel,
       AlwaysEnabledFlag,
       Options{}
-         .CheckTest( [](AudacityProject &project) {
+         .CheckTest( [](WavacityProject &project) {
             // Find not Get to avoid creating the dialog if not yet done
             auto pDialog = SpectralDataDialog::Find(&project);
             return pDialog && pDialog->IsShown();

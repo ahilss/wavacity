@@ -22,7 +22,7 @@
 *//*******************************************************************//**
 
 \class ProgressDialog
-\brief Custom progress dialog with Audacity specific semantics.
+\brief Custom progress dialog with Wavacity specific semantics.
 
 *//**********************************************************************/
 
@@ -1693,7 +1693,7 @@ bool ProgressDialog::ConfirmAction(const TranslatableString & sPrompt,
       return true;
    }
 
-   AudacityMessageDialog dlgMessage(
+   WavacityMessageDialog dlgMessage(
       this,
       sPrompt,
       sTitle,

@@ -11,8 +11,8 @@
   laid out.
 
 **********************************************************************/
-#ifndef __AUDACITY_TIME_TEXT_CTRL__
-#define __AUDACITY_TIME_TEXT_CTRL__
+#ifndef __WAVACITY_TIME_TEXT_CTRL__
+#define __WAVACITY_TIME_TEXT_CTRL__
 
 #include "NumericConverter.h"
 
@@ -26,12 +26,12 @@
 // One event type for each type of control.  Event is raised when a control
 // changes its format.  Owners of controls of the same type can listen and
 // update their formats to agree.
-DECLARE_EXPORTED_EVENT_TYPE(AUDACITY_DLL_API, EVT_TIMETEXTCTRL_UPDATED, -1);
-DECLARE_EXPORTED_EVENT_TYPE(AUDACITY_DLL_API, EVT_FREQUENCYTEXTCTRL_UPDATED, -1);
-DECLARE_EXPORTED_EVENT_TYPE(AUDACITY_DLL_API, EVT_BANDWIDTHTEXTCTRL_UPDATED,
+DECLARE_EXPORTED_EVENT_TYPE(WAVACITY_DLL_API, EVT_TIMETEXTCTRL_UPDATED, -1);
+DECLARE_EXPORTED_EVENT_TYPE(WAVACITY_DLL_API, EVT_FREQUENCYTEXTCTRL_UPDATED, -1);
+DECLARE_EXPORTED_EVENT_TYPE(WAVACITY_DLL_API, EVT_BANDWIDTHTEXTCTRL_UPDATED,
                             -1);
 
-class AUDACITY_DLL_API NumericTextCtrl final
+class WAVACITY_DLL_API NumericTextCtrl final
    : public wxControl, public NumericConverter
 {
    friend class NumericTextCtrlAx;
@@ -180,4 +180,4 @@ private:
    DECLARE_EVENT_TABLE()
 };
 
-#endif // __AUDACITY_TIME_TEXT_CTRL__
+#endif // __WAVACITY_TIME_TEXT_CTRL__

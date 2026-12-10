@@ -24,7 +24,7 @@
 #include "CommandContext.h"
 #include "MenuRegistry.h"
 #include "../prefs/PrefsDialog.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "HelpSystem.h"
 
 #include "FrameStatisticsDialog.h"
@@ -49,7 +49,7 @@ class QuickFixDialog : public wxDialogWrapper
 public:
    using PrefSetter = std::function< void() > ;
 
-   QuickFixDialog(wxWindow * pParent, AudacityProject &project);
+   QuickFixDialog(wxWindow * pParent, WavacityProject &project);
    void Populate();
    void PopulateOrExchange(ShuttleGui & S);
    void AddStuck( ShuttleGui & S, bool & bBool,
@@ -61,7 +61,7 @@ public:
    void OnHelp(const ManualPageID &Str);
    void OnFix(const PrefSetter &setter, wxWindowID id);
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    int mItem;
    bool mbSyncLocked;
@@ -79,7 +79,7 @@ BEGIN_EVENT_TABLE(QuickFixDialog, wxDialogWrapper)
    EVT_BUTTON(wxID_CANCEL,                                        QuickFixDialog::OnCancel)
 END_EVENT_TABLE();
 
-QuickFixDialog::QuickFixDialog(wxWindow * pParent, AudacityProject &project) :
+QuickFixDialog::QuickFixDialog(wxWindow * pParent, WavacityProject &project) :
       wxDialogWrapper(pParent, wxID_ANY, XO("Do you have these problems?"),
             wxDefaultPosition, wxDefaultSize,
             wxDEFAULT_DIALOG_STYLE )
@@ -155,7 +155,7 @@ void QuickFixDialog::PopulateOrExchange(ShuttleGui & S)
          mItem = -1;
 
          auto defaultAction =
-         [](AudacityProject *pProject, BoolSetting &setting){ return
+         [](WavacityProject *pProject, BoolSetting &setting){ return
             [pProject, &setting]{
                setting.Reset();
                gPrefs->Flush();
@@ -266,12 +266,12 @@ void OnManual(const CommandContext &context)
       L"Main_Page");
 }
 
-void OnAudacitySupport(const CommandContext &context)
+void OnWavacitySupport(const CommandContext &context)
 {
    auto &project = context.project;
    HelpSystem::ShowHelp(
       &GetProjectFrame( project ),
-      L"Audacity_Support");
+      L"Wavacity_Support");
 }
 
 void OnAudioDeviceInfo(const CommandContext &context)
@@ -407,7 +407,7 @@ void OnAbout(const CommandContext &context)
 
 // Only does the update checks if it's an ALPHA build and not disabled by
 // preferences.
-void MayCheckForUpdates(AudacityProject &project)
+void MayCheckForUpdates(WavacityProject &project)
 {
 #ifdef IS_ALPHA
    OnCheckForUpdates(project);
@@ -428,7 +428,7 @@ auto HelpMenu()
             AlwaysEnabledFlag ),
          Command( wxT("Manual"), XXO("&Manual"), OnManual,
             AlwaysEnabledFlag ),
-         Command( wxT("AudacitySupport"), XXO("Audacity &Support"), OnAudacitySupport,
+         Command( wxT("WavacitySupport"), XXO("Wavacity &Support"), OnWavacitySupport,
             AlwaysEnabledFlag )
    #if 0
       ),
@@ -486,7 +486,7 @@ auto HelpMenu()
             AlwaysEnabledFlag ),
       #endif
    #endif
-         Command( wxT("About"), XXO("&About Audacity"), OnAbout,
+         Command( wxT("About"), XXO("&About Wavacity"), OnAbout,
             AlwaysEnabledFlag )
       )
    ) };

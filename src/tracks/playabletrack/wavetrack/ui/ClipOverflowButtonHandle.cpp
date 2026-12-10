@@ -27,7 +27,7 @@
 namespace
 {
 void SelectInterval(
-   AudacityProject& project, const WaveTrack::Interval& interval)
+   WavacityProject& project, const WaveTrack::Interval& interval)
 {
    auto& viewInfo = ViewInfo::Get(project);
    viewInfo.selectedRegion.setTimes(
@@ -53,7 +53,7 @@ void ClipOverflowButtonHandle::DoDraw(const wxRect& rect, wxDC& dc)
 }
 
 UIHandle::Result ClipOverflowButtonHandle::DoRelease(
-   const TrackPanelMouseEvent& event, AudacityProject* pProject,
+   const TrackPanelMouseEvent& event, WavacityProject* pProject,
    wxWindow* pParent)
 {
    if (const auto cell = mCell.lock())
@@ -66,7 +66,7 @@ UIHandle::Result ClipOverflowButtonHandle::DoRelease(
 }
 
 HitTestPreview ClipOverflowButtonHandle::Preview(
-   const TrackPanelMouseState& state, AudacityProject* pProject)
+   const TrackPanelMouseState& state, WavacityProject* pProject)
 {
    return { XO("Click to open clip context menu."), nullptr };
 }

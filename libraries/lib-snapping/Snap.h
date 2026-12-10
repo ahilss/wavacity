@@ -12,14 +12,14 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SNAP__
-#define __AUDACITY_SNAP__
+#ifndef __WAVACITY_SNAP__
+#define __WAVACITY_SNAP__
 
 #include <vector>
 #include <wx/defs.h>
 #include "ComponentInterfaceSymbol.h"
 
-class AudacityProject;
+class WavacityProject;
 class Track;
 class TrackList;
 class ZoomInfo;
@@ -56,7 +56,7 @@ class SNAPPING_API SnapManager
 {
 public:
    //! Construct only for specified candidate points
-   SnapManager(const AudacityProject &project,
+   SnapManager(const WavacityProject &project,
                SnapPointArray candidates,
                const ZoomInfo &zoomInfo,
                bool noTimeSnap = false,
@@ -64,7 +64,7 @@ public:
 
    //! Construct for (optionally) specified points, plus significant points
    //! on the tracks in the given list
-   SnapManager(const AudacityProject &project,
+   SnapManager(const WavacityProject &project,
                const TrackList &tracks,
                const ZoomInfo &zoomInfo,
                SnapPointArray candidates = {},
@@ -93,7 +93,7 @@ private:
 
 private:
 
-   const AudacityProject *mProject;
+   const WavacityProject *mProject;
    const ZoomInfo *mZoomInfo;
    int mPixelTolerance;
    bool mNoTimeSnap;

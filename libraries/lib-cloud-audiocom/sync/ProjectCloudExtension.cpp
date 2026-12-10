@@ -43,7 +43,7 @@ namespace audacity::cloud::audiocom::sync
 namespace
 {
 const AttachedProjectObjects::RegisteredFactory key {
-   [](AudacityProject& project)
+   [](WavacityProject& project)
    { return std::make_shared<ProjectCloudExtension>(project); }
 };
 } // namespace
@@ -105,7 +105,7 @@ struct ProjectCloudExtension::CloudStatusChangedNotifier final :
    std::recursive_mutex ObserverMutex;
 };
 
-ProjectCloudExtension::ProjectCloudExtension(AudacityProject& project)
+ProjectCloudExtension::ProjectCloudExtension(WavacityProject& project)
     : mProject { project }
     , mProjectPathChangedSubscription { ProjectFileIO::Get(project).Subscribe(
          [this](auto message)
@@ -122,15 +122,15 @@ ProjectCloudExtension::ProjectCloudExtension(AudacityProject& project)
 
 ProjectCloudExtension::~ProjectCloudExtension() = default;
 
-ProjectCloudExtension& ProjectCloudExtension::Get(AudacityProject& project)
+ProjectCloudExtension& ProjectCloudExtension::Get(WavacityProject& project)
 {
    return project.AttachedObjects::Get<ProjectCloudExtension&>(key);
 }
 
 const ProjectCloudExtension&
-ProjectCloudExtension::Get(const AudacityProject& project)
+ProjectCloudExtension::Get(const WavacityProject& project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
 bool ProjectCloudExtension::IsCloudProject() const
@@ -450,7 +450,7 @@ void ProjectCloudExtension::OnUpdateSaved(const ProjectSerializer& serializer)
          false);
 }
 
-std::weak_ptr<AudacityProject> ProjectCloudExtension::GetProject() const
+std::weak_ptr<WavacityProject> ProjectCloudExtension::GetProject() const
 {
    return mProject.weak_from_this();
 }

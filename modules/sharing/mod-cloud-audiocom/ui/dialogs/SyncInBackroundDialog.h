@@ -17,7 +17,7 @@ namespace audacity::cloud::audiocom::sync
 class SyncInBackroundDialog final : public AudioComDialogBase
 {
 public:
-   explicit SyncInBackroundDialog(const AudacityProject* project);
+   explicit SyncInBackroundDialog(const WavacityProject* project);
 
    static DialogButtonIdentifier OkIdentifier();
 };

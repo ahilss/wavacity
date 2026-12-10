@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_SELECT_FILE__
-#define __AUDACITY_SELECT_FILE__
+#ifndef __WAVACITY_SELECT_FILE__
+#define __WAVACITY_SELECT_FILE__
 
 #include "Identifier.h" // for FilePath
 #include <functional>

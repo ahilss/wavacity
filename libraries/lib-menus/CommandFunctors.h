@@ -1,16 +1,16 @@
 //
 //  CommandFunctors.h
-//  Audacity
+//  Wavacity
 //
 //  Created by Paul Licameli on 4/22/16.
 //
 //
 
-#ifndef __AUDACITY_COMMAND_FUNCTORS__
-#define __AUDACITY_COMMAND_FUNCTORS__
+#ifndef __WAVACITY_COMMAND_FUNCTORS__
+#define __WAVACITY_COMMAND_FUNCTORS__
 
-class AudacityProject;
-class AudacityApp;
+class WavacityProject;
+class WavacityApp;
 class CommandContext;
 
 // Forward-declaring this type before including wx/event.h causes strange
@@ -32,9 +32,9 @@ class CommandContext;
 using CommandHandlerObject = wxEvtHandler;
 
 // First of two functions registered with each command: an extractor
-// of the handler object from the AudacityProject, or null
+// of the handler object from the WavacityProject, or null
 using CommandHandlerFinder =
-   std::function< CommandHandlerObject&(AudacityProject &) >;
+   std::function< CommandHandlerObject&(WavacityProject &) >;
 
 // Second of two function pointers registered with each command: a pointer
 // to a member function of the handler object, or a pointer to a non-member

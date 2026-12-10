@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_RECORDING_PREFS__
-#define __AUDACITY_RECORDING_PREFS__
+#ifndef __WAVACITY_RECORDING_PREFS__
+#define __WAVACITY_RECORDING_PREFS__
 
 
 

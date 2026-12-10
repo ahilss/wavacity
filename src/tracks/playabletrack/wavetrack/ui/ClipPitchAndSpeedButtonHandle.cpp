@@ -116,7 +116,7 @@ ClipPitchAndSpeedButtonHandle::ClipPitchAndSpeedButtonHandle(
 }
 
 UIHandle::Result ClipPitchAndSpeedButtonHandle::DoRelease(
-   const TrackPanelMouseEvent& event, AudacityProject* pProject,
+   const TrackPanelMouseEvent& event, WavacityProject* pProject,
    wxWindow* pParent)
 {
    if (event.event.CmdDown())
@@ -159,7 +159,7 @@ UIHandle::Result ClipPitchAndSpeedButtonHandle::DoRelease(
 }
 
 HitTestPreview ClipPitchAndSpeedButtonHandle::Preview(
-   const TrackPanelMouseState& state, AudacityProject* pProject)
+   const TrackPanelMouseState& state, WavacityProject* pProject)
 {
    const auto ctrlDown = state.state.CmdDown();
    const bool macOs = wxPlatformInfo::Get().GetOperatingSystemId() & wxOS_MAC;

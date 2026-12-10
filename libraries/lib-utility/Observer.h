@@ -8,8 +8,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_OBSERVER__
-#define __AUDACITY_OBSERVER__
+#ifndef __WAVACITY_OBSERVER__
+#define __WAVACITY_OBSERVER__
 
 #include <cassert>
 #include <functional>

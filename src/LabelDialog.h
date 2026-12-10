@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LABELDIALOG__
-#define __AUDACITY_LABELDIALOG__
+#ifndef __WAVACITY_LABELDIALOG__
+#define __WAVACITY_LABELDIALOG__
 
 #include <vector>
 #include <wx/defs.h>
@@ -19,7 +19,7 @@
 
 class wxArrayString;
 class wxGridEvent;
-class AudacityProject;
+class WavacityProject;
 class ChoiceEditor;
 class Grid;
 class NumericEditor;
@@ -37,7 +37,7 @@ class LabelDialog final : public wxDialogWrapper
  public:
 
    LabelDialog(wxWindow *parent,
-               AudacityProject &project,
+               WavacityProject &project,
                TrackList *tracks,
 
                // if NULL edit all tracks, else this one only:
@@ -92,7 +92,7 @@ class LabelDialog final : public wxDialogWrapper
 
  private:
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    Grid *mGrid;
    ChoiceEditor *mChoiceEditor;

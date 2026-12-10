@@ -98,6 +98,6 @@ set( LIBRARIES
    $<$<BOOL:${USE_SBSMS}>:libsbsms>
    $<$<BOOL:${USE_SOUNDTOUCH}>:soundtouch>
 )
-audacity_library( lib-builtin-effects "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-builtin-effects "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

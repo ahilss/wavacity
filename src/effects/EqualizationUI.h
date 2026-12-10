@@ -10,8 +10,8 @@
   Paul Licameli split from Equalization.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_EFFECT_EQUALIZATION_UI__
-#define __AUDACITY_EFFECT_EQUALIZATION_UI__
+#ifndef __WAVACITY_EFFECT_EQUALIZATION_UI__
+#define __WAVACITY_EFFECT_EQUALIZATION_UI__
 
 #include "EffectPlugin.h"
 #include "EqualizationBandSliders.h"

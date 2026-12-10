@@ -8,15 +8,15 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PLAY_INDICATOR_OVERLAY__
-#define __AUDACITY_PLAY_INDICATOR_OVERLAY__
+#ifndef __WAVACITY_PLAY_INDICATOR_OVERLAY__
+#define __WAVACITY_PLAY_INDICATOR_OVERLAY__
 
 #include <memory>
 #include "ClientData.h"
 #include "../../widgets/Overlay.h" // to inherit
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 
 
 // Common class for overlaying track panel or ruler
@@ -25,7 +25,7 @@ class PlayIndicatorOverlayBase
    , public ClientData::Base
 {
 public:
-   PlayIndicatorOverlayBase(AudacityProject *project, bool isMaster);
+   PlayIndicatorOverlayBase(WavacityProject *project, bool isMaster);
    virtual ~PlayIndicatorOverlayBase();
 
    void Update(int newIndicatorX) { mNewIndicatorX = newIndicatorX; }
@@ -37,7 +37,7 @@ private:
 
 protected:
 
-   AudacityProject *const mProject;
+   WavacityProject *const mProject;
    const bool mIsMaster;
    int mLastIndicatorX { -1 };
    int mNewIndicatorX { -1 };
@@ -50,7 +50,7 @@ class PlayIndicatorOverlay final : public PlayIndicatorOverlayBase
 {
 public:
    explicit
-   PlayIndicatorOverlay(AudacityProject *project);
+   PlayIndicatorOverlay(WavacityProject *project);
 
 private:
    void OnTimer(Observer::Message);

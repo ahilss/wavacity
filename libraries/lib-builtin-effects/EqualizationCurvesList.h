@@ -10,8 +10,8 @@
   Paul Licameli split from Equalization.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_EQUALIZATION_CURVES_LIST__
-#define __AUDACITY_EQUALIZATION_CURVES_LIST__
+#ifndef __WAVACITY_EQUALIZATION_CURVES_LIST__
+#define __WAVACITY_EQUALIZATION_CURVES_LIST__
 
 #include "EqualizationCurves.h"
 

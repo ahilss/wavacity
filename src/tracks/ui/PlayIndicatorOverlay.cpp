@@ -41,7 +41,7 @@ namespace {
    enum { IndicatorMediumWidth = 13 };
 }
 
-PlayIndicatorOverlayBase::PlayIndicatorOverlayBase(AudacityProject *project, bool isMaster)
+PlayIndicatorOverlayBase::PlayIndicatorOverlayBase(WavacityProject *project, bool isMaster)
 : mProject(project)
 , mIsMaster(isMaster)
 {
@@ -59,7 +59,7 @@ unsigned PlayIndicatorOverlayBase::SequenceNumber() const
 namespace {
 // Returns the appropriate bitmap, and panel-relative coordinates for its
 // upper left corner.
-std::pair< wxPoint, wxBitmap > GetIndicatorBitmap( AudacityProject &project,
+std::pair< wxPoint, wxBitmap > GetIndicatorBitmap( WavacityProject &project,
    wxCoord xx, bool playing)
 {
    wxBitmap & bmp = theTheme.Bitmap(
@@ -133,8 +133,8 @@ void PlayIndicatorOverlayBase::Draw(OverlayPanel &panel, wxDC &dc)
       wxASSERT(false);
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
-  []( AudacityProject &parent ){
+static const WavacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
+  []( WavacityProject &parent ){
      auto result = std::make_shared< PlayIndicatorOverlay >( &parent );
      TrackPanel::Get( parent ).AddOverlay( result );
      return result;
@@ -143,7 +143,7 @@ static const AudacityProject::AttachedObjects::RegisteredFactory sOverlayKey{
 
 void RegisterPlayIndicatorOverlay() {}
 
-PlayIndicatorOverlay::PlayIndicatorOverlay(AudacityProject *project)
+PlayIndicatorOverlay::PlayIndicatorOverlay(WavacityProject *project)
 : PlayIndicatorOverlayBase(project, true)
 {
    mSubscription = ProjectWindow::Get( *mProject )

@@ -12,15 +12,15 @@ Paul Licameli split from GUIPrefs.cpp
 
 #include "FileNames.h"
 #include "Languages.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 #include <wx/app.h>
 
 wxString GUISettings::SetLang( const wxString & lang )
 {
-   auto result = Languages::SetLang(FileNames::AudacityPathList(), lang);
+   auto result = Languages::SetLang(FileNames::WavacityPathList(), lang);
    if (!(lang.empty() || lang == L"System") && result != lang)
-      ::AudacityMessageBox(
+      ::WavacityMessageBox(
          XO("Language \"%s\" is unknown").Format( lang ) );
 
 #ifdef EXPERIMENTAL_CEE_NUMBERS_OPTION

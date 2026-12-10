@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EDIT_TOOLBAR__
-#define __AUDACITY_EDIT_TOOLBAR__
+#ifndef __WAVACITY_EDIT_TOOLBAR__
+#define __WAVACITY_EDIT_TOOLBAR__
 
 #include <wx/defs.h>
 
@@ -33,7 +33,7 @@ class EditToolBar final : public ToolBar {
 
    static Identifier ID();
 
-   EditToolBar( AudacityProject &project );
+   EditToolBar( WavacityProject &project );
    virtual ~EditToolBar();
 
    void Create(wxWindow *parent) override;

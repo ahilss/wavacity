@@ -4,12 +4,12 @@ Audacity: A Digital Audio Editor
 
 ProjectManager.h
 
-Paul Licameli split from AudacityProject.h
+Paul Licameli split from WavacityProject.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_MANAGER__
-#define __AUDACITY_PROJECT_MANAGER__
+#ifndef __WAVACITY_PROJECT_MANAGER__
+#define __WAVACITY_PROJECT_MANAGER__
 
 #include <memory>
 
@@ -21,7 +21,7 @@ Paul Licameli split from AudacityProject.h
 class wxTimer;
 class wxTimerEvent;
 
-class AudacityProject;
+class WavacityProject;
 struct AudioIOStartStreamOptions;
 
 using StatusBarField = Identifier;
@@ -30,28 +30,28 @@ enum class ProjectFileIOMessage : int;
 ///\brief Object associated with a project for high-level management of the
 /// project's lifetime, including creation, destruction, opening from file,
 /// importing, pushing undo states, and reverting to saved states
-class AUDACITY_DLL_API ProjectManager final
+class WAVACITY_DLL_API ProjectManager final
    : public wxEvtHandler
    , public ClientData::Base
 {
 public:
-   static ProjectManager &Get( AudacityProject &project );
-   static const ProjectManager &Get( const AudacityProject &project );
+   static ProjectManager &Get( WavacityProject &project );
+   static const ProjectManager &Get( const WavacityProject &project );
 
-   explicit ProjectManager( AudacityProject &project );
+   explicit ProjectManager( WavacityProject &project );
    ProjectManager( const ProjectManager & ) = delete;
    ProjectManager &operator=( const ProjectManager & ) = delete;
    ~ProjectManager() override;
 
    // This is the factory for projects:
-   static AudacityProject *New();
+   static WavacityProject *New();
 
    // The function that imports files can act as a factory too, and for that
    // reason remains in this class, not in ProjectFileManager
-   static void OpenFiles(AudacityProject *proj);
+   static void OpenFiles(WavacityProject *proj);
 
    //! False when it is unsafe to overwrite proj with contents of an .aup3 file
-   static bool SafeToOpenProjectInto(AudacityProject &proj);
+   static bool SafeToOpenProjectInto(WavacityProject &proj);
 
    //! Callable object that supplies the `chooser` argument of ProjectFileManager::OpenFile
    /*!
@@ -69,7 +69,7 @@ public:
        @param reuseNonemptyProject if true, may reuse the given project when nonempty,
        but only if importing (not for a project file)
        */
-      ProjectChooser( AudacityProject *pProject, bool reuseNonemptyProject )
+      ProjectChooser( WavacityProject *pProject, bool reuseNonemptyProject )
          : mpGivenProject{ pProject }
          , mReuseNonemptyProject{ reuseNonemptyProject }
       {}
@@ -78,27 +78,27 @@ public:
       //! Destroy any fresh project, or rollback the existing project, unless committed
       ~ProjectChooser();
       //! May create a fresh project
-      AudacityProject &operator() ( bool openingProjectFile );
+      WavacityProject &operator() ( bool openingProjectFile );
       //! Commit the creation of any fresh project or changes to the existing project
       void Commit();
 
    private:
-      AudacityProject *mpGivenProject;
-      AudacityProject *mpUsedProject = nullptr;
+      WavacityProject *mpGivenProject;
+      WavacityProject *mpUsedProject = nullptr;
       bool mReuseNonemptyProject;
    };
 
-   //! Open a file into an AudacityProject, returning the project, or nullptr for failure
+   //! Open a file into a WavacityProject, returning the project, or nullptr for failure
    /*!
     If an exception escapes this function, no projects are created.
     @param pGivenProject if not null, a project that may be reused
-    @param fileNameArg path to the file to open; not always an Audacity project file, may be an import
+    @param fileNameArg path to the file to open; not always a Wavacity project file, may be an import
     @param addtohistory whether to add .aup3 files to the MRU list (but always done for imports)
     @param reuseNonemptyProject if true, may reuse the given project when nonempty,
        but only if importing (not for a project file)
     */
-   static AudacityProject *OpenProject(
-      AudacityProject *pGivenProject,
+   static WavacityProject *OpenProject(
+      WavacityProject *pGivenProject,
       const FilePath &fileNameArg, bool addtohistory, bool reuseNonemptyProject);
 
    void ResetProjectToEmpty();
@@ -125,7 +125,7 @@ private:
    void RestartTimer();
 
    // non-static data members
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    std::unique_ptr<wxTimer> mTimer;
 

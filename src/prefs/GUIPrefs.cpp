@@ -38,7 +38,7 @@
 #include "WaveformSettings.h"
 
 GUIPrefs::GUIPrefs(wxWindow * parent, wxWindowID winid)
-/* i18n-hint: refers to Audacity's user interface settings */
+/* i18n-hint: refers to Wavacity's user interface settings */
 :  PrefsPanel(parent, winid, XC("Interface", "GUI"))
 {
    Populate();
@@ -67,7 +67,7 @@ void GUIPrefs::Populate()
 {
    // First any pre-processing for constructing the GUI.
    Languages::GetLanguages(
-      FileNames::AudacityPathList(), mLangCodes, mLangNames);
+      FileNames::WavacityPathList(), mLangCodes, mLangNames);
 
    WaveformSettings::GetRangeChoices(
       &mRangeChoices, &mRangeCodes, &mDefaultRangeIndex);
@@ -205,7 +205,7 @@ BoolSetting& ShowClippingPref()
 
 namespace{
 PrefsPanel::Registration sAttachment{ "GUI",
-   [](wxWindow *parent, wxWindowID winid, AudacityProject *)
+   [](wxWindow *parent, wxWindowID winid, WavacityProject *)
    {
       wxASSERT(parent); // to justify safenew
       return safenew GUIPrefs(parent, winid);

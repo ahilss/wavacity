@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SENTRYERRORDIALOG__
-#define __AUDACITY_SENTRYERRORDIALOG__
+#ifndef __WAVACITY_SENTRYERRORDIALOG__
+#define __WAVACITY_SENTRYERRORDIALOG__
 
 #include <memory>
 
@@ -29,7 +29,7 @@ class Report;
 class wxTextCtrl;
 
 //! A dialog, that has "Send", "Don't send" and help buttons.
-/*! This dialog is used in place of error dialogs for Audacity errors
+/*! This dialog is used in place of error dialogs for Wavacity errors
     when Sentry reporting is enabled.
 */
 class ErrorReportDialog final : public wxDialogWrapper
@@ -59,4 +59,4 @@ private:
    DECLARE_EVENT_TABLE()
 };
 
-#endif // __AUDACITY_SENTRYERRORDIALOG__
+#endif // __WAVACITY_SENTRYERRORDIALOG__

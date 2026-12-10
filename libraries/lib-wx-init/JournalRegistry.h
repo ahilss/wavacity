@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_JOURNAL_REGISTRY__
-#define __AUDACITY_JOURNAL_REGISTRY__
+#ifndef __WAVACITY_JOURNAL_REGISTRY__
+#define __WAVACITY_JOURNAL_REGISTRY__
 
 #include <functional>
 #include <unordered_map>

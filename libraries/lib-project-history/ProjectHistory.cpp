@@ -13,20 +13,20 @@ Paul Licameli split from ProjectManager.cpp
 #include "Project.h"
 #include "UndoManager.h"
 
-static AudacityProject::AttachedObjects::RegisteredFactory sProjectHistoryKey {
-   []( AudacityProject &project ) {
+static WavacityProject::AttachedObjects::RegisteredFactory sProjectHistoryKey {
+   []( WavacityProject &project ) {
       return std::make_shared< ProjectHistory >( project );
    }
 };
 
-ProjectHistory &ProjectHistory::Get( AudacityProject &project )
+ProjectHistory &ProjectHistory::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectHistory >( sProjectHistoryKey );
 }
 
-const ProjectHistory &ProjectHistory::Get( const AudacityProject &project )
+const ProjectHistory &ProjectHistory::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
 ProjectHistory::~ProjectHistory() = default;

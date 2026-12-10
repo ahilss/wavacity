@@ -10,8 +10,8 @@
   Paul Licameli split from Equalization.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_EFFECT_EQUALIZATION_CURVES__
-#define __AUDACITY_EFFECT_EQUALIZATION_CURVES__
+#ifndef __WAVACITY_EFFECT_EQUALIZATION_CURVES__
+#define __WAVACITY_EFFECT_EQUALIZATION_CURVES__
 
 #include "XMLTagHandler.h"
 

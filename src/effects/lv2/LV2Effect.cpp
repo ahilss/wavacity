@@ -35,7 +35,7 @@
 #include <wx/evtloop.h>
 #endif
 
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 #if defined(__WXGTK__)
 #include <gtk/gtk.h>
@@ -81,7 +81,7 @@ std::unique_ptr<EffectEditor> LV2Effect::PopulateUI(const EffectPlugin &,
       // features are needed to make the suil_instance
       myInstance.MakeWrapper(settings, mProjectRate, nullptr);
    if (!pWrapper) {
-      AudacityMessageBox( XO("Couldn't instantiate effect") );
+      WavacityMessageBox( XO("Couldn't instantiate effect") );
       return nullptr;
    }
 

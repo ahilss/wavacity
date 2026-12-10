@@ -17,19 +17,19 @@
 
 static const AttachedProjectObjects::RegisteredFactory key
 {
-   [](AudacityProject &project)
+   [](WavacityProject &project)
    { return std::make_shared<ProjectTimeSignature>(); }
 };
 
-ProjectTimeSignature& ProjectTimeSignature::Get(AudacityProject& project)
+ProjectTimeSignature& ProjectTimeSignature::Get(WavacityProject& project)
 {
    return project.AttachedObjects::Get<ProjectTimeSignature&>(key);
 }
 
 const ProjectTimeSignature&
-ProjectTimeSignature::Get(const AudacityProject& project)
+ProjectTimeSignature::Get(const WavacityProject& project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
 ProjectTimeSignature::ProjectTimeSignature()
@@ -116,7 +116,7 @@ void ProjectTimeSignature::PublishSignatureChange()
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-   [](const AudacityProject &project, XMLWriter &xmlFile){
+   [](const WavacityProject &project, XMLWriter &xmlFile){
    auto& formats = ProjectTimeSignature::Get(project);
       xmlFile.WriteAttr(wxT("time_signature_tempo"), formats.GetTempo());
       xmlFile.WriteAttr(wxT("time_signature_upper"), formats.GetUpperTimeSignature());
@@ -126,7 +126,7 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 
 static ProjectFileIORegistry::AttributeReaderEntries entries {
    // Just a pointer to function, but needing overload resolution as non-const:
-   (ProjectTimeSignature & (*)(AudacityProject&)) & ProjectTimeSignature::Get,
+   (ProjectTimeSignature & (*)(WavacityProject&)) & ProjectTimeSignature::Get,
    {
       { "time_signature_tempo", [](auto& signature, auto value)
         { signature.SetTempo(value.Get(BeatsPerMinute.Read())); } },

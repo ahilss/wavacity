@@ -15,7 +15,7 @@
 TransactionScopeImpl::~TransactionScopeImpl() = default;
 
 TransactionScope::TransactionScope(
-   AudacityProject &project, const char *name)
+   WavacityProject &project, const char *name)
 :  mName(name)
 {
    mpImpl = Factory::Call(project);

@@ -4,7 +4,7 @@ Audacity: A Digital Audio Editor
 
 ProjectAudioIO.h
 
-Paul Licameli split from AudacityProject.h
+Paul Licameli split from WavacityProject.h
 
 **********************************************************************/
 
@@ -18,7 +18,7 @@ Paul Licameli split from AudacityProject.h
 
 #include <atomic>
 #include <memory>
-class AudacityProject;
+class WavacityProject;
 struct AudioIOStartStreamOptions;
 class Meter;
 
@@ -33,7 +33,7 @@ class AUDIO_IO_API ProjectAudioIO final
 public:
    //! Default factory function ignores the second argument
    static AudioIOStartStreamOptions
-   DefaultOptionsFactory(AudacityProject &project, bool newDefaults);
+   DefaultOptionsFactory(WavacityProject &project, bool newDefaults);
 
    //! Global hook making AudioIOStartStreamOptions for a project, which
    //! has a non-trivial default implementation
@@ -43,16 +43,16 @@ public:
 
    //! Invoke the global hook, supplying a default argument
    static AudioIOStartStreamOptions GetDefaultOptions(
-      AudacityProject &project,
+      WavacityProject &project,
       bool newDefaults = false /*!< if true, policy is meant to respond to
          looping region; but specifying that is outside this library's scope
       */
    );
 
-   static ProjectAudioIO &Get( AudacityProject &project );
-   static const ProjectAudioIO &Get( const AudacityProject &project );
+   static ProjectAudioIO &Get( WavacityProject &project );
+   static const ProjectAudioIO &Get( const WavacityProject &project );
 
-   explicit ProjectAudioIO( AudacityProject &project );
+   explicit ProjectAudioIO( WavacityProject &project );
    ProjectAudioIO( const ProjectAudioIO & ) = delete;
    ProjectAudioIO &operator=( const ProjectAudioIO & ) = delete;
    ~ProjectAudioIO();
@@ -74,7 +74,7 @@ public:
    void SetPlaySpeed( double value );
 
 private:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    // Project owned meters
    std::shared_ptr<Meter> mPlaybackMeter;

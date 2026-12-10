@@ -8,7 +8,7 @@ cmake_minimum_required( VERSION 3.15 )
 # If building with GNU compiler, then must be 4.9 or later.
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
     CMAKE_CXX_COMPILER_VERSION VERSION_LESS "4.9")
-   message(FATAL_ERROR "Audacity requires at least GCC 4.9")
+   message(FATAL_ERROR "Wavacity requires at least GCC 4.9")
 endif ()
 
 if( EXISTS "${CMAKE_SOURCE_DIR}/cmake-proxies/cmake-modules/Variables.cmake" )
@@ -16,39 +16,39 @@ if( EXISTS "${CMAKE_SOURCE_DIR}/cmake-proxies/cmake-modules/Variables.cmake" )
 endif()
 
 # We only do alpha builds, beta builds, and release versions.
-# Most of the time we're in development, so AUDACITY_BUILD_LEVEL should be
+# Most of the time we're in development, so WAVACITY_BUILD_LEVEL should be
 # defined to 0.
 # Its value may be more than 0 for pre-release "Beta" builds that differ only
 # in the welcome screen, and hiding of some development menu commands, but
 # still link to the alpha manual online.
 
 # Set this value to 0 for alpha, 1 for beta, 2 for release builds
-if( NOT DEFINED AUDACITY_BUILD_LEVEL )
-   set( AUDACITY_BUILD_LEVEL 0 CACHE STRING "0 for alpha, 1 for beta, 2 for release builds" )
+if( NOT DEFINED WAVACITY_BUILD_LEVEL )
+   set( WAVACITY_BUILD_LEVEL 0 CACHE STRING "0 for alpha, 1 for beta, 2 for release builds" )
 endif()
 
-# The Audacity version
+# The Wavacity version
 # Increment as appropriate after release of a new version, and set back
-# AUDACITY_BUILD_LEVEL to 0
-set( AUDACITY_VERSION 3 )
-set( AUDACITY_RELEASE 7 )
-set( AUDACITY_REVISION 9 )
-set( AUDACITY_MODLEVEL 0 )
-string( JOIN "," AUDACITY_PROJECT_FORMAT_VERSION
-   ${AUDACITY_VERSION} ${AUDACITY_RELEASE} ${AUDACITY_REVISION} ${AUDACITY_MODLEVEL} )
+# WAVACITY_BUILD_LEVEL to 0
+set( WAVACITY_VERSION 3 )
+set( WAVACITY_RELEASE 7 )
+set( WAVACITY_REVISION 9 )
+set( WAVACITY_MODLEVEL 0 )
+string( JOIN "," WAVACITY_PROJECT_FORMAT_VERSION
+   ${WAVACITY_VERSION} ${WAVACITY_RELEASE} ${WAVACITY_REVISION} ${WAVACITY_MODLEVEL} )
 if( WASM )
-   set( AUDACITY_VERSION 0 )
-   set( AUDACITY_RELEASE 1 )
-   set( AUDACITY_REVISION 37 )
+   set( WAVACITY_VERSION 0 )
+   set( WAVACITY_RELEASE 1 )
+   set( WAVACITY_REVISION 37 )
 endif()
 
 string( TIMESTAMP __TDATE__ "%Y%m%d" )
-if( AUDACITY_BUILD_LEVEL EQUAL 0 )
-   set( AUDACITY_SUFFIX "-alpha-${__TDATE__}" )
-elseif(  AUDACITY_BUILD_LEVEL EQUAL 1 )
-   set( AUDACITY_SUFFIX "-beta-${__TDATE__}" )
+if( WAVACITY_BUILD_LEVEL EQUAL 0 )
+   set( WAVACITY_SUFFIX "-alpha-${__TDATE__}" )
+elseif(  WAVACITY_BUILD_LEVEL EQUAL 1 )
+   set( WAVACITY_SUFFIX "-beta-${__TDATE__}" )
 else()
-   set( AUDACITY_SUFFIX "" )
+   set( WAVACITY_SUFFIX "" )
 endif()
 
 # Don't allow in-source builds...no real reason, just
@@ -127,9 +127,9 @@ endif()
 
 # Add our module path
 # CMAKE_BINARY_DIR is required for Conan to work
-set( AUDACITY_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake-proxies/cmake-modules")
+set( WAVACITY_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake-proxies/cmake-modules")
 set( CMAKE_MODULE_PATH
-   ${AUDACITY_MODULE_PATH}
+   ${WAVACITY_MODULE_PATH}
    ${CMAKE_MODULE_PATH}
 )
 
@@ -156,10 +156,10 @@ if( CCACHE_PROGRAM )
 endif()
 
 # Define option() prefix
-set( _OPT "audacity_" )
+set( _OPT "wavacity_" )
 
 # Our very own project
-project( Audacity )
+project( Wavacity )
 
 if( APPLE )
    # XCode 14 no longer allows building unsigned binaries.
@@ -183,9 +183,9 @@ if( APPLE )
 endif()
 
 # Load our functions/macros
-include( AudacityFunctions )
+include( WavacityFunctions )
 
-set_from_env(AUDACITY_ARCH_LABEL) # e.g. x86_64
+set_from_env(WAVACITY_ARCH_LABEL) # e.g. x86_64
 
 cmd_option( ${_OPT}crashreport_backend
             "Crashreport engine [crashpad (default), breakpad]"
@@ -235,11 +235,11 @@ cmd_option( ${_OPT}obey_system_dependencies
 )
 
 cmd_option( ${_OPT}has_networking
-   "Build networking features into Audacity"
+   "Build networking features into Wavacity"
    Off)
 
 cmd_option( ${_OPT}has_url_schemes_support
-   "Build custom URL schemes support into Audacity"
+   "Build custom URL schemes support into Wavacity"
    Off)
 
 include( CMakeDependentOption )
@@ -254,7 +254,7 @@ cmake_dependent_option(
 
 cmake_dependent_option(
    ${_OPT}has_audiocom_upload
-   "Enables uploading of Audacity recordings to Audio.com"
+   "Enables uploading of Wavacity recordings to Audio.com"
    Off
    "${_OPT}has_networking"
    Off
@@ -262,14 +262,14 @@ cmake_dependent_option(
 
 cmake_dependent_option(
    ${_OPT}has_updates_check
-   "Build updates checking features into Audacity"
+   "Build updates checking features into Wavacity"
    On
    "${_OPT}has_networking"
    Off
 )
 
 option(${_OPT}has_vst3
-    "Enable support for VST3 plug-ins in Audacity"
+    "Enable support for VST3 plug-ins in Wavacity"
     On
 )
 
@@ -311,7 +311,7 @@ option(
 
 cmake_dependent_option(
    ${_OPT}has_crashreports
-   "Enables crash reporting for Audacity"
+   "Enables crash reporting for Wavacity"
    On
    "${_OPT}has_networking;DEFINED CRASH_REPORT_URL"
    Off
@@ -400,7 +400,7 @@ if( GIT_FOUND )
 
       file(WRITE
          "${CMAKE_BINARY_DIR}/Variables.cmake"
-         "set( AUDACITY_BUILD_LEVEL ${AUDACITY_BUILD_LEVEL} )\nset( AUDACITY_REV_LONG \"${GIT_COMMIT_LONG}\" )\nset( AUDACITY_REV_TIME \"${GIT_COMMIT_TIME}\" )\n"
+         "set( WAVACITY_BUILD_LEVEL ${WAVACITY_BUILD_LEVEL} )\nset( WAVACITY_REV_LONG \"${GIT_COMMIT_LONG}\" )\nset( WAVACITY_REV_TIME \"${GIT_COMMIT_TIME}\" )\n"
       )
    endif()
 endif()
@@ -411,7 +411,7 @@ message( STATUS )
 set_property( GLOBAL PROPERTY USE_FOLDERS ON )
 
 if( CMAKE_GENERATOR MATCHES "Visual Studio" )
-   # Make sure Audacity is the startup project
+   # Make sure Wavacity is the startup project
    set_directory_properties(
       PROPERTIES
          VS_STARTUP_PROJECT "${CMAKE_PROJECT_NAME}"
@@ -446,8 +446,8 @@ set( _DEST "${_DESTDIR}" )
 set( INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}" )
 set( _LIBDIR "${CMAKE_INSTALL_LIBDIR}" )
 set( _DATADIR "${CMAKE_INSTALL_DATADIR}" )
-set( _PKGLIB "${_LIBDIR}/audacity" )
-set( _PKGDATA "${_DATADIR}/audacity/" )
+set( _PKGLIB "${_LIBDIR}/wavacity" )
+set( _PKGDATA "${_DATADIR}/wavacity/" )
 set( _MANDIR "${CMAKE_INSTALL_MANDIR}" )
 set( _MODDIR "${_PKGLIB}/modules" )
 set( _EXEDIR "${CMAKE_INSTALL_BINDIR}" )
@@ -460,7 +460,7 @@ set( CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE )
 
 # Adjust them for the Mac
 if( CMAKE_SYSTEM_NAME MATCHES "Darwin" )
-   set( _APPDIR "Audacity.app/Contents" )
+   set( _APPDIR "Wavacity.app/Contents" )
    set( _DEST "${_DESTDIR}/${_APPDIR}" )
    set( _EXEDIR "${_APPDIR}/MacOS" )
    set( _MODDIR "${_APPDIR}/modules" )
@@ -598,23 +598,23 @@ if( NOT CMAKE_INSTALL_LIBDIR STREQUAL "lib" AND NOT EXISTS "${CMAKE_BINARY_DIR}/
    file( CREATE_LINK "${CMAKE_BINARY_DIR}/lib" "${CMAKE_BINARY_DIR}/lib64" SYMBOLIC )
 endif()
 
-# Define Audacity's name
+# Define Wavacity's name
 if( CMAKE_SYSTEM_NAME MATCHES "Darwin|Windows" )
-   set( AUDACITY_NAME "Audacity" )
+   set( WAVACITY_NAME "Wavacity" )
 else()
-   set( AUDACITY_NAME "audacity" )
+   set( WAVACITY_NAME "wavacity" )
 endif()
 
 # Create short and full version strings
-set( AUDACITY_DIST_VERSION ${AUDACITY_VERSION}.${AUDACITY_RELEASE}.${AUDACITY_REVISION} )
-set( AUDACITY_INFO_VERSION ${AUDACITY_VERSION}.${AUDACITY_RELEASE}.${AUDACITY_REVISION}.${AUDACITY_MODLEVEL} )
+set( WAVACITY_DIST_VERSION ${WAVACITY_VERSION}.${WAVACITY_RELEASE}.${WAVACITY_REVISION} )
+set( WAVACITY_INFO_VERSION ${WAVACITY_VERSION}.${WAVACITY_RELEASE}.${WAVACITY_REVISION}.${WAVACITY_MODLEVEL} )
 
 if( WASM )
    include( "${CMAKE_SOURCE_DIR}/emscripten/libs/wavacity/WasmDependencies.cmake" )
 else()
-   include( AudacityDependencies )
+   include( WavacityDependencies )
 endif()
-include( AudacityTesting )
+include( WavacityTesting )
 # define EXPERIMENTAL flags
 # Do this before consistency checks for added third-party libraries
 include( "src/Experimental.cmake" )
@@ -640,14 +640,14 @@ add_subdirectory( "cmake-proxies" )
 
 # This libraries have 3d party dependencies.
 # Moreover, portmixer is only available as a part of
-# Audacity source tree now.
-cmd_option( ${_OPT}use_portmixer "Build PortMixer support into Audacity" On)
+# Wavacity source tree now.
+cmd_option( ${_OPT}use_portmixer "Build PortMixer support into Wavacity" On)
 if( ${_OPT}use_portmixer )
    set(USE_PORTMIXER Yes)
    add_subdirectory( "lib-src/portmixer" )
 endif()
 
-cmd_option( ${_OPT}use_nyquist "Build Nyquist support into Audacity" On)
+cmd_option( ${_OPT}use_nyquist "Build Nyquist support into Wavacity" On)
 if( ${_OPT}use_nyquist )
    set(USE_NYQUIST Yes)
    add_subdirectory( "lib-src/libnyquist" )
@@ -707,13 +707,13 @@ endif()
 
 # Generate config file
 if( CMAKE_SYSTEM_NAME MATCHES "Windows" )
-   configure_file( src/audacity_config.h.in src/private/configwin.h )
+   configure_file( src/wavacity_config.h.in src/private/configwin.h )
 elseif( CMAKE_SYSTEM_NAME MATCHES "Darwin" )
    set( HAVE_VISIBILITY 1 )
-   configure_file( src/audacity_config.h.in src/private/configmac.h )
+   configure_file( src/wavacity_config.h.in src/private/configmac.h )
 else()
    set( HAVE_VISIBILITY 1 )
-   configure_file( src/audacity_config.h.in src/private/configunix.h )
+   configure_file( src/wavacity_config.h.in src/private/configunix.h )
 endif()
 
 # Generate a picture of module dependencies
@@ -747,7 +747,7 @@ cmake_dependent_option(
 )
 
 if( ${_OPT}perform_codesign )
-   include( AudacityCodeSigning )
+   include( WavacityCodeSigning )
 endif()
 
 #
@@ -762,7 +762,7 @@ cmd_option( ${_OPT}package_manual
 # Variables, that are common for all package targets
 
 if( CMAKE_SYSTEM_NAME MATCHES "Windows" )
-   include( AudacityInnoSetup )
+   include( WavacityInnoSetup )
 endif()
 
 # Uncomment what follows for symbol values.

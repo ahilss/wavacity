@@ -10,8 +10,8 @@
   Paul Licameli split from Equalization.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_EQUALIZATION_PARAMETERS__
-#define __AUDACITY_EQUALIZATION_PARAMETERS__
+#ifndef __WAVACITY_EQUALIZATION_PARAMETERS__
+#define __WAVACITY_EQUALIZATION_PARAMETERS__
 
 #include "ShuttleAutomation.h"
 

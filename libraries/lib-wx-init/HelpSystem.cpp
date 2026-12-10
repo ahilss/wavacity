@@ -54,7 +54,7 @@ const wxString HelpSystem::HelpServerManDir = wxT("/man/");
 
 #endif
 
-const wxString HelpSystem::AudacitySupportHostname = wxT("support.audacityteam.org");
+const wxString HelpSystem::WavacitySupportHostname = wxT("support.audacityteam.org");
 
 const wxString HelpSystem::LocalHelpManDir = wxT("/man/");
 
@@ -76,7 +76,7 @@ public:
 #if !wxCHECK_VERSION(3, 0, 0)
       MakeModal( false );
 #endif
-      // On Windows, for some odd reason, the Audacity window will be sent to
+      // On Windows, for some odd reason, the Wavacity window will be sent to
       // the back.  So, make sure that doesn't happen.
       GetParent()->Raise();
    }
@@ -208,10 +208,10 @@ void HelpSystem::ShowHtmlText(wxWindow *pParent,
    // If this section (providing an icon) causes compilation errors on linux, comment it out for now.
    // it will just mean that the icon is missing.  Works OK on Windows.
    #ifdef __WXMSW__
-   wxIcon ic{ wxICON(AudacityLogo) };
+   wxIcon ic{ wxICON(WavacityLogo) };
    #else
    wxIcon ic{};
-      ic.CopyFromBitmap(theTheme.Bitmap(bmpAudacityLogo48x48));
+      ic.CopyFromBitmap(theTheme.Bitmap(bmpWavacityLogo48x48));
    #endif
    pFrame->SetIcon( ic );
    // -- END of ICON stuff -----
@@ -343,7 +343,7 @@ void HelpSystem::ShowHelp(wxWindow *parent,
       anchor = wxT("");
    }
    // The wiki pages are transformed to static HTML by
-   // scripts/mw2html_audacity/mw2html.py
+   // scripts/mw2html_wavacity/mw2html.py
    // The name is first transformed to lower case, then all
    // 'special characters' are replaced by underscores. Spaces are
    // transformed to "+".
@@ -361,10 +361,10 @@ void HelpSystem::ShowHelp(wxWindow *parent,
       localHelpPage = wxFileName(FileNames::HtmlHelpDir(), releasePageName).GetFullPath();
       webHelpPath = L"https://" + HelpSystem::HelpHostname + HelpSystem::HelpServerHomeDir;
    }
-    else if (releasePageName == L"Audacity_Support")
+    else if (releasePageName == L"Wavacity_Support")
    {
       releasePageName = "";
-      webHelpPath = L"https://" + HelpSystem::AudacitySupportHostname;
+      webHelpPath = L"https://" + HelpSystem::WavacitySupportHostname;
    }
    else if (releasePageName == L"Quick_Help")
    {
@@ -413,7 +413,7 @@ void HelpSystem::ShowHelp(wxWindow *parent,
    }
 
 #ifdef __WXWASM__
-   webHelpPage = webHelpPath + "?category=help&page=" + releasePageName + "&anchor=" + anchor + "&app_version=" + AUDACITY_VERSION_STRING;
+   webHelpPage = webHelpPath + "?category=help&page=" + releasePageName + "&anchor=" + anchor + "&app_version=" + WAVACITY_VERSION_STRING;
 #else
    webHelpPage = webHelpPath + releasePageName;
 

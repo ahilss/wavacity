@@ -10,8 +10,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY__LV2__UTILS__
-#define __AUDACITY__LV2__UTILS__
+#ifndef __WAVACITY__LV2__UTILS__
+#define __WAVACITY__LV2__UTILS__
 
 #include <memory>
 #include <wx/string.h>

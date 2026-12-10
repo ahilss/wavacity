@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TIME_TOOLBAR__
-#define __AUDACITY_TIME_TOOLBAR__
+#ifndef __WAVACITY_TIME_TOOLBAR__
+#define __WAVACITY_TIME_TOOLBAR__
 
 #include <wx/defs.h>
 
@@ -25,13 +25,13 @@ class TimeToolBar final : public ToolBar
 public:
    static Identifier ID();
 
-   TimeToolBar(AudacityProject &project);
+   TimeToolBar(WavacityProject &project);
    virtual ~TimeToolBar();
    
    DockID DefaultDockID() const override;
 
-   static TimeToolBar &Get(AudacityProject &project);
-   static const TimeToolBar &Get(const AudacityProject &project);
+   static TimeToolBar &Get(WavacityProject &project);
+   static const TimeToolBar &Get(const WavacityProject &project);
    
    void Populate() override;
    void Repaint(wxDC * WXUNUSED(dc)) override {};

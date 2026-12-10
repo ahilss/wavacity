@@ -13,21 +13,21 @@
 #include <memory>
 #include <optional>
 
-class AudacityProject;
+class WavacityProject;
 
 //! A context in which formatter operates
 /*!
  * This class is used to pass additional information to the formatter,
- * allowing AudacityProject to be an optional dependency
+ * allowing WavacityProject to be an optional dependency
  */
 class NUMERIC_FORMATS_API FormatterContext final
 {
-   explicit FormatterContext(const AudacityProject& project);
+   explicit FormatterContext(const WavacityProject& project);
    explicit FormatterContext(double sampleRate);
    
 public:
    static FormatterContext EmptyContext();
-   static FormatterContext ProjectContext(const AudacityProject& project);
+   static FormatterContext ProjectContext(const WavacityProject& project);
    static FormatterContext SampleRateContext(double sampleRate);
 
    FormatterContext() = default;
@@ -46,13 +46,13 @@ public:
     */
    bool HasProject() const;
    //! Returns a potentially null pointer to the project
-   std::shared_ptr<const AudacityProject> GetProject() const;
+   std::shared_ptr<const WavacityProject> GetProject() const;
    //! Returns true if it is possible to get a sample rate from this context
    bool HasSampleRate() const;
    //! Returns a sample rate from this context
    double GetSampleRate(double defaultSampleRate = 44100.0) const;
 
 private:
-   std::weak_ptr<const AudacityProject> mProject;
+   std::weak_ptr<const WavacityProject> mProject;
    std::optional<double> mProjectRate;
 };

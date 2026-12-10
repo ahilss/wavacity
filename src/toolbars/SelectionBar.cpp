@@ -130,7 +130,7 @@ Identifier SelectionBar::ID()
    return wxT("Selection");
 }
 
-SelectionBar::SelectionBar( AudacityProject &project )
+SelectionBar::SelectionBar( WavacityProject &project )
 : ToolBar(project, XO("Selection"), ID()),
   mRate(0.0),
   mStart(0.0), mEnd(0.0), mLength(0.0), mCenter(0.0),
@@ -142,7 +142,7 @@ SelectionBar::SelectionBar( AudacityProject &project )
    // depend on it.  Otherwise, division-by-zero floating point exceptions
    // will occur.
    // Refer to bug #462 for a scenario where the division-by-zero causes
-   // Audacity to fail.
+   // Wavacity to fail.
    // We expect mRate to be set from the project later.
    mRate = ProjectRate::Get(project).GetRate();
 
@@ -164,15 +164,15 @@ ToolBar::DockID SelectionBar::DefaultDockID() const
    return BotDockID;
 }
 
-SelectionBar &SelectionBar::Get( AudacityProject &project )
+SelectionBar &SelectionBar::Get( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<SelectionBar*>(toolManager.GetToolBar(ID()));
 }
 
-const SelectionBar &SelectionBar::Get( const AudacityProject &project )
+const SelectionBar &SelectionBar::Get( const WavacityProject &project )
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 void SelectionBar::Create(wxWindow * parent)
@@ -664,7 +664,7 @@ void SelectionBar::FitToTimeControls()
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew SelectionBar{ project } }; }
 };
 

@@ -29,7 +29,7 @@ LabelTrackControls::~LabelTrackControls()
 
 std::vector<UIHandlePtr> LabelTrackControls::HitTest
 (const TrackPanelMouseState & state,
- const AudacityProject *pProject)
+ const WavacityProject *pProject)
 {
    return CommonTrackControls::HitTest(state, pProject);
 }

@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WXFILENAMEWRAPPER__
-#define __AUDACITY_WXFILENAMEWRAPPER__
+#ifndef __WAVACITY_WXFILENAMEWRAPPER__
+#define __WAVACITY_WXFILENAMEWRAPPER__
 
 class wxArrayString;
 

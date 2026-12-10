@@ -12,8 +12,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_INSTANCE__
-#define __AUDACITY_LV2_INSTANCE__
+#ifndef __WAVACITY_LV2_INSTANCE__
+#define __WAVACITY_LV2_INSTANCE__
 
 
 #if USE_LV2

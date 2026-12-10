@@ -65,7 +65,7 @@ T GetResult(std::future<T>& future)
 }
 
 
-AudacityProject* GetTargetProject()
+WavacityProject* GetTargetProject()
 {
    auto project = GetActiveProject().lock();
    if (!project || !ProjectManager::SafeToOpenProjectInto(*project)) {
@@ -74,7 +74,7 @@ AudacityProject* GetTargetProject()
    return project.get();
 }
 
-void FixupProject(AudacityProject& project, const wxString& title)
+void FixupProject(WavacityProject& project, const wxString& title)
 {
    auto tracks = TrackList::Get(project).Any<WaveTrack>();
 
@@ -93,7 +93,7 @@ void FixupProject(AudacityProject& project, const wxString& title)
 
 }
 
-AudacityProject* OpenAudioFromCloud(std::string_view audioId) {
+WavacityProject* OpenAudioFromCloud(std::string_view audioId) {
    ASSERT_MAIN_THREAD();
 
    auto authResult =

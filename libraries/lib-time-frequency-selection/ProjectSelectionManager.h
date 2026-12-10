@@ -8,15 +8,15 @@ Paul Licameli split from ProjectManager.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_SELECTION_MANAGER__
-#define __AUDACITY_PROJECT_SELECTION_MANAGER__
+#ifndef __WAVACITY_PROJECT_SELECTION_MANAGER__
+#define __WAVACITY_PROJECT_SELECTION_MANAGER__
 
 #include "ClientData.h" // to inherit
 #include "Observer.h"
 #include "ComponentInterfaceSymbol.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 struct ProjectNumericFormatsEvent;
 
 //! This object is useful mostly as an observer of others in the project
@@ -29,10 +29,10 @@ class TIME_FREQUENCY_SELECTION_API ProjectSelectionManager final
    : public ClientData::Base
 {
 public:
-   static ProjectSelectionManager &Get( AudacityProject &project );
-   static const ProjectSelectionManager &Get( const AudacityProject &project );
+   static ProjectSelectionManager &Get( WavacityProject &project );
+   static const ProjectSelectionManager &Get( const WavacityProject &project );
 
-   explicit ProjectSelectionManager(AudacityProject &project);
+   explicit ProjectSelectionManager(WavacityProject &project);
    ProjectSelectionManager(const ProjectSelectionManager &) = delete;
    ProjectSelectionManager &operator=(
       const ProjectSelectionManager &) = delete;
@@ -55,7 +55,7 @@ private:
    void SnapSelection();
 
    Observer::Subscription mFormatsSubscription;
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
    Observer::Subscription mSnappingChangedSubscription;
    Observer::Subscription mTimeSignatureChangedSubscription;

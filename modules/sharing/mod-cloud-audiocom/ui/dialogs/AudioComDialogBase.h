@@ -18,7 +18,7 @@
 #include "TranslatableString.h"
 #include "wxPanelWrapper.h"
 
-class AudacityProject;
+class WavacityProject;
 
 class wxBoxSizer;
 
@@ -50,7 +50,7 @@ protected:
    };
 
    AudioComDialogBase(
-      const AudacityProject* project,
+      const WavacityProject* project,
       const DialogIdentifier& optionalPrefsIdentifier = {},
       DialogMode dialogMode                           = DialogMode::Saving);
 
@@ -77,7 +77,7 @@ protected:
    void EndDialog(DialogButtonIdentifier identifier);
 
 private:
-   const AudacityProject* mProject;
+   const WavacityProject* mProject;
    DialogIdentifier mOptionalPrefsIdentifier;
 
    wxBoxSizer* mDialogSizer;

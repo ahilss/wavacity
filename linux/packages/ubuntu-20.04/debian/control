@@ -1,4 +1,4 @@
-Source: audacity
+Source: wavacity
 Section: sound
 Priority: optional
 Maintainer:
@@ -51,9 +51,9 @@ Build-Depends: cmake,
 Homepage: https://www.audacityteam.org/
 Rules-Requires-Root: no
 
-Package: audacity
+Package: wavacity
 Architecture: amd64
 Depends: ${misc:Depends},
          ${shlibs:Depends}
-Description: Audacity is a multi-track audio editor for Linux/Unix, MacOS and
+Description: Wavacity is a multi-track audio editor for Linux/Unix, MacOS and
  Windows.

@@ -39,8 +39,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CONFIGINTERFACE_H__
-#define __AUDACITY_CONFIGINTERFACE_H__
+#ifndef __WAVACITY_CONFIGINTERFACE_H__
+#define __WAVACITY_CONFIGINTERFACE_H__
 
 #include "Identifier.h"
 #include <functional>
@@ -123,4 +123,4 @@ MODULE_MANAGER_API bool RemoveConfig( const EffectDefinitionInterface &ident,
 
 }
 
-#endif // __AUDACITY_CONFIGINTERFACE_H__
+#endif // __WAVACITY_CONFIGINTERFACE_H__

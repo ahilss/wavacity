@@ -8,17 +8,17 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MODULE_SETTINGS__
-#define __AUDACITY_MODULE_SETTINGS__
+#ifndef __WAVACITY_MODULE_SETTINGS__
+#define __WAVACITY_MODULE_SETTINGS__
 
 #include "Identifier.h"
 
 enum {
    kModuleDisabled = 0,
    kModuleEnabled = 1,
-   kModuleAsk = 2,     // Will ask, each time, when audacity starts.
-   kModuleFailed = 3,  // Audacity thinks this is a bad module.
-   kModuleNew = 4      // Audacity will ask once, and remember the answer.
+   kModuleAsk = 2,     // Will ask, each time, when wavacity starts.
+   kModuleFailed = 3,  // Wavacity thinks this is a bad module.
+   kModuleNew = 4      // Wavacity will ask once, and remember the answer.
 };
 
 namespace ModuleSettings {

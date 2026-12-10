@@ -37,21 +37,21 @@ CommonTrackPanelCell::~CommonTrackPanelCell()
 }
 
 HitTestPreview CommonTrackPanelCell::DefaultPreview
-(const TrackPanelMouseState &, const AudacityProject *)
+(const TrackPanelMouseState &, const WavacityProject *)
 {
    static wxCursor defaultCursor{ wxCURSOR_ARROW };
    return { {}, &defaultCursor, {} };
 }
 
 auto CommonTrackPanelCell::GetMenuItems(
-   const wxRect&, const wxPoint *, AudacityProject * )
+   const wxRect&, const wxPoint *, WavacityProject * )
       -> std::vector<MenuItem>
 {
    return {};
 }
 
 unsigned CommonTrackPanelCell::DoContextMenu( const wxRect &rect,
-   wxWindow *pParent, const wxPoint *pPoint, AudacityProject *const pProject)
+   wxWindow *pParent, const wxPoint *pPoint, WavacityProject *const pProject)
 {
    auto items = GetMenuItems(rect, pPoint, pProject);
    if (items.empty())
@@ -136,7 +136,7 @@ unsigned CommonTrackPanelCell::DoContextMenu( const wxRect &rect,
 }
 
 unsigned CommonTrackPanelCell::HandleWheelRotation
-(const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+(const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    auto &hook = MouseWheelHook::Get();
    return hook ? hook( evt, pProject ) : RefreshCode::Cancelled;

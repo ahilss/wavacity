@@ -10,4 +10,4 @@ set( MODULES
    mod-script-pipe
 )
 
-audacity_module_subdirectory("${MODULES}")
+wavacity_module_subdirectory("${MODULES}")

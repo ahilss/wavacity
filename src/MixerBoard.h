@@ -11,8 +11,8 @@
 
 
 
-#ifndef __AUDACITY_MIXER_BOARD__
-#define __AUDACITY_MIXER_BOARD__
+#ifndef __WAVACITY_MIXER_BOARD__
+#define __WAVACITY_MIXER_BOARD__
 
 #include <wx/frame.h> // to inherit
 #include <wx/scrolwin.h> // to inherit
@@ -64,7 +64,7 @@ public:
 };
 
 
-class AudacityProject;
+class WavacityProject;
 class MeterPanel;
 class MixerBoard;
 
@@ -82,7 +82,7 @@ class MixerTrackCluster final : public wxPanelWrapper
 {
 public:
    MixerTrackCluster(wxWindow* parent,
-      MixerBoard* grandParent, AudacityProject* project,
+      MixerBoard* grandParent, WavacityProject* project,
       PlayableTrack &track,
       const wxPoint& pos = wxDefaultPosition,
       const wxSize& size = wxDefaultSize);
@@ -134,7 +134,7 @@ public:
 
 private:
    MixerBoard* mMixerBoard;
-   AudacityProject* mProject;
+   WavacityProject* mProject;
 
    // controls
    auStaticText* mStaticText_TrackName;
@@ -174,7 +174,7 @@ using MusicalInstrumentArray = std::vector<std::unique_ptr<MusicalInstrument>>;
 class MixerBoardScrolledWindow final : public wxScrolledWindow
 {
 public:
-   MixerBoardScrolledWindow(AudacityProject* project,
+   MixerBoardScrolledWindow(WavacityProject* project,
                               MixerBoard* parent, wxWindowID id = -1,
                               const wxPoint& pos = wxDefaultPosition,
                               const wxSize& size = wxDefaultSize,
@@ -186,7 +186,7 @@ private:
 
 private:
    MixerBoard* mMixerBoard;
-   AudacityProject* mProject;
+   WavacityProject* mProject;
 
 public:
    DECLARE_EVENT_TABLE()
@@ -201,7 +201,7 @@ class MixerBoard final : public wxWindow, private PrefsListener
    friend class MixerBoardFrame;
 
 public:
-   MixerBoard(AudacityProject* pProject,
+   MixerBoard(WavacityProject* pProject,
                wxFrame* parent,
                const wxPoint& pos = wxDefaultPosition,
                const wxSize& size = wxDefaultSize);
@@ -261,7 +261,7 @@ private:
    std::vector<MixerTrackCluster*> mMixerTrackClusters;
 
    MusicalInstrumentArray     mMusicalInstruments;
-   AudacityProject*           mProject;
+   WavacityProject*           mProject;
    MixerBoardScrolledWindow*  mScrolledWindow; // Holds the MixerTrackClusters and handles scrolling.
    double                     mPrevT1;
    TrackList*                 mTracks;
@@ -277,10 +277,10 @@ class MixerBoardFrame final
    , public TopLevelKeystrokeHandlingWindow
 {
 public:
-   MixerBoardFrame(AudacityProject* parent);
+   MixerBoardFrame(WavacityProject* parent);
    virtual ~MixerBoardFrame();
 
-   void Recreate(AudacityProject *pProject);
+   void Recreate(WavacityProject *pProject);
 
 private:
    // event handlers
@@ -292,7 +292,7 @@ private:
    void SetWindowTitle();
 
    Observer::Subscription mTitleChangeSubscription;
-   AudacityProject *mProject;
+   WavacityProject *mProject;
 public:
    MixerBoard* mMixerBoard;
 
@@ -300,6 +300,6 @@ public:
    DECLARE_EVENT_TABLE()
 };
 
-#endif // __AUDACITY_MIXER_BOARD__
+#endif // __WAVACITY_MIXER_BOARD__
 
 

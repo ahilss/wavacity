@@ -6,7 +6,7 @@
 
   James Crook
 
-  Audacity is free software.
+  Wavacity is free software.
   This file is licensed under the wxWidgets license, see License.txt
 
 *****************************************************************//**

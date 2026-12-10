@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_BRUSH_HANDLE__
-#define __AUDACITY_BRUSH_HANDLE__
+#ifndef __WAVACITY_BRUSH_HANDLE__
+#define __WAVACITY_BRUSH_HANDLE__
 
 #include <vector>
 #include "ProjectSettings.h"
@@ -17,7 +17,7 @@ Paul Licameli split from TrackPanel.cpp
 #include "../../UIHandle.h"
 #include "SelectedRegion.h"
 
-class AudacityProject;
+class WavacityProject;
 class SelectionStateChanger;
 class SpectrumAnalyst;
 class Track;
@@ -27,7 +27,7 @@ class ViewInfo;
 class WaveTrack;
 class wxMouseState;
 
-class AUDACITY_DLL_API BrushHandle : public UIHandle
+class WAVACITY_DLL_API BrushHandle : public UIHandle
 {
    BrushHandle(const BrushHandle&);
 
@@ -37,7 +37,7 @@ public:
    class StateSaver {
    public:
       virtual ~StateSaver();
-      virtual void Init( AudacityProject &project, bool clearAll ) = 0;
+      virtual void Init( WavacityProject &project, bool clearAll ) = 0;
 
       void Commit()
       {
@@ -64,27 +64,27 @@ public:
 
    bool IsDragging() const override;
 
-   void Enter(bool forward, AudacityProject *pProject) override;
+   void Enter(bool forward, WavacityProject *pProject) override;
 
-   bool Escape(AudacityProject *pProject) override;
+   bool Escape(WavacityProject *pProject) override;
 
    void HandleHopBinData(int hopNum, int freqBinNum);
 
    Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject)
+      (const TrackPanelMouseState &state, WavacityProject *pProject)
       override;
 
    Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
        wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject*) override;
+   Result Cancel(WavacityProject*) override;
 
 private:
    std::shared_ptr<StateSaver> mpStateSaver;

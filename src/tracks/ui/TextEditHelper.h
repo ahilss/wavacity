@@ -19,7 +19,7 @@
 class wxDC;
 class wxMouseEvent;
 
-class AudacityProject;
+class WavacityProject;
 class TextEditDelegate;
 class Track;
 
@@ -30,10 +30,10 @@ public:
 
     virtual ~TextEditDelegate();
 
-    virtual void OnTextEditFinished(AudacityProject* project, const wxString& text) = 0;
-    virtual void OnTextEditCancelled(AudacityProject* project) = 0;
-    virtual void OnTextModified(AudacityProject* project, const wxString& text) = 0;
-    virtual void OnTextContextMenu(AudacityProject* project, const wxPoint& position) = 0;
+    virtual void OnTextEditFinished(WavacityProject* project, const wxString& text) = 0;
+    virtual void OnTextEditCancelled(WavacityProject* project) = 0;
+    virtual void OnTextModified(WavacityProject* project, const wxString& text) = 0;
+    virtual void OnTextContextMenu(WavacityProject* project, const wxPoint& position) = 0;
 
 };
 
@@ -73,8 +73,8 @@ public:
     void SetTextColor(const wxColor& textColor);
     void SetTextSelectionColor(const wxColor& textSelectionColor);
 
-    void Cancel(AudacityProject* project);
-    void Finish(AudacityProject* project);
+    void Cancel(WavacityProject* project);
+    void Finish(WavacityProject* project);
 
     std::pair<int, int> GetSelection() const;
     void SetSelection(int from, int to);
@@ -82,18 +82,18 @@ public:
     bool IsSelectionEmpty();
 
     bool CaptureKey(int keyCode, int mods);
-    bool OnKeyDown(int keyCode, int mods, AudacityProject* project);
-    bool OnChar(int charCode, AudacityProject* project);
+    bool OnKeyDown(int keyCode, int mods, WavacityProject* project);
+    bool OnChar(int charCode, WavacityProject* project);
 
-    bool OnClick(const wxMouseEvent& event, AudacityProject* project);
-    bool OnDrag(const wxMouseEvent& event, AudacityProject* project);
-    bool OnRelease(const wxMouseEvent& event, AudacityProject* project);
+    bool OnClick(const wxMouseEvent& event, WavacityProject* project);
+    bool OnDrag(const wxMouseEvent& event, WavacityProject* project);
+    bool OnRelease(const wxMouseEvent& event, WavacityProject* project);
 
     bool Draw(wxDC& dc, const wxRect& rect);
 
-    bool CutSelectedText(AudacityProject& project);
-    bool CopySelectedText(AudacityProject& project);
-    bool PasteSelectedText(AudacityProject& project);
+    bool CutSelectedText(WavacityProject& project);
+    bool CopySelectedText(WavacityProject& project);
+    bool PasteSelectedText(WavacityProject& project);
 
     bool GetCharPositionX(int index, int* outX);
 
@@ -101,9 +101,9 @@ public:
 
 protected:
 
-    bool HandleDragRelease(const wxMouseEvent& event, AudacityProject* project);
+    bool HandleDragRelease(const wxMouseEvent& event, WavacityProject* project);
 
-    void RemoveSelectedText(AudacityProject* project);
+    void RemoveSelectedText(WavacityProject* project);
     int FindCursorIndex(const wxPoint& point);
     
 };

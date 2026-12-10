@@ -32,7 +32,7 @@ MuteButtonHandle::~MuteButtonHandle()
 }
 
 UIHandle::Result MuteButtonHandle::CommitChanges
-   (const wxMouseEvent &event, AudacityProject *pProject, wxWindow *)
+   (const wxMouseEvent &event, WavacityProject *pProject, wxWindow *)
 {
    auto pTrack = mpTrack.lock();
    if (dynamic_cast<PlayableTrack*>(pTrack.get()))
@@ -42,7 +42,7 @@ UIHandle::Result MuteButtonHandle::CommitChanges
 }
 
 TranslatableString MuteButtonHandle::Tip(
-   const wxMouseState &, AudacityProject &project) const
+   const wxMouseState &, WavacityProject &project) const
 {
    auto name = XO("Mute");
    auto focused =
@@ -58,7 +58,7 @@ TranslatableString MuteButtonHandle::Tip(
 UIHandlePtr MuteButtonHandle::HitTest
 (std::weak_ptr<MuteButtonHandle> &holder,
  const wxMouseState &state, const wxRect &rect,
- const AudacityProject *pProject, const std::shared_ptr<Track> &pTrack)
+ const WavacityProject *pProject, const std::shared_ptr<Track> &pTrack)
 {
    wxRect buttonRect;
    if ( pTrack )
@@ -88,7 +88,7 @@ SoloButtonHandle::~SoloButtonHandle()
 }
 
 UIHandle::Result SoloButtonHandle::CommitChanges
-(const wxMouseEvent &event, AudacityProject *pProject, wxWindow *WXUNUSED(pParent))
+(const wxMouseEvent &event, WavacityProject *pProject, wxWindow *WXUNUSED(pParent))
 {
    auto pTrack = mpTrack.lock();
    if (dynamic_cast<PlayableTrack*>(pTrack.get()))
@@ -98,7 +98,7 @@ UIHandle::Result SoloButtonHandle::CommitChanges
 }
 
 TranslatableString SoloButtonHandle::Tip(
-   const wxMouseState &, AudacityProject &project) const
+   const wxMouseState &, WavacityProject &project) const
 {
    auto name = XO("Solo");
    auto focused =
@@ -114,7 +114,7 @@ TranslatableString SoloButtonHandle::Tip(
 UIHandlePtr SoloButtonHandle::HitTest
 (std::weak_ptr<SoloButtonHandle> &holder,
  const wxMouseState &state, const wxRect &rect,
- const AudacityProject *pProject, const std::shared_ptr<Track> &pTrack)
+ const WavacityProject *pProject, const std::shared_ptr<Track> &pTrack)
 {
    wxRect buttonRect;
    if ( pTrack )
@@ -145,7 +145,7 @@ EffectsButtonHandle::~EffectsButtonHandle()
 }
 
 UIHandle::Result EffectsButtonHandle::CommitChanges
-(const wxMouseEvent &event, AudacityProject *pProject, wxWindow *pParent)
+(const wxMouseEvent &event, WavacityProject *pProject, wxWindow *pParent)
 {
    RealtimeEffectPanel::Get(*pProject).ShowPanel(
       dynamic_cast<SampleTrack *>(mpTrack.lock().get()), true);
@@ -153,7 +153,7 @@ UIHandle::Result EffectsButtonHandle::CommitChanges
 }
 
 TranslatableString EffectsButtonHandle::Tip(
-   const wxMouseState &, AudacityProject &project) const
+   const wxMouseState &, WavacityProject &project) const
 {
    auto name = XO("Effects");
    auto focused =
@@ -174,7 +174,7 @@ TranslatableString EffectsButtonHandle::Tip(
 UIHandlePtr EffectsButtonHandle::HitTest
 (std::weak_ptr<EffectsButtonHandle> &holder,
  const wxMouseState &state, const wxRect &rect,
- const AudacityProject *pProject, const std::shared_ptr<Track> &pTrack)
+ const WavacityProject *pProject, const std::shared_ptr<Track> &pTrack)
 {
    wxRect buttonRect;
    if ( pTrack )

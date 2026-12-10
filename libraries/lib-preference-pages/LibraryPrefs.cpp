@@ -127,7 +127,7 @@ bool LibraryPrefs::Commit()
 
 namespace{
 PrefsPanel::Registration sAttachment{ "Library",
-   [](wxWindow *parent, wxWindowID winid, AudacityProject *) -> PrefsPanel *
+   [](wxWindow *parent, wxWindowID winid, WavacityProject *) -> PrefsPanel *
    {
       wxASSERT(parent); // to justify safenew
       if (LibraryPrefs::RegisteredControls::Any())

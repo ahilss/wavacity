@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_SCRUB_UI__
-#define __AUDACITY_SCRUB_UI__
+#ifndef __WAVACITY_SCRUB_UI__
+#define __WAVACITY_SCRUB_UI__
 
 
 

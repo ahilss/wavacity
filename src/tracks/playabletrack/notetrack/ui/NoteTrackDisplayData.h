@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_NOTE_TRACK_DISPLAY_DATA
-#define __AUDACITY_NOTE_TRACK_DISPLAY_DATA
+#ifndef __WAVACITY_NOTE_TRACK_DISPLAY_DATA
+#define __WAVACITY_NOTE_TRACK_DISPLAY_DATA
 
 #include <wx/gdicmn.h>
 #include "NoteTrack.h"
@@ -19,7 +19,7 @@ class Alg_seq;
 class NoteTrack;
 
 /// Persistent data for display of a note track
-class AUDACITY_DLL_API NoteTrackRange final : public NoteTrackAttachment
+class WAVACITY_DLL_API NoteTrackRange final : public NoteTrackAttachment
 {
 public:
    //! Allow mutative access to attached data of a const track

@@ -476,7 +476,7 @@ namespace
 {
 constexpr double minSubdivisionWidth = 12.0;
 
-const AudacityProject& GetProject(const Track& track)
+const WavacityProject& GetProject(const Track& track)
 {
    // Track is expected to have owner
    assert(track.GetOwner());
@@ -504,7 +504,7 @@ struct BeatsGridlinePainter final
    const int64_t notesInBeat;
 
 
-BeatsGridlinePainter(const ZoomInfo& zoomInfo, const AudacityProject& project)
+BeatsGridlinePainter(const ZoomInfo& zoomInfo, const WavacityProject& project)
 noexcept
        : zoomInfo { zoomInfo }
        , enabled { TimeDisplayModePreference.ReadEnum() ==

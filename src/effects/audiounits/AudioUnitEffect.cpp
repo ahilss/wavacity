@@ -44,7 +44,7 @@
 
 #include "SelectFile.h"
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "../../widgets/valnum.h"
 
 //
@@ -55,7 +55,7 @@
 //
 // The advantages of XML format is less chance of failures occurring
 // when exporting.  But, it can take a bit more space per preset int
-// the Audacity settings file.
+// the Wavacity settings file.
 //
 // Using binary for now.  Use kCFPropertyListXMLFormat_v1_0 if XML
 // format is desired.
@@ -171,7 +171,7 @@ void AudioUnitEffect::ExportPresets(
 
    auto msg = Export(GetSettings(settings), path);
    if (!msg.empty())
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Could not export \"%s\" preset\n\n%s").Format(path, msg),
          XO("Export Audio Unit Presets"),
          wxOK | wxCENTRE);
@@ -207,7 +207,7 @@ OptionalMessage AudioUnitEffect::ImportPresets(
 
    auto msg = Import(GetSettings(settings), path);
    if (!msg.empty()) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Could not import \"%s\" preset\n\n%s").Format(path, msg),
          XO("Import Audio Unit Presets"),
          wxOK | wxCENTRE);

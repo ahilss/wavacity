@@ -23,7 +23,7 @@ class SpectralDataManager{
 public:
    SpectralDataManager();
    ~SpectralDataManager();
-   static bool ProcessTracks(AudacityProject &project);
+   static bool ProcessTracks(WavacityProject &project);
    static int FindFrequencySnappingBin(const WaveChannel &channel,
       long long startSC, int hopSize, double threshold, int targetFreqBin);
 

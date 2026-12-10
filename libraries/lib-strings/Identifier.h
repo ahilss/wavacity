@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_IDENTIFIER__
-#define __AUDACITY_IDENTIFIER__
+#ifndef __WAVACITY_IDENTIFIER__
+#define __WAVACITY_IDENTIFIER__
 
 #include <vector>
 #include <wx/string.h>

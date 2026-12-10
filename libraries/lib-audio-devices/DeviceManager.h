@@ -11,12 +11,12 @@
 ******************************************************************//**
 
 \class DeviceManager
-\brief A singleton that manages the audio devices known to Audacity
+\brief A singleton that manages the audio devices known to Wavacity
 
 *//*******************************************************************/
 
-#ifndef __AUDACITY_DEVICEMANAGER__
-#define __AUDACITY_DEVICEMANAGER__
+#ifndef __WAVACITY_DEVICEMANAGER__
+#define __WAVACITY_DEVICEMANAGER__
 
 #include <chrono>
 #include <utility>

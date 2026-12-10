@@ -16,30 +16,30 @@
 
 size_t AllProjects::size() const
 {
-   return gAudacityProjects.size();
+   return gWavacityProjects.size();
 }
 
 auto AllProjects::begin() const -> const_iterator
 {
-   return gAudacityProjects.begin();
+   return gWavacityProjects.begin();
 }
 
 auto AllProjects::end() const -> const_iterator
 {
-   return gAudacityProjects.end();
+   return gWavacityProjects.end();
 }
 
 auto AllProjects::rbegin() const -> const_reverse_iterator
 {
-   return gAudacityProjects.rbegin();
+   return gWavacityProjects.rbegin();
 }
 
 auto AllProjects::rend() const -> const_reverse_iterator
 {
-   return gAudacityProjects.rend();
+   return gWavacityProjects.rend();
 }
 
-auto AllProjects::Remove( AudacityProject &project ) -> value_type
+auto AllProjects::Remove( WavacityProject &project ) -> value_type
 {
    std::lock_guard<std::mutex> guard{ Mutex() };
    auto start = begin(), finish = end(), iter = std::find_if(
@@ -49,7 +49,7 @@ auto AllProjects::Remove( AudacityProject &project ) -> value_type
    if (iter == finish)
       return nullptr;
    auto result = *iter;
-   gAudacityProjects.erase( iter );
+   gWavacityProjects.erase( iter );
    return result;
 }
 
@@ -60,7 +60,7 @@ void AllProjects::Add( const value_type &pProject )
       return;
    }
    std::lock_guard<std::mutex> guard{ Mutex() };
-   gAudacityProjects.push_back( pProject );
+   gWavacityProjects.push_back( pProject );
 }
 
 std::mutex &AllProjects::Mutex()
@@ -69,17 +69,17 @@ std::mutex &AllProjects::Mutex()
    return theMutex;
 }
 
-int AudacityProject::mProjectCounter=0;// global counter.
+int WavacityProject::mProjectCounter=0;// global counter.
 
 /* Define Global Variables */
 //This array holds onto all of the projects currently open
-AllProjects::Container AllProjects::gAudacityProjects;
+AllProjects::Container AllProjects::gWavacityProjects;
 
-std::shared_ptr<AudacityProject> AudacityProject::Create()
+std::shared_ptr<WavacityProject> WavacityProject::Create()
 {
    // Must complete make_shared before using shared_from_this() or
    // weak_from_this()
-   auto result = std::make_shared<AudacityProject>(CreateToken{});
+   auto result = std::make_shared<WavacityProject>(CreateToken{});
    // Only now build the attached objects, which also causes the project window
    // to be built on demand
    result->AttachedObjects::BuildAll();
@@ -88,31 +88,31 @@ std::shared_ptr<AudacityProject> AudacityProject::Create()
    return result;
 }
 
-AudacityProject::AudacityProject(CreateToken)
+WavacityProject::WavacityProject(CreateToken)
 {
    mProjectNo = mProjectCounter++; // Bug 322
 }
 
-AudacityProject::~AudacityProject()
+WavacityProject::~WavacityProject()
 {
 }
 
-const wxString &AudacityProject::GetProjectName() const
+const wxString &WavacityProject::GetProjectName() const
 {
    return mName;
 }
 
-void AudacityProject::SetProjectName(const wxString &name)
+void WavacityProject::SetProjectName(const wxString &name)
 {
    mName = name;
 }
 
-FilePath AudacityProject::GetInitialImportPath() const
+FilePath WavacityProject::GetInitialImportPath() const
 {
    return mInitialImportPath;
 }
 
-void AudacityProject::SetInitialImportPath(const FilePath &path)
+void WavacityProject::SetInitialImportPath(const FilePath &path)
 {
    if (mInitialImportPath.empty())
    {
@@ -126,7 +126,7 @@ DEFINE_XML_METHOD_REGISTRY( ProjectFileIORegistry );
 #include "BasicUI.h"
 
 std::unique_ptr<const BasicUI::WindowPlacement>
-ProjectFramePlacement( AudacityProject *project )
+ProjectFramePlacement( WavacityProject *project )
 {
    auto &factory = WindowPlacementFactory::Get();
    std::unique_ptr<const BasicUI::WindowPlacement> result;

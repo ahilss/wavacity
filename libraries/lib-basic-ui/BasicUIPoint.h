@@ -8,8 +8,8 @@ Audacity: A Digital Audio Editor
 Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_BASIC_UI_POINT__
-#define __AUDACITY_BASIC_UI_POINT__
+#ifndef __WAVACITY_BASIC_UI_POINT__
+#define __WAVACITY_BASIC_UI_POINT__
 
 namespace BasicUI {
 

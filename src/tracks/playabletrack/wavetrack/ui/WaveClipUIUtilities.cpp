@@ -95,7 +95,7 @@ WaveClipUIUtilities::GetWaveClipMenuItems()
 }
 
 void WaveClipUIUtilities::PushClipSpeedChangedUndoState(
-   AudacityProject& project, double speedInPercent)
+   WavacityProject& project, double speedInPercent)
 {
    ProjectHistory::Get(project).PushState(
       /* i18n-hint: This is about changing the clip playback speed, speed is in
@@ -108,7 +108,7 @@ void WaveClipUIUtilities::PushClipSpeedChangedUndoState(
 }
 
 void WaveClipUIUtilities::SelectClip(
-   AudacityProject& project, const WaveTrack::Interval& clip)
+   WavacityProject& project, const WaveTrack::Interval& clip)
 {
    auto& viewInfo = ViewInfo::Get(project);
    viewInfo.selectedRegion.setTimes(

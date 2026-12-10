@@ -19,7 +19,7 @@
 namespace MenuRegistry {
 auto Options::MakeCheckFn(const wxString key, bool defaultValue ) -> CheckFn
 {
-   return [=](AudacityProject&){ return gPrefs->ReadBool( key, defaultValue ); };
+   return [=](WavacityProject&){ return gPrefs->ReadBool( key, defaultValue ); };
 }
 
 auto Options::MakeCheckFn(const BoolSetting &setting ) -> CheckFn
@@ -166,7 +166,7 @@ auto MenuItems::GetOrdering() const -> Ordering {
 auto MenuItems::GetProperties() const -> Properties { return Inline; }
 
 CommandHandlerFinder FinderScope::sFinder =
-   [](AudacityProject &project) -> CommandHandlerObject & {
+   [](WavacityProject &project) -> CommandHandlerObject & {
       // If this default finder function is reached, then FinderScope should
       // have been used somewhere but was not, or an explicit
       // CommandHandlerFinder was not passed to menu item constructors
@@ -190,7 +190,7 @@ auto MenuRegistry::ItemRegistry::Registry() -> Registry::GroupItem<Traits> &
    return registry;
 }
 
-void MenuRegistry::Visit(Visitor<Traits> &visitor, AudacityProject &project)
+void MenuRegistry::Visit(Visitor<Traits> &visitor, WavacityProject &project)
 {
    // Once only, cause initial population of preferences for the ordering
    // of some menu items that used to be given in tables but are now separately

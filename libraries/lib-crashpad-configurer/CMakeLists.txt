@@ -20,4 +20,4 @@ set(DEFINES
       -DUSE_CRASHPAD
 )
 
-audacity_library( lib-crashpad-configurer "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "" )
+wavacity_library( lib-crashpad-configurer "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "" )

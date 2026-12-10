@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_VRULER_CONTROLS__
-#define __AUDACITY_TRACK_VRULER_CONTROLS__
+#ifndef __WAVACITY_TRACK_VRULER_CONTROLS__
+#define __WAVACITY_TRACK_VRULER_CONTROLS__
 
 #include "CommonTrackPanelCell.h"
 
@@ -19,7 +19,7 @@ class wxDC;
 
 const int kGuard = 5; // 5 pixels to reduce risk of VZooming accidentally
 
-class AUDACITY_DLL_API ChannelVRulerControls /* not final */
+class WAVACITY_DLL_API ChannelVRulerControls /* not final */
    : public CommonChannelCell
    , public std::enable_shared_from_this<ChannelVRulerControls>
 {
@@ -35,7 +35,7 @@ public:
    // Define a default hit test method, just for message and cursor
    std::vector<UIHandlePtr> HitTest
       (const TrackPanelMouseState &state,
-       const AudacityProject *pProject) override;
+       const WavacityProject *pProject) override;
 
    // Helpers for handle classes' TrackPanelDrawable implementations
    static void DrawZooming

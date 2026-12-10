@@ -42,7 +42,7 @@ cycles.
 */
 
 // Strong predicate excludes tracks that do not support basic editing.
-bool EditableTracksSelectedPred(const AudacityProject &project)
+bool EditableTracksSelectedPred(const WavacityProject &project)
 {
    auto range = TrackList::Get(project).Selected()
      - [](const Track *pTrack){
@@ -51,19 +51,19 @@ bool EditableTracksSelectedPred(const AudacityProject &project)
 };
 
 // Weaker predicate.
-bool AnyTracksSelectedPred(const AudacityProject &project)
+bool AnyTracksSelectedPred(const WavacityProject &project)
 {
    auto range = TrackList::Get(project).Selected();
    return !range.empty();
 };
 
-bool AudioIOBusyPred( const AudacityProject &project )
+bool AudioIOBusyPred( const WavacityProject &project )
 {
    return AudioIOBase::Get()->IsAudioTokenActive(
       ProjectAudioIO::Get( project ).GetAudioIOToken());
 };
 
-bool TimeSelectedPred( const AudacityProject &project )
+bool TimeSelectedPred( const WavacityProject &project )
 {
    // This is equivalent to check if there is a valid selection,
    // so it's used for Zoom to Selection too
@@ -124,7 +124,7 @@ const CommandFlagOptions noiseReductionOptions{
    // significant.
 const ReservedCommandFlag&
    AudioIONotBusyFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project ){
+      [](const WavacityProject &project ){
          return !AudioIOBusyPred( project );
       },
       CommandFlagOptions{ []( const TranslatableString& ) { return
@@ -136,7 +136,7 @@ const ReservedCommandFlag&
    }; return flag; }//lll
 const ReservedCommandFlag&
    StereoRequiredFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          // TODO: more-than-two-channels
          auto range =
             TrackList::Get(project).Selected<const WaveTrack>();
@@ -146,7 +146,7 @@ const ReservedCommandFlag&
       { []( const TranslatableString& ) { return
          // This reason will not be shown, because the stereo-to-mono is greyed out if not allowed.
          XO("You must first select some stereo audio to perform this\naction. (You cannot use this with mono.)");
-      } ,"Audacity_Selection"}
+      } ,"Wavacity_Selection"}
    }; return flag; }  //lda
 const ReservedCommandFlag&
    NoiseReductionTimeSelectedFlag() { static ReservedCommandFlag flag{
@@ -160,17 +160,17 @@ const ReservedCommandFlag&
    }; return flag; }
 const ReservedCommandFlag&
    WaveTracksSelectedFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return
             !TrackList::Get(project).Selected<const WaveTrack>().empty();
       },
       { [](const TranslatableString&) { return
          XO("You must first select some audio to perform this action.\n(Selecting other kinds of track won't work.)");
-      } ,"Audacity_Selection"}
+      } ,"Wavacity_Selection"}
    }; return flag; }
 const ReservedCommandFlag&
    TracksExistFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return !TrackList::Get(project).Any().empty();
       },
       CommandFlagOptions{}.DisableDefaultMessage()
@@ -181,7 +181,7 @@ const ReservedCommandFlag&
       { []( const TranslatableString &Name ){ return
          // i18n-hint: %s will be replaced by the name of an action, such as "Remove Tracks".
          XO("\"%s\" requires one or more tracks to be selected.").Format( Name );
-      },"Audacity_Selection" }
+      },"Wavacity_Selection" }
    }; return flag; }
 const ReservedCommandFlag&
    AnyTracksSelectedFlag() { static ReservedCommandFlag flag{
@@ -189,11 +189,11 @@ const ReservedCommandFlag&
       { []( const TranslatableString &Name ){ return
          // i18n-hint: %s will be replaced by the name of an action, such as "Remove Tracks".
          XO("\"%s\" requires one or more tracks to be selected.").Format( Name );
-      },"Audacity_Selection" }
+      },"Wavacity_Selection" }
    }; return flag; }
 const ReservedCommandFlag&
    TrackPanelHasFocus() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          for (auto w = wxWindow::FindFocus(); w; w = w->GetParent()) {
             if (dynamic_cast<const NonKeystrokeInterceptingWindow*>(w))
                return true;
@@ -210,7 +210,7 @@ const ReservedCommandFlag&
    }; return flag; } //lll
 const ReservedCommandFlag&
    CaptureNotBusyFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &){
+      [](const WavacityProject &){
          auto gAudioIO = AudioIO::Get();
          return !(
             gAudioIO->IsBusy() &&
@@ -221,26 +221,26 @@ const ReservedCommandFlag&
 
 const ReservedCommandFlag&
    LabelTracksExistFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return !TrackList::Get(project)
             .Selected<const LabelTrack>().empty();
       }
    }; return flag; }
 const ReservedCommandFlag&
    UndoAvailableFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return ProjectHistory::Get( project ).UndoAvailable();
       }
    }; return flag; }
 const ReservedCommandFlag&
    RedoAvailableFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return ProjectHistory::Get( project ).RedoAvailable();
       }
    }; return flag; }
 const ReservedCommandFlag&
    ZoomInAvailableFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return
             ViewInfo::Get(project).ZoomInAvailable()
          &&
@@ -250,7 +250,7 @@ const ReservedCommandFlag&
    }; return flag; }
 const ReservedCommandFlag&
    ZoomOutAvailableFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return
             ViewInfo::Get(project).ZoomOutAvailable()
          &&
@@ -260,25 +260,25 @@ const ReservedCommandFlag&
    }; return flag; }
 const ReservedCommandFlag&
    WaveTracksExistFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return !TrackList::Get(project).Any<const WaveTrack>().empty();
       }
    }; return flag; }
 const ReservedCommandFlag&
    IsNotSyncLockedFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return !SyncLockState::Get( project ).IsSyncLocked();
       }
    }; return flag; }  //awd
 const ReservedCommandFlag&
    IsSyncLockedFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          return SyncLockState::Get( project ).IsSyncLocked();
       }
    }; return flag; }  //awd
 const ReservedCommandFlag&
    NotMinimizedFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          const wxWindow *focus = FindProjectFrame( &project );
          if (focus) {
             while (focus && focus->GetParent())
@@ -292,13 +292,13 @@ const ReservedCommandFlag&
    }; return flag; } // prl
 const ReservedCommandFlag&
    PausedFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject&){
+      [](const WavacityProject&){
          return AudioIOBase::Get()->IsPaused();
       },
       CommandFlagOptions{}.QuickTest()
    }; return flag; }
 const ReservedCommandFlag&
    NoAutoSelect() { static ReservedCommandFlag flag{
-     [](const AudacityProject &){ return true; }
+     [](const WavacityProject &){ return true; }
    }; return flag; } // jkc
 

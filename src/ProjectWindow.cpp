@@ -4,7 +4,7 @@ Audacity: A Digital Audio Editor
 
 ProjectWindow.cpp
 
-Paul Licameli split from AudacityProject.cpp
+Paul Licameli split from WavacityProject.cpp
 
 **********************************************************************/
 #include "ProjectWindow.h"
@@ -373,7 +373,7 @@ BEGIN_EVENT_TABLE(ScrollBar, wxScrollBar)
 END_EVENT_TABLE()
 
 AttachedWindows::RegisteredFactory sProjectWindowKey{
-   []( AudacityProject &parent ) -> wxWeakRef< wxWindow > {
+   []( WavacityProject &parent ) -> wxWeakRef< wxWindow > {
       wxRect wndRect;
       bool bMaximized = false;
       bool bIconized = false;
@@ -405,26 +405,26 @@ AttachedWindows::RegisteredFactory sProjectWindowKey{
 
 }
 
-ProjectWindow &ProjectWindow::Get( AudacityProject &project )
+ProjectWindow &ProjectWindow::Get( WavacityProject &project )
 {
    return GetAttachedWindows(project).Get< ProjectWindow >(sProjectWindowKey);
 }
 
-const ProjectWindow &ProjectWindow::Get( const AudacityProject &project )
+const ProjectWindow &ProjectWindow::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-ProjectWindow *ProjectWindow::Find( AudacityProject *pProject )
+ProjectWindow *ProjectWindow::Find( WavacityProject *pProject )
 {
    return pProject
       ? GetAttachedWindows(*pProject).Find< ProjectWindow >(sProjectWindowKey)
       : nullptr;
 }
 
-const ProjectWindow *ProjectWindow::Find( const AudacityProject *pProject )
+const ProjectWindow *ProjectWindow::Find( const WavacityProject *pProject )
 {
-   return Find( const_cast< AudacityProject * >( pProject ) );
+   return Find( const_cast< WavacityProject * >( pProject ) );
 }
 
 int ProjectWindow::NextWindowID()
@@ -446,7 +446,7 @@ enum {
 namespace {
    bool IsWindowValid(const ProjectWindow *window) { return window && !window->IsBeingDeleted(); }
 
-//! This allows either the ProjectWindow or the AudacityProject to be
+//! This allows either the ProjectWindow or the WavacityProject to be
 //! destroyed first.  This object is given to an attached object of the project.
 struct Adapter final : ViewportCallbacks {
    explicit Adapter(ProjectWindow &window) : mwWindow{ &window } {}
@@ -525,7 +525,7 @@ struct Adapter final : ViewportCallbacks {
 
 ProjectWindow::ProjectWindow(wxWindow * parent, wxWindowID id,
    const wxPoint & pos,
-   const wxSize & size, AudacityProject &project
+   const wxSize & size, WavacityProject &project
 )  : ProjectWindowBase{ parent, id, pos, size, project }
    , mViewportSubscription{
       Viewport::Get(project)
@@ -587,7 +587,7 @@ ProjectWindow::ProjectWindow(wxWindow * parent, wxWindowID id,
    // PRL: Old comments below.  No longer observing the ordering that it
    //      recommends.  ProjectWindow::OnActivate puts the focus directly into
    //      the TrackPanel, which avoids the problems.
-   // LLL: When Audacity starts or becomes active after returning from
+   // LLL: When Wavacity starts or becomes active after returning from
    //      another application, the first window that can accept focus
    //      will be given the focus even if we try to SetFocus().  By
    //      creating the scrollbars after the TrackPanel, we resolve
@@ -1079,14 +1079,14 @@ void ProjectWindow::OnShow(wxShowEvent & event)
    // Remember that the window has been shown at least once
    mShownOnce = true;
 
-   // (From Debian...see also TrackPanel::OnTimer and AudacityTimer::Notify)
+   // (From Debian...see also TrackPanel::OnTimer and WavacityTimer::Notify)
    //
    // Description: Workaround for wxWidgets bug: Reentry in clipboard
    //  The wxWidgets bug http://trac.wxwidgets.org/ticket/16636 prevents
    //  us from doing clipboard operations in wxShowEvent and wxTimerEvent
    //  processing because those event could possibly be processed during
    //  the (not sufficiently protected) Yield() of a first clipboard
-   //  operation, causing reentry. Audacity had a workaround in place
+   //  operation, causing reentry. Wavacity had a workaround in place
    //  for this problem (the class "CaptureEvents"), which however isn't
    //  applicable with wxWidgets 3.0 because it's based on changing the
    //  gdk event handler, a change that would be overridden by wxWidgets's
@@ -1202,10 +1202,10 @@ void ProjectWindow::OnActivate(wxActivateEvent & event)
    mActive = event.GetActive();
 
    // Under Windows, focus can be "lost" when returning to
-   // Audacity from a different application.
+   // Wavacity from a different application.
    //
    // This was observed by minimizing all windows using WINDOWS+M and
-   // then ALT+TAB to return to Audacity.  Focus will be given to the
+   // then ALT+TAB to return to Wavacity.  Focus will be given to the
    // project window frame which is not at all useful.
    //
    // So, we use ToolManager's observation of focus changes in a wxEventFilter.
@@ -1236,7 +1236,7 @@ void ProjectWindow::OnMouseEvent(wxMouseEvent & event)
       SetActiveProject( &project );
 }
 
-ProjectWindow::PlaybackScroller::PlaybackScroller(AudacityProject *project)
+ProjectWindow::PlaybackScroller::PlaybackScroller(WavacityProject *project)
 : mProject(project)
 {
 }

@@ -1,5 +1,5 @@
 #[[
-A library responsible for custom rendering in Audacity
+A library responsible for custom rendering in Wavacity
 ]]
 
 set( SOURCES
@@ -15,6 +15,6 @@ set( LIBRARIES
    PRIVATE
       lib-utility-interface
 )
-audacity_library( lib-graphics "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-graphics "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

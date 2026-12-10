@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ERRORDIALOG__
-#define __AUDACITY_ERRORDIALOG__
+#ifndef __WAVACITY_ERRORDIALOG__
+#define __WAVACITY_ERRORDIALOG__
 
 
 
@@ -19,7 +19,7 @@
 #include <wx/msgdlg.h> // to inherit
 #include "wxPanelWrapper.h" // to inherit
 
-class AudacityProject;
+class WavacityProject;
 class wxCollapsiblePaneEvent;
 
 class ErrorDialog /* not final */ : public wxDialogWrapper
@@ -46,4 +46,4 @@ private:
    DECLARE_EVENT_TABLE()
 };
 
-#endif // __AUDACITY_ERRORDIALOG__
+#endif // __WAVACITY_ERRORDIALOG__

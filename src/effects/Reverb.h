@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_REVERB__
-#define __AUDACITY_EFFECT_REVERB__
+#ifndef __WAVACITY_EFFECT_REVERB__
+#define __WAVACITY_EFFECT_REVERB__
 
 #include "ReverbBase.h"
 #include "StatelessPerTrackEffect.h"

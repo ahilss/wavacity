@@ -30,7 +30,7 @@ bool EffectTwoPassSimpleMono::Process(
    InitPass1();
    EffectOutputTracks outputs { *mTracks, GetType(), { { mT0, mT1 } } };
 
-   mWorkTracks = TrackList::Create(const_cast<AudacityProject*>(FindProject()));
+   mWorkTracks = TrackList::Create(const_cast<WavacityProject*>(FindProject()));
    for (auto track : outputs.Get().Selected<WaveTrack>()) {
       auto pNewTrack = track->EmptyCopy();
       mWorkTracks->Add(pNewTrack);

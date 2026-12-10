@@ -26,21 +26,21 @@ class wxCheckBox;
 class wxComboCtrl;
 class wxSizeEvent;
 
-class AudacityProject;
+class WavacityProject;
 
 class SnappingToolBar final : public ToolBar {
 
  public:
    static Identifier ID();
 
-   SnappingToolBar(AudacityProject& project);
+   SnappingToolBar(WavacityProject& project);
    virtual ~SnappingToolBar();
 
    bool ShownByDefault() const override;
    DockID DefaultDockID() const override;
 
-   static SnappingToolBar& Get(AudacityProject& project);
-   static const SnappingToolBar& Get(const AudacityProject& project);
+   static SnappingToolBar& Get(WavacityProject& project);
+   static const SnappingToolBar& Get(const WavacityProject& project);
 
    void Create(wxWindow *parent) override;
 

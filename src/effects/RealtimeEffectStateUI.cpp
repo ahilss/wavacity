@@ -50,7 +50,7 @@ bool RealtimeEffectStateUI::IsShown() const noexcept
    return mEffectUIHost != nullptr;
 }
 
-void RealtimeEffectStateUI::Show(AudacityProject& project)
+void RealtimeEffectStateUI::Show(WavacityProject& project)
 {
    if (mEffectUIHost != nullptr && mEffectUIHost->IsShown())
    {
@@ -120,7 +120,7 @@ void RealtimeEffectStateUI::Show(AudacityProject& project)
                    });
 }
 
-void RealtimeEffectStateUI::Hide(AudacityProject* project)
+void RealtimeEffectStateUI::Hide(WavacityProject* project)
 {
    if (mEffectUIHost != nullptr)
    {
@@ -131,7 +131,7 @@ void RealtimeEffectStateUI::Hide(AudacityProject* project)
    }
 }
 
-void RealtimeEffectStateUI::Toggle(AudacityProject& project)
+void RealtimeEffectStateUI::Toggle(WavacityProject& project)
 {
    if(IsShown())
       Hide(&project);
@@ -180,7 +180,7 @@ void RealtimeEffectStateUI::UpdateTitle()
    mEffectUIHost->SetName(title);
 }
 
-void RealtimeEffectStateUI::AutoSave(AudacityProject &project)
+void RealtimeEffectStateUI::AutoSave(WavacityProject &project)
 {
    ProjectHistory::Get(project).PushState(
       /*! i18n-hint: undo history record

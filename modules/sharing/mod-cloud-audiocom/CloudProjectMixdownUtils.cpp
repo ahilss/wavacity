@@ -59,7 +59,7 @@ bool HandleMixdownLink(std::string_view uri)
 
    UploadMixdown(
       *project,
-      [hasOpenProject](AudacityProject& project, MixdownState state)
+      [hasOpenProject](WavacityProject& project, MixdownState state)
       {
          if (!hasOpenProject)
             ProjectWindow::Get(project).Close(true);
@@ -69,8 +69,8 @@ bool HandleMixdownLink(std::string_view uri)
 }
 
 void UploadMixdown(
-   AudacityProject& project,
-   std::function<void(AudacityProject&, MixdownState)> onComplete)
+   WavacityProject& project,
+   std::function<void(WavacityProject&, MixdownState)> onComplete)
 {
    SaveToCloud(
       project, UploadMode::Normal,

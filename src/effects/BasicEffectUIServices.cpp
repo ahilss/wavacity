@@ -18,7 +18,7 @@
 #include <wx/ffile.h>
 #include <wx/filedlg.h>
 #include "SelectFile.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 int BasicEffectUIServices::ShowClientInterface(const EffectPlugin &plugin,
    wxWindow &parent, wxDialog &dialog, EffectEditor *, bool forceModal) const
@@ -78,7 +78,7 @@ void BasicEffectUIServices::ExportPresets(
    wxFFile f(path, wxT("wb"));
    if (!f.IsOpened())
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Could not open file: \"%s\"").Format( path ),
          XO("Error Saving Effect Presets"),
          wxICON_EXCLAMATION,
@@ -89,7 +89,7 @@ void BasicEffectUIServices::ExportPresets(
    f.Write(params);
    if (f.Error())
    {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Error writing to file: \"%s\"").Format( path ),
          XO("Error Saving Effect Presets"),
          wxICON_EXCLAMATION,

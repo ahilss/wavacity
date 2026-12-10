@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TimeDialog__
-#define __AUDACITY_TimeDialog__
+#ifndef __WAVACITY_TimeDialog__
+#define __WAVACITY_TimeDialog__
 
 #include <wx/defs.h>
 
@@ -19,16 +19,16 @@
 
 class NumericTextCtrl;
 class ShuttleGui;
-class AudacityProject;
+class WavacityProject;
 
-class AUDACITY_DLL_API TimeDialog final : public wxDialogWrapper
+class WAVACITY_DLL_API TimeDialog final : public wxDialogWrapper
 {
  public:
 
    TimeDialog(wxWindow *parent,
               const TranslatableString &title,
               const NumericFormatID &format,
-              const AudacityProject &project,
+              const WavacityProject &project,
               double time,
               const TranslatableString &prompt = XO("Duration"));
 
@@ -48,7 +48,7 @@ class AUDACITY_DLL_API TimeDialog final : public wxDialogWrapper
 
    TranslatableString mPrompt;
    NumericFormatID mFormat;
-   const AudacityProject &mProject;
+   const WavacityProject &mProject;
    double mTime;
 
    NumericTextCtrl *mTimeCtrl;

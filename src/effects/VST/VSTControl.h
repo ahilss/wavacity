@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef AUDACITY_VSTCONTROL_H
-#define AUDACITY_VSTCONTROL_H
+#ifndef WAVACITY_VSTCONTROL_H
+#define WAVACITY_VSTCONTROL_H
 
 #include <wx/control.h> // to inherit
 

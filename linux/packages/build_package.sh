@@ -2,8 +2,8 @@
 
 set -euxo pipefail
 
-if [[ -d "audacity-offline-dependencies" ]]; then
-    depsDir=$(readlink -f ./audacity-offline-dependencies)
+if [[ -d "wavacity-offline-dependencies" ]]; then
+    depsDir=$(readlink -f ./wavacity-offline-dependencies)
     python3 -m venv conan_env
 
     source conan_env/bin/activate
@@ -18,7 +18,7 @@ if [[ -d "audacity-offline-dependencies" ]]; then
     conan profile update settings.compiler.libcxx=libstdc++11 default
 fi
 
-cmake -S audacity -B build $@
+cmake -S wavacity -B build $@
 cmake --build build -- -j`nproc`
 
-tar -czf audacity-linux_x86_64.tar.gz -C build/bin .
+tar -czf wavacity-linux_x86_64.tar.gz -C build/bin .

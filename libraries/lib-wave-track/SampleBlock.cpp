@@ -13,7 +13,7 @@ SampleBlock.cpp
 
 #include <wx/defs.h>
 
-SampleBlockFactoryPtr SampleBlockFactory::New( AudacityProject &project )
+SampleBlockFactoryPtr SampleBlockFactory::New( WavacityProject &project )
 {
    auto &factory = Factory::Get();
    if ( ! factory )

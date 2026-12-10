@@ -10,8 +10,8 @@
   Paul Licameli split from Track.h
 
 **********************************************************************/
-#ifndef __AUDACITY_CHANNEL_ATTACHMENTS__
-#define __AUDACITY_CHANNEL_ATTACHMENTS__
+#ifndef __WAVACITY_CHANNEL_ATTACHMENTS__
+#define __WAVACITY_CHANNEL_ATTACHMENTS__
 
 #include "Track.h"
 

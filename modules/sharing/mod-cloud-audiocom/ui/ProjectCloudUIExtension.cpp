@@ -38,16 +38,16 @@ namespace audacity::cloud::audiocom::sync
 namespace
 {
 const AttachedProjectObjects::RegisteredFactory key {
-   [](AudacityProject& project)
+   [](WavacityProject& project)
    { return std::make_shared<ProjectCloudUIExtension>(project); }
 };
 
-OnCloseHook::Scope onCloseHookScope { [](AudacityProject& project) {
+OnCloseHook::Scope onCloseHookScope { [](WavacityProject& project) {
    return ProjectCloudUIExtension::Get(project).AllowClosing();
 } };
 } // namespace
 
-ProjectCloudUIExtension::ProjectCloudUIExtension(AudacityProject& project)
+ProjectCloudUIExtension::ProjectCloudUIExtension(WavacityProject& project)
     : mProject { project }
     , mCloudStatusChangedSubscription {
        ProjectCloudExtension::Get(project).SubscribeStatusChanged(
@@ -58,15 +58,15 @@ ProjectCloudUIExtension::ProjectCloudUIExtension(AudacityProject& project)
 
 ProjectCloudUIExtension::~ProjectCloudUIExtension() = default;
 
-ProjectCloudUIExtension& ProjectCloudUIExtension::Get(AudacityProject& project)
+ProjectCloudUIExtension& ProjectCloudUIExtension::Get(WavacityProject& project)
 {
    return project.AttachedObjects::Get<ProjectCloudUIExtension&>(key);
 }
 
 const ProjectCloudUIExtension&
-ProjectCloudUIExtension::Get(const AudacityProject& project)
+ProjectCloudUIExtension::Get(const WavacityProject& project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
 void ProjectCloudUIExtension::SetUploadProgress(double progress)

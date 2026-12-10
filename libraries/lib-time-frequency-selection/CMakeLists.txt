@@ -14,6 +14,6 @@ set( SOURCES
 set( LIBRARIES
    lib-snapping-interface
 )
-audacity_library( lib-time-frequency-selection "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-time-frequency-selection "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -11,8 +11,8 @@ Paul Licameli
    Split from GUISettings.h
 
 **********************************************************************/
-#ifndef __AUDACITY_DECIBELS__
-#define __AUDACITY_DECIBELS__
+#ifndef __WAVACITY_DECIBELS__
+#define __WAVACITY_DECIBELS__
 
 #include "Prefs.h"
 

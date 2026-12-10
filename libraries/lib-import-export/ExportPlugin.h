@@ -24,7 +24,7 @@
 class wxFileName;
 class wxString;
 
-class AudacityProject;
+class WavacityProject;
 class Tags;
 
 namespace MixerOptions{ class Downmix; }
@@ -111,7 +111,7 @@ public:
     * This is to temporarily preserve old behavior, which is to be removed in the
     * nearest future.
     */
-   virtual bool Initialize(AudacityProject& project,
+   virtual bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,

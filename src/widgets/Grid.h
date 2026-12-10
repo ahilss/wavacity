@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WIDGETS_GRID__
-#define __AUDACITY_WIDGETS_GRID__
+#ifndef __WAVACITY_WIDGETS_GRID__
+#define __WAVACITY_WIDGETS_GRID__
 
 #include <vector>
 #include <wx/setup.h> // for wxUSE_* macros
@@ -17,7 +17,7 @@
 #include <wx/grid.h> // to inherit wxGridCellEditor
 #include "NumericTextCtrl.h" // for NumericConverter::Type
 
-class AudacityProject;
+class WavacityProject;
 
 #if wxUSE_ACCESSIBILITY
 class GridAx;
@@ -36,7 +36,7 @@ class NumericTextCtrl;
 #define GRID_VALUE_TIME wxT("Time")
 #define GRID_VALUE_FREQUENCY wxT("Frequency")
 
-class AUDACITY_DLL_API NumericEditor /* not final */ : public wxGridCellEditor
+class WAVACITY_DLL_API NumericEditor /* not final */ : public wxGridCellEditor
 {
 public:
 
@@ -122,7 +122,7 @@ wxComboBox.
 **************************************************************************/
 #define GRID_VALUE_CHOICE wxT("Choice")
 
-class AUDACITY_DLL_API ChoiceEditor final
+class WAVACITY_DLL_API ChoiceEditor final
    : public wxGridCellEditor, wxEvtHandler
 {
 public:
@@ -186,7 +186,7 @@ public:
 \brief wxGrid with support for accessibility.
 **************************************************************************/
 
-class AUDACITY_DLL_API Grid final : public wxGrid
+class WAVACITY_DLL_API Grid final : public wxGrid
 {
 
  public:

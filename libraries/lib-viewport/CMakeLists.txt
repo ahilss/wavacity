@@ -12,6 +12,6 @@ set( LIBRARIES
    lib-snapping-interface
    lib-track-selection-interface
 )
-audacity_library( lib-viewport "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-viewport "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

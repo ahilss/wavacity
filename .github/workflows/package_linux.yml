@@ -1,4 +1,4 @@
-name: Build Audacity Linux Packages
+name: Build Wavacity Linux Packages
 
 on:
   push:
@@ -54,7 +54,7 @@ jobs:
     name: Source Tarball
     runs-on: ubuntu-24.04
     steps:
-    - name: Checkout Audacity
+    - name: Checkout Wavacity
       uses: actions/checkout@v2
     - name: Setup Dependencies
       uses: audacity/audacity-actions/dependencies@v7
@@ -72,7 +72,7 @@ jobs:
     - name: Upload sources
       uses: actions/upload-artifact@v4
       with:
-        name: audacity-sources
+        name: wavacity-sources
         path: |
           .build.x64/package/*
           !.build.x64/package/_CPack_Packages
@@ -99,7 +99,7 @@ jobs:
       run: |
         OWNER=${{ github.repository_owner }}
         echo "LOWERCASE_OWNER=${OWNER,,}" >> ${GITHUB_ENV}
-    - name: Checkout Audacity
+    - name: Checkout Wavacity
       uses: actions/checkout@v2
     - name: Log in to the Container registry
       uses: docker/login-action@v1
@@ -111,7 +111,7 @@ jobs:
       id: meta
       uses: docker/metadata-action@v3
       with:
-        images: ghcr.io/${{ env.LOWERCASE_OWNER }}/audacity-${{ matrix.config.name }}-build
+        images: ghcr.io/${{ env.LOWERCASE_OWNER }}/wavacity-${{ matrix.config.name }}-build
     - name: Build and push Docker image
       uses: docker/build-push-action@v2
       with:
@@ -142,8 +142,8 @@ jobs:
       run: |
         ls -la .
 
-        mv -v audacity-sources/* .
-        rm -Rfv audacity-sources
+        mv -v wavacity-sources/* .
+        rm -Rfv wavacity-sources
 
         deps=$(find -name "audacity-dependencies-*" -type d)
 
@@ -158,7 +158,7 @@ jobs:
         ls -la .
 
         OWNER=${{ github.repository_owner }}
-        docker run --volume=$(pwd):/work_dir:rw --rm --network=none ghcr.io/${OWNER,,}/audacity-${{ matrix.config.name }}-build:${{ github.ref_name }}
+        docker run --volume=$(pwd):/work_dir:rw --rm --network=none ghcr.io/${OWNER,,}/wavacity-${{ matrix.config.name }}-build:${{ github.ref_name }}
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:

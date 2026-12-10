@@ -149,7 +149,7 @@ AttachedItem sAttachment{
    // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
    // you would have to use "CompareAudio" here.)
    Command( wxT("Help"), XXO("Help..."),
-      CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+      CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
    wxT("Optional/Extra/Part2/Scriptables2")
 };
 

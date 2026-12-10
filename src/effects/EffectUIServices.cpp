@@ -9,7 +9,7 @@
 **********************************************************************/
 #include "EffectUIServices.h"
 #include "EffectBase.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #ifdef __WXWASM__
 #include <wx/dialog.h>
 #endif
@@ -88,6 +88,6 @@ int EffectUIServices::DoMessageBox(const EffectPlugin &plugin,
    auto title = titleStr.empty()
       ? plugin.GetName()
       : XO("%s: %s").Format(plugin.GetName(), titleStr);
-   return AudacityMessageBox(message, title, style);
+   return WavacityMessageBox(message, title, style);
 }
 

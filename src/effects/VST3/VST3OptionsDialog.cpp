@@ -4,7 +4,7 @@
 
   @file VST3OptionsDialog.cpp
 
-  @brief Part of Audacity VST3 module, duplicate from VSTEffect.cpp 
+  @brief Part of Wavacity VST3 module, duplicate from VSTEffect.cpp
 
 **********************************************************************/
 
@@ -73,7 +73,7 @@ void VST3OptionsDialog::PopulateOrExchange(ShuttleGui & S)
          {
             S.AddVariableText( XO(
 "As part of their processing, some VST3 effects must delay returning "
-"audio to Audacity. When not compensating for this delay, you will "
+"audio to Wavacity. When not compensating for this delay, you will "
 "notice that small silences have been inserted into the audio. "
 "Enabling this option will provide that compensation, but it may "
 "not work for all VST3 effects."),

@@ -44,7 +44,7 @@ public:
         return AssignUIHandlePtr(holder, std::make_shared<NoteTrackAffordanceHandle>(pTrack));
     }
 
-    UIHandle::Result SelectAt(const TrackPanelMouseEvent& event, AudacityProject* pProject) override
+    UIHandle::Result SelectAt(const TrackPanelMouseEvent& event, WavacityProject* pProject) override
     {
         auto& viewInfo = ViewInfo::Get(*pProject);
         const auto track = TrackList::Get(*pProject).Lock<Track>(GetTrack());
@@ -63,7 +63,7 @@ NoteTrackAffordanceControls::NoteTrackAffordanceControls(const std::shared_ptr<T
 
 }
 
-std::vector<UIHandlePtr> NoteTrackAffordanceControls::HitTest(const TrackPanelMouseState& state, const AudacityProject* pProject)
+std::vector<UIHandlePtr> NoteTrackAffordanceControls::HitTest(const TrackPanelMouseState& state, const WavacityProject* pProject)
 {
    std::vector<UIHandlePtr> results;
    

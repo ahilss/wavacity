@@ -13,7 +13,7 @@
 namespace audacity::cloud::audiocom::sync
 {
 audacity::cloud::audiocom::sync::ProjectLimitDialog::ProjectLimitDialog(
-   const AudacityProject* project)
+   const WavacityProject* project)
     : AudioComDialogBase { project }
 {
    AddTitle(XO("Your project storage limit has been reached."));

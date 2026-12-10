@@ -26,8 +26,8 @@ class AVChannelLayoutWrapper;
 
 struct AVCodecIDResolver final
 {
-   AVCodecIDFwd (*GetAVCodecID)(AudacityAVCodecID);
-   AudacityAVCodecID (*GetAudacityCodecID)(AVCodecIDFwd);
+   AVCodecIDFwd (*GetAVCodecID)(WavacityAVCodecID);
+   WavacityAVCodecID (*GetWavacityCodecID)(AVCodecIDFwd);
 };
 
 struct AVCodecFactories final

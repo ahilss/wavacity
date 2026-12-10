@@ -268,7 +268,7 @@ public:
 
    ~WavPackExportProcessor();
 
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -381,7 +381,7 @@ WavPackExportProcessor::~WavPackExportProcessor()
       WavpackCloseFile(context.wpc);
 }
 
-bool WavPackExportProcessor::Initialize(AudacityProject& project,
+bool WavPackExportProcessor::Initialize(WavacityProject& project,
    const Parameters& parameters,
    const wxFileNameWrapper& fName,
    double t0, double t1, bool selectionOnly,

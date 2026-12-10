@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ENVELOPE_HANDLE__
-#define __AUDACITY_ENVELOPE_HANDLE__
+#ifndef __WAVACITY_ENVELOPE_HANDLE__
+#define __WAVACITY_ENVELOPE_HANDLE__
 
 #include "../../UIHandle.h"
 
@@ -25,14 +25,14 @@ class ViewInfo;
 class TimeTrack;
 class WaveChannel;
 
-class AUDACITY_DLL_API EnvelopeHandle final : public UIHandle
+class WAVACITY_DLL_API EnvelopeHandle final : public UIHandle
 {
    EnvelopeHandle(const EnvelopeHandle&) = delete;
    EnvelopeHandle &operator=(const EnvelopeHandle&) = delete;
 
    static UIHandlePtr HitEnvelope(std::weak_ptr<EnvelopeHandle> &holder,
       const wxMouseState &state, const wxRect &rect,
-      const AudacityProject *pProject,
+      const WavacityProject *pProject,
       Envelope *envelope, std::weak_ptr<const Channel> wChannel,
       float zoomMin, float zoomMax,
       bool dB, float dBRange, bool timeTrack);
@@ -53,30 +53,30 @@ public:
    static UIHandlePtr TimeTrackHitTest
       (std::weak_ptr<EnvelopeHandle> &holder,
        const wxMouseState &state, const wxRect &rect,
-       const AudacityProject *pProject, const std::shared_ptr<TimeTrack> &tt);
+       const WavacityProject *pProject, const std::shared_ptr<TimeTrack> &tt);
    static UIHandlePtr WaveChannelHitTest(std::weak_ptr<EnvelopeHandle> &holder,
        const wxMouseState &state, const wxRect &rect,
-       const AudacityProject *pProject, const std::shared_ptr<WaveChannel> &wt);
+       const WavacityProject *pProject, const std::shared_ptr<WaveChannel> &wt);
 
    Envelope *GetEnvelope() const { return mEnvelope; }
 
-   void Enter(bool forward, AudacityProject *) override;
+   void Enter(bool forward, WavacityProject *) override;
 
    Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject)
+      (const TrackPanelMouseState &state, WavacityProject *pProject)
       override;
 
    Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
       wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject *pProject) override;
+   Result Cancel(WavacityProject *pProject) override;
 
    bool StopsOnKeystroke() override { return true; }
 

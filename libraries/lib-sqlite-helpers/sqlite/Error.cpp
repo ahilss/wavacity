@@ -7,7 +7,7 @@
 
 #include <cassert>
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 #include "sqlite3.h"
 
 namespace audacity::sqlite

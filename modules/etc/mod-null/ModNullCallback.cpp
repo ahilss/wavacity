@@ -6,7 +6,7 @@
 
   James Crook
 
-  Audacity is free software.
+  Wavacity is free software.
   This file is licensed under the wxWidgets license, see License.txt
 
 ********************************************************************//**
@@ -14,7 +14,7 @@
 \class ModNullCallback
 \brief ModNullCallback is a class containing all the callback 
 functions for this demonstartion module.  These functions are 
-added into the standard Audacity Project Menus.
+added into the standard Wavacity Project Menus.
 
 *//*****************************************************************//**
 
@@ -62,7 +62,7 @@ ModNullCallback * pModNullCallback=NULL;
 
 extern "C" {
 
-static CommandHandlerObject &ident(AudacityProject&project)
+static CommandHandlerObject &ident(WavacityProject&project)
 {
 // no specific command handler object ...  use the project.
 return project;
@@ -93,7 +93,7 @@ void RegisterMenuItems()
 }
 }
 
-// This is the function that connects us to Audacity.
+// This is the function that connects us to Wavacity.
 extern int DLL_API ModuleDispatch(ModuleDispatchTypes type);
 int ModuleDispatch(ModuleDispatchTypes type)
 {
@@ -119,7 +119,7 @@ int ModuleDispatch(ModuleDispatchTypes type)
 int DLL_API MainPanelFunc(int ix)
 {
    ix=ix;//compiler food
-   // If we wanted to hide Audacity's Project, 
+   // If we wanted to hide Wavacity's Project,
    // we'd create a new wxFrame right here and return a pointer to it
    // as our return result.
 

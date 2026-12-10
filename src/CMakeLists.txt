@@ -2,14 +2,14 @@
 Configure the executable, modules, and libraries
 ]]
 
-set( TARGET Audacity )
+set( TARGET Wavacity )
 set( TARGET_ROOT ${topdir}/src )
 
 include (CheckFunctionExists)
 
 message( STATUS "========== Configuring ${TARGET} ==========" )
 
-# Allow modules to link against the Audacity executable
+# Allow modules to link against the Wavacity executable
 set( CMAKE_ENABLE_EXPORTS ON )
 
 if( WASM )
@@ -28,9 +28,9 @@ def_vars()
 # Add a target that will provide the git revision info
 # whenever it changes.  (Must be done at build time, not
 # configuration time.)
-if( DEFINED AUDACITY_REV_LONG AND DEFINED AUDACITY_REV_TIME )
+if( DEFINED WAVACITY_REV_LONG AND DEFINED WAVACITY_REV_TIME )
    file( WRITE "${_PRVDIR}/RevisionIdent.h"
-      "#define REV_LONG \"${AUDACITY_REV_LONG}\"\n#define REV_TIME \"${AUDACITY_REV_TIME}\"\n"
+      "#define REV_LONG \"${WAVACITY_REV_LONG}\"\n#define REV_TIME \"${WAVACITY_REV_TIME}\"\n"
    )
 elseif( GIT_FOUND )
    add_custom_target(
@@ -38,7 +38,7 @@ elseif( GIT_FOUND )
       COMMAND
          ${CMAKE_COMMAND} -D GIT="${GIT_EXECUTABLE}"
                           -D "_PRVDIR=${_PRVDIR}"
-                          -P "${AUDACITY_MODULE_PATH}/Version.cmake"
+                          -P "${WAVACITY_MODULE_PATH}/Version.cmake"
       WORKING_DIRECTORY
          ${topdir}
    )
@@ -75,15 +75,15 @@ set( SOURCES
       AdornedRulerPanel.h
       AnalyzedWaveClip.cpp
       AnalyzedWaveClip.h
-      AudacityApp.cpp
-      AudacityApp.h
-      $<$<BOOL:${wxIS_MAC}>:AudacityApp.mm>
-      AudacityFileConfig.cpp
-      AudacityFileConfig.h
-      AudacityHeaders.cpp
-      AudacityHeaders.h
-      AudacityMirProject.cpp
-      AudacityMirProject.h
+      WavacityApp.cpp
+      WavacityApp.h
+      $<$<BOOL:${wxIS_MAC}>:WavacityApp.mm>
+      WavacityFileConfig.cpp
+      WavacityFileConfig.h
+      WavacityHeaders.cpp
+      WavacityHeaders.h
+      WavacityMirProject.cpp
+      WavacityMirProject.h
       AudioPasteDialog.cpp
       AudioPasteDialog.h
       AutoRecoveryDialog.cpp
@@ -249,8 +249,8 @@ set( SOURCES
 
       commands/AppCommandEvent.cpp
       commands/AppCommandEvent.h
-      commands/AudacityCommand.cpp
-      commands/AudacityCommand.h
+      commands/WavacityCommand.cpp
+      commands/WavacityCommand.h
       commands/BatchEvalCommand.cpp
       commands/BatchEvalCommand.h
       commands/Command.cpp
@@ -937,7 +937,7 @@ set( SOURCES
 #
 #
 set( HEADERS
-   ../include/audacity/Types.h
+   ../include/wavacity/Types.h
 )
 
 #
@@ -962,7 +962,7 @@ set( RESOURCES
 #
 set( DEFINES
    PRIVATE
-      BUILDING_AUDACITY
+      BUILDING_WAVACITY
       WXUSINGDLL
       CMAKE
       $<$<BOOL:${HAVE_LRINT}>:
@@ -1001,7 +1001,7 @@ if( CMAKE_VERSION VERSION_GREATER_EQUAL "3.16" AND NOT CCACHE_PROGRAM )
    )
 endif()
 
-audacity_append_common_compiler_options( OPTIONS "${${_OPT}use_pch}" )
+wavacity_append_common_compiler_options( OPTIONS "${${_OPT}use_pch}" )
 
 if( WASM )
    list( APPEND OPTIONS PRIVATE -pthread -fexceptions )
@@ -1050,7 +1050,7 @@ if( ${_OPT}has_crashreports )
    endif()
 endif()
 
-set( BUILDING_AUDACITY YES )
+set( BUILDING_WAVACITY YES )
 set( PKGLIBDIR "${_PKGLIBDIR}" )
 set( LIBDIR "${CMAKE_INSTALL_FULL_LIBDIR}" )
 set( HAVE_GTK ${GTK_FOUND} )
@@ -1067,7 +1067,7 @@ endif()
 if( CMAKE_SYSTEM_NAME MATCHES "Windows" )
    # Define the Windows specific resources
    set( WIN_RESOURCES
-      ../win/audacity.rc
+      ../win/wavacity.rc
    )
 
    set_target_properties(
@@ -1116,13 +1116,13 @@ elseif( CMAKE_SYSTEM_NAME MATCHES "Darwin" )
 
    # Define Mac specific resources
    set( MAC_RESOURCES
-      ../mac/Resources/Audacity.icns
-      ../mac/Resources/AudacityAIFF.icns
-      ../mac/Resources/AudacityAU.icns
-      ../mac/Resources/AudacityMP3.icns
-      ../mac/Resources/AudacityOGG.icns
-      ../mac/Resources/AudacityProject.icns
-      ../mac/Resources/AudacityWAV.icns
+      ../mac/Resources/Wavacity.icns
+      ../mac/Resources/WavacityAIFF.icns
+      ../mac/Resources/WavacityAU.icns
+      ../mac/Resources/WavacityMP3.icns
+      ../mac/Resources/WavacityOGG.icns
+      ../mac/Resources/WavacityProject.icns
+      ../mac/Resources/WavacityWAV.icns
    )
 
    set_target_properties(
@@ -1138,7 +1138,7 @@ elseif( CMAKE_SYSTEM_NAME MATCHES "Darwin" )
    # These sources must be compiled as Objective C++ and excluded
    # from precompiled header usage
    set_source_files_properties(
-      AudacityApp.mm
+      WavacityApp.mm
       KeyboardCapture.cpp
       effects/EffectUI.mm
       effects/VST/VSTControlOSX.mm
@@ -1200,7 +1200,7 @@ elseif( CMAKE_SYSTEM_NAME MATCHES "Darwin" )
          COMMAND
             ${CMAKE_COMMAND} -E echo "Fixing Xcode 14 code signing issues"
          COMMAND
-            codesign --force --timestamp --deep --sign - "${_DESTDIR}/Audacity.app"
+            codesign --force --timestamp --deep --sign - "${_DESTDIR}/Wavacity.app"
          POST_BUILD
       )
    endif()
@@ -1218,8 +1218,8 @@ else()
    # (Don't use generator expressions since it will leave null/empty
    # entries in the list.)
    set( MIMETYPES
-      application/x-audacity-project
-      application/x-audacity-project+sqlite3
+      application/x-wavacity-project
+      application/x-wavacity-project+sqlite3
       audio/basic
       audio/x-aiff
       audio/x-wav
@@ -1252,10 +1252,10 @@ else()
    endif()
 
    # Create the desktop file
-   configure_file( audacity.desktop.in ${_INTDIR}/audacity.desktop )
+   configure_file( wavacity.desktop.in ${_INTDIR}/wavacity.desktop )
 
    if(${_OPT}has_url_schemes_support)
-      configure_file( audacity-url-handler.desktop.in ${_INTDIR}/audacity-url-handler.desktop )
+      configure_file( wavacity-url-handler.desktop.in ${_INTDIR}/wavacity-url-handler.desktop )
    endif()
 
    if( CMAKE_SYSTEM_NAME MATCHES "Linux" AND NOT WASM )
@@ -1274,7 +1274,7 @@ if(${_OPT}has_whats_new)
    list(APPEND DEFINES PRIVATE HAS_WHATS_NEW )
 endif()
 
-set_target_property_all( ${TARGET} RUNTIME_OUTPUT_NAME ${AUDACITY_NAME} )
+set_target_property_all( ${TARGET} RUNTIME_OUTPUT_NAME ${WAVACITY_NAME} )
 
 organize_source( "${TARGET_ROOT}/.." "include" "${HEADERS}" )
 organize_source( "${TARGET_ROOT}/../resources" "resources" "${RESOURCES}" )
@@ -1291,13 +1291,13 @@ source_group(
     PREFIX
         "CMake"
     FILES
-        ${_INTDIR}/CMakeFiles/Audacity.dir/cmake_pch.cxx
-        ${_INTDIR}/CMakeFiles/Audacity.dir/cmake_pch.hxx
+        ${_INTDIR}/CMakeFiles/Wavacity.dir/cmake_pch.cxx
+        ${_INTDIR}/CMakeFiles/Wavacity.dir/cmake_pch.hxx
 )
 
-# Define AUDACITY_DLL_API
-import_symbol_define( import_symbol AUDACITY_DLL )
-export_symbol_define( export_symbol AUDACITY_DLL )
+# Define WAVACITY_DLL_API
+import_symbol_define( import_symbol WAVACITY_DLL )
+export_symbol_define( export_symbol WAVACITY_DLL )
 list( APPEND DEFINES PRIVATE "${export_symbol}" INTERFACE "${import_symbol}" )
 
 # see AudioIO.cpp
@@ -1306,7 +1306,7 @@ if(HAVE_CLOCK_GETTIME)
    list( APPEND DEFINES HAVE_CLOCK_GETTIME )
 endif()
 
-set( AUDACITY_LIBRARIES
+set( WAVACITY_LIBRARIES
 # A sub-sequence of what is in libraries/CMakeLists.txt :
    lib-theme-resources-interface
    lib-graphics-interface
@@ -1322,53 +1322,53 @@ set( AUDACITY_LIBRARIES
    lib-wave-track-fft-interface
    lib-music-information-retrieval-interface
    lib-preference-pages-interface
-   lib-audacity-application-logic-interface
+   lib-wavacity-application-logic-interface
    lib-builtin-effects-interface
    lib-uuid-interface
 )
 
 if (USE_VST)
-   list( APPEND AUDACITY_LIBRARIES
+   list( APPEND WAVACITY_LIBRARIES
       lib-vst-interface
    )
 endif()
 
 if (USE_LV2)
-   list( APPEND AUDACITY_LIBRARIES
+   list( APPEND WAVACITY_LIBRARIES
       lib-lv2-interface
    )
 endif()
 
 if (${_OPT}use_ladspa)
-   list( APPEND AUDACITY_LIBRARIES
+   list( APPEND WAVACITY_LIBRARIES
       lib-ladspa-interface
    )
 endif()
 
 if (${_OPT}has_vst3)
-   list( APPEND AUDACITY_LIBRARIES
+   list( APPEND WAVACITY_LIBRARIES
       lib-vst3-interface
    )
 endif()
 
 if (USE_AUDIO_UNITS AND wxIS_MAC)
-   list(APPEND AUDACITY_LIBRARIES lib-audio-unit-interface)
+   list(APPEND WAVACITY_LIBRARIES lib-audio-unit-interface)
 endif()
 
 if ( ${_OPT}has_networking )
-   list( APPEND AUDACITY_LIBRARIES
+   list( APPEND WAVACITY_LIBRARIES
       lib-network-manager-interface
    )
 endif()
 
 if( ${_OPT}has_url_schemes_support )
-   list( APPEND AUDACITY_LIBRARIES
+   list( APPEND WAVACITY_LIBRARIES
       lib-url-schemes-interface
    )
 endif()
 
 if( ${_OPT}has_audiocom_upload )
-   list( APPEND AUDACITY_LIBRARIES
+   list( APPEND WAVACITY_LIBRARIES
       lib-cloud-audiocom-interface
    )
 endif()
@@ -1380,23 +1380,23 @@ if( ${_OPT}has_crashreports )
             CRASHREPORTER_NAME="$<TARGET_FILE_NAME:crashreporter>"
             CRASHPAD_HANDLER_NAME="crashpad_handler${CMAKE_EXECUTABLE_SUFFIX}"
       )
-      list( APPEND AUDACITY_LIBRARIES
+      list( APPEND WAVACITY_LIBRARIES
          lib-crashpad-configurer-interface
       )
    elseif( ${_OPT}crashreport_backend STREQUAL "breakpad" )
-      list( APPEND AUDACITY_LIBRARIES
+      list( APPEND WAVACITY_LIBRARIES
          lib-breakpad-configurer-interface
       )
    endif()
 endif()
 
 if( ${_OPT}use_nyquist )
-   list( APPEND AUDACITY_LIBRARIES
+   list( APPEND WAVACITY_LIBRARIES
       lib-nyquist-effects-interface
    )
 endif()
 
-propagate_interesting_dependencies( ${TARGET} "${AUDACITY_LIBRARIES}" )
+propagate_interesting_dependencies( ${TARGET} "${WAVACITY_LIBRARIES}" )
 
 target_sources( ${TARGET} PRIVATE ${HEADERS} ${SOURCES} ${RESOURCES} ${MAC_RESOURCES} ${WIN_RESOURCES} )
 target_compile_definitions( ${TARGET} PRIVATE ${DEFINES} )
@@ -1404,7 +1404,7 @@ target_compile_options( ${TARGET} PRIVATE ${OPTIONS} )
 target_include_directories( ${TARGET} PRIVATE ${INCLUDES}
    $<$<BOOL:${WASM}>:${CMAKE_SOURCE_DIR}/libraries/lib-note-track> )
 target_link_options( ${TARGET} PRIVATE ${LDFLAGS} )
-target_link_libraries( ${TARGET} PUBLIC ${AUDACITY_LIBRARIES} )
+target_link_libraries( ${TARGET} PUBLIC ${WAVACITY_LIBRARIES} )
 target_link_libraries( ${TARGET} ${LIBRARIES} )
 
 if( CMAKE_VERSION VERSION_GREATER_EQUAL "3.16" AND NOT CCACHE_PROGRAM )
@@ -1414,7 +1414,7 @@ if( CMAKE_VERSION VERSION_GREATER_EQUAL "3.16" AND NOT CCACHE_PROGRAM )
          $<$<PLATFORM_ID:Windows>:${CMAKE_BINARY_DIR}/src/private/configwin.h>
          $<$<PLATFORM_ID:Darwin>:${CMAKE_BINARY_DIR}/src/private/configmac.h>
          $<$<NOT:$<PLATFORM_ID:Windows,Darwin>>:${CMAKE_BINARY_DIR}/src/private/configunix.h>
-         AudacityHeaders.h
+         WavacityHeaders.h
       )
    else()
       message( STATUS "Not using precompiled headers" )
@@ -1450,17 +1450,17 @@ else()
                USE_SOURCE_PERMISSIONS
                FILES_MATCHING PATTERN "*.so*" )
 
-      install( FILES "${_INTDIR}/audacity.desktop"
+      install( FILES "${_INTDIR}/wavacity.desktop"
                DESTINATION "${_DATADIR}/applications" )
 
       if(${_OPT}has_url_schemes_support)
-         install( FILES "${_INTDIR}/audacity-url-handler.desktop"
+         install( FILES "${_INTDIR}/wavacity-url-handler.desktop"
                   DESTINATION "${_DATADIR}/applications" )
       endif()
 
       install( FILES "${topdir}/LICENSE.txt" "${topdir}/README.md"
-               DESTINATION "${_DATADIR}/doc/${AUDACITY_NAME}" )
-      install( FILES "${_SRCDIR}/audacity.xml"
+               DESTINATION "${_DATADIR}/doc/${WAVACITY_NAME}" )
+      install( FILES "${_SRCDIR}/wavacity.xml"
                DESTINATION "${_DATADIR}/mime/packages" )
 
       if( ${_OPT}has_crashreports )
@@ -1473,10 +1473,10 @@ else()
 endif()
 
 # collect dependency information for third party libraries
-set( AUDACITY_NODE_ATTRIBUTES "shape=house" )
-append_node_attributes( AUDACITY_NODE_ATTRIBUTES ${TARGET} )
-list( APPEND GRAPH_EDGES "Audacity [${AUDACITY_NODE_ATTRIBUTES}]" )
-foreach( LIBRARY ${LIBRARIES} ${AUDACITY_LIBRARIES} )
+set( WAVACITY_NODE_ATTRIBUTES "shape=house" )
+append_node_attributes( WAVACITY_NODE_ATTRIBUTES ${TARGET} )
+list( APPEND GRAPH_EDGES "Wavacity [${WAVACITY_NODE_ATTRIBUTES}]" )
+foreach( LIBRARY ${LIBRARIES} ${WAVACITY_LIBRARIES} )
    if (NOT LIBRARY MATCHES "PUBLIC|PRIVATE|INTERFACE")
       canonicalize_node_name(LIBRARY "${LIBRARY}")
       list( APPEND GRAPH_EDGES "\"${TARGET}\" -> \"${LIBRARY}\"" )

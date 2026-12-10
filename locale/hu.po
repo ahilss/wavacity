@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR Audacity Team
-# This file is distributed under the same license as the audacity package.
+# This file is distributed under the same license as the wavacity package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
@@ -11,8 +11,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: audacity 3.7.9\n"
-"Report-Msgid-Bugs-To: audacity-translation@lists.sourceforge.net\n"
+"Project-Id-Version: wavacity 3.7.9\n"
+"Report-Msgid-Bugs-To: wavacity-translation@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-08-19 11:56+0300\n"
 "PO-Revision-Date: 2024-09-20 19:15+0000\n"
 "Last-Translator: Kiss-Kálmán Dániel <kisskalmandaniel@gmail.com>, 2026\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid ""
 "This plugin could not be loaded.\n"
@@ -32,19 +32,19 @@ msgstr ""
 "Ez a bővítmény nem tölthető be.\n"
 "Lehet, hogy törölték."
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid "Plugin Error"
 msgstr "Bővítményhiba"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #, c-format
 msgid "Applied effect: %s"
 msgstr "Alkalmazott hatás: %s"
 
 #. i18n-hint: %s will be the name of the effect which will be
 #. * repeated if this menu item is chosen
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: libraries/lib-menus/CommandManager.cpp src/BatchProcessDialog.cpp
 #: src/menus/PluginMenus.cpp
 #, c-format
@@ -222,8 +222,8 @@ msgid "Error Initializing Audio"
 msgstr "Hiba a hang előkészítésekor"
 
 #: libraries/lib-audio-io/AudioIO.cpp
-msgid "Audacity Audio"
-msgstr "Audacity hang"
+msgid "Wavacity Audio"
+msgstr "Wavacity hang"
 
 #: libraries/lib-audio-io/AudioIO.cpp src/ProjectAudioManager.cpp
 #, c-format
@@ -335,11 +335,11 @@ msgstr "Audio Unit hatások"
 #: libraries/lib-vst3/VST3EffectsModule.cpp src/commands/LoadCommands.cpp
 #: src/effects/vamp/LoadVamp.cpp
 msgid "The Audacity Team"
-msgstr "Az Audacity csapat"
+msgstr "Az Wavacity csapat"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
-msgid "Provides Audio Unit Effects support to Audacity"
-msgstr "Az Audio Unit hatások támogatását biztosítja az Audacity programhoz"
+msgid "Provides Audio Unit Effects support to Wavacity"
+msgstr "Az Audio Unit hatások támogatását biztosítja az Wavacity programhoz"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
 msgid "Could not find component"
@@ -386,8 +386,8 @@ msgid "XML data is empty after conversion"
 msgstr "Az XML adatok üresek az átalakítás után"
 
 #: libraries/lib-basic-ui/BasicUI.cpp
-#: libraries/lib-exceptions/AudacityException.h
-#: libraries/lib-wx-init/AudacityMessageBox.h src/commands/MessageCommand.cpp
+#: libraries/lib-exceptions/WavacityException.h
+#: libraries/lib-wx-init/WavacityMessageBox.h src/commands/MessageCommand.cpp
 msgid "Message"
 msgstr "Üzenet"
 
@@ -1574,15 +1574,15 @@ msgstr "Lejátszás hangosan"
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #: libraries/lib-preference-pages/PrefsPanel.cpp
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/CloudLocationDialog.cpp
-#: src/commands/AudacityCommand.cpp plug-ins/beat.ny
-msgid "Audacity"
-msgstr "Audacity"
+#: src/commands/WavacityCommand.cpp plug-ins/beat.ny
+msgid "Wavacity"
+msgstr "Wavacity"
 
 #: libraries/lib-effects/Effect.cpp
 msgid "Built-in"
 msgstr "Beépített"
 
-#: libraries/lib-effects/Effect.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/Effect.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid ""
 "%s: Could not load settings below. Default settings will be used.\n"
@@ -1593,13 +1593,13 @@ msgstr ""
 "\n"
 "%s"
 
-#: libraries/lib-effects/EffectBase.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/EffectBase.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid "Applying %s..."
 msgstr "A(z) %s alkalmazása…"
 
 #. i18n-hint: "Nyquist" is an embedded interpreted programming language in
-#. Audacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
+#. Wavacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
 #. In the translations of this and other strings, you may transliterate the
 #. name into another alphabet.
 #: libraries/lib-effects/EffectBase.h
@@ -1611,8 +1611,8 @@ msgid "Builtin Effects"
 msgstr "Beépített hatások"
 
 #: libraries/lib-effects/LoadEffects.cpp
-msgid "Provides builtin effects to Audacity"
-msgstr "Beépített hatásokat biztosít az Audacityhez"
+msgid "Provides builtin effects to Wavacity"
+msgstr "Beépített hatásokat biztosít az Wavacityhez"
 
 #: libraries/lib-effects/LoadEffects.cpp
 msgid "Unknown built-in effect name"
@@ -1630,19 +1630,19 @@ msgstr "Sávok keverése és renderelése"
 #, c-format
 msgid ""
 "Internal error in %s at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "Belső hiba a(z) %s függvényben, a(z) %s fájl %d. sorában.\n"
-"Tájékoztassa az Audacity csapatát a https://forum.audacityteam.org/ oldalon."
+"Tájékoztassa az Wavacity csapatát a https://forum.audacityteam.org/ oldalon."
 
 #: libraries/lib-exceptions/InconsistencyException.cpp
 #, c-format
 msgid ""
 "Internal error at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "Belső hiba a(z) %s fájl %d. sorában.\n"
-"Tájékoztassa az Audacity csapatát a https://forum.audacityteam.org/ oldalon."
+"Tájékoztassa az Wavacity csapatát a https://forum.audacityteam.org/ oldalon."
 
 #: libraries/lib-exceptions/InconsistencyException.h
 msgid "Internal Error"
@@ -1705,26 +1705,26 @@ msgstr "Hiba (esetleg a fájl nem lett kiírva): %s"
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to open a file in %s."
-msgstr "Az Audacity nem tudta megnyitni a fájlt: %s."
+msgid "Wavacity failed to open a file in %s."
+msgstr "Az Wavacity nem tudta megnyitni a fájlt: %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to read from a file in %s."
-msgstr "Az Audacity nem tudta olvasni a fájlt: %s."
+msgid "Wavacity failed to read from a file in %s."
+msgstr "Az Wavacity nem tudta olvasni a fájlt: %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity successfully wrote a file in %s but failed to rename it as %s."
-msgstr "Az Audacity sikeresen írt a(z) %s fájlba, de nem sikerült átneveznie erre: %s."
+msgid "Wavacity successfully wrote a file in %s but failed to rename it as %s."
+msgstr "Az Wavacity sikeresen írt a(z) %s fájlba, de nem sikerült átneveznie erre: %s."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
 msgid ""
-"Audacity failed to write to a file.\n"
+"Wavacity failed to write to a file.\n"
 "Perhaps %s is not writable or the disk is full."
 msgstr ""
-"Az Audacity nem tudott egy fájlba írni.\n"
+"Az Wavacity nem tudott egy fájlba írni.\n"
 "Elképzelhető, hogy a(z) %s nem írható, vagy a lemez megtelt."
 
 #: libraries/lib-files/FileException.h
@@ -1736,7 +1736,7 @@ msgstr "Fájlhiba"
 msgid "All files"
 msgstr "Összes fájl"
 
-#. i18n-hint an Audacity project is the state of the program, stored as
+#. i18n-hint a Wavacity project is the state of the program, stored as
 #. files that can be reopened to resume the session later
 #: libraries/lib-files/FileNames.cpp
 msgid "AUP3 project files"
@@ -1851,11 +1851,11 @@ msgstr "Összes támogatott fájl"
 msgid ""
 "\"%s\" \n"
 "is a not an audio file. \n"
-"Audacity cannot open this type of file."
+"Wavacity cannot open this type of file."
 msgstr ""
 "„%s”\n"
 "Ez nem hangfájl.\n"
-"Az Audacity nem tudja megnyitni az ilyen típusú fájlt."
+"Az Wavacity nem tudja megnyitni az ilyen típusú fájlt."
 
 #: libraries/lib-import-export/Import.cpp
 msgid "Importing files"
@@ -1872,33 +1872,33 @@ msgstr "A műveletet a felhasználó megszakította"
 
 #: libraries/lib-import-export/Import.cpp
 #, c-format
-msgid "This version of Audacity was not compiled with %s support."
-msgstr "Az Audacity ezen verziója a(z) %s támogatása nélkül lett lefordítva."
+msgid "This version of Wavacity was not compiled with %s support."
+msgstr "Az Wavacity ezen verziója a(z) %s támogatása nélkül lett lefordítva."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is an audio CD track. \n"
-"Audacity cannot open audio CDs directly. \n"
+"Wavacity cannot open audio CDs directly. \n"
 "Extract (rip) the CD tracks to an audio format that \n"
-"Audacity can import, such as WAV or AIFF."
+"Wavacity can import, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy hang-CD száma.\n"
-"Az Audacity nem tudja közvetlenül megnyitni a hang-CD-ket.\n"
+"Az Wavacity nem tudja közvetlenül megnyitni a hang-CD-ket.\n"
 "Nyerje ki (olvassa be) a CD számait egy olyan hangformátumba,\n"
-"amelyet az Audacity importálni tud, mint a WAV vagy az AIFF."
+"amelyet az Wavacity importálni tud, mint a WAV vagy az AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a playlist file. \n"
-"Audacity cannot open this file because it only contains links to other files. \n"
+"Wavacity cannot open this file because it only contains links to other files. \n"
 "You may be able to open it in a text editor and download the actual audio files."
 msgstr ""
 "A(z) „%s” egy lejátszólistafájl.\n"
-"Az Audacity nem tudja megnyitni ezt a fájlt, mert csak más fájlokra mutató hivatkozásokat tartalmaz.\n"
+"Az Wavacity nem tudja megnyitni ezt a fájlt, mert csak más fájlokra mutató hivatkozásokat tartalmaz.\n"
 "Lehet, hogy meg tudja nyitni egy szövegszerkesztővel, és le tudja tölteni a tényleges hangfájlokat."
 
 #. i18n-hint: %s will be the filename
@@ -1906,11 +1906,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Windows Media Audio file. \n"
-"Audacity cannot open this type of file due to patent restrictions. \n"
+"Wavacity cannot open this type of file due to patent restrictions. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy Windows Media Audio fájl.\n"
-"Az Audacity szabadalmi korlátozások miatt nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Az Wavacity szabadalmi korlátozások miatt nem tudja megnyitni az ilyen típusú fájlokat.\n"
 "Át kell alakítania egy támogatott hangformátumra, mint a WAV vagy az AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1918,11 +1918,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is an Advanced Audio Coding file.\n"
-"Without the optional FFmpeg library, Audacity cannot open this type of file.\n"
+"Without the optional FFmpeg library, Wavacity cannot open this type of file.\n"
 "Otherwise, you need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy Advanced Audio Coding fájl.\n"
-"Az FFmpeg programkönyvtár nélkül az Audacity nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Az FFmpeg programkönyvtár nélkül az Wavacity nem tudja megnyitni az ilyen típusú fájlokat.\n"
 "Egyéb esetekben át kell alakítania egy támogatott hangformátumra, mint a WAV vagy az AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1931,14 +1931,14 @@ msgstr ""
 msgid ""
 "\"%s\" is an encrypted audio file. \n"
 "These typically are from an online music store. \n"
-"Audacity cannot open this type of file due to the encryption. \n"
-"Try recording the file into Audacity, or burn it to audio CD then \n"
+"Wavacity cannot open this type of file due to the encryption. \n"
+"Try recording the file into Wavacity, or burn it to audio CD then \n"
 "extract the CD track to a supported audio format such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy titkosított hangfájl.\n"
 "Ezek jellemzően internetes zeneboltokból származnak.\n"
-"Az Audacity a titkosítás miatt nem tudja megnyitni az ilyen típusú fájlokat.\n"
-"Próbálja meg felvenni a fájlt az Audacity programmal, vagy írja ki egy\n"
+"Az Wavacity a titkosítás miatt nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Próbálja meg felvenni a fájlt az Wavacity programmal, vagy írja ki egy\n"
 "hang-CD-re, majd olvassa be a CD számait egy támogatott hangformátumba,\n"
 "mint a WAV vagy az AIFF."
 
@@ -1947,11 +1947,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a RealPlayer media file. \n"
-"Audacity cannot open this proprietary format. \n"
+"Wavacity cannot open this proprietary format. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy RealPlayer médiafájl.\n"
-"Az Audacity nem tudja megnyitni ezt a zárt formátumot.\n"
+"Az Wavacity nem tudja megnyitni ezt a zárt formátumot.\n"
 "Át kell alakítania egy támogatott hangformátumra, mint a WAV vagy az AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1959,27 +1959,27 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a notes-based file, not an audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "Try converting it to an audio file such as WAV or AIFF and \n"
-"then import it, or record it into Audacity."
+"then import it, or record it into Wavacity."
 msgstr ""
 "A(z) „%s” egy hangjegyeken alapuló fájl, nem hangfájl.\n"
-"Az Audacity nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Az Wavacity nem tudja megnyitni az ilyen típusú fájlokat.\n"
 "Próbálja meg hangfájllá alakítani, például WAV vagy AIFF formátumra,\n"
-" aztán importálja, vagy vegye fel az Audacity programmal."
+" aztán importálja, vagy vegye fel az Wavacity programmal."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a Musepack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "If you think it might be an mp3 file, rename it to end with \".mp3\" \n"
 "and try importing it again. Otherwise you need to convert it to a supported audio \n"
 "format, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy Musepack hangfájl.\n"
-"Az Audacity nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Az Wavacity nem tudja megnyitni az ilyen típusú fájlokat.\n"
 "Ha úgy gondolja, hogy ez egy MP3-fájl lehet, akkor nevezze át „.mp3”\n"
 "végződésűre, és próbálja meg ismét importálni. Egyébként át kell\n"
 "alakítania egy támogatott hangformátumra, mint a WAV vagy az AIFF."
@@ -1989,11 +1989,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Wavpack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy Wavpack hangfájl.\n"
-"Az Audacity nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Az Wavacity nem tudja megnyitni az ilyen típusú fájlokat.\n"
 "Át kell alakítania egy támogatott hangformátumra, mint a WAV vagy az AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -2001,11 +2001,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Dolby Digital audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy Dolby Digital hangfájl.\n"
-"Az Audacity jelenleg nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Az Wavacity jelenleg nem tudja megnyitni az ilyen típusú fájlokat.\n"
 "Át kell alakítania egy támogatott hangformátumra, mint a WAV vagy az AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -2013,11 +2013,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is an Ogg Speex audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy Ogg Speex hangfájl.\n"
-"Az Audacity jelenleg nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Az Wavacity jelenleg nem tudja megnyitni az ilyen típusú fájlokat.\n"
 "Át kell alakítania egy támogatott hangformátumra, mint a WAV vagy az AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -2025,11 +2025,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a video file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to extract the audio to a supported format, such as WAV or AIFF."
 msgstr ""
 "A(z) „%s” egy videofájl.\n"
-"Az Audacity jelenleg nem tudja megnyitni az ilyen típusú fájlokat.\n"
+"Az Wavacity jelenleg nem tudja megnyitni az ilyen típusú fájlokat.\n"
 "Ki kell nyernie a hangot egy támogatott formátumba, mint a WAV vagy az AIFF."
 
 #: libraries/lib-import-export/Import.cpp
@@ -2041,11 +2041,11 @@ msgstr "A(z) „%s” fájl nem található."
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity did not recognize the type of the file '%s'.\n"
+"Wavacity did not recognize the type of the file '%s'.\n"
 "\n"
 "%sFor uncompressed files, also try File > Import > Raw Data."
 msgstr ""
-"Az Audacity nem ismerte fel a(z) „%s” fájl típusát.\n"
+"Az Wavacity nem ismerte fel a(z) „%s” fájl típusát.\n"
 "\n"
 "%sTömörítetlen fájloknál próbálja meg ezt is: Fájl > Importálás > Nyers adatok."
 
@@ -2058,12 +2058,12 @@ msgstr "%s, %s"
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity recognized the type of the file '%s'.\n"
+"Wavacity recognized the type of the file '%s'.\n"
 "Importers supposedly supporting such files are:\n"
 "%s,\n"
 "but none of them understood this file format."
 msgstr ""
-"Az Audacity felismerte a(z) „%s” fájl típusát.\n"
+"Az Wavacity felismerte a(z) „%s” fájl típusát.\n"
 "Ezek az importálók elvileg támogatják az ilyen fájlokat:\n"
 "%s,\n"
 "azonban egyikük sem értette meg ezt a fájlformátumot."
@@ -2136,8 +2136,8 @@ msgid "Provides LADSPA Effects"
 msgstr "LADSPA-hatásokat biztosít"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp
-msgid "Audacity no longer uses vst-bridge"
-msgstr "Az Audacity már nem használja a vst-bridge programot"
+msgid "Wavacity no longer uses vst-bridge"
+msgstr "Az Wavacity már nem használja a vst-bridge programot"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp libraries/lib-lv2/LoadLV2.cpp
 #: libraries/lib-vst/VSTEffectsModule.cpp src/effects/vamp/LoadVamp.cpp
@@ -2160,8 +2160,8 @@ msgid "LV2 Effects"
 msgstr "LV2-hatások"
 
 #: libraries/lib-lv2/LoadLV2.cpp
-msgid "Provides LV2 Effects support to Audacity"
-msgstr "Az LV2-hatások támogatását biztosítja az Audacity számára"
+msgid "Provides LV2 Effects support to Wavacity"
+msgstr "Az LV2-hatások támogatását biztosítja az Wavacity számára"
 
 #: libraries/lib-math/Dither.cpp src/effects/EffectPresetDialog.cpp
 #: src/effects/EffectUI.cpp plug-ins/equalabel.ny
@@ -2400,11 +2400,11 @@ msgstr ""
 #: libraries/lib-module-manager/ModuleManager.cpp
 #, c-format
 msgid ""
-"The module \"%s\" is matched with Audacity version \"%s\".\n"
+"The module \"%s\" is matched with Wavacity version \"%s\".\n"
 "\n"
 "It will not be loaded."
 msgstr ""
-"A(z) „%s” modul az Audacity %s verziójához való.\n"
+"A(z) „%s” modul az Wavacity %s verziójához való.\n"
 "\n"
 "Nem lesz betöltve."
 
@@ -2446,8 +2446,8 @@ msgid "No"
 msgstr "Nem"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
-msgid "Audacity Module Loader"
-msgstr "Audacity modulbetöltő"
+msgid "Wavacity Module Loader"
+msgstr "Wavacity modulbetöltő"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
 msgid "Try and load this module?"
@@ -2975,8 +2975,8 @@ msgid "Nyquist Effects"
 msgstr "Nyquist hatások"
 
 #: libraries/lib-nyquist-effects/LoadNyquist.cpp
-msgid "Provides Nyquist Effects support to Audacity"
-msgstr "A Nyquist hatások támogatását biztosítja az Audacity számára"
+msgid "Provides Nyquist Effects support to Wavacity"
+msgstr "A Nyquist hatások támogatását biztosítja az Wavacity számára"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Applying Nyquist Effect..."
@@ -3080,8 +3080,8 @@ msgstr "[Figyelmeztetés: a Nyquist érvénytelen UTF-8 karakterláncot adott vi
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #, c-format
-msgid "This version of Audacity does not support Nyquist plug-in version %ld"
-msgstr "Az Audacity ezen verziója nem támogatja a Nyquist bővítmény következő verzióját: %ld"
+msgid "This version of Wavacity does not support Nyquist plug-in version %ld"
+msgstr "Az Wavacity ezen verziója nem támogatja a Nyquist bővítmény következő verzióját: %ld"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Could not open file"
@@ -3179,7 +3179,7 @@ msgstr "Ez eltart néhány másodpercig"
 #: libraries/lib-project-file-io/DBConnection.cpp
 #, c-format
 msgid "Could not write to %s.\n"
-msgstr "Az Audacity nem tudta írni a fájlt: %s.\n"
+msgstr "Az Wavacity nem tudta írni a fájlt: %s.\n"
 
 #: libraries/lib-project-file-io/DBConnection.cpp
 #, c-format
@@ -3266,23 +3266,23 @@ msgstr ""
 "(Nem lehet létrehozni a szükséges ideiglenes fájlokat)"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
-msgid "This is not an Audacity project file"
-msgstr "Ez nem egy Audacity projektfájl"
+msgid "This is not a Wavacity project file"
+msgstr "Ez nem egy Wavacity projektfájl"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid ""
-"This project was created with a newer version of Audacity.\n"
+"This project was created with a newer version of Wavacity.\n"
 "\n"
 "You will need to upgrade to open it."
 msgstr ""
-"Ez a projekt az Audacity egy újabb verziójával lett létrehozva.\n"
+"Ez a projekt az Wavacity egy újabb verziójával lett létrehozva.\n"
 "\n"
 "A megnyitáshoz frissítenie kell."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "This project was created using an older Audacity version. Once saved, the project can only be opened with Audacity version %s or newer."
-msgstr "Ez a projekt egy régebbi Audacity-verzióval készült. Mentés után a projekt csak az Audacity %s vagy újabb verziójával nyitható meg."
+msgid "This project was created using an older Wavacity version. Once saved, the project can only be opened with Wavacity version %s or newer."
+msgstr "Ez a projekt egy régebbi Wavacity-verzióval készült. Mentés után a projekt csak az Wavacity %s vagy újabb verziójával nyitható meg."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid "Project update required"
@@ -3433,7 +3433,7 @@ msgstr "Hiba a fájlba íráskor"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"Audacity failed to write file %s.\n"
+"Wavacity failed to write file %s.\n"
 "Perhaps disk is full or not writable.\n"
 "For tips on freeing up space, click the help button."
 msgstr ""
@@ -3448,8 +3448,8 @@ msgstr "Projekt tömörítése"
 #. i18n-hint: The %02i is the project number, the %s is the project name.
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "[Project %02i] Audacity \"%s\""
-msgstr "[%02i. projekt] Audacity „%s”"
+msgid "[Project %02i] Wavacity \"%s\""
+msgstr "[%02i. projekt] Wavacity „%s”"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp src/ProjectFileManager.cpp
 msgid "<untitled>"
@@ -3464,11 +3464,11 @@ msgstr "(Helyreállítva)"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"This file was saved using Audacity %s.\n"
-"You are using Audacity %s. You may need to upgrade to a newer version to open this file."
+"This file was saved using Wavacity %s.\n"
+"You are using Wavacity %s. You may need to upgrade to a newer version to open this file."
 msgstr ""
-"Ez a fájl az Audacity %s verziójal lett mentve.\n"
-"Az Audacity %s verziót használja. A fájl megnyitásához frissítenie kell egy újabb verzióra."
+"Ez a fájl az Wavacity %s verziójal lett mentve.\n"
+"Az Wavacity %s verziót használja. A fájl megnyitásához frissítenie kell egy újabb verzióra."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid "Can't open project file"
@@ -3542,11 +3542,11 @@ msgstr "Az adatbázis automatikus biztonsági mentése nem sikerült."
 
 #: libraries/lib-project-file-io/ProjectSerializer.cpp
 msgid ""
-"This recovery file was saved by Audacity 2.3.0 or before.\n"
-"You need to run that version of Audacity to recover the project."
+"This recovery file was saved by Wavacity 2.3.0 or before.\n"
+"You need to run that version of Wavacity to recover the project."
 msgstr ""
-"Ezt a helyreállítási fájlt az Audacity 2.3.0-s vagy korábbi verziója mentette.\n"
-"A projekt helyreállításához az Audacity azon verzióját kell futtatnia."
+"Ezt a helyreállítási fájlt az Wavacity 2.3.0-s vagy korábbi verziója mentette.\n"
+"A projekt helyreállításához az Wavacity azon verzióját kell futtatnia."
 
 #: libraries/lib-project-file-io/SqliteSampleBlock.cpp
 msgid "Connection to project file is null"
@@ -3598,7 +3598,7 @@ msgstr "&Bezárás"
 
 #: libraries/lib-shuttlegui/ShuttleGui.cpp
 #: libraries/lib-wx-init/ErrorReportDialog.cpp
-#: libraries/lib-wx-init/MultiDialog.cpp src/AudacityFileConfig.cpp
+#: libraries/lib-wx-init/MultiDialog.cpp src/WavacityFileConfig.cpp
 #: src/commands/HelpCommand.cpp src/effects/EqualizationCurvesDialog.cpp
 #: src/menus/HelpMenus.cpp
 msgid "Help"
@@ -3916,7 +3916,7 @@ msgid "System"
 msgstr "Rendszer"
 
 #. i18n-hint: describing the "classic" or traditional
-#. appearance of older versions of Audacity
+#. appearance of older versions of Wavacity
 #: libraries/lib-theme-resources/ClassicThemeAsCeeCode.cpp
 msgid "Classic"
 msgstr "Klasszikus"
@@ -3938,7 +3938,7 @@ msgstr "Világos"
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: libraries/lib-theme/Theme.cpp
 #, c-format
@@ -3952,39 +3952,39 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write file:\n"
+"Wavacity could not write file:\n"
 "  %s."
 msgstr ""
-"Az Audacity nem tudta írni a fájlt:\n"
+"Az Wavacity nem tudta írni a fájlt:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not open file:\n"
+"Wavacity could not open file:\n"
 "  %s\n"
 "for writing."
 msgstr ""
-"Az Audacity nem tudta írásra megnyitni a fájlt:\n"
+"Az Wavacity nem tudta írásra megnyitni a fájlt:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write images to file:\n"
+"Wavacity could not write images to file:\n"
 "  %s."
 msgstr ""
-"Az Audacity nem tudta a képeket fájlba írni:\n"
+"Az Wavacity nem tudta a képeket fájlba írni:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not find file:\n"
+"Wavacity could not find file:\n"
 "  %s.\n"
 "Theme not loaded."
 msgstr ""
-"Az Audacity nem találta a fájlt:\n"
+"Az Wavacity nem találta a fájlt:\n"
 "  %s.\n"
 "A téma nem lett betöltve."
 
@@ -3992,20 +3992,20 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not load file:\n"
+"Wavacity could not load file:\n"
 "  %s.\n"
 "Bad png format perhaps?"
 msgstr ""
-"Az Audacity nem tudta betölteni a fájlt:\n"
+"Az Wavacity nem tudta betölteni a fájlt:\n"
 "  %s.\n"
 "Talán hibás PNG formátumú?"
 
 #: libraries/lib-theme/Theme.cpp
 msgid ""
-"Audacity could not read its default theme.\n"
+"Wavacity could not read its default theme.\n"
 "Please report the problem."
 msgstr ""
-"Az Audacity nem tudta olvasni az alapértelmezett témáját.\n"
+"Az Wavacity nem tudta olvasni az alapértelmezett témáját.\n"
 "Jelentse ezt a problémát."
 
 #: libraries/lib-theme/Theme.cpp
@@ -4055,10 +4055,10 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not save file:\n"
+"Wavacity could not save file:\n"
 "  %s"
 msgstr ""
-"Az Audacity nem tudta elmenteni a fájlt:\n"
+"Az Wavacity nem tudta elmenteni a fájlt:\n"
 "  %s"
 
 #: libraries/lib-theme/Theme.cpp src/FreqWindow.cpp src/LabelDialog.cpp
@@ -4116,8 +4116,8 @@ msgid "VST Effects"
 msgstr "VST-hatások"
 
 #: libraries/lib-vst/VSTEffectsModule.cpp
-msgid "Adds the ability to use VST effects in Audacity."
-msgstr "Lehetővé teszi a VST-hatások használatát az Audacity programban."
+msgid "Adds the ability to use VST effects in Wavacity."
+msgstr "Lehetővé teszi a VST-hatások használatát az Wavacity programban."
 
 #: libraries/lib-vst/VSTWrapper.cpp
 msgid "Unable to allocate memory when loading presets file."
@@ -4176,8 +4176,8 @@ msgid "VST3 Effects"
 msgstr "VST3-hatások"
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
-msgid "Adds the ability to use VST3 effects in Audacity."
-msgstr "Lehetővé teszi a VST3-hatások használatát az Audacity programban."
+msgid "Adds the ability to use VST3 effects in Wavacity."
+msgstr "Lehetővé teszi a VST3-hatások használatát az Wavacity programban."
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
 #, c-format
@@ -4512,8 +4512,8 @@ msgstr "Egy hangfájl exportálása"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Saving an Audacity Project"
-msgstr "Egy Audacity-projekt mentése"
+msgid "Saving a Wavacity Project"
+msgstr "Egy Wavacity-projekt mentése"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
@@ -4530,8 +4530,8 @@ msgid "No Local Help"
 msgstr "Nincs helyi súgó"
 
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Audacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
-msgstr "Az Audacity a nem védett fájlokat sok más formátumból is képes importálni (például M4A és WMA, hordozható felvevőeszközök tömörített WAV-fájljai és a videófájlokban lévő hang), ha letölti és telepíti a saját számítógépére a választható [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg programkönyvtárat]]."
+msgid "Wavacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
+msgstr "Az Wavacity a nem védett fájlokat sok más formátumból is képes importálni (például M4A és WMA, hordozható felvevőeszközök tömörített WAV-fájljai és a videófájlokban lévő hang), ha letölti és telepíti a saját számítógépére a választható [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg programkönyvtárat]]."
 
 #: libraries/lib-wx-init/HelpText.cpp
 msgid "You can also read our help on importing [[https://manual.audacityteam.org/man/playing_and_recording.html#midi|MIDI files]] and tracks from [[https://manual.audacityteam.org/man/faq_opening_and_saving_files.html#fromcd| audio CDs]]."
@@ -4542,8 +4542,8 @@ msgid "The Manual does not appear to be installed. Please [[*URL*|view the Manua
 msgstr "Úgy tűnik, hogy a kézikönyv nincs telepítve. Nézze meg a [[*URL*|kézikönyvet az interneten]], vagy [[http://manual.audacityteam.org/man/unzipping_the_manual.html|töltse le a kézikönyvet]].<br><br>Ha mindig az interneten szeretné megnézni a kézikönyvet, akkor változtassa „Internetről” értékre a „Kézikönyv helye” beállítást a felület beállításaiban."
 
 #: libraries/lib-wx-init/LogWindow.cpp
-msgid "Audacity Log"
-msgstr "Audacity napló"
+msgid "Wavacity Log"
+msgstr "Wavacity napló"
 
 #: libraries/lib-wx-init/LogWindow.cpp src/TagsEditor.cpp
 msgid "&Save..."
@@ -4642,7 +4642,7 @@ msgstr "A megadott fájlnevet Unicode karakterek használata miatt nem sikerült
 msgid "Specify New Filename:"
 msgstr "Új fájlnév megadása:"
 
-#: libraries/lib-wx-wrappers/AudacityDontAskAgainMessageDialog.cpp
+#: libraries/lib-wx-wrappers/WavacityDontAskAgainMessageDialog.cpp
 msgid "Don't ask me again"
 msgstr "Ne kérdezze újra"
 
@@ -4743,28 +4743,28 @@ msgstr ""
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 "%s\n"
-"Ez a funkció nem támogatott a 3.3.3 utáni Audacity verziókban.\n"
+"Ez a funkció nem támogatott a 3.3.3 utáni Wavacity verziókban.\n"
 "Ezek a sztereó sávok mono sávokká lettek szétválasztva.\n"
 "Mentés előtt ellenőrizze, hogy minden az elvártak szerint működik-e."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid ""
-"This project was saved by Audacity version 1.0 or earlier. The format has\n"
-"changed and this version of Audacity is unable to import the project.\n"
+"This project was saved by Wavacity version 1.0 or earlier. The format has\n"
+"changed and this version of Wavacity is unable to import the project.\n"
 "\n"
-"Use a version of Audacity prior to v3.0.0 to upgrade the project and then\n"
-"you may import it with this version of Audacity."
+"Use a version of Wavacity prior to v3.0.0 to upgrade the project and then\n"
+"you may import it with this version of Wavacity."
 msgstr ""
-"Ezt a projektet az Audacity 1.0 vagy korábbi verziójában lett mentve. A formátum\n"
-"megváltozott, és az Audacity ezen verziója nem tudja importálni a projektet.\n"
+"Ezt a projektet az Wavacity 1.0 vagy korábbi verziójában lett mentve. A formátum\n"
+"megváltozott, és az Wavacity ezen verziója nem tudja importálni a projektet.\n"
 "\n"
-"Használja az Audacity v3.0.0 előtti verzióját a projekt frissítéséhez, és utána\n"
-"már importálhatja az Audacity ezen verziójába."
+"Használja az Wavacity v3.0.0 előtti verzióját a projekt frissítéséhez, és utána\n"
+"már importálhatja az Wavacity ezen verziójába."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid "Internal error in importer...tag not recognized"
@@ -4808,8 +4808,8 @@ msgid "Invalid project 'rate' attribute."
 msgstr "Érvénytelen „arány” projektattribútum."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
-msgid "MIDI tracks found in project file, but this build of Audacity does not include MIDI support, bypassing track."
-msgstr "MIDI-sávok találhatók a projektfájlban, de az Audacity ezen összeállítása nem tartalmaz MIDI-támogatást, a sáv mellőzése."
+msgid "MIDI tracks found in project file, but this build of Wavacity does not include MIDI support, bypassing track."
+msgstr "MIDI-sávok találhatók a projektfájlban, de az Wavacity ezen összeállítása nem tartalmaz MIDI-támogatást, a sáv mellőzése."
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid "The active project already has a time track and one was encountered in the project being imported, bypassing imported time track."
@@ -5745,12 +5745,12 @@ msgstr "Nem sikerült megtalálni a kodeket"
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
 "FFmpeg was configured in Preferences and successfully loaded before, \n"
-"but this time Audacity failed to load it at startup. \n"
+"but this time Wavacity failed to load it at startup. \n"
 "\n"
 "You may want to go back to Preferences > Libraries and re-configure it."
 msgstr ""
 "Az FFmpeg már be lett állítva a Beállításokban, és korábban már sikeresen\n"
-"betöltésre került, de most az Audacity nem tudta betölteni az indításkor.\n"
+"betöltésre került, de most az Wavacity nem tudta betölteni az indításkor.\n"
 "\n"
 "Érdemes lehet visszamenni a Beállítások > Programkönyvtárak menüpontra,\n"
 "és újra beállítani."
@@ -5769,8 +5769,8 @@ msgstr "Az FFmpeg megkeresése"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
-msgid "Audacity needs the file '%s' to import and export audio via FFmpeg."
-msgstr "Az Audacity a(z) %s fájlt igényli a hangok FFmpeg általi importálásához és exportálásához."
+msgid "Wavacity needs the file '%s' to import and export audio via FFmpeg."
+msgstr "Az Wavacity a(z) %s fájlt igényli a hangok FFmpeg általi importálásához és exportálásához."
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
@@ -5818,13 +5818,13 @@ msgstr "Az FFmpeg nem található"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
-"Audacity attempted to use FFmpeg to import an audio file,\n"
+"Wavacity attempted to use FFmpeg to import an audio file,\n"
 "but the libraries were not found.\n"
 "\n"
 "To use FFmpeg import, go to Edit > Preferences > Libraries\n"
 "to download or locate the FFmpeg libraries."
 msgstr ""
-"Az Audacity megpróbálta az FFmpeg használatát egy hangfájl\n"
+"Az Wavacity megpróbálta az FFmpeg használatát egy hangfájl\n"
 "importálásához, de nem találta a programkönyvtárakat.\n"
 "\n"
 "Az FFmpeg importálásához ugorjon a Szerkesztés >\n"
@@ -5861,10 +5861,10 @@ msgstr "Le&töltés"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
 msgid ""
-"Audacity has automatically detected valid FFmpeg libraries.\n"
+"Wavacity has automatically detected valid FFmpeg libraries.\n"
 "Do you still want to locate them manually?"
 msgstr ""
-"Az Audacity automatikusan felismerte a megfelelő FFmpeg programkönyvtárakat.\n"
+"Az Wavacity automatikusan felismerte a megfelelő FFmpeg programkönyvtárakat.\n"
 "Ennek ellenére szeretné azokat kézzel megkeresni?"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
@@ -6173,8 +6173,8 @@ msgstr "A LAME megkeresése"
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
-msgid "Audacity needs the file %s to create MP3s."
-msgstr "Az Audacity programnak szüksége van a(z) %s fájlra az MP3-fájlok létrehozásához."
+msgid "Wavacity needs the file %s to create MP3s."
+msgstr "Az Wavacity programnak szüksége van a(z) %s fájlra az MP3-fájlok létrehozásához."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
@@ -6203,11 +6203,11 @@ msgstr "Hol van a(z) %s?"
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
 msgid ""
-"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Audacity %d.%d.%d.\n"
-"Please download the latest version of 'LAME for Audacity'."
+"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Wavacity %d.%d.%d.\n"
+"Please download the latest version of 'LAME for Wavacity'."
 msgstr ""
-"A lame_enc.dll v%d.%d fájlra hivatkozik. Ez a verzió nem kompatibilis az Audacity %d.%d.%d verziójával.\n"
-"Töltse le a „LAME for Audacity” legújabb verzióját."
+"A lame_enc.dll v%d.%d fájlra hivatkozik. Ez a verzió nem kompatibilis az Wavacity %d.%d.%d verziójával.\n"
+"Töltse le a „LAME for Wavacity” legújabb verzióját."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 msgid "Only lame_enc.dll"
@@ -6589,10 +6589,10 @@ msgstr "Nem lehet a hangot ebbe a formátumba exportálni."
 #: modules/import-export/mod-pcm/ExportPCM.cpp
 msgid ""
 "You have attempted to Export a WAV or AIFF file which would be greater than 4GB.\n"
-"Audacity cannot do this, the Export was abandoned."
+"Wavacity cannot do this, the Export was abandoned."
 msgstr ""
 "4 GB-nál nagyobb WAV- vagy AIFF-fájlt próbált exportálni.\n"
-"Az Audacity ezt nem tudja megtenni, az exportálás megszakadt."
+"Az Wavacity ezt nem tudja megtenni, az exportálás megszakadt."
 
 #: modules/import-export/mod-pcm/ExportPCM.cpp
 #, c-format
@@ -7003,8 +7003,8 @@ msgid "(C) 2009 by Leland Lucius"
 msgstr "(C) Leland Lucius, 2009"
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
-msgid "External Audacity module which provides a simple IDE for writing effects."
-msgstr "Külső Audacity modul, amely egy egyszerű integrált fejlesztői környezetet biztosít a hatások írásához."
+msgid "External Wavacity module which provides a simple IDE for writing effects."
+msgstr "Külső Wavacity modul, amely egy egyszerű integrált fejlesztői környezetet biztosít a hatások írásához."
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
 msgid "Nyquist Effect Workbench"
@@ -7739,8 +7739,8 @@ msgid "Project version conflict detected"
 msgstr "Projektverzió-ütközés észlelve"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "There's a newer version of this Audacity project on Audio.com. Saving this project will replace it as the newest version instead."
-msgstr "Ennek az Audacity projektnek egy újabb verziója van az Audio.com oldalon. A projekt mentése a legújabb verzióra cseréli."
+msgid "There's a newer version of this Wavacity project on Audio.com. Saving this project will replace it as the newest version instead."
+msgstr "Ennek az Wavacity projektnek egy újabb verziója van az Audio.com oldalon. A projekt mentése a legújabb verzióra cseréli."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
 msgid "Save this project"
@@ -7751,8 +7751,8 @@ msgid "Discard and open latest version"
 msgstr "Eldobás és a legújabb verzió megnyitása"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "Project contains unsaved changes. There's a newer version of this Audacity project on Audio.com. Discarding changes will open the latest version instead."
-msgstr "A projekt mentetlen módosításokat tartalmaz. Ennek az Audacity projektnek egy újabb verziója érhető el az Audio.com oldalon. A változtatások elvetésével a legújabb verzió nyílik meg helyette."
+msgid "Project contains unsaved changes. There's a newer version of this Wavacity project on Audio.com. Discarding changes will open the latest version instead."
+msgstr "A projekt mentetlen módosításokat tartalmaz. Ennek az Wavacity projektnek egy újabb verziója érhető el az Audio.com oldalon. A változtatások elvetésével a legújabb verzió nyílik meg helyette."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
 msgid "Open local project"
@@ -7855,8 +7855,8 @@ msgid "You tried to access a project that has expired."
 msgstr "Lejárt projektet próbált meg elérni."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity had trouble connecting to the server."
-msgstr "Az Audacitynek nem sikerült csatlakoznia a kiszolgálóhoz."
+msgid "Wavacity had trouble connecting to the server."
+msgstr "Az Wavacitynek nem sikerült csatlakoznia a kiszolgálóhoz."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "The project is too large to upload. Please save it to your computer instead."
@@ -7871,20 +7871,20 @@ msgid "The project could not be found."
 msgstr "A projekt nem található."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "The server responded with something Audacity could not understand."
-msgstr "A kiszolgáló olyan üzenettel válaszolt, amelyet az Audacity nem értett."
+msgid "The server responded with something Wavacity could not understand."
+msgstr "A kiszolgáló olyan üzenettel válaszolt, amelyet az Wavacity nem értett."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an internal error."
-msgstr "Az Audacity belső hibát észlelt."
+msgid "Wavacity encountered an internal error."
+msgstr "Az Wavacity belső hibát észlelt."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Audio.com encountered an internal error."
 msgstr "Az Audio.com belső hibát észlelt."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an unknown error."
-msgstr "Az Audacity ismeretlen hibát észlelt."
+msgid "Wavacity encountered an unknown error."
+msgstr "Az Wavacity ismeretlen hibát észlelt."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Sync failed"
@@ -7904,8 +7904,8 @@ msgid "Syncing your project"
 msgstr "Projekt szinkronizálása…"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncInBackroundDialog.cpp
-msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Audacity at any time"
-msgstr "A projekt a háttérben szinkronizálódik miközben dolgozik. A szinkronizálás állapotát bármikor ellenőrizheti az Audacity jobb alsó sarkában."
+msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Wavacity at any time"
+msgstr "A projekt a háttérben szinkronizálódik miközben dolgozik. A szinkronizálás állapotát bármikor ellenőrizheti az Wavacity jobb alsó sarkában."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncSucceededDialog.cpp
 msgid "Success!"
@@ -7960,8 +7960,8 @@ msgid "Connection error"
 msgstr "Kapcsolódási hiba"
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
-msgid "Audacity is unable to connect to MuseHub.com. Please check your connection and try again."
-msgstr "Az Audacity nem tud csatlakozni a MuseHub.com webhelyhez. Kérjük, ellenőrizd a kapcsolatot, és próbáld újra."
+msgid "Wavacity is unable to connect to MuseHub.com. Please check your connection and try again."
+msgstr "Az Wavacity nem tud csatlakozni a MuseHub.com webhelyhez. Kérjük, ellenőrizd a kapcsolatot, és próbáld újra."
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
 msgid "Try again"
@@ -8071,103 +8071,103 @@ msgstr "&MIDI…"
 msgid "No revision identifier was provided"
 msgstr "Nem adtak meg revízióazonosítót"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, system administration"
 msgstr "%s, rendszeradminisztráció"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, co-founder and developer"
 msgstr "%s, társalapító és fejlesztő"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, designer"
 msgstr "%s, dizájner"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer"
 msgstr "%s, fejlesztő"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer and support"
 msgstr "%s, fejlesztő és támogatás"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support"
 msgstr "%s, dokumentáció és támogatás"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, QA tester, documentation and support"
 msgstr "%s, QA tesztelő, dokumentáció és támogatás"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support, French"
 msgstr "%s, dokumentáció és támogatás, francia"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, quality assurance"
 msgstr "%s, minőségbiztosítás"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, accessibility advisor"
 msgstr "%s, akadálymentesítési tanácsadó"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphic artist"
 msgstr "%s, grafikus művész"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, composer"
 msgstr "%s, zeneszerző"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, tester"
 msgstr "%s, tesztelő"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, Nyquist plug-ins"
 msgstr "%s, Nyquist bővítmények"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, web developer"
 msgstr "%s, webfejlesztő"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphics"
 msgstr "%s, grafikák"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, effects presets"
@@ -8185,7 +8185,7 @@ msgid "About %s"
 msgstr "Az %s névjegye"
 
 #. i18n-hint: The translation of "translator_credits" will appear
-#. *  in the credits in the About Audacity window.  Use this to add
+#. *  in the credits in the About Wavacity window.  Use this to add
 #. *  your own name(s) to the credits.
 #. *
 #. *  For example:  "English translation by Dominic Mazzoni."
@@ -8218,7 +8218,7 @@ msgstr "Köszönet"
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s Team Members"
-msgstr "Az %s Audacity csapatának tagjai"
+msgstr "Az %s Wavacity csapatának tagjai"
 
 #: src/AboutDialog.cpp
 msgid "Emeritus:"
@@ -8258,14 +8258,14 @@ msgstr "Külön köszönet:"
 msgid "%s website: "
 msgstr "Az %s weboldala: "
 
-#. i18n-hint Audacity's name substitutes for first and third %s,
+#. i18n-hint Wavacity's name substitutes for first and third %s,
 #. and a "copyright" symbol for the second
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s software is copyright %s 1999-2026 %s Team."
 msgstr ""
 
-#. i18n-hint Audacity's name substitutes for %s
+#. i18n-hint Wavacity's name substitutes for %s
 #: src/AboutDialog.cpp
 #, c-format
 msgid "The name %s is a registered trademark."
@@ -8280,7 +8280,7 @@ msgstr "Összeállítási információk"
 msgid "Enabled"
 msgstr "Engedélyezve"
 
-#. i18n-hint: Information about when audacity was compiled follows
+#. i18n-hint: Information about when wavacity was compiled follows
 #: src/AboutDialog.cpp
 msgid "The Build"
 msgstr "Az összeállítás"
@@ -8321,7 +8321,7 @@ msgstr "Összeállítás típusa:"
 msgid "Compiler:"
 msgstr "Fordítóprogram:"
 
-#. i18n-hint: The directory audacity is installed into (on *nix systems)
+#. i18n-hint: The directory wavacity is installed into (on *nix systems)
 #: src/AboutDialog.cpp
 msgid "Installation Prefix:"
 msgstr "Telepítési előtag:"
@@ -8342,7 +8342,7 @@ msgstr "Adatmappa:"
 msgid "State folder:"
 msgstr "Állapotmappa:"
 
-#. i18n-hint: Libraries that are essential to audacity
+#. i18n-hint: Libraries that are essential to wavacity
 #: src/AboutDialog.cpp
 msgid "Core Libraries"
 msgstr "Alap programkönyvtárak"
@@ -8435,7 +8435,7 @@ msgstr "Jogi nyilatkozat"
 msgid "GPL License"
 msgstr "GPL licenc"
 
-#. i18n-hint: For "About Audacity...": Title for Privacy Policy section
+#. i18n-hint: For "About Wavacity...": Title for Privacy Policy section
 #: src/AboutDialog.cpp
 msgctxt "about dialog"
 msgid "PRIVACY POLICY"
@@ -8568,16 +8568,16 @@ msgstr "Nézet görgetése a lejátszófejhez"
 msgid "Continuous scrolling"
 msgstr "Folyamatos görgetés"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid "Failed to remove %s"
 msgstr "A(z) %s eltávolítása sikertelen"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Failed!"
 msgstr "Sikertelen!"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "%s could not be found.\n"
@@ -8588,110 +8588,110 @@ msgstr ""
 "\n"
 "El lett távolítva a legutóbbi fájlok listájáról."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is starting up..."
-msgstr "Az Audacity elindul…"
+#: src/WavacityApp.cpp
+msgid "Wavacity is starting up..."
+msgstr "Az Wavacity elindul…"
 
-#: src/AudacityApp.cpp
-msgid "SQLite library failed to initialize.  Audacity cannot continue."
-msgstr "Az SQLite programkönyvtár elkészítése nem sikerült. Az Audacity nem tudja folytatni."
+#: src/WavacityApp.cpp
+msgid "SQLite library failed to initialize.  Wavacity cannot continue."
+msgstr "Az SQLite programkönyvtár elkészítése nem sikerült. Az Wavacity nem tudja folytatni."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Block size must be within 256 to 100000000\n"
 msgstr "A blokkméretnek 256 és 100000000 között kell lennie\n"
 
 #. i18n-hint: "New" is an action (verb) to create a NEW project
-#: src/AudacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
 msgid "&New"
 msgstr "Ú&j"
 
 #. i18n-hint: (verb)
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&Open..."
 msgstr "&Megnyitás…"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Open &Recent..."
 msgstr "&Legutóbbi megnyitása…"
 
-#: src/AudacityApp.cpp
-msgid "&About Audacity..."
-msgstr "Az &Audacity névjegye…"
+#: src/WavacityApp.cpp
+msgid "&About Wavacity..."
+msgstr "Az &Wavacity névjegye…"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "&Preferences..."
 msgstr "&Beállítások…"
 
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&File"
 msgstr "&Fájl"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a safe place to store temporary files.\n"
-"Audacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
+"Wavacity could not find a safe place to store temporary files.\n"
+"Wavacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
-"Az Audacity nem talált biztonságos helyet az ideiglenes fájlok tárolására.\n"
-"Az Audacitynek egy olyan helyre van szüksége, ahol az automatikus\n"
+"Az Wavacity nem talált biztonságos helyet az ideiglenes fájlok tárolására.\n"
+"Az Wavacitynek egy olyan helyre van szüksége, ahol az automatikus\n"
 "takarító programok nem fogják törölni az ideiglenes fájlokat.\n"
 "Adjon meg egy megfelelő mappát a beállítások párbeszédablakban."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a place to store temporary files.\n"
+"Wavacity could not find a place to store temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
-"Az Audacity nem talált megfelelő helyet az ideiglenes fájlok tárolására.\n"
+"Az Wavacity nem talált megfelelő helyet az ideiglenes fájlok tárolására.\n"
 "Adjon meg egy megfelelő mappát a beállítások párbeszédablakban."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is now going to exit. Please launch Audacity again to use the new temporary directory."
-msgstr "Az Audacity most bezárul. Indítsa újra a programot az új ideiglenes mappa használatához."
+#: src/WavacityApp.cpp
+msgid "Wavacity is now going to exit. Please launch Wavacity again to use the new temporary directory."
+msgstr "Az Wavacity most bezárul. Indítsa újra a programot az új ideiglenes mappa használatához."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Running two copies of Audacity simultaneously may cause\n"
+"Running two copies of Wavacity simultaneously may cause\n"
 "data loss or cause your system to crash.\n"
 "\n"
 msgstr ""
-"Az Audacity két példányának egyidejű futtatása adatvesztést,\n"
+"Az Wavacity két példányának egyidejű futtatása adatvesztést,\n"
 "vagy rendszerösszeomlást okozhat.\n"
 "\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity was not able to lock the temporary files directory.\n"
-"This folder may be in use by another copy of Audacity.\n"
+"Wavacity was not able to lock the temporary files directory.\n"
+"This folder may be in use by another copy of Wavacity.\n"
 msgstr ""
-"Az Audacity nem tudta zárolni az ideiglenes fájlok könyvtárát.\n"
-"Lehet, hogy ezt a mappát az Audacity egy másik példánya használja.\n"
+"Az Wavacity nem tudta zárolni az ideiglenes fájlok könyvtárát.\n"
+"Lehet, hogy ezt a mappát az Wavacity egy másik példánya használja.\n"
 
-#: src/AudacityApp.cpp
-msgid "Do you still want to start Audacity?"
-msgstr "Még mindig el szeretné indítani az Audacityt?"
+#: src/WavacityApp.cpp
+msgid "Do you still want to start Wavacity?"
+msgstr "Még mindig el szeretné indítani az Wavacityt?"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Error Locking Temporary Folder"
 msgstr "Hiba az ideiglenes mappa zárolásakor"
 
-#: src/AudacityApp.cpp
-msgid "The system has detected that another copy of Audacity is running.\n"
-msgstr "A rendszer azt észlelte, hogy az Audacity egy példánya már fut.\n"
+#: src/WavacityApp.cpp
+msgid "The system has detected that another copy of Wavacity is running.\n"
+msgstr "A rendszer azt észlelte, hogy az Wavacity egy példánya már fut.\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Use the New or Open commands in the currently running Audacity\n"
+"Use the New or Open commands in the currently running Wavacity\n"
 "process to open multiple projects simultaneously.\n"
 msgstr ""
-"Használja az Új vagy a Megnyitás parancsot a már futó Audacity\n"
+"Használja az Új vagy a Megnyitás parancsot a már futó Wavacity\n"
 "folyamatban több projekt egyidejű megnyitásához.\n"
 
-#: src/AudacityApp.cpp
-msgid "Audacity is already running"
-msgstr "Az Audacity már fut"
+#: src/WavacityApp.cpp
+msgid "Wavacity is already running"
+msgstr "Az Wavacity már fut"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "Unable to create shared memory segment.\n"
@@ -8702,11 +8702,11 @@ msgstr ""
 "\n"
 "hibakód=%d : „%s”."
 
-#: src/AudacityApp.cpp
-msgid "Audacity Startup Failure"
-msgstr "Audacity indítási hiba"
+#: src/WavacityApp.cpp
+msgid "Wavacity Startup Failure"
+msgstr "Wavacity indítási hiba"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire semaphores.\n"
 "\n"
@@ -8718,7 +8718,7 @@ msgstr ""
 "Ennek valószínűleg az erőforráshiány az oka,\n"
 "és újraindításra lehet szükség."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to create semaphores.\n"
 "\n"
@@ -8730,7 +8730,7 @@ msgstr ""
 "Ennek valószínűleg az erőforráshiány az oka,\n"
 "és újraindításra lehet szükség."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire lock semaphore.\n"
 "\n"
@@ -8742,7 +8742,7 @@ msgstr ""
 "Ennek valószínűleg az erőforráshiány az oka,\n"
 "és újraindításra lehet szükség."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire server semaphore.\n"
 "\n"
@@ -8754,82 +8754,82 @@ msgstr ""
 "Ennek valószínűleg az erőforráshiány az oka\n"
 "és újraindításra lehet szükség."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"The Audacity IPC server failed to initialize.\n"
+"The Wavacity IPC server failed to initialize.\n"
 "\n"
 "This is likely due to a resource shortage\n"
 "and a reboot may be required."
 msgstr ""
-"Nem sikerült az Audacity IPC-kiszolgáló előkészítése.\n"
+"Nem sikerült az Wavacity IPC-kiszolgáló előkészítése.\n"
 "\n"
 "Ennek valószínűleg az erőforráshiány az oka,\n"
 "és újraindításra lehet szükség."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "An unrecoverable error has occurred during startup"
 msgstr "Helyreállíthatatlan hiba történt az indítás során"
 
-#. i18n-hint: This controls the number of bytes that Audacity will
+#. i18n-hint: This controls the number of bytes that Wavacity will
 #. *           use when writing files to the disk
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "set max disk block size in bytes"
 msgstr "legnagyobb lemezblokkméret beállítása bájtban"
 
-#. i18n-hint: brief help message for Audacity's command-line options
+#. i18n-hint: brief help message for Wavacity's command-line options
 #. A journal contains a sequence of user interface interactions to be repeated
 #. "log," "trail," "trace" have somewhat similar meanings
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "replay a journal file"
 msgstr "naplófájl újrajátszása"
 
 #. i18n-hint: This displays a list of available options
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "this help message"
 msgstr "ez a súgó üzenet"
 
-#. i18n-hint: This runs a set of automatic tests on Audacity itself
-#: src/AudacityApp.cpp
+#. i18n-hint: This runs a set of automatic tests on Wavacity itself
+#: src/WavacityApp.cpp
 msgid "run self diagnostics"
 msgstr "öndiagnosztika futtatása"
 
-#. i18n-hint: This displays the Audacity version
-#: src/AudacityApp.cpp
-msgid "display Audacity version"
-msgstr "Audacity verzió megjelenítése"
+#. i18n-hint: This displays the Wavacity version
+#: src/WavacityApp.cpp
+msgid "display Wavacity version"
+msgstr "Wavacity verzió megjelenítése"
 
-#. i18n-hint: This is a list of one or more files that Audacity
+#. i18n-hint: This is a list of one or more files that Wavacity
 #. *           should open upon startup
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "audio or project file name"
 msgstr "hang- vagy projektfájlnév"
 
-#. i18n-hint: This option is used to handle custom URLs in Audacity
-#: src/AudacityApp.cpp
+#. i18n-hint: This option is used to handle custom URLs in Wavacity
+#: src/WavacityApp.cpp
 msgid "Handle 'audacity://' url"
 msgstr "Az „audacity://” webcím kezelése"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity project (.aup3) files are not currently \n"
-"associated with Audacity. \n"
+"Wavacity project (.aup3) files are not currently \n"
+"associated with Wavacity. \n"
 "\n"
 "Associate them, so they open on double-click?"
 msgstr ""
-"Az Audacity projektfájlok (.aup3) jelenleg nincsenek\n"
-"hozzárendelve az Audacity programhoz.\n"
+"Az Wavacity projektfájlok (.aup3) jelenleg nincsenek\n"
+"hozzárendelve az Wavacity programhoz.\n"
 "\n"
 "Hozzárendeli, hogy dupla kattintással megnyithatók legyenek?"
 
-#: src/AudacityApp.cpp
-msgid "Audacity Project Files"
-msgstr "Audacity projektfájlok"
+#: src/WavacityApp.cpp
+msgid "Wavacity Project Files"
+msgstr "Wavacity projektfájlok"
 
-#: src/AudacityFileConfig.cpp
-msgid "Audacity Configuration Error"
-msgstr "Audacity konfigurációs hiba"
+#: src/WavacityFileConfig.cpp
+msgid "Wavacity Configuration Error"
+msgstr "Wavacity konfigurációs hiba"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 #, c-format
 msgid ""
 "The following configuration file could not be accessed:\n"
@@ -8840,7 +8840,7 @@ msgid ""
 "\n"
 "You can attempt to correct the issue and then click \"Retry\" to continue.\n"
 "\n"
-"If you choose to \"Quit Audacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
+"If you choose to \"Quit Wavacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
 msgstr ""
 "A következő konfigurációs fájlt nem sikerült elérni:\n"
 "\n"
@@ -8850,45 +8850,45 @@ msgstr ""
 "\n"
 "Megpróbálhatja elhárítani a hibát, ezután kattintson az „Újra” gombra.\n"
 "\n"
-"Ha úgy dönt, hogy kilép az Audacityből, a projektje mentetlen állapotban maradhat, melyet a legközelebbi megnyitás során próbál meg helyreállítani."
+"Ha úgy dönt, hogy kilép az Wavacityből, a projektje mentetlen állapotban maradhat, melyet a legközelebbi megnyitás során próbál meg helyreállítani."
 
 #. i18n-hint: (verb) It's item on a menu.
-#: src/AudacityFileConfig.cpp src/AutoRecoveryDialog.cpp
+#: src/WavacityFileConfig.cpp src/AutoRecoveryDialog.cpp
 #: src/menus/FileMenus.cpp
-msgid "&Quit Audacity"
-msgstr "&Kilépés az Audacityből"
+msgid "&Quit Wavacity"
+msgstr "&Kilépés az Wavacityből"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 msgid "&Retry"
 msgstr "Újra&próbálkozás"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Configure Project from Music File"
 msgstr "Projekt beállítása zenei fájlból"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Automatic Music Configuration"
 msgstr "Automatikus zenei konfiguráció"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected this file to be %s bpm.\n"
+"Wavacity detected this file to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
-"Az Audacity azt érzékeli, hogy a fájl üteme %s bpm.\n"
+"Az Wavacity azt érzékeli, hogy a fájl üteme %s bpm.\n"
 "Bekapcsolja a zenei nézetet, és %s értékre állítja a projekt tempóját?"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected one or more files to be %s bpm.\n"
+"Wavacity detected one or more files to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
-"Az Audacity azt érzékeli, hogy egy vagy több fájl üteme %s bpm.\n"
+"Az Wavacity azt érzékeli, hogy egy vagy több fájl üteme %s bpm.\n"
 "Bekapcsolja a zenei nézetet, és %s értékre állítja a projekt tempóját?"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Music Import"
 msgstr "Zene importálása"
 
@@ -8934,11 +8934,11 @@ msgstr "Összeomlás utáni automatikus helyreállítás"
 
 #: src/AutoRecoveryDialog.cpp
 msgid ""
-"The following projects were not saved properly the last time Audacity was run and can be automatically recovered.\n"
+"The following projects were not saved properly the last time Wavacity was run and can be automatically recovered.\n"
 "\n"
 "After recovery, save the projects to ensure changes are written to disk."
 msgstr ""
-"Az Audacity legutóbbi futásakor a következő projektek nem lett megfelelően mentve, viszont automatikusan helyreállíthatók.\n"
+"Az Wavacity legutóbbi futásakor a következő projektek nem lett megfelelően mentve, viszont automatikusan helyreállíthatók.\n"
 "\n"
 "Visszaállítás után mentsd a projekteket, hogy a módosítások ne vesszenek el."
 
@@ -9537,8 +9537,8 @@ msgstr ""
 "némi hangot. (Más típusú sávok kijelölése nem fog működni.)"
 
 #: src/CrashReport.cpp
-msgid "Audacity Support Data"
-msgstr "Audacity támogató adatok"
+msgid "Wavacity Support Data"
+msgstr "Wavacity támogató adatok"
 
 #: src/CrashReport.cpp
 msgid "Report generated to:"
@@ -9612,20 +9612,20 @@ msgstr "Minden fájl másolása (biztonságosabb)"
 msgid "Whenever a project depends on other files:"
 msgstr "Amikor egy projekt egyéb fájloktól függ:"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Ask me"
 msgstr "Kérdezz engem"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Always copy all files (safest)"
 msgstr "Mindig minden fájlt másoljon (legbiztonságosabb)"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Never copy any files"
 msgstr "Soha ne másoljon egyetlen fájlt sem"
@@ -9656,13 +9656,13 @@ msgstr "Ha folytatja, a projekt nem lesz lemezre mentve. Ezt szeretné?"
 msgid ""
 "Your project is self-contained; it does not depend on any external audio files. \n"
 "\n"
-"Some older Audacity projects may not be self-contained, and care \n"
+"Some older Wavacity projects may not be self-contained, and care \n"
 "is needed to keep their external dependencies in the right place.\n"
 "New projects will be self-contained and are less risky."
 msgstr ""
 "A projekt jelenleg önálló; nem függ egyetlen külső hangfájltól sem.\n"
 "\n"
-"Néhány régebbi Audacity projekt nem önálló, és ügyelni kell arra, \n"
+"Néhány régebbi Wavacity projekt nem önálló, és ügyelni kell arra, \n"
 "hogy külső függőségeik a megfelelő helyen maradjanak.\n"
 "Az új projektek önállóak lesznek, és így kevésbé kockázatosak."
 
@@ -9683,13 +9683,13 @@ msgstr "Lemorzsolódás"
 msgid ""
 "Recorded audio was lost at the labeled locations. Possible causes:\n"
 "\n"
-"Other applications are competing with Audacity for processor time\n"
+"Other applications are competing with Wavacity for processor time\n"
 "\n"
 "You are saving directly to a slow external storage device\n"
 msgstr ""
 "A felvett hang elveszett a címkézett helyeken. Lehetséges okok:\n"
 "\n"
-"Más alkalmazások versenyeznek az Audacity-vel a processzoridőért\n"
+"Más alkalmazások versenyeznek az Wavacity-vel a processzoridőért\n"
 "\n"
 "Közvetlenül egy külső, lassú tárolóeszközre mentesz\n"
 
@@ -9952,13 +9952,13 @@ msgstr "&Bővítmények kezelése"
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
-msgstr "Az Audacity %d inkompatibilis bővítményt talált, amelyeket nem lehetett betölteni. Ezeket a bővítményeket letiltottuk, hogy elkerüljük a leállást vagy összeomlást. Ha továbbra is szeretnéd használni ezeket a bővítményeket, engedélyezheted őket a \"Bővítmények kezelése\" menüpontban. Ellenkező esetben válaszd a \"Folytatás\" lehetőséget."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
+msgstr "Az Wavacity %d inkompatibilis bővítményt talált, amelyeket nem lehetett betölteni. Ezeket a bővítményeket letiltottuk, hogy elkerüljük a leállást vagy összeomlást. Ha továbbra is szeretnéd használni ezeket a bővítményeket, engedélyezheted őket a \"Bővítmények kezelése\" menüpontban. Ellenkező esetben válaszd a \"Folytatás\" lehetőséget."
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
-msgstr "Az Audacity %d inkompatibilis bővítményt talált, amelyeket nem lehetett betölteni. Ezeket a bővítményeket letiltottuk, hogy elkerüljük a leállást vagy összeomlást."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
+msgstr "Az Wavacity %d inkompatibilis bővítményt talált, amelyeket nem lehetett betölteni. Ezeket a bővítményeket letiltottuk, hogy elkerüljük a leállást vagy összeomlást."
 
 #: src/JournalEvents.cpp
 msgid "Journal recording failed"
@@ -10034,14 +10034,14 @@ msgid "Enter track name"
 msgstr "Sávnév megadása"
 
 #. i18n-hint: Title on a dialog indicating that this is the first
-#. * time Audacity has been run.
+#. * time Wavacity has been run.
 #: src/LangChoice.cpp
-msgid "Audacity First Run"
-msgstr "Az Audacity első indítása"
+msgid "Wavacity First Run"
+msgstr "Az Wavacity első indítása"
 
 #: src/LangChoice.cpp
-msgid "Choose Language for Audacity to use:"
-msgstr "Nyelv kiválasztása az Audacity használatához:"
+msgid "Choose Language for Wavacity to use:"
+msgstr "Nyelv kiválasztása az Wavacity használatához:"
 
 #. i18n-hint: The %s's are replaced by translated and untranslated
 #. * versions of language names.
@@ -10064,8 +10064,8 @@ msgstr ""
 "A régi fájl a következő néven lett elmentve: '%s'"
 
 #: src/Legacy.cpp
-msgid "Opening Audacity Project"
-msgstr "Audacity projekt megnyitása"
+msgid "Opening Wavacity Project"
+msgstr "Wavacity projekt megnyitása"
 
 #: src/MenuCreator.cpp
 msgid "The following commands have had their shortcuts removed, because their default shortcut is new or changed, and is the same shortcut that you have assigned to another command."
@@ -10077,8 +10077,8 @@ msgstr "A parancsikonokat eltávolítottuk"
 
 #: src/MixerBoard.cpp
 #, c-format
-msgid "Audacity Mixer%s"
-msgstr "Audacity keverőpult%s"
+msgid "Wavacity Mixer%s"
+msgstr "Wavacity keverőpult%s"
 
 #. i18n-hint: title of the Volume slider, used to adjust the volume
 #. i18n-hint: Title of the Volume slider, used to adjust the volume
@@ -10190,8 +10190,8 @@ msgid "Manage Plugins"
 msgstr "Bővítmények kezelése"
 
 #: src/PluginRegistrationDialog.cpp
-msgid "Native Audacity"
-msgstr "Natív Audacity"
+msgid "Native Wavacity"
+msgstr "Natív Wavacity"
 
 #: src/PluginRegistrationDialog.cpp
 msgid "&Show:"
@@ -10251,11 +10251,11 @@ msgstr "Nem megfelelő mintavételi gyakoriság"
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
 msgid ""
 "Too few tracks are selected for recording at this sample rate.\n"
-"(Audacity requires two channels at the same sample rate for\n"
+"(Wavacity requires two channels at the same sample rate for\n"
 "each stereo track)"
 msgstr ""
 "Túl kevés sáv van kiválasztva felvételre ezzel a mintavételezési gyakorisággal.\n"
-"(Az Audacityhez két csatornára van szüksége azonos mintavételezési gyakorisággal\n"
+"(Az Wavacityhez két csatornára van szüksége azonos mintavételezési gyakorisággal\n"
 "mindegyik sztereó sávhoz)"
 
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
@@ -10277,7 +10277,7 @@ msgstr "Hang felvéve"
 msgid "Record"
 msgstr "Felvétel"
 
-#. i18n-hint: The audacity project file is XML and has 'tags' in it,
+#. i18n-hint: The wavacity project file is XML and has 'tags' in it,
 #. rather like html tags <something>some stuff</something>.
 #. This error message is about the tags that hold the sequence information.
 #. The error message is confusing to users in English, and could just say
@@ -10307,7 +10307,7 @@ msgstr "Projektfájladatok vizsgálata"
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing external audio file(s) \n"
-"('aliased files'). There is no way for Audacity \n"
+"('aliased files'). There is no way for Wavacity \n"
 "to recover these files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10323,7 +10323,7 @@ msgid ""
 msgstr ""
 "A(z) \"%s\" mappa projektellenőrzése %lld hiányzó\n"
 "külső hangfájlt észlelt ('álnevesített fájlok'). Az\n"
-"Audacity nem tudja ezeket a fájlokat automatikusan\n"
+"Wavacity nem tudja ezeket a fájlokat automatikusan\n"
 "helyreállítani.\n"
 "\n"
 "Ha lent az első vagy második lehetőséget választja,\n"
@@ -10355,11 +10355,11 @@ msgstr "Figyelmeztetés - Hiányzó álnevesített fájlok"
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing alias (.auf) blockfile(s). \n"
-"Audacity can fully regenerate these files \n"
+"Wavacity can fully regenerate these files \n"
 "from the current audio in the project."
 msgstr ""
 "A(z) \"%s\" mappa projektellenőrzése %lld hiányzó\n"
-"álnév (.auf) blokkfájlt észlelt. Az Audacity\n"
+"álnév (.auf) blokkfájlt észlelt. Az Wavacity\n"
 "teljesen meg tudja újítani ezeket a fájlokat\n"
 "a projektben a jelenlegi hangból."
 
@@ -10385,7 +10385,7 @@ msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing audio data (.au) blockfile(s), \n"
 "probably due to a bug, system crash, or accidental \n"
-"deletion. There is no way for Audacity to recover \n"
+"deletion. There is no way for Wavacity to recover \n"
 "these missing files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10398,7 +10398,7 @@ msgstr ""
 "A(z) \"%s\" mappa projektellenőrzése %lld hiányzó\n"
 "hangadat (.au) blokkfájlt észlelt, valószínűleg egy\n"
 "hiba, rendszerösszeomlás vagy véletlen törlés miatt.\n"
-"Az Audacity nem tudja ezeket a fájlokat automatikusan\n"
+"Az Wavacity nem tudja ezeket a fájlokat automatikusan\n"
 "helyreállítani.\n"
 "\n"
 "Ha lent az első vagy második lehetőséget választja,\n"
@@ -10460,42 +10460,42 @@ msgid "Warning: Problems in Automatic Recovery"
 msgstr "Figyelmeztetés: probléma az automatikus helyreállításnál"
 
 #. i18n-hint: Text of the message dialog that may appear on attempt
-#. to open a project created by Audacity version prior to 3.4.
+#. to open a project created by Wavacity version prior to 3.4.
 #. %s will be replaced with an explanation of the actual reason of
 #. project modification.
 #: src/ProjectFileManager.cpp
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "As a result, some realtime effects may be missing.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 "%s\n"
-"Ez a funkció nem támogatott 3.3.3 utáni Audacity verziókban.\n"
+"Ez a funkció nem támogatott 3.3.3 utáni Wavacity verziókban.\n"
 "Ezeket a sztereó sávokat szétválasztottuk monó sávokká.\n"
 "Ennek eredményeként néhány valósidejű hatás eltűnhet.\n"
 "Mentés előtt ellenőrizd, hogy minden működik."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot."
 msgstr ""
-"Ezt a projektet nem mentették megfelelően az Audacity legutóbbi futásakor.\n"
+"Ezt a projektet nem mentették megfelelően az Wavacity legutóbbi futásakor.\n"
 "\n"
 "Az utolsó pillanatképre visszaállítottuk."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot, but you must save it\n"
 "to preserve its contents."
 msgstr ""
-"Ezt a projektet nem sikerült megfelelően elmenteni az Audacity legutóbbi futtásakor.\n"
+"Ezt a projektet nem sikerült megfelelően elmenteni az Wavacity legutóbbi futtásakor.\n"
 "\n"
 "Az utolsó pillanatfelvételig helyreállítottuk, de el kell mentened,\n"
 "hogy megőrizd a tartalmát."
@@ -10611,12 +10611,12 @@ msgid ""
 "You are trying to open an automatically created backup file.\n"
 "Doing this may result in severe data loss.\n"
 "\n"
-"Please open the actual Audacity project file instead."
+"Please open the actual Wavacity project file instead."
 msgstr ""
 "Egy automatikusan létrehozott biztonsági mentés fájlt próbál megnyitni.\n"
 "Ez komoly adatvesztést eredményezhet.\n"
 "\n"
-"Nyissa meg helyette az aktuális Audacity projektfájlt."
+"Nyissa meg helyette az aktuális Wavacity projektfájlt."
 
 #: src/ProjectFileManager.cpp
 msgid "Warning - Backup File Detected"
@@ -10761,8 +10761,8 @@ msgstr "[Projekt %02i] "
 
 #: src/ProjectManager.cpp
 #, c-format
-msgid "Welcome to Audacity version %s"
-msgstr "Üdvözöl az Audacity %s verziója"
+msgid "Welcome to Wavacity version %s"
+msgstr "Üdvözöl az Wavacity %s verziója"
 
 #. i18n-hint: The first %s numbers the project, the second %s is the project name.
 #: src/ProjectManager.cpp
@@ -11155,8 +11155,8 @@ msgid "Duration"
 msgstr "Időtartam"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record"
-msgstr "Audacity időzített felvétel"
+msgid "Wavacity Timer Record"
+msgstr "Wavacity időzített felvétel"
 
 #: src/TimerRecordDialog.cpp
 msgid "Save Timer Recording As"
@@ -11251,8 +11251,8 @@ msgid "Action after Timer Recording:"
 msgstr "Művelet az időzített felvétel után:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record Progress"
-msgstr "Audacity időzített felvétel folyamata"
+msgid "Wavacity Timer Record Progress"
+msgstr "Wavacity időzített felvétel folyamata"
 
 #: src/TimerRecordDialog.cpp src/export/ExportAudioDialog.cpp
 #: src/menus/FileMenus.cpp
@@ -11411,8 +11411,8 @@ msgid "Do nothing"
 msgstr "Ne csinálj semmit"
 
 #: src/TimerRecordDialog.cpp
-msgid "Exit Audacity"
-msgstr "Kilépés az Audacity-ből"
+msgid "Exit Wavacity"
+msgstr "Kilépés az Wavacity-ből"
 
 #: src/TimerRecordDialog.cpp
 msgid "Restart system"
@@ -11435,8 +11435,8 @@ msgid "Scheduled to stop at:"
 msgstr "Leállítás ütemezve ekkorra:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting for Start"
-msgstr "Audacity időzített felvétel - Várakozás a kezdésre"
+msgid "Wavacity Timer Record - Waiting for Start"
+msgstr "Wavacity időzített felvétel - Várakozás a kezdésre"
 
 #. i18n-hint: "in" means after a duration of time,
 #. which is shown below this string
@@ -11444,7 +11444,7 @@ msgstr "Audacity időzített felvétel - Várakozás a kezdésre"
 msgid "Recording will commence in:"
 msgstr "A felvétel ekkor fog kezdődni:"
 
-#. i18n-hint: %s is one of "Do nothing", "Exit Audacity", "Restart system",
+#. i18n-hint: %s is one of "Do nothing", "Exit Wavacity", "Restart system",
 #. or "Shutdown system", and
 #. "in" means after a duration of time, shown below this string
 #: src/TimerRecordDialog.cpp
@@ -11461,8 +11461,8 @@ msgid "Recording Exported:"
 msgstr "Felvétel exportálva:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting"
-msgstr "Audacity időzített felvétel - Várakozás"
+msgid "Wavacity Timer Record - Waiting"
+msgstr "Wavacity időzített felvétel - Várakozás"
 
 #: src/TimerRecordDialog.cpp
 msgid ""
@@ -11626,14 +11626,14 @@ msgstr "Sáv mozgatása fel"
 msgid "Move Track Down"
 msgstr "Sáv mozgatása le"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/toolbars/ControlToolBar.cpp
 msgid "Playing"
 msgstr "Lejátszás"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/prefs/MidiIOPrefs.cpp
@@ -11675,12 +11675,12 @@ msgid "Calibration Complete"
 msgstr "Kalibrálás befejeződött"
 
 #: src/WhatsNewDialog.cpp
-msgid "Welcome to Audacity!"
-msgstr "Üdvözöl az Audacity!"
+msgid "Welcome to Wavacity!"
+msgstr "Üdvözöl az Wavacity!"
 
 #: src/WhatsNewDialog.cpp
-msgid "Complete your Audacity cloud setup with audio.com"
-msgstr "Audacity felhős beállításának befejezése audio.com-mal"
+msgid "Complete your Wavacity cloud setup with audio.com"
+msgstr "Wavacity felhős beállításának befejezése audio.com-mal"
 
 #: src/WhatsNewDialog.cpp
 msgid "Soap Voice Cleaner: studio-quality voice-over sound"
@@ -11695,8 +11695,8 @@ msgid "View free plugins"
 msgstr "Ingyenes bővítmények megtekintése"
 
 #: src/WhatsNewDialog.cpp
-msgid "Help us decide the future of Audacity"
-msgstr "Segíts dönteni az Audacity jövőjéről"
+msgid "Help us decide the future of Wavacity"
+msgstr "Segíts dönteni az Wavacity jövőjéről"
 
 #: src/WhatsNewDialog.cpp
 msgid "Take part in survey"
@@ -11715,7 +11715,7 @@ msgid "&Don't show this again at start up"
 msgstr "&Ne jelenjen meg többet indításkor"
 
 #. i18n-hint: An item name followed by a value, with appropriate separating punctuation
-#: src/commands/AudacityCommand.cpp src/effects/EffectUIServices.cpp
+#: src/commands/WavacityCommand.cpp src/effects/EffectUIServices.cpp
 #: src/effects/EqualizationCurvesDialog.cpp src/effects/vamp/VampEffect.cpp
 #: src/import/ImportRaw.cpp src/menus/MenuHelper.cpp
 #: src/tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
@@ -11725,7 +11725,7 @@ msgstr "&Ne jelenjen meg többet indításkor"
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: src/commands/AudacityCommand.h
+#: src/commands/WavacityCommand.h
 msgid "FAIL"
 msgstr "SIKERTELEN"
 
@@ -11961,8 +11961,8 @@ msgid "Builtin Commands"
 msgstr "Beépített parancsok"
 
 #: src/commands/LoadCommands.cpp
-msgid "Provides builtin commands to Audacity"
-msgstr "Beépített parancsokat biztosít az Audacity-hez"
+msgid "Provides builtin commands to Wavacity"
+msgstr "Beépített parancsokat biztosít az Wavacity-hez"
 
 #: src/commands/LoadCommands.cpp
 msgid "Unknown built-in command name"
@@ -13839,10 +13839,10 @@ msgstr "1. lépés"
 
 #: src/effects/NoiseReduction.cpp
 msgid ""
-"Select a few seconds of just noise so Audacity knows what to filter out,\n"
+"Select a few seconds of just noise so Wavacity knows what to filter out,\n"
 "then click Get Noise Profile:"
 msgstr ""
-"Jelöljön ki pár másodpercnyi zajt, hogy az Audacity megtudja, mit kell\n"
+"Jelöljön ki pár másodpercnyi zajt, hogy az Wavacity megtudja, mit kell\n"
 "kiszűrni, majd kattintson a Zajprofil készítése gombra:"
 
 #: src/effects/NoiseReduction.cpp
@@ -14368,8 +14368,8 @@ msgid "Standard VST program file"
 msgstr "Szabványos VST program fájl"
 
 #: src/effects/VST/VSTEffect.cpp
-msgid "Audacity VST preset file"
-msgstr "Audacity VST előbeállítási fájl"
+msgid "Wavacity VST preset file"
+msgstr "Wavacity VST előbeállítási fájl"
 
 #: src/effects/VST/VSTEffect.cpp
 msgid "Unrecognized file extension."
@@ -14418,8 +14418,8 @@ msgid "Latency Compensation"
 msgstr "Késleltetési kompenzáció"
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
-msgid "As part of their processing, some VST effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
-msgstr "A feldolgozás részeként egyes LADSPA hatásoknak késleltetniük kell a hang visszajutását az Audacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden LADSPA hatás esetén működik."
+msgid "As part of their processing, some VST effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
+msgstr "A feldolgozás részeként egyes LADSPA hatásoknak késleltetniük kell a hang visszajutását az Wavacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden LADSPA hatás esetén működik."
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
 #: src/effects/VST3/VST3OptionsDialog.cpp
@@ -14458,8 +14458,8 @@ msgid "Load VST3 preset:"
 msgstr "VST3-előbeállítás betöltése:"
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
-msgid "As part of their processing, some VST3 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
-msgstr "A feldolgozás részeként egyes VST3 hatásoknak késleltetniük kell a hang visszajutását az Audacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden VST3 hatás esetén működik."
+msgid "As part of their processing, some VST3 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
+msgstr "A feldolgozás részeként egyes VST3 hatásoknak késleltetniük kell a hang visszajutását az Wavacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden VST3 hatás esetén működik."
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
 msgid "Most VST3 effects have a graphical interface for setting parameter values. A basic text-only method is also available.  Reopen the effect for this to take effect."
@@ -14534,8 +14534,8 @@ msgid "Audio Unit Effect Options"
 msgstr "Audio Unit hatás beállításai"
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
-msgid "As part of their processing, some Audio Unit effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
-msgstr "A feldolgozás részeként egyes Audio Unit hatásoknak késleltetniük kell a hang visszajutását az Audacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden Audio Unit hatás esetén működik."
+msgid "As part of their processing, some Audio Unit effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
+msgstr "A feldolgozás részeként egyes Audio Unit hatásoknak késleltetniük kell a hang visszajutását az Wavacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden Audio Unit hatás esetén működik."
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
 msgid "User Interface"
@@ -14580,8 +14580,8 @@ msgid "LADSPA Effect Options"
 msgstr "LADSPA-hatás beállításai"
 
 #: src/effects/ladspa/LadspaEffectOptionsDialog.cpp
-msgid "As part of their processing, some LADSPA effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
-msgstr "A feldolgozás részeként egyes LADSPA hatásoknak késleltetniük kell a hang visszajutását az Audacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden LADSPA hatás esetén működik."
+msgid "As part of their processing, some LADSPA effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
+msgstr "A feldolgozás részeként egyes LADSPA hatásoknak késleltetniük kell a hang visszajutását az Wavacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden LADSPA hatás esetén működik."
 
 #: src/effects/lv2/LV2Effect.cpp
 msgid "Couldn't instantiate effect"
@@ -14597,8 +14597,8 @@ msgid "&Buffer Size (8 to %d) samples:"
 msgstr "&Pufferméret (8-tól %d) mintáig:"
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
-msgid "As part of their processing, some LV2 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
-msgstr "A feldolgozás részeként egyes LADSPA hatásoknak késleltetniük kell a hang visszajutását az Audacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden LADSPA hatás esetén működik."
+msgid "As part of their processing, some LV2 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
+msgstr "A feldolgozás részeként egyes LADSPA hatásoknak késleltetniük kell a hang visszajutását az Wavacitybe. Ha nem kompenzálja ezt a késleltetést, észre fogod venni, hogy kis csendek kerültek a hangba. Ennek az opciónak az engedélyezése biztosítja ezt a kompenzációt, de előfordulhat, hogy nem minden LADSPA hatás esetén működik."
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
 msgid "LV2 effects can have a graphical interface for setting parameter values. A basic text-only method is also available.  Reopen the effect for this to take effect."
@@ -14683,8 +14683,8 @@ msgid "Vamp Effects"
 msgstr "Vamp-hatások"
 
 #: src/effects/vamp/LoadVamp.cpp
-msgid "Provides Vamp Effects support to Audacity"
-msgstr "Vamp-hatások támogatását biztosítja az Audacity programhoz"
+msgid "Provides Vamp Effects support to Wavacity"
+msgstr "Vamp-hatások támogatását biztosítja az Wavacity programhoz"
 
 #: src/effects/vamp/VampEffect.cpp
 msgid "Sorry, failed to load Vamp Plug-in."
@@ -15501,8 +15501,8 @@ msgid "&Manual"
 msgstr "&Kézikönyv"
 
 #: src/menus/HelpMenus.cpp
-msgid "Audacity &Support"
-msgstr "Audacity &támogatás"
+msgid "Wavacity &Support"
+msgstr "Wavacity &támogatás"
 
 #: src/menus/HelpMenus.cpp
 msgid "&Diagnostics"
@@ -15521,8 +15521,8 @@ msgid "&Check for Updates..."
 msgstr "&Frissítések keresése…"
 
 #: src/menus/HelpMenus.cpp
-msgid "&About Audacity"
-msgstr "Az Audacity &névjegye"
+msgid "&About Wavacity"
+msgstr "Az Wavacity &névjegye"
 
 #: src/menus/LabelMenus.cpp src/toolbars/TranscriptionToolBar.cpp
 #: src/tracks/labeltrack/ui/LabelTrackView.cpp
@@ -15533,7 +15533,7 @@ msgstr "Címke hozzáadva"
 msgid "Paste Text to New Label"
 msgstr "Szöveg beillesztése új címkébe"
 
-#. i18n-hint: (verb) past tense.  Audacity has just cut the labeled audio
+#. i18n-hint: (verb) past tense.  Wavacity has just cut the labeled audio
 #. regions.
 #: src/menus/LabelMenus.cpp
 msgid "Cut labeled audio regions to clipboard"
@@ -15544,7 +15544,7 @@ msgstr "Címkézett hangterületek kivágása a vágólapra"
 msgid "Cut Labeled Audio"
 msgstr "Címkézett hang kivágása"
 
-#. i18n-hint: (verb) Audacity has just deleted the labeled audio regions
+#. i18n-hint: (verb) Wavacity has just deleted the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Deleted labeled audio regions"
 msgstr "Címkézett hangterületek törölve"
@@ -15562,7 +15562,7 @@ msgstr "Címkézett hangterületeket kivágása a vágólapra, és rés meghagy�
 msgid "Cut labeled audio and leave gap"
 msgstr "Címkézett hang kivágása és rés meghagyása"
 
-#. i18n-hint: (verb) Audacity has just done a special kind of DELETE on
+#. i18n-hint: (verb) Wavacity has just done a special kind of DELETE on
 #. the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Split Deleted labeled audio regions"
@@ -15593,7 +15593,7 @@ msgstr "Címkézett hangterületek átmásolva a vágólapra"
 msgid "Copy Labeled Audio"
 msgstr "Címkézett hang másolása"
 
-#. i18n-hint: (verb) past tense.  Audacity has just split the labeled
+#. i18n-hint: (verb) past tense.  Wavacity has just split the labeled
 #. audio (a point or a region)
 #: src/menus/LabelMenus.cpp
 msgid "Split labeled audio (points or regions)"
@@ -15604,7 +15604,7 @@ msgstr "Címkézett hang szétvágva (pontok vagy területek)"
 msgid "Split Labeled Audio"
 msgstr "Címkézett hang szétvágása"
 
-#. i18n-hint: (verb) Audacity has just joined the labeled audio (points or
+#. i18n-hint: (verb) Wavacity has just joined the labeled audio (points or
 #. regions)
 #: src/menus/LabelMenus.cpp
 msgid "Joined labeled audio (points or regions)"
@@ -15615,9 +15615,9 @@ msgstr "Címkézett hang egyesítve (pontok vagy területek)"
 msgid "Join Labeled Audio"
 msgstr "Címkézett hang egyesítése"
 
-#. i18n-hint: (verb) Audacity has just detached the labeled audio regions.
+#. i18n-hint: (verb) Wavacity has just detached the labeled audio regions.
 #. This message appears in history and tells you about something
-#. Audacity has done.
+#. Wavacity has done.
 #: src/menus/LabelMenus.cpp
 msgid "Detached labeled audio regions"
 msgstr "Címkézett hangterületek leválasztva"
@@ -15792,14 +15792,14 @@ msgstr "Ki&választott sáv be- és kikapcsolása"
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "A journal will be recorded after Audacity restarts."
-msgstr "Az Audacity újraindítása után napló kerül rögzítésre."
+msgid "A journal will be recorded after Wavacity restarts."
+msgstr "Az Wavacity újraindítása után napló kerül rögzítésre."
 
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "No journal will be recorded after Audacity restarts."
-msgstr "Az Audacity újraindítása után nem naplózunk."
+msgid "No journal will be recorded after Wavacity restarts."
+msgstr "Az Wavacity újraindítása után nem naplózunk."
 
 #: src/menus/PluginMenus.cpp
 msgid "Plugin Manager"
@@ -16827,8 +16827,8 @@ msgid "&Check for updates"
 msgstr "&Frissítések keresése"
 
 #: src/prefs/ApplicationPrefs.cpp
-msgid "App update checking requires network access. In order to protect your privacy, Audacity does not store any personal information."
-msgstr "A frissítés-ellenőrzés hálózati kapcsolatot igényel. Az adatvédelme biztosítása érdekében az Audacity nem tárolja a személyes adatait."
+msgid "App update checking requires network access. In order to protect your privacy, Wavacity does not store any personal information."
+msgstr "A frissítés-ellenőrzés hálózati kapcsolatot igényel. Az adatvédelme biztosítása érdekében az Wavacity nem tárolja a személyes adatait."
 
 #: src/prefs/ApplicationPrefs.cpp
 msgid "UUID"
@@ -16842,8 +16842,8 @@ msgstr "&Használati információk (UUID)"
 
 #. i18n-hint: The second paragraph of app update notice dialog
 #: src/prefs/ApplicationPrefs.cpp src/update/UpdateNoticeDialog.cpp
-msgid "To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
-msgstr "Hogy segítsen annak megértésében, hogy az emberek hogyan használják az Audacityt, minden egyes telepítéshez egy véletlenszerű azonosítót (UUID-t) állítunk elő. Ez segít nekünk a funkciók fejlesztésében és a jövőbeli frissítések tervezésében. Ez az azonosító nem tartalmaz személyazonosításra alkalmas információt."
+msgid "To help us understand how often people use Wavacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
+msgstr "Hogy segítsen annak megértésében, hogy az emberek hogyan használják az Wavacityt, minden egyes telepítéshez egy véletlenszerű azonosítót (UUID-t) állítunk elő. Ez segít nekünk a funkciók fejlesztésében és a jövőbeli frissítések tervezésében. Ez az azonosító nem tartalmaz személyazonosításra alkalmas információt."
 
 #: src/prefs/BatchPrefs.cpp src/prefs/BatchPrefs.h
 msgid "Batch"
@@ -17080,8 +17080,8 @@ msgid "Directory %s is not writable"
 msgstr "%s könyvtár nem írható"
 
 #: src/prefs/DirectoriesPrefs.cpp
-msgid "Changes to temporary directory will not take effect until Audacity is restarted"
-msgstr "Az ideiglenes könyvtár megváltoztatása az Audacity újraindításakor lép életbe"
+msgid "Changes to temporary directory will not take effect until Wavacity is restarted"
+msgstr "Az ideiglenes könyvtár megváltoztatása az Wavacity újraindításakor lép életbe"
 
 #: src/prefs/DirectoriesPrefs.cpp
 msgid "Temp Directory Update"
@@ -17244,8 +17244,8 @@ msgid "Unused filters:"
 msgstr "Nem használt szűrők:"
 
 #: src/prefs/ExtImportPrefs.cpp
-msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Audacity to trim spaces for you?"
-msgstr "Üres karakterek (szóközök, új sorok, tabulátorok vagy soremelés) vannak az elemek egyikében. Ezek valószínűleg tönkreteszik a mintaillesztést. Hacsak nem tudja, hogy mit tesz, javasolt az üres karaktereket törölni. Szeretné, hogy az Audacity törölje az üres karaktereket?"
+msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Wavacity to trim spaces for you?"
+msgstr "Üres karakterek (szóközök, új sorok, tabulátorok vagy soremelés) vannak az elemek egyikében. Ezek valószínűleg tönkreteszik a mintaillesztést. Hacsak nem tudja, hogy mit tesz, javasolt az üres karaktereket törölni. Szeretné, hogy az Wavacity törölje az üres karaktereket?"
 
 #: src/prefs/ExtImportPrefs.cpp
 msgid "Spaces detected"
@@ -17263,7 +17263,7 @@ msgstr "Szabálytörlés megerősítése"
 msgid "Ext Import"
 msgstr "Bővített importálás"
 
-#. i18n-hint: refers to Audacity's user interface settings
+#. i18n-hint: refers to Wavacity's user interface settings
 #: src/prefs/GUIPrefs.cpp
 msgctxt "GUI"
 msgid "Interface"
@@ -17364,12 +17364,12 @@ msgid "Music Imports"
 msgstr "Zene importálások"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an empty project, Audacity will:"
-msgstr "Zenei hurok importálásakor egy üres projektbe az Audacity:"
+msgid "When importing a music loop into an empty project, Wavacity will:"
+msgstr "Zenei hurok importálásakor egy üres projektbe az Wavacity:"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an existing (non-empty) project, Audacity will:"
-msgstr "Zenei hurok importálásakor egy meglévő (nem üres) projektbe az Audacity:"
+msgid "When importing a music loop into an existing (non-empty) project, Wavacity will:"
+msgstr "Zenei hurok importálásakor egy meglévő (nem üres) projektbe az Wavacity:"
 
 #: src/prefs/ImportExportPrefs.h
 msgid "IMPORT EXPORT"
@@ -17462,8 +17462,8 @@ msgstr ""
 "   *   \"%s\"  (mert '%s' gyorsbillentyűt \"%s\" használja)\n"
 
 #: src/prefs/KeyConfigPrefs.cpp
-msgid "Select an XML file containing Audacity keyboard shortcuts..."
-msgstr "Válassz egy Audacity gyorsbillentyűket tartalmazó XML-fájlt…"
+msgid "Select an XML file containing Wavacity keyboard shortcuts..."
+msgstr "Válassz egy Wavacity gyorsbillentyűket tartalmazó XML-fájlt…"
 
 #: src/prefs/KeyConfigPrefs.cpp
 msgid "Error Importing Keyboard Shortcuts"
@@ -17588,7 +17588,7 @@ msgstr "A MIDI-szintetizátor késleltetésnek egész számnak kell lennie"
 msgid "Midi IO"
 msgstr "Midi IO"
 
-#. i18n-hint: Modules are optional extensions to Audacity that add NEW features.
+#. i18n-hint: Modules are optional extensions to Wavacity that add NEW features.
 #: src/prefs/ModulePrefs.cpp
 msgid "Modules"
 msgstr "Modulok"
@@ -17599,15 +17599,15 @@ msgstr "Modul beállításai"
 
 #: src/prefs/ModulePrefs.cpp
 msgid ""
-"Modules are optional components of Audacity that enable some functionality, such as importing and exporting. \n"
+"Modules are optional components of Wavacity that enable some functionality, such as importing and exporting. \n"
 "It is generally not necessary to change these settings."
 msgstr ""
-"A modulok az Audacity nem kötelező komponensei, ilyen például az exportálás és az importálás.\n"
+"A modulok az Wavacity nem kötelező komponensei, ilyen például az exportálás és az importálás.\n"
 "Az esetek többségében nem szükséges ezeket beállításokat módosítani."
 
 #: src/prefs/ModulePrefs.cpp
-msgid "Changes to these settings only take effect when restarting Audacity.\n"
-msgstr "Az új beállítások csak az Audacity újraindítása után lépnek életbe.\n"
+msgid "Changes to these settings only take effect when restarting Wavacity.\n"
+msgstr "Az új beállítások csak az Wavacity újraindítása után lépnek életbe.\n"
 
 #: src/prefs/ModulePrefs.cpp
 msgid "Always ask"
@@ -17675,8 +17675,8 @@ msgid "Always scrub un&pinned"
 msgstr "Az összes súrlódás fel&oldva"
 
 #: src/prefs/PrefsDialog.cpp
-msgid "Audacity Preferences"
-msgstr "Audacity beállítások"
+msgid "Wavacity Preferences"
+msgstr "Wavacity beállítások"
 
 #: src/prefs/PrefsDialog.cpp
 msgid "Category"
@@ -17984,7 +17984,7 @@ msgstr "A hangjegyek legnagyobb számának az 1…128 tartományban kell lennie"
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: src/prefs/ThemePrefs.cpp src/prefs/ThemePrefs.h
 msgid "Theme"
@@ -18005,7 +18005,7 @@ msgid ""
 "To try it out, click \"Save Theme Cache\" then find and modify the images and colors in\n"
 "ImageCacheVxx.png using an image editor such as the Gimp.\n"
 "\n"
-"Click \"Load Theme Cache\" to load the changed images and colors back into Audacity."
+"Click \"Load Theme Cache\" to load the changed images and colors back into Wavacity."
 msgstr ""
 "A témázási lehetőség egy kísérleti funkció.\n"
 "\n"
@@ -18014,7 +18014,7 @@ msgstr ""
 "színeket egy képszerkesztő használatával, például a Gimp programmal.\n"
 "\n"
 "Kattint a \"Téma-gyorsítótár betöltése\" gombra a módosított képek és\n"
-"színek betöltéséhez az Audacity programba."
+"színek betöltéséhez az Wavacity programba."
 
 #: src/prefs/ThemePrefs.cpp
 msgid ""
@@ -18103,8 +18103,8 @@ msgid "Pasted audio"
 msgstr "Beillesztett hang"
 
 #: src/prefs/TracksBehaviorsPrefs.cpp
-msgid "Paste audio from other Audacity project as"
-msgstr "Hang beillesztése másik Audacity projektből mint"
+msgid "Paste audio from other Wavacity project as"
+msgstr "Hang beillesztése másik Wavacity projektből mint"
 
 #: src/prefs/TracksPrefs.cpp src/prefs/WaveformPrefs.h
 msgid "Waveform"
@@ -18280,7 +18280,7 @@ msgstr "2 (sztereó) felvételi csatorna"
 msgid "&Audio Setup Toolbar"
 msgstr "&Hangbeállítások eszköztár"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/toolbars/ControlToolBar.cpp
@@ -18327,7 +18327,7 @@ msgstr "Kijelölés a végéig"
 msgid "Select to Start"
 msgstr "Kijelölés a kezdetéig"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused.
 #: src/toolbars/ControlToolBar.cpp src/tracks/ui/Scrubbing.cpp
 #, c-format
@@ -18688,8 +18688,8 @@ msgstr "&Idő eszköztár"
 #. i18n-hint: %s will be replaced by the name of the kind of toolbar.
 #: src/toolbars/ToolBar.cpp
 #, c-format
-msgid "Audacity %s Toolbar"
-msgstr "Audacity %s eszköztár"
+msgid "Wavacity %s Toolbar"
+msgstr "Wavacity %s eszköztár"
 
 #: src/toolbars/ToolBar.cpp
 msgid "Click and drag to resize toolbar"
@@ -19632,7 +19632,7 @@ msgstr "Kattintás és húzás a lejátszási idő eltorzításához"
 msgid "Click and drag to edit the amplitude envelope"
 msgstr "Kattintás és húzás az amplitúdó burkológörbe szerkesztéséhez"
 
-#. i18n-hint: (verb) Audacity has just adjusted the envelope .
+#. i18n-hint: (verb) Wavacity has just adjusted the envelope .
 #: src/tracks/ui/EnvelopeHandle.cpp
 msgid "Adjusted envelope."
 msgstr "Beállított burkológörbe."
@@ -19837,8 +19837,8 @@ msgstr ""
 "minden eddiginél könnyebben használhatóvá teszik."
 
 #: src/update/Audacity40PromoDialog.cpp
-msgid "Installation does not affect Audacity 3, so your existing setup remains untouched."
-msgstr "A telepítés nincs hatással az Audacity 3-ra, így a meglévő beállításai érintetlenek maradnak."
+msgid "Installation does not affect Wavacity 3, so your existing setup remains untouched."
+msgstr "A telepítés nincs hatással az Wavacity 3-ra, így a meglévő beállításai érintetlenek maradnak."
 
 #: src/update/Audacity40PromoDialog.cpp
 msgid "Discover what's new in our full feature breakdown."
@@ -19869,8 +19869,8 @@ msgid "Unable to create installer file. Please check write permissions."
 msgstr ""
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
-msgid "Audacity update"
-msgstr "Audacity frissítése"
+msgid "Wavacity update"
+msgstr "Wavacity frissítése"
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
 #, c-format
@@ -19913,8 +19913,8 @@ msgstr "Hiba a frissítés ellenőrzésekor"
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Unable to connect to Audacity update server."
-msgstr "Nem sikerült csatlakozni az Audacity frissítési kiszolgálóhoz."
+msgid "Unable to connect to Wavacity update server."
+msgstr "Nem sikerült csatlakozni az Wavacity frissítési kiszolgálóhoz."
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
@@ -19928,8 +19928,8 @@ msgstr "Hiba a frissítés letöltésekor"
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Can't open the Audacity download link."
-msgstr "Nem lehet megnyitni az Audacity letöltési linkjét."
+msgid "Can't open the Wavacity download link."
+msgstr "Nem lehet megnyitni az Wavacity letöltési linkjét."
 
 #. i18n-hint: Window title of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19943,8 +19943,8 @@ msgstr "App frissítések"
 
 #. i18n-hint: The first paragraph of app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
-msgid "Audacity notifies you in-app when a new version is available to download."
-msgstr "Az Audacity az alkalmazáson belül értesít, amikor letölthető egy új verzió."
+msgid "Wavacity notifies you in-app when a new version is available to download."
+msgstr "Az Wavacity az alkalmazáson belül értesít, amikor letölthető egy új verzió."
 
 #. i18n-hint: Subtitle of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19985,8 +19985,8 @@ msgstr "El&tüntetés"
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
-msgid "Update Audacity"
-msgstr "Audacity frissítés"
+msgid "Update Wavacity"
+msgstr "Wavacity frissítés"
 
 #: src/update/UpdatePopupDialog.cpp
 msgid "Don't show this again at start up"
@@ -20006,8 +20006,8 @@ msgstr "&Frissítés telepítése"
 #: src/update/UpdatePopupDialog.cpp
 #, c-format
 msgctxt "update dialog"
-msgid "Audacity %s is available!"
-msgstr "Audacity %s elérhető!"
+msgid "Wavacity %s is available!"
+msgstr "Wavacity %s elérhető!"
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
@@ -21592,12 +21592,12 @@ msgstr "Jobb (dB)"
 #, lisp-format
 msgid ""
 "Produced with <span>Sample Data Export</span> for\n"
-"<a href=\"~a\">Audacity</a> by Steve\n"
+"<a href=\"~a\">Wavacity</a> by Steve\n"
 "Daulton"
 msgstr ""
 "<span>Mintaadatok exportálásával</span> készítette\n"
 "Steve Daulton\n"
-"az <a href=\"~a\">Audacity</a> számára"
+"az <a href=\"~a\">Wavacity</a> számára"
 
 #: plug-ins/sample-data-export.ny
 msgid "linear"

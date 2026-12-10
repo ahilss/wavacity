@@ -297,7 +297,7 @@ void AudioIOBase::HandleDeviceChange()
 }
 
 void AudioIOBase::SetCaptureMeter(
-   const std::shared_ptr<AudacityProject> &project, const std::weak_ptr<Meter> &wMeter)
+   const std::shared_ptr<WavacityProject> &project, const std::weak_ptr<Meter> &wMeter)
 {
    if (auto pOwningProject = mOwningProject.lock();
        ( pOwningProject ) && ( pOwningProject != project))
@@ -314,7 +314,7 @@ void AudioIOBase::SetCaptureMeter(
 }
 
 void AudioIOBase::SetPlaybackMeter(
-   const std::shared_ptr<AudacityProject> &project, const std::weak_ptr<Meter> &wMeter)
+   const std::shared_ptr<WavacityProject> &project, const std::weak_ptr<Meter> &wMeter)
 {
    if (auto pOwningProject = mOwningProject.lock();
        ( pOwningProject ) && ( pOwningProject != project))

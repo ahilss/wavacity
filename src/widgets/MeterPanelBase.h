@@ -8,8 +8,8 @@ Paul Licameli split from MeterPanel.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_METER_PANEL_BASE__
-#define __AUDACITY_METER_PANEL_BASE__
+#ifndef __WAVACITY_METER_PANEL_BASE__
+#define __WAVACITY_METER_PANEL_BASE__
 
 #include <utility>
 #include "wxPanelWrapper.h"
@@ -22,7 +22,7 @@ class Meter;
  shared_ptr or weak_ptr to Meter may be used where such pointers to wxWindow
  classes don't work.
  */
-class AUDACITY_DLL_API MeterPanelBase /* not final */
+class WAVACITY_DLL_API MeterPanelBase /* not final */
    : public wxPanelWrapper
 {
 public:

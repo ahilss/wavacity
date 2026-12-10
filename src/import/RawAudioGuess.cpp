@@ -16,7 +16,7 @@
 
 #include "RawAudioGuess.h"
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 
 #include <stdlib.h>
 #include <string.h>

@@ -7,8 +7,8 @@
   Leland Lucius
 
 **********************************************************************/
-#ifndef __AUDACITY_TRACK_PANEL_ACCESSIBILITY__
-#define __AUDACITY_TRACK_PANEL_ACCESSIBILITY__
+#ifndef __WAVACITY_TRACK_PANEL_ACCESSIBILITY__
+#define __WAVACITY_TRACK_PANEL_ACCESSIBILITY__
 
 #include "TrackFocus.h" // to inherit
 
@@ -146,4 +146,4 @@ private:
    bool mTrackName{ true };
 };
 
-#endif // __AUDACITY_TRACK_PANEL_ACCESSIBILITY__
+#endif // __WAVACITY_TRACK_PANEL_ACCESSIBILITY__

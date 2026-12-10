@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_GRAPH_SOURCE__
-#define __AUDACITY_AUDIO_GRAPH_SOURCE__
+#ifndef __WAVACITY_AUDIO_GRAPH_SOURCE__
+#define __WAVACITY_AUDIO_GRAPH_SOURCE__
 
 #include <optional>
 

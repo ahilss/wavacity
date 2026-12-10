@@ -11,8 +11,8 @@
   Paul Licameli split from Mix.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_MIXER_SOURCE__
-#define __AUDACITY_MIXER_SOURCE__
+#ifndef __WAVACITY_MIXER_SOURCE__
+#define __WAVACITY_MIXER_SOURCE__
 
 #include "AudioGraphSource.h"
 #include "MixerOptions.h"

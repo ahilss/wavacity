@@ -7,8 +7,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPELIST_VISITOR__
-#define __AUDACITY_TYPELIST_VISITOR__
+#ifndef __WAVACITY_TYPELIST_VISITOR__
+#define __WAVACITY_TYPELIST_VISITOR__
 
 #include "TypeList.h"
 #include <functional>

@@ -8,8 +8,8 @@ Paul Licameli split from MeterPanelBase.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_METER__
-#define __AUDACITY_METER__
+#ifndef __WAVACITY_METER__
+#define __WAVACITY_METER__
 
 //! AudioIO uses this to send sample buffers for real-time display updates
 class AUDIO_DEVICES_API Meter /* not final */

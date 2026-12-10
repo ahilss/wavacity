@@ -138,7 +138,7 @@ if (${_OPT}use_ffmpeg)
    if( ${_OPT}use_ffmpeg STREQUAL "linked" )
       list(FILTER SOURCES EXCLUDE REGEX "impl/.*(Loader|DynamicLibraryHelpers|Impl|Lookup)[.]cpp$")
       list(APPEND SOURCES LinkedFFmpeg.cpp)
-      list(APPEND DEFINITIONS PRIVATE AUDACITY_LINKED_FFMPEG)
+      list(APPEND DEFINITIONS PRIVATE WAVACITY_LINKED_FFMPEG)
    endif()
 
    if(APPLE)
@@ -146,7 +146,7 @@ if (${_OPT}use_ffmpeg)
       list(APPEND DEFINITIONS PRIVATE _DARWIN_C_SOURCE )
    endif()
 
-   audacity_library( lib-ffmpeg-support "${SOURCES}" "${LIBRARIES}"
+   wavacity_library( lib-ffmpeg-support "${SOURCES}" "${LIBRARIES}"
       "${DEFINITIONS}" ""
    )
 

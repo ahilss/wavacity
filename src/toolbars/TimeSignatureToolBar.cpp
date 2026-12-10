@@ -54,7 +54,7 @@ Identifier TimeSignatureToolBar::ID()
    return wxT("TimeSignature");
 }
 
-TimeSignatureToolBar::TimeSignatureToolBar(AudacityProject& project)
+TimeSignatureToolBar::TimeSignatureToolBar(WavacityProject& project)
     : ToolBar(project, XO("Time Signature"), ID())
     , mTimeSignatureChangedSubscription(ProjectTimeSignature::Get(mProject).Subscribe(
             [this](auto settings)
@@ -86,15 +86,15 @@ ToolBar::DockID TimeSignatureToolBar::DefaultDockID() const
    return BotDockID;
 }
 
-TimeSignatureToolBar& TimeSignatureToolBar::Get(AudacityProject& project)
+TimeSignatureToolBar& TimeSignatureToolBar::Get(WavacityProject& project)
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<TimeSignatureToolBar*>(toolManager.GetToolBar(ID()));
 }
 
-const TimeSignatureToolBar& TimeSignatureToolBar::Get(const AudacityProject& project)
+const TimeSignatureToolBar& TimeSignatureToolBar::Get(const WavacityProject& project)
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 void TimeSignatureToolBar::Create(wxWindow* parent)
@@ -271,7 +271,7 @@ void TimeSignatureToolBar::AddTitle(
 void RegisterTimeSignatureToolBar() {}
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
    return ToolBar::Holder { safenew TimeSignatureToolBar { project } };
 } };
 
@@ -287,13 +287,13 @@ AttachedToolBarMenuItem sAttachment{
 
 struct TimeSignatureRestorer final : UndoStateExtension
 {
-   explicit TimeSignatureRestorer(AudacityProject& project)
+   explicit TimeSignatureRestorer(WavacityProject& project)
        : mTempo { ProjectTimeSignature::Get(project).GetTempo() }
        , mUpper { ProjectTimeSignature::Get(project).GetUpperTimeSignature() }
        , mLower { ProjectTimeSignature::Get(project).GetLowerTimeSignature() }
    {
    }
-   void RestoreUndoRedoState(AudacityProject& project) override
+   void RestoreUndoRedoState(WavacityProject& project) override
    {
       auto& timeSignature = ProjectTimeSignature::Get(project);
 
@@ -308,7 +308,7 @@ struct TimeSignatureRestorer final : UndoStateExtension
 };
 
 UndoRedoExtensionRegistry::Entry sEntry {
-   [](AudacityProject& project) -> std::shared_ptr<UndoStateExtension>
+   [](WavacityProject& project) -> std::shared_ptr<UndoStateExtension>
    { return std::make_shared<TimeSignatureRestorer>(project); }
 };
 }

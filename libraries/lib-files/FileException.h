@@ -7,10 +7,10 @@
 
 */
 
-#ifndef __AUDACITY_FILE_EXCEPTION__
-#define __AUDACITY_FILE_EXCEPTION__
+#ifndef __WAVACITY_FILE_EXCEPTION__
+#define __WAVACITY_FILE_EXCEPTION__
 
-#include "AudacityException.h" // to inherit
+#include "WavacityException.h" // to inherit
 #include <wx/filename.h> // wxFileName member variable
 
 //! Thrown for failure of file or database operations in deeply nested places

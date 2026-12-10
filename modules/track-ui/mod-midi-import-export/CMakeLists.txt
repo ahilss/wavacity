@@ -7,7 +7,7 @@ set( SOURCES
    ImportMIDI.cpp
 )
 set( LIBRARIES PRIVATE
-   Audacity
+   Wavacity
 )
-audacity_module( mod-midi-import-export "${SOURCES}" "${LIBRARIES}"
+wavacity_module( mod-midi-import-export "${SOURCES}" "${LIBRARIES}"
    "" "" )

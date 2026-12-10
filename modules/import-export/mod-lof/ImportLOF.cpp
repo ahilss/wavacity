@@ -13,7 +13,7 @@
 \brief An ImportFileHandle for LOF data
 
   Supports the opening of ".lof" files which are text files that contain
-  a list of individual files to open in audacity in specific formats. Files may
+  a list of individual files to open in wavacity in specific formats. Files may
   be file names (in the same directory as the LOF file), absolute paths or
   relative paths relative to the directory of the LOF file.
 
@@ -106,14 +106,14 @@ public:
    wxString GetPluginStringID() override { return wxT("lof"); }
    TranslatableString GetPluginFormatDescription() override;
    std::unique_ptr<ImportFileHandle> Open(
-      const FilePath &Filename, AudacityProject *pProject) override;
+      const FilePath &Filename, WavacityProject *pProject) override;
 };
 
 
 class LOFImportFileHandle final : public ImportFileHandle
 {
 public:
-   LOFImportFileHandle( AudacityProject *pProject,
+   LOFImportFileHandle( WavacityProject *pProject,
       const FilePath & name, std::unique_ptr<wxTextFile> &&file);
    ~LOFImportFileHandle();
 
@@ -149,7 +149,7 @@ private:
    std::unique_ptr<wxTextFile> mTextFile;
    const wxFileName mLOFFileName;  /**< The name of the LOF file, which is used to
                                 interpret relative paths in it */
-   AudacityProject *mProject{};
+   WavacityProject *mProject{};
 
    // In order to know whether or not to create a NEW window
    int nFilesInGroup{ 0 };
@@ -163,7 +163,7 @@ private:
    double            scrollOffset{ 0 };
 };
 
-LOFImportFileHandle::LOFImportFileHandle( AudacityProject *pProject,
+LOFImportFileHandle::LOFImportFileHandle( WavacityProject *pProject,
    const FilePath & name, std::unique_ptr<wxTextFile> &&file)
 :  mTextFile(std::move(file))
    , mLOFFileName{name}
@@ -177,7 +177,7 @@ TranslatableString LOFImportPlugin::GetPluginFormatDescription()
 }
 
 std::unique_ptr<ImportFileHandle> LOFImportPlugin::Open(
-   const FilePath &filename, AudacityProject *pProject)
+   const FilePath &filename, WavacityProject *pProject)
 {
    // Check if it is a text file.
    {
@@ -194,7 +194,7 @@ std::unique_ptr<ImportFileHandle> LOFImportPlugin::Open(
       // At least we should get a size more than: <token> + <space> + <filename>.
       if (count > (lofToken.length() + sizeof(' ') + 1))
       {
-          // Audacity can import list from LOF only with BOM or ASCII,
+          // Wavacity can import list from LOF only with BOM or ASCII,
           // each other text (like unicode without BOM, bin, etc) can't be recognized.
 
           // UTF-16 BOM checker.
@@ -274,12 +274,12 @@ void LOFImportFileHandle::Import(
 {
    // Unlike other ImportFileHandle subclasses, this one never gives any tracks
    // back to the caller.
-   // Instead, it recursively calls AudacityProject::Import for each file listed
+   // Instead, it recursively calls WavacityProject::Import for each file listed
    // in the .lof file.
    // Each importation creates a NEW undo state.
    // If there is an error or exception during one of them, only that one's
    // side effects are rolled back, and the rest of the import list is skipped.
-   // The file may have "window" directives that cause NEW AudacityProjects
+   // The file may have "window" directives that cause NEW WavacityProjects
    // to be created, and the undo states are pushed onto the latest project.
    // If a project is created but the first file import into it fails, destroy
    // the project.

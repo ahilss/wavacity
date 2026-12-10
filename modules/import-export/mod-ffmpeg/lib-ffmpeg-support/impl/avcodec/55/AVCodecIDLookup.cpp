@@ -27,7 +27,7 @@ namespace avcodec_55
 const bool registered = ([]() {
    FFmpegAPIResolver::Get().AddAVCodecIDResolver(55, {
       &GetAVCodeID,
-      &GetAudacityCodecID
+      &GetWavacityCodecID
    });
 
    return true;

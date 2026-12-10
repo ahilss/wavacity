@@ -189,7 +189,7 @@ class FLACExportProcessor final : public ExportProcessor
 
 public:
 
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -201,7 +201,7 @@ public:
 
 private:
 
-   FLAC__StreamMetadataHandle MakeMetadata(AudacityProject *project, const Tags *tags) const;
+   FLAC__StreamMetadataHandle MakeMetadata(WavacityProject *project, const Tags *tags) const;
 };
 
 class ExportFLAC final : public ExportPlugin
@@ -290,7 +290,7 @@ std::unique_ptr<ExportProcessor> ExportFLAC::CreateProcessor(int) const
 }
 
 
-bool FLACExportProcessor::Initialize(AudacityProject& project,
+bool FLACExportProcessor::Initialize(WavacityProject& project,
    const Parameters& parameters,
    const wxFileNameWrapper& fName,
    double t0, double t1, bool selectionOnly,
@@ -480,7 +480,7 @@ ExportResult FLACExportProcessor::Process(ExportProcessorDelegate& delegate)
 //      expects that array to be valid until the stream is initialized.
 //
 //      This has been fixed in 1.1.4.
-FLAC__StreamMetadataHandle FLACExportProcessor::MakeMetadata(AudacityProject *project, const Tags *tags) const
+FLAC__StreamMetadataHandle FLACExportProcessor::MakeMetadata(WavacityProject *project, const Tags *tags) const
 {
    // Retrieve tags if needed
    if (tags == NULL)

@@ -141,7 +141,7 @@ VendorSymbol NyquistBase::GetVendor() const
 {
    if (mIsPrompt)
    {
-      return XO("Audacity");
+      return XO("Wavacity");
    }
 
    return mAuthor;
@@ -509,7 +509,7 @@ bool NyquistBase::Init()
       mVersion = 4;
    }
 
-   // As of Audacity 2.1.2 rc1, 'spectral' effects are allowed only if
+   // As of Wavacity 2.1.2 rc1, 'spectral' effects are allowed only if
    // the selected track(s) are in a spectrogram view, and there is at
    // least one frequency bound and Spectral Selection is enabled for the
    // selected track(s) - (but don't apply to Nyquist Prompt).
@@ -595,7 +595,7 @@ bool NyquistBase::Init()
 
 static void RegisterFunctions();
 
-//! Reads and writes Audacity's track objects, interchanging with Nyquist
+//! Reads and writes Wavacity's track objects, interchanging with Nyquist
 //! sound objects (implemented in the library layer written in C)
 struct NyquistBase::NyxContext
 {
@@ -735,11 +735,11 @@ bool NyquistBase::Process(EffectInstance&, EffectSettings& settings)
 
       mProps += wxString::Format(
          wxT("(putprop '*AUDACITY* (list %d %d %d) 'VERSION)\n"),
-         AUDACITY_VERSION, AUDACITY_RELEASE, AUDACITY_REVISION);
+         WAVACITY_VERSION, WAVACITY_RELEASE, WAVACITY_REVISION);
       wxString lang = gPrefs->Read(wxT("/Locale/Language"), wxT(""));
       lang =
          (lang.empty()) ?
-            Languages::GetSystemLanguageCode(FileNames::AudacityPathList()) :
+            Languages::GetSystemLanguageCode(FileNames::WavacityPathList()) :
             lang;
       mProps += wxString::Format(
          wxT("(putprop '*AUDACITY* \"%s\" 'LANGUAGE)\n"), lang);
@@ -1228,13 +1228,13 @@ bool NyquistBase::ProcessOne(
          wxT("(putprop '*TRACK* \"%s\" 'NAME)\n"),
          EscapeString(mCurChannelGroup->GetName()));
       cmd += wxString::Format(wxT("(putprop '*TRACK* \"%s\" 'TYPE)\n"), type);
-      // Note: "View" property may change when Audacity's choice of track views
+      // Note: "View" property may change when Wavacity's choice of track views
       // has stabilized.
       cmd += wxString::Format(wxT("(putprop '*TRACK* %s 'VIEW)\n"), view);
       cmd += wxString::Format(
          wxT("(putprop '*TRACK* %d 'CHANNELS)\n"), mCurNumChannels);
 
-      // NOTE: Audacity 2.1.3 True if spectral selection is enabled regardless
+      // NOTE: Wavacity 2.1.3 True if spectral selection is enabled regardless
       // of track view.
       cmd += wxString::Format(
          wxT("(putprop '*TRACK* %s 'SPECTRAL-EDIT-ENABLED)\n"), spectralEditp);
@@ -1487,7 +1487,7 @@ bool NyquistBase::ProcessOne(
       wxLogMessage(wxT("\'%s\' returned:\n%s"), mName.Translation(), output);
    }
 
-   // Audacity has no idea how long Nyquist processing will take, but
+   // Wavacity has no idea how long Nyquist processing will take, but
    // can monitor audio being returned.
    // Anything other than audio should be returned almost instantly
    // so notify the user that process has completed (bug 558)
@@ -1740,7 +1740,7 @@ wxString NyquistBase::NyquistToWxString(const char* nyqString)
       str = _(
          "[Warning: Nyquist returned invalid UTF-8 string, converted here as Latin-1]");
       // TODO: internationalization of strings from Nyquist effects, at least
-      // from those shipped with Audacity
+      // from those shipped with Wavacity
       str += LAT1CTOWX(nyqString);
    }
    return str;
@@ -2186,7 +2186,7 @@ bool NyquistBase::Parse(
          // This is an unsupported plug-in version
          mOK = false;
          mInitError =
-            XO("This version of Audacity does not support Nyquist plug-in version %ld")
+            XO("This version of Wavacity does not support Nyquist plug-in version %ld")
                .Format(v);
          return true;
       }
@@ -2292,7 +2292,7 @@ bool NyquistBase::Parse(
       return true;
    }
 
-   // Page name in Audacity development manual
+   // Page name in Wavacity development manual
    if (len >= 2 && tokens[0] == wxT("manpage"))
    {
       // do not translate
@@ -2394,14 +2394,14 @@ bool NyquistBase::Parse(
                      "Bad Nyquist 'control' type specification: '%s' in plug-in file '%s'.\nControl not created."),
                   tokens[3], mFileName.GetFullPath());
 
-               // Too disturbing to show alert before Audacity frame is up.
+               // Too disturbing to show alert before Wavacity frame is up.
                //    EffectUIServices::DoMessageBox(*this,
                //       str,
                //       wxOK | wxICON_EXCLAMATION,
                //       XO("Nyquist Warning") );
 
-               // Note that the AudacityApp's mLogger has not yet been created,
-               // so this brings up an alert box, but after the Audacity frame
+               // Note that the WavacityApp's mLogger has not yet been created,
+               // so this brings up an alert box, but after the Wavacity frame
                // is up.
                wxLogWarning(str);
                return true;
@@ -2508,7 +2508,7 @@ bool NyquistBase::ParseProgram(wxInputStream& stream)
    mCategories.clear();
    mIsSpectral = false;
    mManPage = wxEmptyString; // If not wxEmptyString, must be a page in the
-                             // Audacity manual.
+                             // Wavacity manual.
    mHelpFile =
       wxEmptyString; // If not wxEmptyString, must be a valid HTML help file.
    mHelpFileExists = false;
@@ -2751,12 +2751,12 @@ void NyquistBase::OSCallback()
 
 FilePaths NyquistBase::GetNyquistSearchPath()
 {
-   const auto& audacityPathList = FileNames::AudacityPathList();
+   const auto& wavacityPathList = FileNames::WavacityPathList();
    FilePaths pathList;
 
-   for (size_t i = 0; i < audacityPathList.size(); i++)
+   for (size_t i = 0; i < wavacityPathList.size(); i++)
    {
-      wxString prefix = audacityPathList[i] + wxFILE_SEP_PATH;
+      wxString prefix = wavacityPathList[i] + wxFILE_SEP_PATH;
       FileNames::AddUniquePathToPathList(prefix + wxT("nyquist"), pathList);
       FileNames::AddUniquePathToPathList(prefix + wxT("plugins"), pathList);
       FileNames::AddUniquePathToPathList(prefix + wxT("plug-ins"), pathList);

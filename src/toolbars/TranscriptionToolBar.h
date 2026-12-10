@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRANSCRIPTION_TOOLBAR__
-#define __AUDACITY_TRANSCRIPTION_TOOLBAR__
+#ifndef __WAVACITY_TRANSCRIPTION_TOOLBAR__
+#define __WAVACITY_TRANSCRIPTION_TOOLBAR__
 
 #include "ToolBar.h"
 
@@ -24,7 +24,7 @@ class wxKeyEvent;
 
 class AButton;
 class ASlider;
-class AudacityProject;
+class WavacityProject;
 class BoundedEnvelope;
 class sampleCount;
 class WaveTrack;
@@ -64,15 +64,15 @@ class TranscriptionToolBar final : public ToolBar {
 
    static Identifier ID();
 
-   TranscriptionToolBar( AudacityProject &project );
+   TranscriptionToolBar( WavacityProject &project );
    virtual ~TranscriptionToolBar();
 
    bool ShownByDefault() const override;
 
    DockID DefaultDockID() const override;
 
-   static TranscriptionToolBar &Get( AudacityProject &project );
-   static const TranscriptionToolBar &Get( const AudacityProject &project );
+   static TranscriptionToolBar &Get( WavacityProject &project );
+   static const TranscriptionToolBar &Get( const WavacityProject &project );
 
    void Create(wxWindow *parent) override;
 

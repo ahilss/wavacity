@@ -1,6 +1,6 @@
 //
 //  OverlayPanel.cpp
-//  Audacity
+//  Wavacity
 //
 //  Created by Paul Licameli on 5/7/16.
 //

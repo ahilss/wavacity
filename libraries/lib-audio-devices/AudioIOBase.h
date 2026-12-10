@@ -8,8 +8,8 @@ Paul Licameli split from AudioIO.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_IO_BASE__
-#define __AUDACITY_AUDIO_IO_BASE__
+#ifndef __WAVACITY_AUDIO_IO_BASE__
+#define __WAVACITY_AUDIO_IO_BASE__
 
 #include <atomic>
 #include <cfloat>
@@ -31,7 +31,7 @@ typedef void PxMixer;
 
 class AudioIOBase;
 
-class AudacityProject;
+class WavacityProject;
 class AudioIOListener;
 class BoundedEnvelope;
 class Meter;
@@ -46,13 +46,13 @@ struct AudioIOStartStreamOptions
 {
    explicit
    AudioIOStartStreamOptions(
-      const std::shared_ptr<AudacityProject> &pProject = {},
+      const std::shared_ptr<WavacityProject> &pProject = {},
       double rate_ = 44100.0
    )  : pProject{ pProject }
       , rate(rate_)
    {}
 
-   std::shared_ptr<AudacityProject> pProject;
+   std::shared_ptr<WavacityProject> pProject;
    std::weak_ptr<Meter> captureMeter, playbackMeter;
    const BoundedEnvelope *envelope{}; // for time warping
    std::shared_ptr< AudioIOListener > listener;
@@ -112,9 +112,9 @@ public:
    AudioIOBase &operator=(const AudioIOBase &) = delete;
 
    void SetCaptureMeter(
-      const std::shared_ptr<AudacityProject> &project, const std::weak_ptr<Meter> &meter);
+      const std::shared_ptr<WavacityProject> &project, const std::weak_ptr<Meter> &meter);
    void SetPlaybackMeter(
-      const std::shared_ptr<AudacityProject> &project, const std::weak_ptr<Meter> &meter);
+      const std::shared_ptr<WavacityProject> &project, const std::weak_ptr<Meter> &meter);
 
    /** \brief update state after changing what audio devices are selected
     *
@@ -244,7 +244,7 @@ public:
    /** \brief Array of common audio sample rates
     *
     * These are the rates we will always support, regardless of hardware support
-    * for them (by resampling in audacity if needed) */
+    * for them (by resampling in wavacity if needed) */
    static const int StandardRates[];
    /** \brief How many standard sample rates there are */
    static const int NumStandardRates;
@@ -301,7 +301,7 @@ protected:
    static wxString DeviceName(const PaDeviceInfo* info);
    static wxString HostName(const PaDeviceInfo* info);
 
-   std::weak_ptr<AudacityProject> mOwningProject;
+   std::weak_ptr<WavacityProject> mOwningProject;
 
    /// True if audio playback is paused
    std::atomic<bool>   mPaused{ false };

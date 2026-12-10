@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_STRETCH_HANDLE__
-#define __AUDACITY_STRETCH_HANDLE__
+#ifndef __WAVACITY_STRETCH_HANDLE__
+#define __WAVACITY_STRETCH_HANDLE__
 
 #include "../../../../UIHandle.h"
 
@@ -64,7 +64,7 @@ public:
 
    static UIHandlePtr HitTest
       (std::weak_ptr<StretchHandle> &holder,
-       const TrackPanelMouseState &state, const AudacityProject *pProject,
+       const TrackPanelMouseState &state, const WavacityProject *pProject,
        const std::shared_ptr<NoteTrack> &pTrack );
 
    virtual ~StretchHandle();
@@ -72,20 +72,20 @@ public:
    std::shared_ptr<const Track> FindTrack() const override;
 
    Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject)
+      (const TrackPanelMouseState &state, WavacityProject *pProject)
       override;
 
    Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
       wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject *pProject) override;
+   Result Cancel(WavacityProject *pProject) override;
 
    bool StopsOnKeystroke() override { return true; }
 
@@ -93,7 +93,7 @@ private:
    static double GetT0(const Track &track, const ViewInfo &viewInfo);
    static double GetT1(const Track &track, const ViewInfo &viewInfo);
 
-   void Stretch(AudacityProject *pProject, int mouseXCoordinate,
+   void Stretch(WavacityProject *pProject, int mouseXCoordinate,
       int trackLeftEdge, Channel *pChannel);
 
    std::shared_ptr<NoteTrack> mpTrack{};

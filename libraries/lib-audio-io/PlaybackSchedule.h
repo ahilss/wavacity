@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_PLAYBACK_SCHEDULE__
-#define __AUDACITY_PLAYBACK_SCHEDULE__
+#ifndef __WAVACITY_PLAYBACK_SCHEDULE__
+#define __WAVACITY_PLAYBACK_SCHEDULE__
 
 #include "MemoryX.h"
 #include "MessageBuffer.h"
@@ -19,7 +19,7 @@
 #include <chrono>
 #include <vector>
 
-class AudacityProject;
+class WavacityProject;
 struct AudioIOStartStreamOptions;
 class BoundedEnvelope;
 using PRCrossfadeData = std::vector< std::vector < float > >;

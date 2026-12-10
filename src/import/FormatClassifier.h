@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_FORMATCLASSIFIER_H_
-#define __AUDACITY_FORMATCLASSIFIER_H_
+#ifndef __WAVACITY_FORMATCLASSIFIER_H_
+#define __WAVACITY_FORMATCLASSIFIER_H_
 
 #include <vector>
 #include "MultiFormatReader.h"

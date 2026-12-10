@@ -123,23 +123,23 @@ std::shared_ptr<Track> TrackFocus::FindTrack(int num) const
    return {};
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-   [](AudacityProject &parent){
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+   [](WavacityProject &parent){
       return std::make_shared<TrackFocus>(parent);
    }
 };
 
-TrackFocus &TrackFocus::Get( AudacityProject &project )
+TrackFocus &TrackFocus::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< TrackFocus >( key );
 }
 
-const TrackFocus &TrackFocus::Get( const AudacityProject &project )
+const TrackFocus &TrackFocus::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-TrackFocus::TrackFocus( AudacityProject &project )
+TrackFocus::TrackFocus( WavacityProject &project )
    : mProject{ project }
 {
 }

@@ -9,8 +9,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_BASIC_MENU__
-#define __AUDACITY_BASIC_MENU__
+#ifndef __WAVACITY_BASIC_MENU__
+#define __WAVACITY_BASIC_MENU__
 
 #include "BasicUIPoint.h"
 
@@ -22,7 +22,7 @@ namespace BasicMenu {
 
 using Point = BasicUI::Point;
 
-class AUDACITY_DLL_API Handle
+class WAVACITY_DLL_API Handle
 {
 public:
 

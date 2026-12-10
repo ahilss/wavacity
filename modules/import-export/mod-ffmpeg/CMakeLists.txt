@@ -34,4 +34,4 @@ if( "${${_OPT}use_ffmpeg}" STREQUAL "linked" )
       set( DISABLE_DYNAMIC_LOADING_FFMPEG YES )
 endif()
 
-audacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )
+wavacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )

@@ -17,7 +17,7 @@
 #include "Prefs.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 
 class ShuttleGui;
 
@@ -42,7 +42,7 @@ class ShareAudioDialog final :
 {
 public:
    ShareAudioDialog(
-      AudacityProject& project, AudiocomTrace, wxWindow* parent = nullptr);
+      WavacityProject& project, AudiocomTrace, wxWindow* parent = nullptr);
    ~ShareAudioDialog() override;
 
 private:
@@ -61,7 +61,7 @@ private:
    void ResetProgress();
    void UpdateProgress(uint64_t current, uint64_t total);
 
-   AudacityProject& mProject;
+   WavacityProject& mProject;
 
    struct InitialStatePanel final
    {

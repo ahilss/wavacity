@@ -15,20 +15,20 @@
 
 #include <cassert>
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-  [](AudacityProject &){ return std::make_shared< SelectionState >(); }
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+  [](WavacityProject &){ return std::make_shared< SelectionState >(); }
 };
 
 void RegisterSelectionState() {}
 
-SelectionState &SelectionState::Get( AudacityProject &project )
+SelectionState &SelectionState::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< SelectionState >( key );
 }
 
-const SelectionState &SelectionState::Get( const AudacityProject &project )
+const SelectionState &SelectionState::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
 void SelectionState::SelectTrackLength(

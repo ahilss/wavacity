@@ -9,8 +9,8 @@
   @brief interfaces for playable and recordable sample channel groups
 
 **********************************************************************/
-#ifndef __AUDACITY_AUDIO_IO_SEQUENCES__
-#define __AUDACITY_AUDIO_IO_SEQUENCES__
+#ifndef __WAVACITY_AUDIO_IO_SEQUENCES__
+#define __WAVACITY_AUDIO_IO_SEQUENCES__
 
 #include "WideSampleSequence.h"
 class ChannelGroup;

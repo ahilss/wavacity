@@ -1,5 +1,5 @@
 #[[
-Inter-process pipe allowing control of Audacity by sending macro commands and
+Inter-process pipe allowing control of Wavacity by sending macro commands and
 receiving responses
 ]]
 
@@ -20,7 +20,7 @@ set( DEFINES
 )
 set( LIBRARIES
    PRIVATE
-      Audacity
+      Wavacity
 )
-audacity_module( mod-script-pipe "${SOURCES}" "${LIBRARIES}"
+wavacity_module( mod-script-pipe "${SOURCES}" "${LIBRARIES}"
    "${DEFINES}" "" )

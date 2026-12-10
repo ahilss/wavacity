@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR Audacity Team
-# This file is distributed under the same license as the audacity package.
+# This file is distributed under the same license as the wavacity package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
@@ -10,8 +10,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: audacity 3.7.9\n"
-"Report-Msgid-Bugs-To: audacity-translation@lists.sourceforge.net\n"
+"Project-Id-Version: wavacity 3.7.9\n"
+"Report-Msgid-Bugs-To: wavacity-translation@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-08-19 11:56+0300\n"
 "PO-Revision-Date: 2024-09-20 19:15+0000\n"
 "Last-Translator: Link Winterberg, 2025\n"
@@ -22,26 +22,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid ""
 "This plugin could not be loaded.\n"
 "It may have been deleted."
 msgstr ""
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: src/RealtimeEffectPanel.cpp
 msgid "Plugin Error"
 msgstr "დამატების შეცდომა"
 
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #, c-format
 msgid "Applied effect: %s"
 msgstr "გამოყენებული ეფექტი: %s"
 
 #. i18n-hint: %s will be the name of the effect which will be
 #. * repeated if this menu item is chosen
-#: libraries/lib-audacity-application-logic/AudacityApplicationLogic.cpp
+#: libraries/lib-wavacity-application-logic/WavacityApplicationLogic.cpp
 #: libraries/lib-menus/CommandManager.cpp src/BatchProcessDialog.cpp
 #: src/menus/PluginMenus.cpp
 #, c-format
@@ -219,8 +219,8 @@ msgid "Error Initializing Audio"
 msgstr "აუდიოს დაწყების შეცდომა"
 
 #: libraries/lib-audio-io/AudioIO.cpp
-msgid "Audacity Audio"
-msgstr "Audacity აუდიო"
+msgid "Wavacity Audio"
+msgstr "Wavacity აუდიო"
 
 #: libraries/lib-audio-io/AudioIO.cpp src/ProjectAudioManager.cpp
 #, c-format
@@ -332,11 +332,11 @@ msgstr "აუდიო ერთეულის ეფექტები"
 #: libraries/lib-vst3/VST3EffectsModule.cpp src/commands/LoadCommands.cpp
 #: src/effects/vamp/LoadVamp.cpp
 msgid "The Audacity Team"
-msgstr "Audacity-ს გუნდი"
+msgstr "Wavacity-ს გუნდი"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
-msgid "Provides Audio Unit Effects support to Audacity"
-msgstr "Audacity-ის ხმის ეფექტების მხარდაჭერა"
+msgid "Provides Audio Unit Effects support to Wavacity"
+msgstr "Wavacity-ის ხმის ეფექტების მხარდაჭერა"
 
 #: libraries/lib-audio-unit/AudioUnitEffectsModule.cpp
 msgid "Could not find component"
@@ -383,8 +383,8 @@ msgid "XML data is empty after conversion"
 msgstr "გადაყვანის შემდეგ XML მონაცემები ცარიელია"
 
 #: libraries/lib-basic-ui/BasicUI.cpp
-#: libraries/lib-exceptions/AudacityException.h
-#: libraries/lib-wx-init/AudacityMessageBox.h src/commands/MessageCommand.cpp
+#: libraries/lib-exceptions/WavacityException.h
+#: libraries/lib-wx-init/WavacityMessageBox.h src/commands/MessageCommand.cpp
 msgid "Message"
 msgstr "შეტყობინება"
 
@@ -1555,15 +1555,15 @@ msgstr ""
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #: libraries/lib-preference-pages/PrefsPanel.cpp
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/CloudLocationDialog.cpp
-#: src/commands/AudacityCommand.cpp plug-ins/beat.ny
-msgid "Audacity"
-msgstr "Audacity"
+#: src/commands/WavacityCommand.cpp plug-ins/beat.ny
+msgid "Wavacity"
+msgstr "Wavacity"
 
 #: libraries/lib-effects/Effect.cpp
 msgid "Built-in"
 msgstr "ჩაშენებული"
 
-#: libraries/lib-effects/Effect.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/Effect.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid ""
 "%s: Could not load settings below. Default settings will be used.\n"
@@ -1574,13 +1574,13 @@ msgstr ""
 "\n"
 "%s"
 
-#: libraries/lib-effects/EffectBase.cpp src/commands/AudacityCommand.cpp
+#: libraries/lib-effects/EffectBase.cpp src/commands/WavacityCommand.cpp
 #, c-format
 msgid "Applying %s..."
 msgstr "%s-ის გამოყენება..."
 
 #. i18n-hint: "Nyquist" is an embedded interpreted programming language in
-#. Audacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
+#. Wavacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
 #. In the translations of this and other strings, you may transliterate the
 #. name into another alphabet.
 #: libraries/lib-effects/EffectBase.h
@@ -1592,8 +1592,8 @@ msgid "Builtin Effects"
 msgstr "ჩაშენებული ეფექტები"
 
 #: libraries/lib-effects/LoadEffects.cpp
-msgid "Provides builtin effects to Audacity"
-msgstr "აძლევს Audacity-ს ჩაშენებული ეფექტების გამოყენების საშუალებას"
+msgid "Provides builtin effects to Wavacity"
+msgstr "აძლევს Wavacity-ს ჩაშენებული ეფექტების გამოყენების საშუალებას"
 
 #: libraries/lib-effects/LoadEffects.cpp
 msgid "Unknown built-in effect name"
@@ -1611,19 +1611,19 @@ msgstr "ტრეკების არევა და რენდერინ
 #, c-format
 msgid ""
 "Internal error in %s at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "შიდა შეცდომა %s-ში ფაილ %s-ში ხაზზე %d.\n"
-"გთხოვთ შეატყობინოთ Audacity-ის ჯგუფს https://forum.audacityteam.org/-ზე."
+"გთხოვთ შეატყობინოთ Wavacity-ის ჯგუფს https://forum.audacityteam.org/-ზე."
 
 #: libraries/lib-exceptions/InconsistencyException.cpp
 #, c-format
 msgid ""
 "Internal error at %s line %d.\n"
-"Please inform the Audacity team at https://forum.audacityteam.org/."
+"Please inform the Wavacity team at https://forum.audacityteam.org/."
 msgstr ""
 "შიდა შეცდომა %s-ში ხაზზე %d.\n"
-"გთხოვთ შეატყობინოთ Audacity-ის ჯგუფს https://forum.audacityteam.org/-ზე."
+"გთხოვთ შეატყობინოთ Wavacity-ის ჯგუფს https://forum.audacityteam.org/-ზე."
 
 #: libraries/lib-exceptions/InconsistencyException.h
 msgid "Internal Error"
@@ -1686,26 +1686,26 @@ msgstr "შეცდომა (ფაილი შეიძლება არ �
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to open a file in %s."
-msgstr "Audacity-მა ვერ შეძლო ფაილის გახსნა %s-დან."
+msgid "Wavacity failed to open a file in %s."
+msgstr "Wavacity-მა ვერ შეძლო ფაილის გახსნა %s-დან."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity failed to read from a file in %s."
-msgstr "Audacity-მა ვერ შეძლო ფაილის წაიკითხვა %s-დან."
+msgid "Wavacity failed to read from a file in %s."
+msgstr "Wavacity-მა ვერ შეძლო ფაილის წაიკითხვა %s-დან."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
-msgid "Audacity successfully wrote a file in %s but failed to rename it as %s."
-msgstr "Audacity-მა წარმატებით ჩაწერა ფაილი %s, მაგრამ სახელის გადარქმევა %sმდე არ ხერხდება."
+msgid "Wavacity successfully wrote a file in %s but failed to rename it as %s."
+msgstr "Wavacity-მა წარმატებით ჩაწერა ფაილი %s, მაგრამ სახელის გადარქმევა %sმდე არ ხერხდება."
 
 #: libraries/lib-files/FileException.cpp
 #, c-format
 msgid ""
-"Audacity failed to write to a file.\n"
+"Wavacity failed to write to a file.\n"
 "Perhaps %s is not writable or the disk is full."
 msgstr ""
-"Audacity-ის მცდელობა, ფაილი ჩაეწერა, ჩავარდა.\n"
+"Wavacity-ის მცდელობა, ფაილი ჩაეწერა, ჩავარდა.\n"
 "ალბათ, %s ჩაწერადი არაა, ან დისკი სავსეა."
 
 #: libraries/lib-files/FileException.h
@@ -1717,7 +1717,7 @@ msgstr "ფაილის შეცდომა"
 msgid "All files"
 msgstr "ყველა ფაილი"
 
-#. i18n-hint an Audacity project is the state of the program, stored as
+#. i18n-hint a Wavacity project is the state of the program, stored as
 #. files that can be reopened to resume the session later
 #: libraries/lib-files/FileNames.cpp
 msgid "AUP3 project files"
@@ -1832,11 +1832,11 @@ msgstr "ყველა მხარდაჭერილი ფაილი"
 msgid ""
 "\"%s\" \n"
 "is a not an audio file. \n"
-"Audacity cannot open this type of file."
+"Wavacity cannot open this type of file."
 msgstr ""
 "\"%s\" \n"
 "არ არის აუდიო ფაილი  \n"
-"Audacity-ს არ შეუძლია ამ ტიპის ფაილის გახსნა დასაკვრელად, მაგრამ\n"
+"Wavacity-ს არ შეუძლია ამ ტიპის ფაილის გახსნა დასაკვრელად, მაგრამ\n"
 "მისი რედაქტირება შეგიძლიათ ფაილი > შემოტანა > MIDI."
 
 #: libraries/lib-import-export/Import.cpp
@@ -1854,33 +1854,33 @@ msgstr ""
 
 #: libraries/lib-import-export/Import.cpp
 #, c-format
-msgid "This version of Audacity was not compiled with %s support."
-msgstr "Audacity ეს ვერსია არ იყო კომპილირებული %s მხარდაჭერით."
+msgid "This version of Wavacity was not compiled with %s support."
+msgstr "Wavacity ეს ვერსია არ იყო კომპილირებული %s მხარდაჭერით."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is an audio CD track. \n"
-"Audacity cannot open audio CDs directly. \n"
+"Wavacity cannot open audio CDs directly. \n"
 "Extract (rip) the CD tracks to an audio format that \n"
-"Audacity can import, such as WAV or AIFF."
+"Wavacity can import, such as WAV or AIFF."
 msgstr ""
 "\"%s\" აუდიო CD ტრეკია. \n"
-"Audacity-ის არ შეუძლია აუდიო CD პირდაპირ გახსნა \n"
+"Wavacity-ის არ შეუძლია აუდიო CD პირდაპირ გახსნა \n"
 "ამოიღეთ CD იმ აუდიო ფორმატში, რომლის \n"
-"შემოტანაც შეუძლია Audacity-ის როგორც WAV ან AIFF."
+"შემოტანაც შეუძლია Wavacity-ის როგორც WAV ან AIFF."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a playlist file. \n"
-"Audacity cannot open this file because it only contains links to other files. \n"
+"Wavacity cannot open this file because it only contains links to other files. \n"
 "You may be able to open it in a text editor and download the actual audio files."
 msgstr ""
 "\"%s\" რეპერტუარის ფაილია \n"
-"Audacity-ს არ შეუძლია ამ ფაილია გახსნა, რადგან ის შეიცავს მხოლოდ ბმულებს სხვა ფაილებზე. \n"
+"Wavacity-ს არ შეუძლია ამ ფაილია გახსნა, რადგან ის შეიცავს მხოლოდ ბმულებს სხვა ფაილებზე. \n"
 "მისი გახსნა შეგიძლიათ ტექსტურ რედაქტორში და შემდეგ რეალური აუდიო ფაილების ჩამოტვირთვა."
 
 #. i18n-hint: %s will be the filename
@@ -1888,11 +1888,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Windows Media Audio file. \n"
-"Audacity cannot open this type of file due to patent restrictions. \n"
+"Wavacity cannot open this type of file due to patent restrictions. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\"   Windows Media Audio ფაილია. \n"
-"Audacity-ის არ შეუძლია მისი გახსნა სალიცენზიო აკრძალვების გამო. \n"
+"Wavacity-ის არ შეუძლია მისი გახსნა სალიცენზიო აკრძალვების გამო. \n"
 "გადაიყვანეთ მხარდაჭერილ ფორმატში, როგორიცაა WAV ან AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1900,11 +1900,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is an Advanced Audio Coding file.\n"
-"Without the optional FFmpeg library, Audacity cannot open this type of file.\n"
+"Without the optional FFmpeg library, Wavacity cannot open this type of file.\n"
 "Otherwise, you need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" არის აუდიო კოდირების მოწინავე პროგრამა.\n"
-"არასავალდებულო FFmpeg ბიბლიოთეკის გარეშე, Audacity ვერ გახსნის ამ ტიპის ფაილს.\n"
+"არასავალდებულო FFmpeg ბიბლიოთეკის გარეშე, Wavacity ვერ გახსნის ამ ტიპის ფაილს.\n"
 "წინააღმდეგ შემთხვევაში, თქვენ უნდა გადაიყვანოთ იგი მხარდაჭერილ აუდიო ფორმატში, მაგალითად WAV ან AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1913,14 +1913,14 @@ msgstr ""
 msgid ""
 "\"%s\" is an encrypted audio file. \n"
 "These typically are from an online music store. \n"
-"Audacity cannot open this type of file due to the encryption. \n"
-"Try recording the file into Audacity, or burn it to audio CD then \n"
+"Wavacity cannot open this type of file due to the encryption. \n"
+"Try recording the file into Wavacity, or burn it to audio CD then \n"
 "extract the CD track to a supported audio format such as WAV or AIFF."
 msgstr ""
 "\"%s\" დაშიფრული აუდიო ფაილია. \n"
 "ეს ფაილები ძირითადად მოდის ინტერნეტ-მუსიკალური მაღაზიებიდან. \n"
-"Audacity-ს არ შეუძლია მისი გახსნა ფაილის დაშიფრვის გამო. \n"
-"შეეცადეთ ჩაიწეროთ ფაილი Audacity-ში, ან ჩაწეროთ CD-ზე, \n"
+"Wavacity-ს არ შეუძლია მისი გახსნა ფაილის დაშიფრვის გამო. \n"
+"შეეცადეთ ჩაიწეროთ ფაილი Wavacity-ში, ან ჩაწეროთ CD-ზე, \n"
 "შემდეგ კი ამოიღოთ CD ტრეკი მხარდაჭერილ ფორმატში, მაგ. WAV ან AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1928,11 +1928,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a RealPlayer media file. \n"
-"Audacity cannot open this proprietary format. \n"
+"Wavacity cannot open this proprietary format. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" RealPlayer მედია ფაილი. \n"
-"Audacity-ის არ შეუძლია ამ ფორმატის გახსნა. \n"
+"Wavacity-ის არ შეუძლია ამ ფორმატის გახსნა. \n"
 "გადაიყვანეთ მხარდაჭერილ აუდიო ფორმატშიt, მაგ. WAV or AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1940,27 +1940,27 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a notes-based file, not an audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "Try converting it to an audio file such as WAV or AIFF and \n"
-"then import it, or record it into Audacity."
+"then import it, or record it into Wavacity."
 msgstr ""
 "\"%s\" შენიშვნებზე დაფუძნებული ფაილია, არა აუდიო. \n"
-"Audacity-ს არ შეუძლია ამ ტიპის ფაილის გახსნაe. \n"
+"Wavacity-ს არ შეუძლია ამ ტიპის ფაილის გახსნაe. \n"
 "გადაიყვანეთ WAV ან AIFF ფორმატში \n"
-"შემოიტანეთ, ან ჩაწერეთ Audacity-ში."
+"შემოიტანეთ, ან ჩაწერეთ Wavacity-ში."
 
 #. i18n-hint: %s will be the filename
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
 "\"%s\" is a Musepack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "If you think it might be an mp3 file, rename it to end with \".mp3\" \n"
 "and try importing it again. Otherwise you need to convert it to a supported audio \n"
 "format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" is a Musepack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "If you think it might be an mp3 file, rename it to end with \".mp3\" \n"
 "and try importing it again. Otherwise you need to convert it to a supported audio \n"
 "format, such as WAV or AIFF."
@@ -1970,11 +1970,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Wavpack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" is a Wavpack audio file. \n"
-"Audacity cannot open this type of file. \n"
+"Wavacity cannot open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1982,11 +1982,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a Dolby Digital audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" is a Dolby Digital audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -1994,11 +1994,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is an Ogg Speex audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" is an Ogg Speex audio file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to convert it to a supported audio format, such as WAV or AIFF."
 
 #. i18n-hint: %s will be the filename
@@ -2006,11 +2006,11 @@ msgstr ""
 #, c-format
 msgid ""
 "\"%s\" is a video file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to extract the audio to a supported format, such as WAV or AIFF."
 msgstr ""
 "\"%s\" is a video file. \n"
-"Audacity cannot currently open this type of file. \n"
+"Wavacity cannot currently open this type of file. \n"
 "You need to extract the audio to a supported format, such as WAV or AIFF."
 
 #: libraries/lib-import-export/Import.cpp
@@ -2022,11 +2022,11 @@ msgstr "ფაილი \"%s\" ვერ მოიძებნა."
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity did not recognize the type of the file '%s'.\n"
+"Wavacity did not recognize the type of the file '%s'.\n"
 "\n"
 "%sFor uncompressed files, also try File > Import > Raw Data."
 msgstr ""
-"Audacity ვერ ამოიცნო ფაილ '%s'-ის ტიპი.\n"
+"Wavacity ვერ ამოიცნო ფაილ '%s'-ის ტიპი.\n"
 "\n"
 "თუ %s შეკუმშული არაა, სცადეთ შემოტანა \"RAW შემოტანა\"-ის საშუალებით."
 
@@ -2039,7 +2039,7 @@ msgstr "%s, %s"
 #: libraries/lib-import-export/Import.cpp
 #, c-format
 msgid ""
-"Audacity recognized the type of the file '%s'.\n"
+"Wavacity recognized the type of the file '%s'.\n"
 "Importers supposedly supporting such files are:\n"
 "%s,\n"
 "but none of them understood this file format."
@@ -2113,8 +2113,8 @@ msgid "Provides LADSPA Effects"
 msgstr "LADSPA  ეფექტები"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp
-msgid "Audacity no longer uses vst-bridge"
-msgstr "Audacity აღარ იყენებს vst-bridge-ს"
+msgid "Wavacity no longer uses vst-bridge"
+msgstr "Wavacity აღარ იყენებს vst-bridge-ს"
 
 #: libraries/lib-ladspa/LadspaEffectsModule.cpp libraries/lib-lv2/LoadLV2.cpp
 #: libraries/lib-vst/VSTEffectsModule.cpp src/effects/vamp/LoadVamp.cpp
@@ -2137,8 +2137,8 @@ msgid "LV2 Effects"
 msgstr "LV2 ეფ&ექტები"
 
 #: libraries/lib-lv2/LoadLV2.cpp
-msgid "Provides LV2 Effects support to Audacity"
-msgstr "Audacity-ში LV2 ეფექტების მხარდაჭერა"
+msgid "Provides LV2 Effects support to Wavacity"
+msgstr "Wavacity-ში LV2 ეფექტების მხარდაჭერა"
 
 #: libraries/lib-math/Dither.cpp src/effects/EffectPresetDialog.cpp
 #: src/effects/EffectUI.cpp plug-ins/equalabel.ny
@@ -2377,11 +2377,11 @@ msgstr ""
 #: libraries/lib-module-manager/ModuleManager.cpp
 #, c-format
 msgid ""
-"The module \"%s\" is matched with Audacity version \"%s\".\n"
+"The module \"%s\" is matched with Wavacity version \"%s\".\n"
 "\n"
 "It will not be loaded."
 msgstr ""
-"მოდული \"%s\" ეკუთვნის Audacity-ს ვერსიით \"%s\".\n"
+"მოდული \"%s\" ეკუთვნის Wavacity-ს ვერსიით \"%s\".\n"
 "\n"
 "მოდული არ ჩაიტვირთება."
 
@@ -2423,8 +2423,8 @@ msgid "No"
 msgstr "არა"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
-msgid "Audacity Module Loader"
-msgstr "Audacity-ს მოდულების ჩამტვირთავი"
+msgid "Wavacity Module Loader"
+msgstr "Wavacity-ს მოდულების ჩამტვირთავი"
 
 #: libraries/lib-module-manager/ModuleManager.cpp
 msgid "Try and load this module?"
@@ -2952,8 +2952,8 @@ msgid "Nyquist Effects"
 msgstr "Nyquist-ის ეფექტები"
 
 #: libraries/lib-nyquist-effects/LoadNyquist.cpp
-msgid "Provides Nyquist Effects support to Audacity"
-msgstr "Audacity-ში Nyquist ეფექტების მხარდაჭერა"
+msgid "Provides Nyquist Effects support to Wavacity"
+msgstr "Wavacity-ში Nyquist ეფექტების მხარდაჭერა"
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 msgid "Applying Nyquist Effect..."
@@ -3051,7 +3051,7 @@ msgstr ""
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
 #, c-format
-msgid "This version of Audacity does not support Nyquist plug-in version %ld"
+msgid "This version of Wavacity does not support Nyquist plug-in version %ld"
 msgstr ""
 
 #: libraries/lib-nyquist-effects/NyquistBase.cpp
@@ -3233,22 +3233,22 @@ msgstr ""
 "(აუცილებელი დროებითი ფაილების შექმნა შეუძლებელია)"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
-msgid "This is not an Audacity project file"
-msgstr "ეს არაა Audacity-ის პროექტის ფაილი"
+msgid "This is not a Wavacity project file"
+msgstr "ეს არაა Wavacity-ის პროექტის ფაილი"
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid ""
-"This project was created with a newer version of Audacity.\n"
+"This project was created with a newer version of Wavacity.\n"
 "\n"
 "You will need to upgrade to open it."
 msgstr ""
-"ეს პროექტი შეიქმნა Audacity-ის უფრო ახალ ვერსიაში.\n"
+"ეს პროექტი შეიქმნა Wavacity-ის უფრო ახალ ვერსიაში.\n"
 "\n"
 "გასახსნელად, გთხოვთ განაახლოთ."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "This project was created using an older Audacity version. Once saved, the project can only be opened with Audacity version %s or newer."
+msgid "This project was created using an older Wavacity version. Once saved, the project can only be opened with Wavacity version %s or newer."
 msgstr ""
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
@@ -3400,11 +3400,11 @@ msgstr "ფაილის ჩაწერის შეცდომა"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"Audacity failed to write file %s.\n"
+"Wavacity failed to write file %s.\n"
 "Perhaps disk is full or not writable.\n"
 "For tips on freeing up space, click the help button."
 msgstr ""
-"Audacity-ის შეცდომა ფაილის ჩაწერისას %s. პროექტის გახსნა შეუძლებელია.\n"
+"Wavacity-ის შეცდომა ფაილის ჩაწერისას %s. პროექტის გახსნა შეუძლებელია.\n"
 "შესაძლოა დისკი არ არის ჩაწერადი ან გადავსებულია.\n"
 "სანახავად, როგორ შეგიძლიათ ადგილი გაათავისუფლოთ, დახმარების ღილაკს დააწექით."
 
@@ -3415,8 +3415,8 @@ msgstr "პროექტის დაპატარავება"
 #. i18n-hint: The %02i is the project number, the %s is the project name.
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
-msgid "[Project %02i] Audacity \"%s\""
-msgstr "[პროექტი %02i] Audacity \"%s\""
+msgid "[Project %02i] Wavacity \"%s\""
+msgstr "[პროექტი %02i] Wavacity \"%s\""
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp src/ProjectFileManager.cpp
 msgid "<untitled>"
@@ -3431,11 +3431,11 @@ msgstr "(აღდგენილია)"
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 #, c-format
 msgid ""
-"This file was saved using Audacity %s.\n"
-"You are using Audacity %s. You may need to upgrade to a newer version to open this file."
+"This file was saved using Wavacity %s.\n"
+"You are using Wavacity %s. You may need to upgrade to a newer version to open this file."
 msgstr ""
-"ფაილი შენახულია Audacity %s-ის მიერ.\n"
-"იყენებთ Audacity-ის ვერსიას %s. შეიძლება, ფაილის გასახსნელად, ვერსიის აწევა დაგჭირდეთ."
+"ფაილი შენახულია Wavacity %s-ის მიერ.\n"
+"იყენებთ Wavacity-ის ვერსიას %s. შეიძლება, ფაილის გასახსნელად, ვერსიის აწევა დაგჭირდეთ."
 
 #: libraries/lib-project-file-io/ProjectFileIO.cpp
 msgid "Can't open project file"
@@ -3509,11 +3509,11 @@ msgstr "ბაზის ავტომატური მარქაფის 
 
 #: libraries/lib-project-file-io/ProjectSerializer.cpp
 msgid ""
-"This recovery file was saved by Audacity 2.3.0 or before.\n"
-"You need to run that version of Audacity to recover the project."
+"This recovery file was saved by Wavacity 2.3.0 or before.\n"
+"You need to run that version of Wavacity to recover the project."
 msgstr ""
-"ეს აღდგენის ფაილი Audacity 2.3.0-ის ან უფრო ძველის მიერაა შენახული.\n"
-"აღდგენისთვის დაგჭირდება შესაბამისი ვერსიის Audacity გამოიყენოთ."
+"ეს აღდგენის ფაილი Wavacity 2.3.0-ის ან უფრო ძველის მიერაა შენახული.\n"
+"აღდგენისთვის დაგჭირდება შესაბამისი ვერსიის Wavacity გამოიყენოთ."
 
 #: libraries/lib-project-file-io/SqliteSampleBlock.cpp
 msgid "Connection to project file is null"
@@ -3565,7 +3565,7 @@ msgstr "&დახურვა"
 
 #: libraries/lib-shuttlegui/ShuttleGui.cpp
 #: libraries/lib-wx-init/ErrorReportDialog.cpp
-#: libraries/lib-wx-init/MultiDialog.cpp src/AudacityFileConfig.cpp
+#: libraries/lib-wx-init/MultiDialog.cpp src/WavacityFileConfig.cpp
 #: src/commands/HelpCommand.cpp src/effects/EqualizationCurvesDialog.cpp
 #: src/menus/HelpMenus.cpp
 msgid "Help"
@@ -3883,7 +3883,7 @@ msgid "System"
 msgstr "სისტემა"
 
 #. i18n-hint: describing the "classic" or traditional
-#. appearance of older versions of Audacity
+#. appearance of older versions of Wavacity
 #: libraries/lib-theme-resources/ClassicThemeAsCeeCode.cpp
 msgid "Classic"
 msgstr "კლასიკური"
@@ -3905,7 +3905,7 @@ msgstr "მსუბუქი"
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: libraries/lib-theme/Theme.cpp
 #, c-format
@@ -3919,40 +3919,40 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write file:\n"
+"Wavacity could not write file:\n"
 "  %s."
 msgstr ""
-"Audacity-მ ვერ შეძლო ფაილის ჩაწერა:\n"
+"Wavacity-მ ვერ შეძლო ფაილის ჩაწერა:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not open file:\n"
+"Wavacity could not open file:\n"
 "  %s\n"
 "for writing."
 msgstr ""
-"Audacity ვერ შეძლო:\n"
+"Wavacity ვერ შეძლო:\n"
 "  %s\n"
 "ფაილის გახსნა ჩასაწერად."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not write images to file:\n"
+"Wavacity could not write images to file:\n"
 "  %s."
 msgstr ""
-"Audacity ვერ შეძლო გამოსახულებების ჩაწერა ფაილზე:\n"
+"Wavacity ვერ შეძლო გამოსახულებების ჩაწერა ფაილზე:\n"
 "  %s."
 
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not find file:\n"
+"Wavacity could not find file:\n"
 "  %s.\n"
 "Theme not loaded."
 msgstr ""
-"Audacity-მ ვერ გახსნა ფაილი:\n"
+"Wavacity-მ ვერ გახსნა ფაილი:\n"
 "  %s.\n"
 "თემა არ ჩატვირთულა."
 
@@ -3960,20 +3960,20 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not load file:\n"
+"Wavacity could not load file:\n"
 "  %s.\n"
 "Bad png format perhaps?"
 msgstr ""
-"Audacity-იმ ვერ ჩატვირთა ფაილი:\n"
+"Wavacity-იმ ვერ ჩატვირთა ფაილი:\n"
 "  %s.\n"
 "იქნებ ცუდი png ფორმატია?"
 
 #: libraries/lib-theme/Theme.cpp
 msgid ""
-"Audacity could not read its default theme.\n"
+"Wavacity could not read its default theme.\n"
 "Please report the problem."
 msgstr ""
-"Audacity ვერ წაიკითხა თავისი ნაგულისხმები თემა.\n"
+"Wavacity ვერ წაიკითხა თავისი ნაგულისხმები თემა.\n"
 "შეატყობინეთ ამ პრობლემის შესახებ."
 
 #: libraries/lib-theme/Theme.cpp
@@ -4024,10 +4024,10 @@ msgstr ""
 #: libraries/lib-theme/Theme.cpp
 #, c-format
 msgid ""
-"Audacity could not save file:\n"
+"Wavacity could not save file:\n"
 "  %s"
 msgstr ""
-"Audacity-ის არ შეუძლია ფაილის შენახვა:\n"
+"Wavacity-ის არ შეუძლია ფაილის შენახვა:\n"
 "  %s"
 
 #: libraries/lib-theme/Theme.cpp src/FreqWindow.cpp src/LabelDialog.cpp
@@ -4085,8 +4085,8 @@ msgid "VST Effects"
 msgstr "VST ეფექტები"
 
 #: libraries/lib-vst/VSTEffectsModule.cpp
-msgid "Adds the ability to use VST effects in Audacity."
-msgstr "Audacity-ში VST ეფექტების გამოყენების საშუალება."
+msgid "Adds the ability to use VST effects in Wavacity."
+msgstr "Wavacity-ში VST ეფექტების გამოყენების საშუალება."
 
 #: libraries/lib-vst/VSTWrapper.cpp
 msgid "Unable to allocate memory when loading presets file."
@@ -4145,8 +4145,8 @@ msgid "VST3 Effects"
 msgstr "VST3 ეფექტები"
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
-msgid "Adds the ability to use VST3 effects in Audacity."
-msgstr "ამატებს Audacity-ში VST3 ეფექტების გამოყენების საშუალებას."
+msgid "Adds the ability to use VST3 effects in Wavacity."
+msgstr "ამატებს Wavacity-ში VST3 ეფექტების გამოყენების საშუალებას."
 
 #: libraries/lib-vst3/VST3EffectsModule.cpp
 #, c-format
@@ -4479,8 +4479,8 @@ msgstr "აუდიო ფაილის გატანა"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Saving an Audacity Project"
-msgstr "Audacity პროექტის შენახვა"
+msgid "Saving a Wavacity Project"
+msgstr "Wavacity პროექტის შენახვა"
 
 #. i18n-hint: Title for a topic.
 #: libraries/lib-wx-init/HelpText.cpp
@@ -4497,7 +4497,7 @@ msgid "No Local Help"
 msgstr "ლოკალური დახმარების გარეშე"
 
 #: libraries/lib-wx-init/HelpText.cpp
-msgid "Audacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
+msgid "Wavacity can import unprotected files in many other formats (such as M4A and WMA, compressed WAV files from portable recorders and audio from video files) if you download and install the optional [[https://support.audacityteam.org/basics/installing-ffmpeg| FFmpeg library]] to your computer."
 msgstr ""
 
 #: libraries/lib-wx-init/HelpText.cpp
@@ -4509,8 +4509,8 @@ msgid "The Manual does not appear to be installed. Please [[*URL*|view the Manua
 msgstr ""
 
 #: libraries/lib-wx-init/LogWindow.cpp
-msgid "Audacity Log"
-msgstr "Audacity-ის ჟურნალი"
+msgid "Wavacity Log"
+msgstr "Wavacity-ის ჟურნალი"
 
 #: libraries/lib-wx-init/LogWindow.cpp src/TagsEditor.cpp
 msgid "&Save..."
@@ -4609,7 +4609,7 @@ msgstr ""
 msgid "Specify New Filename:"
 msgstr "მიუთითეთ ფაილის ახალი სახელი:"
 
-#: libraries/lib-wx-wrappers/AudacityDontAskAgainMessageDialog.cpp
+#: libraries/lib-wx-wrappers/WavacityDontAskAgainMessageDialog.cpp
 msgid "Don't ask me again"
 msgstr "აღარ მკითხო"
 
@@ -4710,18 +4710,18 @@ msgstr ""
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "Please verify that everything works as intended before saving."
 msgstr ""
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
 msgid ""
-"This project was saved by Audacity version 1.0 or earlier. The format has\n"
-"changed and this version of Audacity is unable to import the project.\n"
+"This project was saved by Wavacity version 1.0 or earlier. The format has\n"
+"changed and this version of Wavacity is unable to import the project.\n"
 "\n"
-"Use a version of Audacity prior to v3.0.0 to upgrade the project and then\n"
-"you may import it with this version of Audacity."
+"Use a version of Wavacity prior to v3.0.0 to upgrade the project and then\n"
+"you may import it with this version of Wavacity."
 msgstr ""
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
@@ -4766,7 +4766,7 @@ msgid "Invalid project 'rate' attribute."
 msgstr ""
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
-msgid "MIDI tracks found in project file, but this build of Audacity does not include MIDI support, bypassing track."
+msgid "MIDI tracks found in project file, but this build of Wavacity does not include MIDI support, bypassing track."
 msgstr ""
 
 #: modules/import-export/mod-aup/ImportAUP.cpp
@@ -5698,7 +5698,7 @@ msgstr "კოდეკის პოვნის შეცდომა"
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
 "FFmpeg was configured in Preferences and successfully loaded before, \n"
-"but this time Audacity failed to load it at startup. \n"
+"but this time Wavacity failed to load it at startup. \n"
 "\n"
 "You may want to go back to Preferences > Libraries and re-configure it."
 msgstr ""
@@ -5717,8 +5717,8 @@ msgstr "FFmpeg მდებარეობის დადგენა"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
-msgid "Audacity needs the file '%s' to import and export audio via FFmpeg."
-msgstr "FFmpeg-ის საშუალებით აუდიოს შემოტანისა და გატანისათვის Audacity-ის სჭირდება ფაილი %s ."
+msgid "Wavacity needs the file '%s' to import and export audio via FFmpeg."
+msgstr "FFmpeg-ის საშუალებით აუდიოს შემოტანისა და გატანისათვის Wavacity-ის სჭირდება ფაილი %s ."
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 #, c-format
@@ -5766,7 +5766,7 @@ msgstr "FFmpeg ვერ მოიძებნა"
 
 #: modules/import-export/mod-ffmpeg/FFmpeg.cpp
 msgid ""
-"Audacity attempted to use FFmpeg to import an audio file,\n"
+"Wavacity attempted to use FFmpeg to import an audio file,\n"
 "but the libraries were not found.\n"
 "\n"
 "To use FFmpeg import, go to Edit > Preferences > Libraries\n"
@@ -5803,10 +5803,10 @@ msgstr "გადმოწერა"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
 msgid ""
-"Audacity has automatically detected valid FFmpeg libraries.\n"
+"Wavacity has automatically detected valid FFmpeg libraries.\n"
 "Do you still want to locate them manually?"
 msgstr ""
-"Audacity-მა FFmpeg-ის ბიბლიოთეკები ავტომატურად აღმოაჩინა.\n"
+"Wavacity-მა FFmpeg-ის ბიბლიოთეკები ავტომატურად აღმოაჩინა.\n"
 "მაინც გნებავთ, ისინი ხელით მოძებნოთ?"
 
 #: modules/import-export/mod-ffmpeg/FFmpegPrefs.cpp
@@ -6115,8 +6115,8 @@ msgstr "Lame მდებარეობა"
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
-msgid "Audacity needs the file %s to create MP3s."
-msgstr "MP3 ფაილის შესაქმნელად Audacity-ს სჭირდება ფაილი: %s ."
+msgid "Wavacity needs the file %s to create MP3s."
+msgstr "MP3 ფაილის შესაქმნელად Wavacity-ს სჭირდება ფაილი: %s ."
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
@@ -6145,8 +6145,8 @@ msgstr "სად არის %s'?"
 #: modules/import-export/mod-mp3/ExportMP3.cpp
 #, c-format
 msgid ""
-"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Audacity %d.%d.%d.\n"
-"Please download the latest version of 'LAME for Audacity'."
+"You are linking to lame_enc.dll v%d.%d. This version is not compatible with Wavacity %d.%d.%d.\n"
+"Please download the latest version of 'LAME for Wavacity'."
 msgstr ""
 
 #: modules/import-export/mod-mp3/ExportMP3.cpp
@@ -6529,7 +6529,7 @@ msgstr "ხმის ამ ფორმატით გატანა შე�
 #: modules/import-export/mod-pcm/ExportPCM.cpp
 msgid ""
 "You have attempted to Export a WAV or AIFF file which would be greater than 4GB.\n"
-"Audacity cannot do this, the Export was abandoned."
+"Wavacity cannot do this, the Export was abandoned."
 msgstr ""
 
 #: modules/import-export/mod-pcm/ExportPCM.cpp
@@ -6939,8 +6939,8 @@ msgid "(C) 2009 by Leland Lucius"
 msgstr "(c) 2009 Leland Lucius-ის მიერ"
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
-msgid "External Audacity module which provides a simple IDE for writing effects."
-msgstr "Audacity-ის გარე მოდული, რომელიც ეფექტების საწერად მარტივ ინტერფეისს მოგაწვდით."
+msgid "External Wavacity module which provides a simple IDE for writing effects."
+msgstr "Wavacity-ის გარე მოდული, რომელიც ეფექტების საწერად მარტივ ინტერფეისს მოგაწვდით."
 
 #: modules/nyquist/mod-nyq-bench/NyqBench.cpp
 msgid "Nyquist Effect Workbench"
@@ -7667,7 +7667,7 @@ msgid "Project version conflict detected"
 msgstr "აღმოჩენილია პროექტის ვერსიის შეუსაბამობა"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "There's a newer version of this Audacity project on Audio.com. Saving this project will replace it as the newest version instead."
+msgid "There's a newer version of this Wavacity project on Audio.com. Saving this project will replace it as the newest version instead."
 msgstr ""
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
@@ -7679,7 +7679,7 @@ msgid "Discard and open latest version"
 msgstr "მოცილება და უკანასკნელი ვერსიის გახსნა"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
-msgid "Project contains unsaved changes. There's a newer version of this Audacity project on Audio.com. Discarding changes will open the latest version instead."
+msgid "Project contains unsaved changes. There's a newer version of this Wavacity project on Audio.com. Discarding changes will open the latest version instead."
 msgstr ""
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/ProjectVersionConflictDialog.cpp
@@ -7783,8 +7783,8 @@ msgid "You tried to access a project that has expired."
 msgstr "წვდომის მცდელობა პროექტთან, რომელიც ვადაგასულია."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity had trouble connecting to the server."
-msgstr "Audacity-ს სერვერთან მიერთების პრობლემა აქვს."
+msgid "Wavacity had trouble connecting to the server."
+msgstr "Wavacity-ს სერვერთან მიერთების პრობლემა აქვს."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "The project is too large to upload. Please save it to your computer instead."
@@ -7799,20 +7799,20 @@ msgid "The project could not be found."
 msgstr "პროექტი ვერ ვიპოვე."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "The server responded with something Audacity could not understand."
-msgstr "სერვერმა გვიპასუხა რაღაც, რაც Audacity-მა ვერ გაიგო."
+msgid "The server responded with something Wavacity could not understand."
+msgstr "სერვერმა გვიპასუხა რაღაც, რაც Wavacity-მა ვერ გაიგო."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an internal error."
-msgstr "Audacity-მა აღმოაჩინა შიდა შეცდომა."
+msgid "Wavacity encountered an internal error."
+msgstr "Wavacity-მა აღმოაჩინა შიდა შეცდომა."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Audio.com encountered an internal error."
 msgstr "Audio.com-ის შიდა შეცდომა."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
-msgid "Audacity encountered an unknown error."
-msgstr "Audacity-მა უცნობი შეცდომა აღმოაჩინა."
+msgid "Wavacity encountered an unknown error."
+msgstr "Wavacity-მა უცნობი შეცდომა აღმოაჩინა."
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncFailedDialog.cpp
 msgid "Sync failed"
@@ -7832,7 +7832,7 @@ msgid "Syncing your project"
 msgstr "მიმდინარეობს თქვენი პროექტის სინქი"
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncInBackroundDialog.cpp
-msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Audacity at any time"
+msgid "The project will sync in background while you work. You can check the sync status on the bottom right corner of Wavacity at any time"
 msgstr ""
 
 #: modules/sharing/mod-cloud-audiocom/ui/dialogs/SyncSucceededDialog.cpp
@@ -7888,7 +7888,7 @@ msgid "Connection error"
 msgstr ""
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
-msgid "Audacity is unable to connect to MuseHub.com. Please check your connection and try again."
+msgid "Wavacity is unable to connect to MuseHub.com. Please check your connection and try again."
 msgstr ""
 
 #: modules/sharing/mod-musehub-ui/GetEffectsDialog.cpp
@@ -7999,103 +7999,103 @@ msgstr "&MIDI..."
 msgid "No revision identifier was provided"
 msgstr "რევიზიის იდენტიფიკატორი გადმოცემული არაა"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, system administration"
 msgstr "%s, სისტემური ადმინისტრირება"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, co-founder and developer"
 msgstr "%s, თანადამფუძნებელი და პროგრამისტი"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, designer"
 msgstr "%s, დიზაინერი"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer"
 msgstr "%s, პროგრამისტი"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, developer and support"
 msgstr "%s, პროგრამისტი და მხარდაჭერა"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support"
 msgstr "%s, დოკუმენტაცია და მხარდაჭერა"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, QA tester, documentation and support"
 msgstr "%s, ტესტირება, დოკუმენტაცია და მხარდაჭერა"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, documentation and support, French"
 msgstr "%s, დოკუმენტაცია და მხარდაჭერა (ფრანგულად)"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, quality assurance"
 msgstr "%s ხარისხის დამოწმება"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, accessibility advisor"
 msgstr "%s, წვდომადობის რჩევები"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphic artist"
 msgstr "%s, გრაფიკა"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, composer"
 msgstr "%s, კომპოზიტორი"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, tester"
 msgstr "%s, ტესტერი"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, Nyquist plug-ins"
 msgstr "%s, Nyquist-ის დამატებები"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, web developer"
 msgstr "%s, ვებ დეველოპერი"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, graphics"
 msgstr "%s, გრაფიკა"
 
-#. i18n-hint: For "About Audacity..." credits, substituting a person's proper name
+#. i18n-hint: For "About Wavacity..." credits, substituting a person's proper name
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s, effects presets"
@@ -8113,7 +8113,7 @@ msgid "About %s"
 msgstr "%s-ის შესახებ"
 
 #. i18n-hint: The translation of "translator_credits" will appear
-#. *  in the credits in the About Audacity window.  Use this to add
+#. *  in the credits in the About Wavacity window.  Use this to add
 #. *  your own name(s) to the credits.
 #. *
 #. *  For example:  "English translation by Dominic Mazzoni."
@@ -8179,14 +8179,14 @@ msgstr "განსაკუთრებული მადლობა:"
 msgid "%s website: "
 msgstr "%s ვებსაიტი: "
 
-#. i18n-hint Audacity's name substitutes for first and third %s,
+#. i18n-hint Wavacity's name substitutes for first and third %s,
 #. and a "copyright" symbol for the second
 #: src/AboutDialog.cpp
 #, c-format
 msgid "%s software is copyright %s 1999-2026 %s Team."
 msgstr ""
 
-#. i18n-hint Audacity's name substitutes for %s
+#. i18n-hint Wavacity's name substitutes for %s
 #: src/AboutDialog.cpp
 #, c-format
 msgid "The name %s is a registered trademark."
@@ -8201,7 +8201,7 @@ msgstr "აგების ინფორმაცია"
 msgid "Enabled"
 msgstr "ჩაირთო"
 
-#. i18n-hint: Information about when audacity was compiled follows
+#. i18n-hint: Information about when wavacity was compiled follows
 #: src/AboutDialog.cpp
 msgid "The Build"
 msgstr "აგება"
@@ -8242,7 +8242,7 @@ msgstr "აგების ტიპი:"
 msgid "Compiler:"
 msgstr "კომპილატორი:"
 
-#. i18n-hint: The directory audacity is installed into (on *nix systems)
+#. i18n-hint: The directory wavacity is installed into (on *nix systems)
 #: src/AboutDialog.cpp
 msgid "Installation Prefix:"
 msgstr "დაყენების პრეფიქსი:"
@@ -8263,7 +8263,7 @@ msgstr "მონაცემების საქაღალდე:"
 msgid "State folder:"
 msgstr "მდგომარეობის საქაღალე:"
 
-#. i18n-hint: Libraries that are essential to audacity
+#. i18n-hint: Libraries that are essential to wavacity
 #: src/AboutDialog.cpp
 msgid "Core Libraries"
 msgstr "ძირითადი ბიბლიოთეკები"
@@ -8356,7 +8356,7 @@ msgstr "კანონთან დაკავშირებული სა�
 msgid "GPL License"
 msgstr "GPL ლიცენზია"
 
-#. i18n-hint: For "About Audacity...": Title for Privacy Policy section
+#. i18n-hint: For "About Wavacity...": Title for Privacy Policy section
 #: src/AboutDialog.cpp
 msgctxt "about dialog"
 msgid "PRIVACY POLICY"
@@ -8489,16 +8489,16 @@ msgstr ""
 msgid "Continuous scrolling"
 msgstr "უწყვეტი დაქაჩვა"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid "Failed to remove %s"
 msgstr "შეუძლებელია '%s'-ის წაშლა"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Failed!"
 msgstr "წარუმატებელი!"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "%s could not be found.\n"
@@ -8509,109 +8509,109 @@ msgstr ""
 "\n"
 "ის წაიშალა უახლესი ფაილების სიიდან."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is starting up..."
-msgstr "Audacity ეშვება..."
+#: src/WavacityApp.cpp
+msgid "Wavacity is starting up..."
+msgstr "Wavacity ეშვება..."
 
-#: src/AudacityApp.cpp
-msgid "SQLite library failed to initialize.  Audacity cannot continue."
-msgstr "SQLite -ის ბიბლიოთეკის ინიციალიზაციის შეცდომა.  Audacity -ის მუშაობის გაგრძელება არ შეუძლია."
+#: src/WavacityApp.cpp
+msgid "SQLite library failed to initialize.  Wavacity cannot continue."
+msgstr "SQLite -ის ბიბლიოთეკის ინიციალიზაციის შეცდომა.  Wavacity -ის მუშაობის გაგრძელება არ შეუძლია."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Block size must be within 256 to 100000000\n"
 msgstr "ბლოკის ზომა შეიძლება იყოს 256-დან 100000000-მდე\n"
 
 #. i18n-hint: "New" is an action (verb) to create a NEW project
-#: src/AudacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/BatchProcessDialog.cpp src/menus/FileMenus.cpp
 msgid "&New"
 msgstr "&ახალი"
 
 #. i18n-hint: (verb)
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&Open..."
 msgstr "&გახსნა..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Open &Recent..."
 msgstr "ბოლოს გახსნილი ფაილი..."
 
-#: src/AudacityApp.cpp
-msgid "&About Audacity..."
-msgstr "Audacity-ის &შესახებ..."
+#: src/WavacityApp.cpp
+msgid "&About Wavacity..."
+msgstr "Wavacity-ის &შესახებ..."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "&Preferences..."
 msgstr "&გამართვა..."
 
-#: src/AudacityApp.cpp src/menus/FileMenus.cpp
+#: src/WavacityApp.cpp src/menus/FileMenus.cpp
 msgid "&File"
 msgstr "&ფაილი"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a safe place to store temporary files.\n"
-"Audacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
+"Wavacity could not find a safe place to store temporary files.\n"
+"Wavacity needs a place where automatic cleanup programs won't delete the temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
-"Audacity ვერ პოულობს დროებითი ფაილების შესანახ ადგილს.\n"
-"Audacity-ის სჭრდება ადგილი, სადაც ავტომატური გამსუფთავებები მის დროებით ფაილებს არ წაშლიან.\n"
+"Wavacity ვერ პოულობს დროებითი ფაილების შესანახ ადგილს.\n"
+"Wavacity-ის სჭრდება ადგილი, სადაც ავტომატური გამსუფთავებები მის დროებით ფაილებს არ წაშლიან.\n"
 "გთხოვთ, შეიყვანოთ შესაბამისი საქაღალდე პარამეტრების დიალოგურ სარკმელში."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity could not find a place to store temporary files.\n"
+"Wavacity could not find a place to store temporary files.\n"
 "Please enter an appropriate directory in the preferences dialog."
 msgstr ""
-"Audacity ვერ პოულობს დროებითი ფაილების შესანახ ადგილს.\n"
+"Wavacity ვერ პოულობს დროებითი ფაილების შესანახ ადგილს.\n"
 "გთხოვთ, შეიყვანოთ შესაბამისი საქაღალდე პარამეტრების დიალოგურ სარკმელში."
 
-#: src/AudacityApp.cpp
-msgid "Audacity is now going to exit. Please launch Audacity again to use the new temporary directory."
-msgstr "Audacity  ახლა დაიხურება. გთხოვთ, გაუშვათ თავიდან ახალი დროებითი საქაღალდის გამოსაყენებლად."
+#: src/WavacityApp.cpp
+msgid "Wavacity is now going to exit. Please launch Wavacity again to use the new temporary directory."
+msgstr "Wavacity  ახლა დაიხურება. გთხოვთ, გაუშვათ თავიდან ახალი დროებითი საქაღალდის გამოსაყენებლად."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Running two copies of Audacity simultaneously may cause\n"
+"Running two copies of Wavacity simultaneously may cause\n"
 "data loss or cause your system to crash.\n"
 "\n"
 msgstr ""
-"Audacity-ის ერთდროულად ორი ასლის გაშვებამ შეიძლება გამოიწვიოს\n"
+"Wavacity-ის ერთდროულად ორი ასლის გაშვებამ შეიძლება გამოიწვიოს\n"
 "მონაცემების დაკარგვა ან სისტემური მარცხი.\n"
 "\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity was not able to lock the temporary files directory.\n"
-"This folder may be in use by another copy of Audacity.\n"
+"Wavacity was not able to lock the temporary files directory.\n"
+"This folder may be in use by another copy of Wavacity.\n"
 msgstr ""
-"Audacity-მა ვერ შეძლო დროებითი ფაილების საქაღალდის ჩაკეტვა.\n"
-"ეს საქაღალდე შეიძლება Audacity-ის სხვა ასლის მიერ გამოიყენება.\n"
+"Wavacity-მა ვერ შეძლო დროებითი ფაილების საქაღალდის ჩაკეტვა.\n"
+"ეს საქაღალდე შეიძლება Wavacity-ის სხვა ასლის მიერ გამოიყენება.\n"
 
-#: src/AudacityApp.cpp
-msgid "Do you still want to start Audacity?"
-msgstr "კვლავ გსურთ Audacity-ის გაშვება?"
+#: src/WavacityApp.cpp
+msgid "Do you still want to start Wavacity?"
+msgstr "კვლავ გსურთ Wavacity-ის გაშვება?"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "Error Locking Temporary Folder"
 msgstr "დროებითი საქაღალდის ჩაკეტვის შეცდომა"
 
-#: src/AudacityApp.cpp
-msgid "The system has detected that another copy of Audacity is running.\n"
-msgstr "სისტემამ დაადგინა, რომ გაშვებულია Audacity -ის ასლი.\n"
+#: src/WavacityApp.cpp
+msgid "The system has detected that another copy of Wavacity is running.\n"
+msgstr "სისტემამ დაადგინა, რომ გაშვებულია Wavacity -ის ასლი.\n"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Use the New or Open commands in the currently running Audacity\n"
+"Use the New or Open commands in the currently running Wavacity\n"
 "process to open multiple projects simultaneously.\n"
 msgstr ""
-"Audacity-ის მიმდინარე პროცესში მრავალი პროექტის ერთდროული\n"
+"Wavacity-ის მიმდინარე პროცესში მრავალი პროექტის ერთდროული\n"
 "გახსნისთვის გამოიყენეთ ახალი ან გახსნის ბრძანებები.\n"
 
-#: src/AudacityApp.cpp
-msgid "Audacity is already running"
-msgstr "Audacity კვლავ გაშვებულია"
+#: src/WavacityApp.cpp
+msgid "Wavacity is already running"
+msgstr "Wavacity კვლავ გაშვებულია"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 #, c-format
 msgid ""
 "Unable to create shared memory segment.\n"
@@ -8622,11 +8622,11 @@ msgstr ""
 "\n"
 "შეცდომის კოდი=%d : \"%s\"."
 
-#: src/AudacityApp.cpp
-msgid "Audacity Startup Failure"
-msgstr "Audacity-ის გაშვების შეცდომა"
+#: src/WavacityApp.cpp
+msgid "Wavacity Startup Failure"
+msgstr "Wavacity-ის გაშვების შეცდომა"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire semaphores.\n"
 "\n"
@@ -8638,7 +8638,7 @@ msgstr ""
 "როგორც წესი, ეს რესურსების არყოფნის ბრალია\n"
 "შეიძლება გადატვირთვა გახდეს საჭირო."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to create semaphores.\n"
 "\n"
@@ -8650,7 +8650,7 @@ msgstr ""
 "როგორც წესი, ეს რესურსების არყოფნის ბრალია\n"
 "და შეიძლება გადატვირთვა გახდეს საჭირო."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire lock semaphore.\n"
 "\n"
@@ -8662,7 +8662,7 @@ msgstr ""
 "როგორც წესი, ეს რესურსების არყოფნის ბრალია\n"
 "და შეიძლება გადატვირთვა გახდეს საჭირო."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
 "Unable to acquire server semaphore.\n"
 "\n"
@@ -8674,82 +8674,82 @@ msgstr ""
 "როგორც წესი, ეს რესურსების არყოფნის ბრალია\n"
 "და შეიძლება გადატვირთვა გახდეს საჭირო."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"The Audacity IPC server failed to initialize.\n"
+"The Wavacity IPC server failed to initialize.\n"
 "\n"
 "This is likely due to a resource shortage\n"
 "and a reboot may be required."
 msgstr ""
-"Audacity-ის IPC სერვერის გაშვების შეცდომა.\n"
+"Wavacity-ის IPC სერვერის გაშვების შეცდომა.\n"
 "\n"
 "როგორც წესი, ეს რესურსების არყოფნის ბრალია\n"
 "და შეიძლება გადატვირთვა გახდეს საჭირო."
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "An unrecoverable error has occurred during startup"
 msgstr "აღუდგენელი შეცდომა გაშვებისას"
 
-#. i18n-hint: This controls the number of bytes that Audacity will
+#. i18n-hint: This controls the number of bytes that Wavacity will
 #. *           use when writing files to the disk
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "set max disk block size in bytes"
 msgstr "დისკის ბლოკის მაქსიმალური ზომა ბაიტებში"
 
-#. i18n-hint: brief help message for Audacity's command-line options
+#. i18n-hint: brief help message for Wavacity's command-line options
 #. A journal contains a sequence of user interface interactions to be repeated
 #. "log," "trail," "trace" have somewhat similar meanings
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "replay a journal file"
 msgstr "ჟურნალის ფაილის თავიდანგაშვება"
 
 #. i18n-hint: This displays a list of available options
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "this help message"
 msgstr "დახმარების ეს შეტყობინება"
 
-#. i18n-hint: This runs a set of automatic tests on Audacity itself
-#: src/AudacityApp.cpp
+#. i18n-hint: This runs a set of automatic tests on Wavacity itself
+#: src/WavacityApp.cpp
 msgid "run self diagnostics"
 msgstr "თვითდიაგნოსტიკის გაშვება"
 
-#. i18n-hint: This displays the Audacity version
-#: src/AudacityApp.cpp
-msgid "display Audacity version"
-msgstr "audacity ვერსიის ჩვენება"
+#. i18n-hint: This displays the Wavacity version
+#: src/WavacityApp.cpp
+msgid "display Wavacity version"
+msgstr "wavacity ვერსიის ჩვენება"
 
-#. i18n-hint: This is a list of one or more files that Audacity
+#. i18n-hint: This is a list of one or more files that Wavacity
 #. *           should open upon startup
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid "audio or project file name"
 msgstr "აუდიო ან პროექტის ფაილის სახელი"
 
-#. i18n-hint: This option is used to handle custom URLs in Audacity
-#: src/AudacityApp.cpp
+#. i18n-hint: This option is used to handle custom URLs in Wavacity
+#: src/WavacityApp.cpp
 msgid "Handle 'audacity://' url"
 msgstr "'audacity://' ბმულების დამუშავება"
 
-#: src/AudacityApp.cpp
+#: src/WavacityApp.cpp
 msgid ""
-"Audacity project (.aup3) files are not currently \n"
-"associated with Audacity. \n"
+"Wavacity project (.aup3) files are not currently \n"
+"associated with Wavacity. \n"
 "\n"
 "Associate them, so they open on double-click?"
 msgstr ""
-"Audacity პროექტის (.AUP) ამჟამად არაა დაკავშირებული \n"
-"Audacity-ისთან. \n"
+"Wavacity პროექტის (.AUP) ამჟამად არაა დაკავშირებული \n"
+"Wavacity-ისთან. \n"
 "\n"
 "დავაკავშირო ფაილები, რომ ორმაგი დაწკაპუნებით გაიხსნას?"
 
-#: src/AudacityApp.cpp
-msgid "Audacity Project Files"
-msgstr "Audacity პროექტის ფაილები"
+#: src/WavacityApp.cpp
+msgid "Wavacity Project Files"
+msgstr "Wavacity პროექტის ფაილები"
 
-#: src/AudacityFileConfig.cpp
-msgid "Audacity Configuration Error"
-msgstr "Audacity-ის კონფიგურაციის შეცდომა"
+#: src/WavacityFileConfig.cpp
+msgid "Wavacity Configuration Error"
+msgstr "Wavacity-ის კონფიგურაციის შეცდომა"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 #, c-format
 msgid ""
 "The following configuration file could not be accessed:\n"
@@ -8760,42 +8760,42 @@ msgid ""
 "\n"
 "You can attempt to correct the issue and then click \"Retry\" to continue.\n"
 "\n"
-"If you choose to \"Quit Audacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
+"If you choose to \"Quit Wavacity\", your project may be left in an unsaved state which will be recovered the next time you open it."
 msgstr ""
 
 #. i18n-hint: (verb) It's item on a menu.
-#: src/AudacityFileConfig.cpp src/AutoRecoveryDialog.cpp
+#: src/WavacityFileConfig.cpp src/AutoRecoveryDialog.cpp
 #: src/menus/FileMenus.cpp
-msgid "&Quit Audacity"
-msgstr "Audacity-დან გამოსვლა"
+msgid "&Quit Wavacity"
+msgstr "Wavacity-დან გამოსვლა"
 
-#: src/AudacityFileConfig.cpp
+#: src/WavacityFileConfig.cpp
 msgid "&Retry"
 msgstr "&თავიდან ცდა"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Configure Project from Music File"
 msgstr "პროექტის მორგება მუსიკის ფაილიდან"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Automatic Music Configuration"
 msgstr "ავტომატური მუსიკის კონფიგურაცია"
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected this file to be %s bpm.\n"
+"Wavacity detected this file to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 #, c-format
 msgid ""
-"Audacity detected one or more files to be %s bpm.\n"
+"Wavacity detected one or more files to be %s bpm.\n"
 "Would you like to enable music view and set the project tempo to %s?"
 msgstr ""
 
-#: src/AudacityMirProject.cpp
+#: src/WavacityMirProject.cpp
 msgid "Music Import"
 msgstr "მუსიკის შემოტანა"
 
@@ -8836,11 +8836,11 @@ msgstr "ავტომატური აღდგენა ავარიი�
 
 #: src/AutoRecoveryDialog.cpp
 msgid ""
-"The following projects were not saved properly the last time Audacity was run and can be automatically recovered.\n"
+"The following projects were not saved properly the last time Wavacity was run and can be automatically recovered.\n"
 "\n"
 "After recovery, save the projects to ensure changes are written to disk."
 msgstr ""
-"ზოგიერთი პროექტი არ შეინახა სწორად, როდესაც Audacity იყო გაშვებული ბოლოს.\n"
+"ზოგიერთი პროექტი არ შეინახა სწორად, როდესაც Wavacity იყო გაშვებული ბოლოს.\n"
 "\n"
 "აღდგენის შემდეგ დარწმუნდით, რომ ცვლილებები შეინახეთ."
 
@@ -9428,8 +9428,8 @@ msgstr ""
 "ამის გამოსაყენებლად [სხვა სახის ტრეკების ამორჩევა უშედეგოა.]"
 
 #: src/CrashReport.cpp
-msgid "Audacity Support Data"
-msgstr "Audacity-ის მხარდაჭერისათვის საჭირო მონაცემები"
+msgid "Wavacity Support Data"
+msgstr "Wavacity-ის მხარდაჭერისათვის საჭირო მონაცემები"
 
 #: src/CrashReport.cpp
 msgid "Report generated to:"
@@ -9497,20 +9497,20 @@ msgstr "ყველა ფაილის დაკოპირება(უს
 msgid "Whenever a project depends on other files:"
 msgstr "როდესაც პროექტი დამოკიდებულია სხვა ფაილებზე:"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Ask me"
 msgstr "მკითხე"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Always copy all files (safest)"
 msgstr "ყოველთვის ყველა ფაილის კოპირება (ყველაზე უსაფრთხო)"
 
-#. i18n-hint: One of the choices of what you want Audacity to do when
-#. * Audacity finds a project depends on another file.
+#. i18n-hint: One of the choices of what you want Wavacity to do when
+#. * Wavacity finds a project depends on another file.
 #: src/Dependencies.cpp
 msgid "Never copy any files"
 msgstr "არასოდეს არცერთი ფაილის კოპირება"
@@ -9541,7 +9541,7 @@ msgstr "თუ გააგრძელებთ, თქვენი პრო�
 msgid ""
 "Your project is self-contained; it does not depend on any external audio files. \n"
 "\n"
-"Some older Audacity projects may not be self-contained, and care \n"
+"Some older Wavacity projects may not be self-contained, and care \n"
 "is needed to keep their external dependencies in the right place.\n"
 "New projects will be self-contained and are less risky."
 msgstr ""
@@ -9563,7 +9563,7 @@ msgstr "Dropouts"
 msgid ""
 "Recorded audio was lost at the labeled locations. Possible causes:\n"
 "\n"
-"Other applications are competing with Audacity for processor time\n"
+"Other applications are competing with Wavacity for processor time\n"
 "\n"
 "You are saving directly to a slow external storage device\n"
 msgstr ""
@@ -9822,12 +9822,12 @@ msgstr "&დამატებების მართვა"
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes. If you would still like to attempt to use these plugins, you can enable them using \"Manage Plugins\". Otherwise, select \"Continue\"."
 msgstr ""
 
 #: src/IncompatiblePluginsDialog.cpp
 #, c-format
-msgid "Audacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
+msgid "Wavacity has found %d incompatible plugins which could not be loaded. We have disabled these plugins to avoid any stalling or crashes."
 msgstr ""
 
 #: src/JournalEvents.cpp
@@ -9904,14 +9904,14 @@ msgid "Enter track name"
 msgstr "შეიყვანეთ ტრეკის სახელი"
 
 #. i18n-hint: Title on a dialog indicating that this is the first
-#. * time Audacity has been run.
+#. * time Wavacity has been run.
 #: src/LangChoice.cpp
-msgid "Audacity First Run"
-msgstr "Audacity-ის პირველი გაშვება"
+msgid "Wavacity First Run"
+msgstr "Wavacity-ის პირველი გაშვება"
 
 #: src/LangChoice.cpp
-msgid "Choose Language for Audacity to use:"
-msgstr "აირჩიეთ Audacity-ის ენა:"
+msgid "Choose Language for Wavacity to use:"
+msgstr "აირჩიეთ Wavacity-ის ენა:"
 
 #. i18n-hint: The %s's are replaced by translated and untranslated
 #. * versions of language names.
@@ -9934,8 +9934,8 @@ msgstr ""
 "ძველი ფაილი შეინახა როგორც '%s'"
 
 #: src/Legacy.cpp
-msgid "Opening Audacity Project"
-msgstr "Audacity პროექტის გახსნა"
+msgid "Opening Wavacity Project"
+msgstr "Wavacity პროექტის გახსნა"
 
 #: src/MenuCreator.cpp
 msgid "The following commands have had their shortcuts removed, because their default shortcut is new or changed, and is the same shortcut that you have assigned to another command."
@@ -9947,8 +9947,8 @@ msgstr "მალსახმობები წაიშალა"
 
 #: src/MixerBoard.cpp
 #, c-format
-msgid "Audacity Mixer%s"
-msgstr "Audacity-ის მიქსერი %s"
+msgid "Wavacity Mixer%s"
+msgstr "Wavacity-ის მიქსერი %s"
 
 #. i18n-hint: title of the Volume slider, used to adjust the volume
 #. i18n-hint: Title of the Volume slider, used to adjust the volume
@@ -10060,8 +10060,8 @@ msgid "Manage Plugins"
 msgstr "დამატებების მართვა"
 
 #: src/PluginRegistrationDialog.cpp
-msgid "Native Audacity"
-msgstr "Audacity-ის საკუთარი"
+msgid "Native Wavacity"
+msgstr "Wavacity-ის საკუთარი"
 
 #: src/PluginRegistrationDialog.cpp
 msgid "&Show:"
@@ -10121,7 +10121,7 @@ msgstr "სემპლინგის სიხშირეები არ ე
 #: src/ProjectAudioManager.cpp src/TimerRecordDialog.cpp
 msgid ""
 "Too few tracks are selected for recording at this sample rate.\n"
-"(Audacity requires two channels at the same sample rate for\n"
+"(Wavacity requires two channels at the same sample rate for\n"
 "each stereo track)"
 msgstr ""
 
@@ -10144,7 +10144,7 @@ msgstr "ჩაწერილი აუდიო"
 msgid "Record"
 msgstr "ჩაწერა"
 
-#. i18n-hint: The audacity project file is XML and has 'tags' in it,
+#. i18n-hint: The wavacity project file is XML and has 'tags' in it,
 #. rather like html tags <something>some stuff</something>.
 #. This error message is about the tags that hold the sequence information.
 #. The error message is confusing to users in English, and could just say
@@ -10174,7 +10174,7 @@ msgstr "პროექტის ფაილების მონაცემ�
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing external audio file(s) \n"
-"('aliased files'). There is no way for Audacity \n"
+"('aliased files'). There is no way for Wavacity \n"
 "to recover these files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10206,7 +10206,7 @@ msgstr ""
 msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing alias (.auf) blockfile(s). \n"
-"Audacity can fully regenerate these files \n"
+"Wavacity can fully regenerate these files \n"
 "from the current audio in the project."
 msgstr ""
 
@@ -10232,7 +10232,7 @@ msgid ""
 "Project check of \"%s\" folder \n"
 "detected %lld missing audio data (.au) blockfile(s), \n"
 "probably due to a bug, system crash, or accidental \n"
-"deletion. There is no way for Audacity to recover \n"
+"deletion. There is no way for Wavacity to recover \n"
 "these missing files automatically. \n"
 "\n"
 "If you choose the first or second option below, \n"
@@ -10288,14 +10288,14 @@ msgid "Warning: Problems in Automatic Recovery"
 msgstr "გაფრთხილება: ავტომატური აღდგენის პრობლემები"
 
 #. i18n-hint: Text of the message dialog that may appear on attempt
-#. to open a project created by Audacity version prior to 3.4.
+#. to open a project created by Wavacity version prior to 3.4.
 #. %s will be replaced with an explanation of the actual reason of
 #. project modification.
 #: src/ProjectFileManager.cpp
 #, c-format
 msgid ""
 "%s\n"
-"This feature is not supported in Audacity versions past 3.3.3.\n"
+"This feature is not supported in Wavacity versions past 3.3.3.\n"
 "These stereo tracks have been split into mono tracks.\n"
 "As a result, some realtime effects may be missing.\n"
 "Please verify that everything works as intended before saving."
@@ -10303,17 +10303,17 @@ msgstr ""
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot."
 msgstr ""
-"Audacity-ის ბოლო გაშვების დროს ზოგიერთი პროექტი არ იყი სწორად შენახული.\n"
+"Wavacity-ის ბოლო გაშვების დროს ზოგიერთი პროექტი არ იყი სწორად შენახული.\n"
 "\n"
 "ყველა პროექტი აღდგენილია."
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"This project was not saved properly the last time Audacity ran.\n"
+"This project was not saved properly the last time Wavacity ran.\n"
 "\n"
 "It has been recovered to the last snapshot, but you must save it\n"
 "to preserve its contents."
@@ -10415,7 +10415,7 @@ msgid ""
 "You are trying to open an automatically created backup file.\n"
 "Doing this may result in severe data loss.\n"
 "\n"
-"Please open the actual Audacity project file instead."
+"Please open the actual Wavacity project file instead."
 msgstr ""
 
 #: src/ProjectFileManager.cpp
@@ -10552,8 +10552,8 @@ msgstr "[პროექტი %02i] "
 
 #: src/ProjectManager.cpp
 #, c-format
-msgid "Welcome to Audacity version %s"
-msgstr "მოგესალმებათ Audacity-ის ვერსია %s"
+msgid "Welcome to Wavacity version %s"
+msgstr "მოგესალმებათ Wavacity-ის ვერსია %s"
 
 #. i18n-hint: The first %s numbers the project, the second %s is the project name.
 #: src/ProjectManager.cpp
@@ -10944,8 +10944,8 @@ msgid "Duration"
 msgstr "ხანგრძლოვობა"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record"
-msgstr "Audacity ტაიმერის ჩაწერა"
+msgid "Wavacity Timer Record"
+msgstr "Wavacity ტაიმერის ჩაწერა"
 
 #: src/TimerRecordDialog.cpp
 msgid "Save Timer Recording As"
@@ -11031,8 +11031,8 @@ msgid "Action after Timer Recording:"
 msgstr "მოქმედება ტაიმერით ჩაწერის შემდეგ:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record Progress"
-msgstr "Audacity  ტაიმერის ჩაწერის მიმდინარეობა"
+msgid "Wavacity Timer Record Progress"
+msgstr "Wavacity  ტაიმერის ჩაწერის მიმდინარეობა"
 
 #: src/TimerRecordDialog.cpp src/export/ExportAudioDialog.cpp
 #: src/menus/FileMenus.cpp
@@ -11191,8 +11191,8 @@ msgid "Do nothing"
 msgstr "არაფრის გაკეთება"
 
 #: src/TimerRecordDialog.cpp
-msgid "Exit Audacity"
-msgstr "Audacity-ის დახურვა"
+msgid "Exit Wavacity"
+msgstr "Wavacity-ის დახურვა"
 
 #: src/TimerRecordDialog.cpp
 msgid "Restart system"
@@ -11215,8 +11215,8 @@ msgid "Scheduled to stop at:"
 msgstr "ჩაწერა დასრულდება:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting for Start"
-msgstr "Audacity ტაიმერის ჩაწერა - დაწყების მოლოდინი"
+msgid "Wavacity Timer Record - Waiting for Start"
+msgstr "Wavacity ტაიმერის ჩაწერა - დაწყების მოლოდინი"
 
 #. i18n-hint: "in" means after a duration of time,
 #. which is shown below this string
@@ -11224,7 +11224,7 @@ msgstr "Audacity ტაიმერის ჩაწერა - დაწყე�
 msgid "Recording will commence in:"
 msgstr "ჩანაწერი დასრულდება:"
 
-#. i18n-hint: %s is one of "Do nothing", "Exit Audacity", "Restart system",
+#. i18n-hint: %s is one of "Do nothing", "Exit Wavacity", "Restart system",
 #. or "Shutdown system", and
 #. "in" means after a duration of time, shown below this string
 #: src/TimerRecordDialog.cpp
@@ -11241,8 +11241,8 @@ msgid "Recording Exported:"
 msgstr "ჩაწერი გატანილია:"
 
 #: src/TimerRecordDialog.cpp
-msgid "Audacity Timer Record - Waiting"
-msgstr "Audacity ტაიმერით ჩაწერა - დაწყების მოლოდინი"
+msgid "Wavacity Timer Record - Waiting"
+msgstr "Wavacity ტაიმერით ჩაწერა - დაწყების მოლოდინი"
 
 #: src/TimerRecordDialog.cpp
 msgid ""
@@ -11400,14 +11400,14 @@ msgstr "ტრეკის ატანა"
 msgid "Move Track Down"
 msgstr "ტრეკის ჩამოტანა"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/toolbars/ControlToolBar.cpp
 msgid "Playing"
 msgstr "მიმდინარეობს დაკვრა"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/TransportUtilities.cpp src/prefs/MidiIOPrefs.cpp
@@ -11449,11 +11449,11 @@ msgid "Calibration Complete"
 msgstr "კალიბრაცია დასრულებულია"
 
 #: src/WhatsNewDialog.cpp
-msgid "Welcome to Audacity!"
-msgstr "Audacity &მოგესალმებათ!"
+msgid "Welcome to Wavacity!"
+msgstr "Wavacity &მოგესალმებათ!"
 
 #: src/WhatsNewDialog.cpp
-msgid "Complete your Audacity cloud setup with audio.com"
+msgid "Complete your Wavacity cloud setup with audio.com"
 msgstr ""
 
 #: src/WhatsNewDialog.cpp
@@ -11469,7 +11469,7 @@ msgid "View free plugins"
 msgstr ""
 
 #: src/WhatsNewDialog.cpp
-msgid "Help us decide the future of Audacity"
+msgid "Help us decide the future of Wavacity"
 msgstr ""
 
 #: src/WhatsNewDialog.cpp
@@ -11489,7 +11489,7 @@ msgid "&Don't show this again at start up"
 msgstr ""
 
 #. i18n-hint: An item name followed by a value, with appropriate separating punctuation
-#: src/commands/AudacityCommand.cpp src/effects/EffectUIServices.cpp
+#: src/commands/WavacityCommand.cpp src/effects/EffectUIServices.cpp
 #: src/effects/EqualizationCurvesDialog.cpp src/effects/vamp/VampEffect.cpp
 #: src/import/ImportRaw.cpp src/menus/MenuHelper.cpp
 #: src/tracks/playabletrack/notetrack/ui/NoteTrackSliderHandles.cpp
@@ -11499,7 +11499,7 @@ msgstr ""
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: src/commands/AudacityCommand.h
+#: src/commands/WavacityCommand.h
 msgid "FAIL"
 msgstr "შეცდომა"
 
@@ -11735,8 +11735,8 @@ msgid "Builtin Commands"
 msgstr "ჩაშენებული ბრძანებები"
 
 #: src/commands/LoadCommands.cpp
-msgid "Provides builtin commands to Audacity"
-msgstr "აძლევს Audacity-ს ჩაშენებული ბრძანებების გამოყენების საშუალებას"
+msgid "Provides builtin commands to Wavacity"
+msgstr "აძლევს Wavacity-ს ჩაშენებული ბრძანებების გამოყენების საშუალებას"
 
 #: src/commands/LoadCommands.cpp
 msgid "Unknown built-in command name"
@@ -13605,10 +13605,10 @@ msgstr "ნაბიჯი 1"
 
 #: src/effects/NoiseReduction.cpp
 msgid ""
-"Select a few seconds of just noise so Audacity knows what to filter out,\n"
+"Select a few seconds of just noise so Wavacity knows what to filter out,\n"
 "then click Get Noise Profile:"
 msgstr ""
-"მონიშნეთ ხარვეზის რამდენიმე წამი, რათა Audacity-მ იცოდეს რა უნდა გაფილტროს,\n"
+"მონიშნეთ ხარვეზის რამდენიმე წამი, რათა Wavacity-მ იცოდეს რა უნდა გაფილტროს,\n"
 "შემდეგ დააწკაპუნეთ ხარვეზის პროფილს:"
 
 #: src/effects/NoiseReduction.cpp
@@ -14134,8 +14134,8 @@ msgid "Standard VST program file"
 msgstr "სტანდარტული VST პროგრამის ფაილი"
 
 #: src/effects/VST/VSTEffect.cpp
-msgid "Audacity VST preset file"
-msgstr "VST პრესეტის Audacity-ის ფაილი"
+msgid "Wavacity VST preset file"
+msgstr "VST პრესეტის Wavacity-ის ფაილი"
 
 #: src/effects/VST/VSTEffect.cpp
 msgid "Unrecognized file extension."
@@ -14184,7 +14184,7 @@ msgid "Latency Compensation"
 msgstr "დაყოვნების კომპენსაცია"
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
-msgid "As part of their processing, some VST effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
+msgid "As part of their processing, some VST effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST effects."
 msgstr ""
 
 #: src/effects/VST/VSTEffectOptionsDialog.cpp
@@ -14224,7 +14224,7 @@ msgid "Load VST3 preset:"
 msgstr "VST3 პრესეტის ჩატვირთვა:"
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
-msgid "As part of their processing, some VST3 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
+msgid "As part of their processing, some VST3 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all VST3 effects."
 msgstr ""
 
 #: src/effects/VST3/VST3OptionsDialog.cpp
@@ -14300,7 +14300,7 @@ msgid "Audio Unit Effect Options"
 msgstr "აუდიო ერთეულის ეფექტის მორგება"
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
-msgid "As part of their processing, some Audio Unit effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
+msgid "As part of their processing, some Audio Unit effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all Audio Unit effects."
 msgstr ""
 
 #: src/effects/audiounits/AudioUnitEffectOptionsDialog.cpp
@@ -14346,7 +14346,7 @@ msgid "LADSPA Effect Options"
 msgstr "LADSPA ეფექტების მორგება"
 
 #: src/effects/ladspa/LadspaEffectOptionsDialog.cpp
-msgid "As part of their processing, some LADSPA effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
+msgid "As part of their processing, some LADSPA effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this option will provide that compensation, but it may not work for all LADSPA effects."
 msgstr ""
 
 #: src/effects/lv2/LV2Effect.cpp
@@ -14363,7 +14363,7 @@ msgid "&Buffer Size (8 to %d) samples:"
 msgstr "&ბუფერის ზომის (8-დან %d-მდე) სემპლები:"
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
-msgid "As part of their processing, some LV2 effects must delay returning audio to Audacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
+msgid "As part of their processing, some LV2 effects must delay returning audio to Wavacity. When not compensating for this delay, you will notice that small silences have been inserted into the audio. Enabling this setting will provide that compensation, but it may not work for all LV2 effects."
 msgstr ""
 
 #: src/effects/lv2/LV2PreferencesDialog.cpp
@@ -14447,8 +14447,8 @@ msgid "Vamp Effects"
 msgstr "Vamp ეფექტები"
 
 #: src/effects/vamp/LoadVamp.cpp
-msgid "Provides Vamp Effects support to Audacity"
-msgstr "აძლევს Audacity-ს Vamp ეფექტების გამოყენების საშუალებას"
+msgid "Provides Vamp Effects support to Wavacity"
+msgstr "აძლევს Wavacity-ს Vamp ეფექტების გამოყენების საშუალებას"
 
 #: src/effects/vamp/VampEffect.cpp
 msgid "Sorry, failed to load Vamp Plug-in."
@@ -15265,7 +15265,7 @@ msgid "&Manual"
 msgstr "სახელ&მძღვანელო"
 
 #: src/menus/HelpMenus.cpp
-msgid "Audacity &Support"
+msgid "Wavacity &Support"
 msgstr ""
 
 #: src/menus/HelpMenus.cpp
@@ -15285,8 +15285,8 @@ msgid "&Check for Updates..."
 msgstr "განახლებების შემოწმება..."
 
 #: src/menus/HelpMenus.cpp
-msgid "&About Audacity"
-msgstr "Audacity-ის &შესახებ"
+msgid "&About Wavacity"
+msgstr "Wavacity-ის &შესახებ"
 
 #: src/menus/LabelMenus.cpp src/toolbars/TranscriptionToolBar.cpp
 #: src/tracks/labeltrack/ui/LabelTrackView.cpp
@@ -15297,7 +15297,7 @@ msgstr "დამატებული იარლიყი"
 msgid "Paste Text to New Label"
 msgstr "ახალ ჭდეში ტექსტის ჩასმა"
 
-#. i18n-hint: (verb) past tense.  Audacity has just cut the labeled audio
+#. i18n-hint: (verb) past tense.  Wavacity has just cut the labeled audio
 #. regions.
 #: src/menus/LabelMenus.cpp
 msgid "Cut labeled audio regions to clipboard"
@@ -15308,7 +15308,7 @@ msgstr "ჭდიანი აუდიო არეების ამოჭრ
 msgid "Cut Labeled Audio"
 msgstr "ჭდიანი აუდიოს ამოჭრა"
 
-#. i18n-hint: (verb) Audacity has just deleted the labeled audio regions
+#. i18n-hint: (verb) Wavacity has just deleted the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Deleted labeled audio regions"
 msgstr "ჭდიანი აუდიო რეგიონები წაშლილია"
@@ -15326,7 +15326,7 @@ msgstr ""
 msgid "Cut labeled audio and leave gap"
 msgstr ""
 
-#. i18n-hint: (verb) Audacity has just done a special kind of DELETE on
+#. i18n-hint: (verb) Wavacity has just done a special kind of DELETE on
 #. the labeled audio regions
 #: src/menus/LabelMenus.cpp
 msgid "Split Deleted labeled audio regions"
@@ -15357,7 +15357,7 @@ msgstr "ჭდიანი არეები დაკოპირებულ�
 msgid "Copy Labeled Audio"
 msgstr "ჭდიანი აუდიოს კოპირება"
 
-#. i18n-hint: (verb) past tense.  Audacity has just split the labeled
+#. i18n-hint: (verb) past tense.  Wavacity has just split the labeled
 #. audio (a point or a region)
 #: src/menus/LabelMenus.cpp
 msgid "Split labeled audio (points or regions)"
@@ -15368,7 +15368,7 @@ msgstr "ჭდის მქონე ხმის გაყოფა (წერ�
 msgid "Split Labeled Audio"
 msgstr "ჭდედადებული აუდიოს დაყოფა"
 
-#. i18n-hint: (verb) Audacity has just joined the labeled audio (points or
+#. i18n-hint: (verb) Wavacity has just joined the labeled audio (points or
 #. regions)
 #: src/menus/LabelMenus.cpp
 msgid "Joined labeled audio (points or regions)"
@@ -15379,9 +15379,9 @@ msgstr "ჭდიანი აუდიოს შეერთება (რე�
 msgid "Join Labeled Audio"
 msgstr "ჭდიანი აუდიოს შერწყმა"
 
-#. i18n-hint: (verb) Audacity has just detached the labeled audio regions.
+#. i18n-hint: (verb) Wavacity has just detached the labeled audio regions.
 #. This message appears in history and tells you about something
-#. Audacity has done.
+#. Wavacity has done.
 #: src/menus/LabelMenus.cpp
 msgid "Detached labeled audio regions"
 msgstr "ჭდიანი აუდიო რეგიონები მომძვრალია"
@@ -15556,13 +15556,13 @@ msgstr "ფოკუსირებული ტრეკის ჩართვ�
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "A journal will be recorded after Audacity restarts."
+msgid "A journal will be recorded after Wavacity restarts."
 msgstr ""
 
 #. i18n-hint a "journal" is a text file that records
 #. the user's interactions with the application
 #: src/menus/PluginMenus.cpp
-msgid "No journal will be recorded after Audacity restarts."
+msgid "No journal will be recorded after Wavacity restarts."
 msgstr ""
 
 #: src/menus/PluginMenus.cpp
@@ -16591,7 +16591,7 @@ msgid "&Check for updates"
 msgstr "განახ&ლების შემოწმება"
 
 #: src/prefs/ApplicationPrefs.cpp
-msgid "App update checking requires network access. In order to protect your privacy, Audacity does not store any personal information."
+msgid "App update checking requires network access. In order to protect your privacy, Wavacity does not store any personal information."
 msgstr ""
 
 #: src/prefs/ApplicationPrefs.cpp
@@ -16606,7 +16606,7 @@ msgstr ""
 
 #. i18n-hint: The second paragraph of app update notice dialog
 #: src/prefs/ApplicationPrefs.cpp src/update/UpdateNoticeDialog.cpp
-msgid "To help us understand how often people use Audacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
+msgid "To help us understand how often people use Wavacity, we generate a random ID (UUID) for each installation. This helps us improve features and plan for future updates. This ID does not contain any personally identifiable information."
 msgstr ""
 
 #: src/prefs/BatchPrefs.cpp src/prefs/BatchPrefs.h
@@ -16842,8 +16842,8 @@ msgid "Directory %s is not writable"
 msgstr "%s საქაღალდე ჩაწერადი არაა"
 
 #: src/prefs/DirectoriesPrefs.cpp
-msgid "Changes to temporary directory will not take effect until Audacity is restarted"
-msgstr "დროებით საქაღალდეში შეტანილი ცვლილებები არ გააქტიურდება Audacity-ის გადატვირთვამდე"
+msgid "Changes to temporary directory will not take effect until Wavacity is restarted"
+msgstr "დროებით საქაღალდეში შეტანილი ცვლილებები არ გააქტიურდება Wavacity-ის გადატვირთვამდე"
 
 #: src/prefs/DirectoriesPrefs.cpp
 msgid "Temp Directory Update"
@@ -17006,7 +17006,7 @@ msgid "Unused filters:"
 msgstr "გამოუყენებელი ფილტრები:"
 
 #: src/prefs/ExtImportPrefs.cpp
-msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Audacity to trim spaces for you?"
+msgid "There are space characters (spaces, newlines, tabs or linefeeds) in one of the items. They are likely to break the pattern matching. Unless you know what you are doing, it is recommended to trim spaces. Do you want Wavacity to trim spaces for you?"
 msgstr ""
 
 #: src/prefs/ExtImportPrefs.cpp
@@ -17025,7 +17025,7 @@ msgstr "წესის წაშლის დადასტურება"
 msgid "Ext Import"
 msgstr "შემოტანა"
 
-#. i18n-hint: refers to Audacity's user interface settings
+#. i18n-hint: refers to Wavacity's user interface settings
 #: src/prefs/GUIPrefs.cpp
 msgctxt "GUI"
 msgid "Interface"
@@ -17126,11 +17126,11 @@ msgid "Music Imports"
 msgstr "მუსიკის შემოტანები"
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an empty project, Audacity will:"
+msgid "When importing a music loop into an empty project, Wavacity will:"
 msgstr ""
 
 #: src/prefs/ImportExportPrefs.cpp
-msgid "When importing a music loop into an existing (non-empty) project, Audacity will:"
+msgid "When importing a music loop into an existing (non-empty) project, Wavacity will:"
 msgstr ""
 
 #: src/prefs/ImportExportPrefs.h
@@ -17222,8 +17222,8 @@ msgid ""
 msgstr ""
 
 #: src/prefs/KeyConfigPrefs.cpp
-msgid "Select an XML file containing Audacity keyboard shortcuts..."
-msgstr "მონიშნეთ XML ფაილი, რომელიც შეიცავს Audacity კლავიშების მალსახმობებს..."
+msgid "Select an XML file containing Wavacity keyboard shortcuts..."
+msgstr "მონიშნეთ XML ფაილი, რომელიც შეიცავს Wavacity კლავიშების მალსახმობებს..."
 
 #: src/prefs/KeyConfigPrefs.cpp
 msgid "Error Importing Keyboard Shortcuts"
@@ -17335,7 +17335,7 @@ msgstr "MIDI სინთეზატორის დაყოვნება �
 msgid "Midi IO"
 msgstr "Midi IO"
 
-#. i18n-hint: Modules are optional extensions to Audacity that add NEW features.
+#. i18n-hint: Modules are optional extensions to Wavacity that add NEW features.
 #: src/prefs/ModulePrefs.cpp
 msgid "Modules"
 msgstr "მოდულები"
@@ -17346,13 +17346,13 @@ msgstr "მოდულების გამართვა"
 
 #: src/prefs/ModulePrefs.cpp
 msgid ""
-"Modules are optional components of Audacity that enable some functionality, such as importing and exporting. \n"
+"Modules are optional components of Wavacity that enable some functionality, such as importing and exporting. \n"
 "It is generally not necessary to change these settings."
 msgstr ""
 
 #: src/prefs/ModulePrefs.cpp
-msgid "Changes to these settings only take effect when restarting Audacity.\n"
-msgstr "ამ პარამეტრების შეცვლა ძალაში მხოლოდ Audacity-ის გაშვებისას შევა.\n"
+msgid "Changes to these settings only take effect when restarting Wavacity.\n"
+msgstr "ამ პარამეტრების შეცვლა ძალაში მხოლოდ Wavacity-ის გაშვებისას შევა.\n"
 
 #: src/prefs/ModulePrefs.cpp
 msgid "Always ask"
@@ -17420,8 +17420,8 @@ msgid "Always scrub un&pinned"
 msgstr "ყოველთვის დავსკრაბოთ მიუმაგრებლები"
 
 #: src/prefs/PrefsDialog.cpp
-msgid "Audacity Preferences"
-msgstr "Audacity-ის გამართვა"
+msgid "Wavacity Preferences"
+msgstr "Wavacity-ის გამართვა"
 
 #: src/prefs/PrefsDialog.cpp
 msgid "Category"
@@ -17729,7 +17729,7 @@ msgstr "შენიშვნების მაქსიმალური რ�
 
 #. i18n-hint: A theme is a consistent visual style across an application's
 #. graphical user interface, including choices of colors, and similarity of images
-#. such as those on button controls.  Audacity can load and save alternative
+#. such as those on button controls.  Wavacity can load and save alternative
 #. themes.
 #: src/prefs/ThemePrefs.cpp src/prefs/ThemePrefs.h
 msgid "Theme"
@@ -17750,7 +17750,7 @@ msgid ""
 "To try it out, click \"Save Theme Cache\" then find and modify the images and colors in\n"
 "ImageCacheVxx.png using an image editor such as the Gimp.\n"
 "\n"
-"Click \"Load Theme Cache\" to load the changed images and colors back into Audacity."
+"Click \"Load Theme Cache\" to load the changed images and colors back into Wavacity."
 msgstr ""
 
 #: src/prefs/ThemePrefs.cpp
@@ -17838,8 +17838,8 @@ msgid "Pasted audio"
 msgstr "ჩასმული აუდიო"
 
 #: src/prefs/TracksBehaviorsPrefs.cpp
-msgid "Paste audio from other Audacity project as"
-msgstr "აუდიოს ჩასმა Audacity-ის სხვა პროექტიდან, როგორც"
+msgid "Paste audio from other Wavacity project as"
+msgstr "აუდიოს ჩასმა Wavacity-ის სხვა პროექტიდან, როგორც"
 
 #: src/prefs/TracksPrefs.cpp src/prefs/WaveformPrefs.h
 msgid "Waveform"
@@ -18015,7 +18015,7 @@ msgstr "2 (სტერეო) ჩაწერის არხი"
 msgid "&Audio Setup Toolbar"
 msgstr "&აუდიოს მორგების ხელსაწყოთა ზოლი"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused;
 #. progressive verb form
 #: src/toolbars/ControlToolBar.cpp
@@ -18062,7 +18062,7 @@ msgstr "დასარულამდე მონიშვნა"
 msgid "Select to Start"
 msgstr "დასაწყისამდე მონიშვნა"
 
-#. i18n-hint: These are strings for the status bar, and indicate whether Audacity
+#. i18n-hint: These are strings for the status bar, and indicate whether Wavacity
 #. is playing or recording or stopped, and whether it is paused.
 #: src/toolbars/ControlToolBar.cpp src/tracks/ui/Scrubbing.cpp
 #, c-format
@@ -18423,8 +18423,8 @@ msgstr "&დროის ხელსაწყოთა ზოლი"
 #. i18n-hint: %s will be replaced by the name of the kind of toolbar.
 #: src/toolbars/ToolBar.cpp
 #, c-format
-msgid "Audacity %s Toolbar"
-msgstr "Audacity-ის %s ხელსაწყოთა ზოლი"
+msgid "Wavacity %s Toolbar"
+msgstr "Wavacity-ის %s ხელსაწყოთა ზოლი"
 
 #: src/toolbars/ToolBar.cpp
 msgid "Click and drag to resize toolbar"
@@ -19358,7 +19358,7 @@ msgstr "დააწკაპუნეთ და გადაათრიეთ 
 msgid "Click and drag to edit the amplitude envelope"
 msgstr "დააწკაპუნეთ და გადაათრიეთ აპლიტუდის კონვერტის რედაქტირებისთვის"
 
-#. i18n-hint: (verb) Audacity has just adjusted the envelope .
+#. i18n-hint: (verb) Wavacity has just adjusted the envelope .
 #: src/tracks/ui/EnvelopeHandle.cpp
 msgid "Adjusted envelope."
 msgstr "მორგებული კონვერტი."
@@ -19561,7 +19561,7 @@ msgid ""
 msgstr ""
 
 #: src/update/Audacity40PromoDialog.cpp
-msgid "Installation does not affect Audacity 3, so your existing setup remains untouched."
+msgid "Installation does not affect Wavacity 3, so your existing setup remains untouched."
 msgstr ""
 
 #: src/update/Audacity40PromoDialog.cpp
@@ -19593,8 +19593,8 @@ msgid "Unable to create installer file. Please check write permissions."
 msgstr ""
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
-msgid "Audacity update"
-msgstr "Audacity-ის განახლება"
+msgid "Wavacity update"
+msgstr "Wavacity-ის განახლება"
 
 #: src/update/Audacity40PromoDialog.cpp src/update/UpdateManager.cpp
 #, c-format
@@ -19637,8 +19637,8 @@ msgstr "განახლების შემოწმების შეც�
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Unable to connect to Audacity update server."
-msgstr "Audacity -ის განახლების სერვერთან დაკავშირების შეცდომა."
+msgid "Unable to connect to Wavacity update server."
+msgstr "Wavacity -ის განახლების სერვერთან დაკავშირების შეცდომა."
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
@@ -19652,8 +19652,8 @@ msgstr "განახლების გადმოწერის შეც�
 
 #: src/update/UpdateManager.cpp
 msgctxt "update dialog"
-msgid "Can't open the Audacity download link."
-msgstr "Audacity-ის გადმოსაწერი ბმულის გახსნა შეუძლებელია."
+msgid "Can't open the Wavacity download link."
+msgstr "Wavacity-ის გადმოსაწერი ბმულის გახსნა შეუძლებელია."
 
 #. i18n-hint: Window title of the app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
@@ -19667,7 +19667,7 @@ msgstr "აპლიკაციის განახლებები"
 
 #. i18n-hint: The first paragraph of app update notice dialog.
 #: src/update/UpdateNoticeDialog.cpp
-msgid "Audacity notifies you in-app when a new version is available to download."
+msgid "Wavacity notifies you in-app when a new version is available to download."
 msgstr ""
 
 #. i18n-hint: Subtitle of the app update notice dialog.
@@ -19709,8 +19709,8 @@ msgstr ""
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
-msgid "Update Audacity"
-msgstr "Audacity-ის განახლება"
+msgid "Update Wavacity"
+msgstr "Wavacity-ის განახლება"
 
 #: src/update/UpdatePopupDialog.cpp
 msgid "Don't show this again at start up"
@@ -19730,8 +19730,8 @@ msgstr "განახლების დაყენება"
 #: src/update/UpdatePopupDialog.cpp
 #, c-format
 msgctxt "update dialog"
-msgid "Audacity %s is available!"
-msgstr "ხელმისაწვდომია Audacity %s“!"
+msgid "Wavacity %s is available!"
+msgstr "ხელმისაწვდომია Wavacity %s“!"
 
 #: src/update/UpdatePopupDialog.cpp
 msgctxt "update dialog"
@@ -21273,7 +21273,7 @@ msgstr "მარჯვენა (დბ)"
 #, lisp-format
 msgid ""
 "Produced with <span>Sample Data Export</span> for\n"
-"<a href=\"~a\">Audacity</a> by Steve\n"
+"<a href=\"~a\">Wavacity</a> by Steve\n"
 "Daulton"
 msgstr ""
 

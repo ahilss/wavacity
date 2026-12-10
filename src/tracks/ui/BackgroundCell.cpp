@@ -53,7 +53,7 @@ public:
    { return nullptr; }
 
    Result Click
-      (const TrackPanelMouseEvent &evt, AudacityProject *pProject) override
+      (const TrackPanelMouseEvent &evt, WavacityProject *pProject) override
    {
       using namespace RefreshCode;
       const wxMouseEvent &event = evt.event;
@@ -72,24 +72,24 @@ public:
    }
 
    Result Drag
-      (const TrackPanelMouseEvent &, AudacityProject *) override
+      (const TrackPanelMouseEvent &, WavacityProject *) override
    { return RefreshCode::RefreshNone; }
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &, AudacityProject *) override
+      (const TrackPanelMouseState &, WavacityProject *) override
    { return HitPreview(); }
 
    Result Release
-      (const TrackPanelMouseEvent &, AudacityProject *,
+      (const TrackPanelMouseEvent &, WavacityProject *,
        wxWindow *) override
    { return RefreshCode::RefreshNone; }
 
-   Result Cancel(AudacityProject *) override
+   Result Cancel(WavacityProject *) override
    { return RefreshCode::RefreshNone; }
 };
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-  []( AudacityProject &parent ){
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+  []( WavacityProject &parent ){
      auto result = std::make_shared< BackgroundCell >( &parent );
      TrackPanel::Get( parent ).SetBackgroundCell( result );
      return result;
@@ -98,14 +98,14 @@ static const AudacityProject::AttachedObjects::RegisteredFactory key{
 
 void RegisterBackgroundCell() {}
 
-BackgroundCell &BackgroundCell::Get( AudacityProject &project )
+BackgroundCell &BackgroundCell::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< BackgroundCell >( key );
 }
 
-const BackgroundCell &BackgroundCell::Get( const AudacityProject &project )
+const BackgroundCell &BackgroundCell::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
 BackgroundCell::~BackgroundCell()
@@ -114,7 +114,7 @@ BackgroundCell::~BackgroundCell()
 
 std::vector<UIHandlePtr> BackgroundCell::HitTest
 (const TrackPanelMouseState &,
- const AudacityProject *)
+ const WavacityProject *)
 {
    auto result = AssignUIHandlePtr(mHandle, std::make_shared<BackgroundHandle>());
    return { result };
@@ -155,7 +155,7 @@ wxRect BackgroundCell::DrawingArea(
 }
 
 auto BackgroundCell::GetMenuItems(
-   const wxRect &, const wxPoint *, AudacityProject * )
+   const wxRect &, const wxPoint *, WavacityProject * )
       -> std::vector<MenuItem>
 {
    // These commands exist in toolbar menus too, but maybe with other labels

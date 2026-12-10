@@ -32,7 +32,7 @@
 #include "ModuleManager.h"
 
 // ============================================================================
-// List of effects that ship with Audacity.  These will be autoregistered.
+// List of effects that ship with Wavacity.  These will be autoregistered.
 // ============================================================================
 const static wxChar *kShippedEffects[] =
 {
@@ -42,13 +42,13 @@ const static wxChar *kShippedEffects[] =
 // ============================================================================
 // Module registration entry point
 //
-// This is the symbol that Audacity looks for when the module is built as a
+// This is the symbol that Wavacity looks for when the module is built as a
 // dynamic library.
 //
-// When the module is builtin to Audacity, we use the same function, but it is
+// When the module is builtin to Wavacity, we use the same function, but it is
 // declared static so as not to clash with other builtin modules.
 // ============================================================================
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(WavacityModule)
 {
    // Create and register the importer
    // Trust the module manager not to leak this
@@ -161,7 +161,7 @@ FilePath LadspaEffectsModule::InstallPath()
 void LadspaEffectsModule::AutoRegisterPlugins(PluginManagerInterface & pm)
 {
    // Autoregister effects that we "think" are ones that have been shipped with
-   // Audacity.  A little simplistic, but it should suffice for now.
+   // Wavacity.  A little simplistic, but it should suffice for now.
    auto pathList = GetSearchPaths(pm);
    FilePaths files;
    TranslatableString ignoredErrMsg;
@@ -216,7 +216,7 @@ unsigned LadspaEffectsModule::DiscoverPluginsAtPath(
    // causes duplicate menu entries to appear.
    wxFileName ff(path);
    if (ff.GetName().CmpNoCase(wxT("vst-bridge")) == 0) {
-      errMsg = XO("Audacity no longer uses vst-bridge");
+      errMsg = XO("Wavacity no longer uses vst-bridge");
       return 0;
    }
 

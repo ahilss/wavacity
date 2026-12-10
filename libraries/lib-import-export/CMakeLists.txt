@@ -49,7 +49,7 @@ set( LIBRARIES
    PRIVATE
       lib-effects-interface
 )
-audacity_library( lib-import-export "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-import-export "${SOURCES}" "${LIBRARIES}"
    "" ""
 )
 if( WASM )

@@ -16,9 +16,9 @@
 namespace {
 struct ProjectWindows final : ClientData::Base
 {
-   static ProjectWindows &Get( AudacityProject &project );
-   static const ProjectWindows &Get( const AudacityProject &project );
-   explicit ProjectWindows(AudacityProject &project)
+   static ProjectWindows &Get( WavacityProject &project );
+   static const ProjectWindows &Get( const WavacityProject &project );
+   explicit ProjectWindows(WavacityProject &project)
       : mAttachedWindows{project}
    {}
 
@@ -28,33 +28,24 @@ struct ProjectWindows final : ClientData::Base
    AttachedWindows mAttachedWindows;
 };
 
-const AudacityProject::AttachedObjects::RegisteredFactory key{
-   [](AudacityProject &project) {
+const WavacityProject::AttachedObjects::RegisteredFactory key{
+   [](WavacityProject &project) {
       return std::make_unique<ProjectWindows>(project);
    }
 };
 
-ProjectWindows &ProjectWindows::Get( AudacityProject &project )
+ProjectWindows &ProjectWindows::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectWindows >( key );
 }
 
-const ProjectWindows &ProjectWindows::Get( const AudacityProject &project )
+const ProjectWindows &ProjectWindows::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 }
 
-AUDACITY_DLL_API wxWindow &GetProjectPanel( AudacityProject &project )
-{
-   auto ptr = ProjectWindows::Get(project).mPanel;
-   if ( !ptr )
-      THROW_INCONSISTENCY_EXCEPTION;
-   return *ptr;
-}
-
-AUDACITY_DLL_API const wxWindow &GetProjectPanel(
-   const AudacityProject &project )
+WAVACITY_DLL_API wxWindow &GetProjectPanel( WavacityProject &project )
 {
    auto ptr = ProjectWindows::Get(project).mPanel;
    if ( !ptr )
@@ -62,13 +53,22 @@ AUDACITY_DLL_API const wxWindow &GetProjectPanel(
    return *ptr;
 }
 
-AUDACITY_DLL_API void SetProjectPanel(
-   AudacityProject &project, wxWindow &panel )
+WAVACITY_DLL_API const wxWindow &GetProjectPanel(
+   const WavacityProject &project )
+{
+   auto ptr = ProjectWindows::Get(project).mPanel;
+   if ( !ptr )
+      THROW_INCONSISTENCY_EXCEPTION;
+   return *ptr;
+}
+
+WAVACITY_DLL_API void SetProjectPanel(
+   WavacityProject &project, wxWindow &panel )
 {
    ProjectWindows::Get(project).mPanel = &panel;
 }
 
-AUDACITY_DLL_API wxFrame &GetProjectFrame( AudacityProject &project )
+WAVACITY_DLL_API wxFrame &GetProjectFrame( WavacityProject &project )
 {
    auto ptr = ProjectWindows::Get(project).mFrame;
    if ( !ptr )
@@ -76,7 +76,7 @@ AUDACITY_DLL_API wxFrame &GetProjectFrame( AudacityProject &project )
    return *ptr;
 }
 
-AUDACITY_DLL_API const wxFrame &GetProjectFrame( const AudacityProject &project )
+WAVACITY_DLL_API const wxFrame &GetProjectFrame( const WavacityProject &project )
 {
    auto ptr = ProjectWindows::Get(project).mFrame;
    if ( !ptr )
@@ -84,24 +84,24 @@ AUDACITY_DLL_API const wxFrame &GetProjectFrame( const AudacityProject &project 
    return *ptr;
 }
 
-wxFrame *FindProjectFrame( AudacityProject *project ) {
+wxFrame *FindProjectFrame( WavacityProject *project ) {
    if (!project)
       return nullptr;
    return ProjectWindows::Get(*project).mFrame;
 }
 
-const wxFrame *FindProjectFrame( const AudacityProject *project ) {
+const wxFrame *FindProjectFrame( const WavacityProject *project ) {
    if (!project)
       return nullptr;
    return ProjectWindows::Get(*project).mFrame;
 }
 
-void SetProjectFrame(AudacityProject &project, wxFrame &frame )
+void SetProjectFrame(WavacityProject &project, wxFrame &frame )
 {
    ProjectWindows::Get(project).mFrame = &frame;
 }
 
-AUDACITY_DLL_API AttachedWindows &GetAttachedWindows(AudacityProject &project)
+WAVACITY_DLL_API AttachedWindows &GetAttachedWindows(WavacityProject &project)
 {
    return ProjectWindows::Get(project).mAttachedWindows;
 }

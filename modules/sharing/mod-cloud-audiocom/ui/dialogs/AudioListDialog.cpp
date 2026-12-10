@@ -569,7 +569,7 @@ private:
 #endif
 
 AudioListDialog::AudioListDialog(
-   wxWindow* parent, AudacityProject* project)
+   wxWindow* parent, WavacityProject* project)
     : wxDialogWrapper { parent, wxID_ANY, OpenFromCloudTitle }
     , mProject { project }
 {

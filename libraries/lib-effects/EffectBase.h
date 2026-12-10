@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_BASE__
-#define __AUDACITY_EFFECT_BASE__
+#ifndef __WAVACITY_EFFECT_BASE__
+#define __WAVACITY_EFFECT_BASE__
 
 #include "EffectPlugin.h" // to inherit
 
@@ -25,7 +25,7 @@ class EffectsProvider;
 class EffectExecutionScenario;
 }
 
-class AudacityProject;
+class WavacityProject;
 class Track;
 
 class EFFECTS_API EffectBase /* not final */
@@ -101,7 +101,7 @@ protected:
    bool IsPreviewing() const { return mIsPreview; }
 
    const TrackList *inputTracks() const { return mTracks.get(); }
-   const AudacityProject *FindProject() const;
+   const WavacityProject *FindProject() const;
 
    double         mF0{};
    double         mF1{};
@@ -136,7 +136,7 @@ private:
 };
 
 /* i18n-hint: "Nyquist" is an embedded interpreted programming language in
- Audacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
+ Wavacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist).
  In the translations of this and other strings, you may transliterate the
  name into another alphabet.  */
 #define NYQUISTEFFECTS_FAMILY ( EffectFamilySymbol{ XO("Nyquist") } )

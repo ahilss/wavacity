@@ -7,8 +7,8 @@
   Leland Lucius, Dmitry Vedenko
 
 **********************************************************************/
-#ifndef __AUDACITY_XML_XML_FILE_WRITER__
-#define __AUDACITY_XML_XML_FILE_WRITER__
+#ifndef __WAVACITY_XML_XML_FILE_WRITER__
+#define __WAVACITY_XML_XML_FILE_WRITER__
 
 #include <vector>
 #include <wx/ffile.h> // to inherit

@@ -8,8 +8,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_WX_ARRAY_STRING_EX__
-#define __AUDACITY_WX_ARRAY_STRING_EX__
+#ifndef __WAVACITY_WX_ARRAY_STRING_EX__
+#define __WAVACITY_WX_ARRAY_STRING_EX__
 
 #include <wx/arrstr.h>
 

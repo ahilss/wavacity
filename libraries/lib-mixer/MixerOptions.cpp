@@ -15,7 +15,7 @@
 
 #include "Envelope.h"
 
-MixerOptions::Warp::Warp(const AudacityProject *pProject)
+MixerOptions::Warp::Warp(const WavacityProject *pProject)
 : envelope(DefaultWarp::Call(pProject)), minSpeed(0.0), maxSpeed(0.0)
 {
 }

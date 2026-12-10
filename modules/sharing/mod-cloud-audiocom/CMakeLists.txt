@@ -100,7 +100,7 @@ list(APPEND LIBRARIES
       lib-menus-interface
       lib-shuttlegui-interface
       lib-wx-wrappers-interface
-      Audacity # Toolbars live here
+      Wavacity # Toolbars live here
 )
 
-audacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )
+wavacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )

@@ -169,4 +169,4 @@
    DEFINE_IMAGE( bmpSubViewsCursor, wxImage( 32, 32 ), wxT("SubViewsCursor"));
 
    SET_THEME_FLAGS(  resFlagNewLine  );
-   DEFINE_IMAGE( bmpAudacityLogo48x48, wxImage( 48, 48 ), wxT("AudacityLogo48x48"));
+   DEFINE_IMAGE( bmpWavacityLogo48x48, wxImage( 48, 48 ), wxT("WavacityLogo48x48"));

@@ -67,7 +67,7 @@ struct LocalProjectSnapshot::ProjectBlocksLock final : private BlockHashCache
    std::function<void()> OnBlocksLocked;
 
    explicit ProjectBlocksLock(
-      ProjectCloudExtension& extension, AudacityProject& project,
+      ProjectCloudExtension& extension, WavacityProject& project,
       std::function<void()> onBlocksLocked)
        : Extension { extension }
        , OnBlocksLocked { std::move(onBlocksLocked) }
@@ -102,7 +102,7 @@ struct LocalProjectSnapshot::ProjectBlocksLock final : private BlockHashCache
          //Do not compute hashes for negative id's, which describe
          //the length of a silenced sequence. Making an id record in
          //project blob is enough to restore block contents fully.
-         //VS: Older versions of Audacity encoded them as a regular
+         //VS: Older versions of Wavacity encoded them as a regular
          //blocks, but due to wrong sanity checks in `WavPackCompressor`
          //attempt to load them could fail. The check above will purge
          //such blocks if they are present in old project.
@@ -257,7 +257,7 @@ bool LocalProjectSnapshot::IsCompleted() const
    return mCompleted.load(std::memory_order_acquire);
 }
 
-std::shared_ptr<AudacityProject> LocalProjectSnapshot::GetProject()
+std::shared_ptr<WavacityProject> LocalProjectSnapshot::GetProject()
 {
    return mWeakProject.lock();
 }

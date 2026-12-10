@@ -43,7 +43,7 @@ public:
    wxString GetPluginStringID() override;
    TranslatableString GetPluginFormatDescription() override;
    std::unique_ptr<ImportFileHandle> Open(
-     const FilePath &Filename, AudacityProject*) override;
+     const FilePath &Filename, WavacityProject*) override;
 };
 
 class OpusImportFileHandle final : public ImportFileHandleEx
@@ -85,11 +85,11 @@ private:
 
    // Opus internally uses 48kHz sample rate
    // The file header contains the sample rate of the original audio.
-   // We ignore it and let Audacity resample the audio to the project sample rate.
+   // We ignore it and let Wavacity resample the audio to the project sample rate.
    const double mSampleRate { 48000.0 };
 
    // Opus decodes to float samples internally, optionally converting them to int16.
-   // We let Audacity to convert the stream to the project sample format.
+   // We let Wavacity to convert the stream to the project sample format.
    const sampleFormat mFormat { floatSample };
 };
 
@@ -116,7 +116,7 @@ TranslatableString OpusImportPlugin::GetPluginFormatDescription()
    return DESC;
 }
 
-std::unique_ptr<ImportFileHandle> OpusImportPlugin::Open(const FilePath &filename, AudacityProject*)
+std::unique_ptr<ImportFileHandle> OpusImportPlugin::Open(const FilePath &filename, WavacityProject*)
 {
    auto handle = std::make_unique<OpusImportFileHandle>(filename);
 

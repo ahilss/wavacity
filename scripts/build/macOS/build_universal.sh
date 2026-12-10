@@ -14,16 +14,16 @@ cmake --build "${buildDirectory}/x64" --config "${buildType}"
 cmake -B "${buildDirectory}/arm64" -S "${sourceLocation}" -DCMAKE_BUILD_TYPE="${buildType}" -DCMAKE_CONFIGURATION_TYPES="${buildType}" -DMACOS_ARCHITECTURE=arm64 -G Xcode -DIMAGE_COMPILER_EXECUTABLE="${buildDirectory}/x64/utils/${buildType}/image-compiler"
 cmake --build "${buildDirectory}/arm64" --config "${buildType}"
 
-rm -Rf "${buildDirectory}/Audacity.app"
+rm -Rf "${buildDirectory}/Wavacity.app"
 cp -R "${buildDirectory}/x64/bin/${buildType}" "${buildDirectory}"
 
 lipo_dir() {
     local dir="$1"
     local filter="$2"
 
-    local x64dir="${buildDirectory}/x64/bin/${buildType}/Audacity.app/Contents/${dir}"
-    local armdir="${buildDirectory}/arm64/bin/${buildType}/Audacity.app/Contents/${dir}"
-    local outdir="${buildDirectory}/${buildType}/Audacity.app/Contents/${dir}"
+    local x64dir="${buildDirectory}/x64/bin/${buildType}/Wavacity.app/Contents/${dir}"
+    local armdir="${buildDirectory}/arm64/bin/${buildType}/Wavacity.app/Contents/${dir}"
+    local outdir="${buildDirectory}/${buildType}/Wavacity.app/Contents/${dir}"
 
     for filename in ${outdir}/${filter}; do
         [ -e "${filename}" ] || continue

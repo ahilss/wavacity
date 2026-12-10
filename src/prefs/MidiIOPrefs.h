@@ -13,8 +13,8 @@ class wxChoice;
 class wxTextCtrl;
 class ShuttleGui;
 
-#ifndef __AUDACITY_MIDI_IO_PREFS__
-#define __AUDACITY_MIDI_IO_PREFS__
+#ifndef __WAVACITY_MIDI_IO_PREFS__
+#define __WAVACITY_MIDI_IO_PREFS__
 
 #include <wx/defs.h>
 

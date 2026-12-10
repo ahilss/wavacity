@@ -38,19 +38,19 @@ std::unique_ptr<RealtimeEffectList> RealtimeEffectList::Duplicate(CopyDepth dept
 // Access for per-project effect list
 static const AttachedProjectObjects::RegisteredFactory masterEffects
 {
-   [](AudacityProject &project)
+   [](WavacityProject &project)
    {
       return std::make_shared<RealtimeEffectList>();
    }
 };
 
-RealtimeEffectList &RealtimeEffectList::Get(AudacityProject &project)
+RealtimeEffectList &RealtimeEffectList::Get(WavacityProject &project)
 {
    return project.AttachedObjects::Get<RealtimeEffectList>(masterEffects);
 }
 
 RealtimeEffectList &RealtimeEffectList::Set(
-   AudacityProject &project, const std::shared_ptr<RealtimeEffectList> &list)
+   WavacityProject &project, const std::shared_ptr<RealtimeEffectList> &list)
 {
    auto &result = *list;
    project.AttachedObjects::Assign(masterEffects, list);
@@ -58,9 +58,9 @@ RealtimeEffectList &RealtimeEffectList::Set(
 }
 
 const RealtimeEffectList &
-RealtimeEffectList::Get(const AudacityProject &project)
+RealtimeEffectList::Get(const WavacityProject &project)
 {
-   return Get(const_cast<AudacityProject &>(project));
+   return Get(const_cast<WavacityProject &>(project));
 }
 
 static const ChannelGroup::Attachments::RegisteredFactory
@@ -304,7 +304,7 @@ void RealtimeEffectList::SetActive(bool value)
 
 struct MasterEffectListRestorer final : UndoStateExtension
 {
-   MasterEffectListRestorer(AudacityProject &project)
+   MasterEffectListRestorer(WavacityProject &project)
       : list{ RealtimeEffectList::Get(project).Duplicate(RealtimeEffectList::CopyDepth::Shallow) }
    {
       // One instance of each effect state is shared with every undo state,
@@ -315,7 +315,7 @@ struct MasterEffectListRestorer final : UndoStateExtension
       }
    }
 
-   void RestoreUndoRedoState(AudacityProject& project) override
+   void RestoreUndoRedoState(WavacityProject& project) override
    {
       auto& projectList = RealtimeEffectList::Get(project);
       // Unlike in `Duplicate`, we don't manipulate the lists directly but use
@@ -343,7 +343,7 @@ struct MasterEffectListRestorer final : UndoStateExtension
 };
 
 static UndoRedoExtensionRegistry::Entry sEntry {
-   [](AudacityProject& project) -> std::shared_ptr<UndoStateExtension>
+   [](WavacityProject& project) -> std::shared_ptr<UndoStateExtension>
    {
       return std::make_shared<MasterEffectListRestorer>(project);
    }

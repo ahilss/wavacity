@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_QUALITY_PREFS__
-#define __AUDACITY_QUALITY_PREFS__
+#ifndef __WAVACITY_QUALITY_PREFS__
+#define __WAVACITY_QUALITY_PREFS__
 
 #include <vector>
 #include <wx/defs.h>
@@ -23,7 +23,7 @@ enum DitherType : unsigned;
 
 #define QUALITY_PREFS_PLUGIN_SYMBOL ComponentInterfaceSymbol{ XO("Quality") }
 
-class AUDACITY_DLL_API QualityPrefs final : public PrefsPanel
+class WAVACITY_DLL_API QualityPrefs final : public PrefsPanel
 {
  public:
    QualityPrefs(wxWindow * parent, wxWindowID winid);

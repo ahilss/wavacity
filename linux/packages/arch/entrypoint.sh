@@ -6,10 +6,10 @@ cp -v /work_dir/*.tar.gz ./
 
 ls -la .
 
-sources=$(ls audacity-sources-*)
-version=$(echo ${sources} | sed -e 's/audacity-sources-//g' -e 's/.tar.gz//g' -e 's/-/./g' -e 's/\.[0-9]\++/.r/g')
+sources=$(ls wavacity-sources-*)
+version=$(echo ${sources} | sed -e 's/wavacity-sources-//g' -e 's/.tar.gz//g' -e 's/-/./g' -e 's/\.[0-9]\++/.r/g')
 
-echo "Audacity version: ${version}"
+echo "Wavacity version: ${version}"
 
 buildLevel=2
 
@@ -19,10 +19,10 @@ elif [[ "${sources}" == *beta* ]]; then
     buildLevel=1
 fi
 
-echo "Audacity build level: ${buildLevel}"
+echo "Wavacity build level: ${buildLevel}"
 
-sed -i -e "s|TMPL_AUDACITY_VERSION|${version}|g" PKGBUILD
-sed -i -e "s|TMPL_AUDACITY_SOURCES|${sources}|g" PKGBUILD
+sed -i -e "s|TMPL_WAVACITY_VERSION|${version}|g" PKGBUILD
+sed -i -e "s|TMPL_WAVACITY_SOURCES|${sources}|g" PKGBUILD
 
 cat PKGBUILD
 

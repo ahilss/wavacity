@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECTS_PREFS__
-#define __AUDACITY_EFFECTS_PREFS__
+#ifndef __WAVACITY_EFFECTS_PREFS__
+#define __WAVACITY_EFFECTS_PREFS__
 
 #include <wx/defs.h>
 
@@ -42,7 +42,7 @@ class EffectsPrefs final : public PrefsPanel
    std::vector<std::pair<PluginProvider*, EffectsLocationPanel*>> mLocations;
 };
 
-AUDACITY_DLL_API extern BoolSetting   SkipEffectsScanAtStartup;
-AUDACITY_DLL_API extern ChoiceSetting EffectsGroupBy;
-AUDACITY_DLL_API extern ChoiceSetting RealtimeEffectsGroupBy;
+WAVACITY_DLL_API extern BoolSetting   SkipEffectsScanAtStartup;
+WAVACITY_DLL_API extern ChoiceSetting EffectsGroupBy;
+WAVACITY_DLL_API extern ChoiceSetting RealtimeEffectsGroupBy;
 #endif

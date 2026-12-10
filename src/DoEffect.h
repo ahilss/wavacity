@@ -12,10 +12,10 @@
 
 #include <wx/string.h>
 
-class AudacityProject;
+class WavacityProject;
 using PluginID = wxString;
 
 namespace EffectUI
 {
-bool DoEffect(const PluginID& ID, AudacityProject& project, unsigned flags);
+bool DoEffect(const PluginID& ID, WavacityProject& project, unsigned flags);
 }

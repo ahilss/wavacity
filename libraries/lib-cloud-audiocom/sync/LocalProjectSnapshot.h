@@ -24,7 +24,7 @@
 
 #include "concurrency/CancellationContext.h"
 
-class AudacityProject;
+class WavacityProject;
 enum class AudiocomTrace;
 
 namespace audacity::cloud::audiocom
@@ -76,7 +76,7 @@ public:
 
    bool IsCompleted() const override;
 
-   std::shared_ptr<AudacityProject> GetProject();
+   std::shared_ptr<WavacityProject> GetProject();
 
    void Start() override;
    void SetUploadData(const ProjectUploadData& data) override;
@@ -100,7 +100,7 @@ private:
 
 
    ProjectCloudExtension& mProjectCloudExtension;
-   std::weak_ptr<AudacityProject> mWeakProject;
+   std::weak_ptr<WavacityProject> mWeakProject;
 
    std::promise<ProjectUploadData> mProjectDataPromise;
 

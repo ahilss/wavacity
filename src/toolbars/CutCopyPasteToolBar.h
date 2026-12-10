@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CUT_COPY_PASTE_TOOLBAR__
-#define __AUDACITY_CUT_COPY_PASTE_TOOLBAR__
+#ifndef __WAVACITY_CUT_COPY_PASTE_TOOLBAR__
+#define __WAVACITY_CUT_COPY_PASTE_TOOLBAR__
 
 #include <wx/defs.h>
 
@@ -27,7 +27,7 @@ class CutCopyPasteToolBar final : public ToolBar {
 
  public:
 
-   CutCopyPasteToolBar( AudacityProject &project );
+   CutCopyPasteToolBar( WavacityProject &project );
    virtual ~CutCopyPasteToolBar();
 
    bool ShownByDefault() const override;

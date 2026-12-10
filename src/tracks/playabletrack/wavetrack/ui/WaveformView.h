@@ -8,8 +8,8 @@ Paul Licameli split from WaveChannelView.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVEFORM_VIEW__
-#define __AUDACITY_WAVEFORM_VIEW__
+#ifndef __WAVACITY_WAVEFORM_VIEW__
+#define __WAVACITY_WAVEFORM_VIEW__
 
 #include "WaveChannelView.h" // to inherit
 
@@ -44,7 +44,7 @@ private:
 
    std::vector<UIHandlePtr> DetailedHitTest(
       const TrackPanelMouseState &state,
-      const AudacityProject *pProject, int currentTool, bool bMultiTool )
+      const WavacityProject *pProject, int currentTool, bool bMultiTool )
       override;
 
 protected:

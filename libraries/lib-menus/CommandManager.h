@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMAND_MANAGER__
-#define __AUDACITY_COMMAND_MANAGER__
+#ifndef __WAVACITY_COMMAND_MANAGER__
+#define __WAVACITY_COMMAND_MANAGER__
 
 #include "Identifier.h"
 
@@ -40,7 +40,7 @@ class BoolSetting;
 
 using PluginID = wxString;
 
-class AudacityProject;
+class WavacityProject;
 class CommandContext;
 
 //! Sent when menus update (such as for changing enablement of items)
@@ -59,11 +59,11 @@ public:
    struct CommandListEntry;
 
    struct MENUS_API Factory : DefaultedGlobalHook<Factory,
-      Callable::SharedPtrFactory<CommandManager, AudacityProject &>::Function
+      Callable::SharedPtrFactory<CommandManager, WavacityProject &>::Function
    >{};
 
-   static CommandManager &Get( AudacityProject &project );
-   static const CommandManager &Get( const AudacityProject &project );
+   static CommandManager &Get( WavacityProject &project );
+   static const CommandManager &Get( const WavacityProject &project );
 
    // Interception of menu item handling.
    // If it returns true, bypass the usual dispatch of commands.
@@ -71,7 +71,7 @@ public:
       bool(const CommandID&)
    >{};
 
-   explicit CommandManager(AudacityProject &project);
+   explicit CommandManager(WavacityProject &project);
    CommandManager(const CommandManager &) = delete;
    CommandManager &operator=(const CommandManager &) = delete;
    ~CommandManager() override;
@@ -114,7 +114,7 @@ public:
    // not configurable for now, but could be later.
    bool mStopIfWasPaused{ true };
 
-   AudacityProject &GetProject() { return mProject; }
+   WavacityProject &GetProject() { return mProject; }
    size_t NCommands() const { return mCommandList.size(); }
 
    void PurgeData();
@@ -124,7 +124,7 @@ public:
    {
       using LeafVisitor = std::function<
          void(const Registry::SingleItem &, const Registry::Path&)>;
-      Populator(AudacityProject &project,
+      Populator(WavacityProject &project,
          LeafVisitor leafVisitor,
          std::function<void()> doSeparator);
       virtual ~Populator();
@@ -204,7 +204,7 @@ public:
       void SetMaxList();
 
    protected:
-      AudacityProject &mProject;
+      WavacityProject &mProject;
 
       // false at the start of a menu and immediately after a separator.
       bool mbSeparatorAllowed{ false };
@@ -368,7 +368,7 @@ private:
    void OnUndoRedo(struct UndoRedoMessage);
 
 protected:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
 
 public:
    struct MENUS_API CommandListEntry
@@ -380,7 +380,7 @@ public:
       virtual ~CommandListEntry();
 
       //! Default implementation does nothing
-      virtual void UpdateCheckmark(AudacityProject &project);
+      virtual void UpdateCheckmark(WavacityProject &project);
       //! Default implementation simply assigns `this->label`
       virtual void Modify(const TranslatableString &newLabel);
       //! Default implementation simply returns `this->enabled`
@@ -409,7 +409,7 @@ public:
       CommandParameter parameter;
 
       // type of a function that determines checkmark state
-      using CheckFn = std::function< bool(AudacityProject&) >;
+      using CheckFn = std::function< bool(WavacityProject&) >;
       CheckFn checkmarkFn;
 
       bool multi;

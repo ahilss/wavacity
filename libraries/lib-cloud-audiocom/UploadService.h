@@ -67,9 +67,9 @@ struct CLOUD_AUDIOCOM_API UploadOperationCompleted final
       FileNotFound,
       //! Authorization is required
       Unauthorized,
-      //! audio.com has failed to understand what Audacity wants
+      //! audio.com has failed to understand what Wavacity wants
       InvalidData,
-      //! Audacity has failed to understand audio.com response
+      //! Wavacity has failed to understand audio.com response
       UnexpectedResponse,
       //! Upload failed for some other reason
       UploadFailed

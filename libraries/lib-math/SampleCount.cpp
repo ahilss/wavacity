@@ -4,7 +4,7 @@
 
   @file SampleCount.cpp
 
-  Paul Licameli split from audacity/Types.h
+  Paul Licameli split from wavacity/Types.h
 
 **********************************************************************/
 #include "SampleCount.h"

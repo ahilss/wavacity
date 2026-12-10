@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_TONEGEN__
-#define __AUDACITY_EFFECT_TONEGEN__
+#ifndef __WAVACITY_EFFECT_TONEGEN__
+#define __WAVACITY_EFFECT_TONEGEN__
 
 #include "ShuttleAutomation.h"
 #include "StatefulEffectUIServices.h"

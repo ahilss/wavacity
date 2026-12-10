@@ -21,7 +21,7 @@
 
 //Create a mixer by computing the time warp factor
 std::unique_ptr<Mixer> ExportPluginHelpers::CreateMixer(
-   const AudacityProject& project, bool selectionOnly, double startTime,
+   const WavacityProject& project, bool selectionOnly, double startTime,
    double stopTime, unsigned numOutChannels, size_t outBufferSize,
    bool outInterleaved, double outRate, sampleFormat outFormat,
    MixerOptions::Downmix* mixerSpec)

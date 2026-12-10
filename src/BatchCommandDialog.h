@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MACRO_COMMAND_DIALOG__
-#define __AUDACITY_MACRO_COMMAND_DIALOG__
+#ifndef __WAVACITY_MACRO_COMMAND_DIALOG__
+#define __WAVACITY_MACRO_COMMAND_DIALOG__
 
 #include <wx/defs.h>
 
@@ -22,13 +22,13 @@ class wxTextCtrl;
 class wxListCtrl;
 class wxListEvent;
 class wxButton;
-class AudacityProject;
+class WavacityProject;
 class ShuttleGui;
 
 class MacroCommandDialog final : public wxDialogWrapper {
  public:
    // constructors and destructors
-   MacroCommandDialog(wxWindow *parent, wxWindowID id, AudacityProject &project);
+   MacroCommandDialog(wxWindow *parent, wxWindowID id, WavacityProject &project);
    void SetCommandAndParams(const CommandID &Command, const wxString &Params);
  public:
    CommandID   mSelectedCommand;
@@ -58,7 +58,7 @@ class MacroCommandDialog final : public wxDialogWrapper {
 
    CommandID mInternalCommandName;
 
-   AudacityProject& mProject;
+   WavacityProject& mProject;
    const MacroCommandsCatalog mCatalog;
 
    DECLARE_EVENT_TABLE()

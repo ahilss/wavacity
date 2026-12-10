@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_BEATS_FORMAT__
-#define __AUDACITY_BEATS_FORMAT__
+#ifndef __WAVACITY_BEATS_FORMAT__
+#define __WAVACITY_BEATS_FORMAT__
 
 #include "RulerFormat.h"
 

@@ -14,32 +14,32 @@ if( NOT CMAKE_SYSTEM_NAME MATCHES "Windows|Darwin" )
    endif()
 endif()
 
-audacity_find_package(ZLIB REQUIRED)
-audacity_find_package(PNG QUIET CONAN_PACKAGE_NAME libpng)
-audacity_find_package(JPEG QUIET CONAN_PACKAGE_NAME libjpeg-turbo)
+wavacity_find_package(ZLIB REQUIRED)
+wavacity_find_package(PNG QUIET CONAN_PACKAGE_NAME libpng)
+wavacity_find_package(JPEG QUIET CONAN_PACKAGE_NAME libjpeg-turbo)
 
-audacity_find_package(EXPAT REQUIRED)
+wavacity_find_package(EXPAT REQUIRED)
 
-audacity_find_package(wxWidgets REQUIRED FIND_PACKAGE_OPTIONS COMPONENTS adv base core html qa xml net)
+wavacity_find_package(wxWidgets REQUIRED FIND_PACKAGE_OPTIONS COMPONENTS adv base core html qa xml net)
 
-audacity_find_package(libmp3lame REQUIRED)
+wavacity_find_package(libmp3lame REQUIRED)
 
-audacity_find_package(mpg123 OPTION_NAME libmpg123)
+wavacity_find_package(mpg123 OPTION_NAME libmpg123)
 
-audacity_find_package(libid3tag)
+wavacity_find_package(libid3tag)
 
-audacity_find_package(WavPack)
-audacity_find_package(Ogg OPTION_NAME libogg)
-audacity_find_package(FLAC OPTION_NAME libflac)
-audacity_find_package(Opus OPTION_NAME libopus)
-audacity_find_package(opusfile OPTION_NAME opusfile)
-audacity_find_package(Vorbis OPTION_NAME libvorbis)
-audacity_find_package(SndFile CONAN_PACKAGE_NAME libsndfile OPTION_NAME libsndfile)
+wavacity_find_package(WavPack)
+wavacity_find_package(Ogg OPTION_NAME libogg)
+wavacity_find_package(FLAC OPTION_NAME libflac)
+wavacity_find_package(Opus OPTION_NAME libopus)
+wavacity_find_package(opusfile OPTION_NAME opusfile)
+wavacity_find_package(Vorbis OPTION_NAME libvorbis)
+wavacity_find_package(SndFile CONAN_PACKAGE_NAME libsndfile OPTION_NAME libsndfile)
 
 # Allow building with ASIO for windows users
 cmake_dependent_option(
    ${_OPT}has_asio_support
-   "Build Audacity with ASIO support"
+   "Build Wavacity with ASIO support"
    True
    "WIN32 AND IS_64BIT"
    False
@@ -60,30 +60,30 @@ if(UNIX AND NOT APPLE)
    endif()
 endif()
 
-audacity_find_package(PortAudio REQUIRED)
+wavacity_find_package(PortAudio REQUIRED)
 
 if( ${_OPT}has_networking )
-   audacity_find_package(ThreadPool REQUIRED)
-   audacity_find_package(CURL REQUIRED CONAN_PACKAGE_NAME libcurl)
+   wavacity_find_package(ThreadPool REQUIRED)
+   wavacity_find_package(CURL REQUIRED CONAN_PACKAGE_NAME libcurl)
 endif()
 
-audacity_find_package(RapidJSON REQUIRED)
+wavacity_find_package(RapidJSON REQUIRED)
 
-audacity_find_package(PortMidi OPTION_NAME midi)
+wavacity_find_package(PortMidi OPTION_NAME midi)
 
 if(${_OPT}has_crashreports)
-   audacity_find_package(breakpad REQUIRED)
+   wavacity_find_package(breakpad REQUIRED)
    if(${_OPT}crashreport_backend STREQUAL crashpad)
-      audacity_find_package(crashpad REQUIRED)
+      wavacity_find_package(crashpad REQUIRED)
    endif()
 endif()
 
 if(${_OPT}has_vst3)
-   audacity_find_package(vst3sdk REQUIRED)
+   wavacity_find_package(vst3sdk REQUIRED)
 endif()
 
 if( ${_OPT}has_tests )
-   audacity_find_package(Catch2 REQUIRED)
+   wavacity_find_package(Catch2 REQUIRED)
 endif()
 
 if(NOT CMAKE_SYSTEM_NAME MATCHES "Darwin|Windows")

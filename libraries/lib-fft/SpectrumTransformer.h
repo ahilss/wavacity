@@ -9,8 +9,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SPECTRUM_TRANSFORMER__
-#define __AUDACITY_SPECTRUM_TRANSFORMER__
+#ifndef __WAVACITY_SPECTRUM_TRANSFORMER__
+#define __WAVACITY_SPECTRUM_TRANSFORMER__
 
 #include <cassert>
 #include <functional>

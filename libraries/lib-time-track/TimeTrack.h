@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TIMETRACK__
-#define __AUDACITY_TIMETRACK__
+#ifndef __WAVACITY_TIMETRACK__
+#define __WAVACITY_TIMETRACK__
 
 #include "Track.h"
 
@@ -28,7 +28,7 @@ class TIME_TRACK_API TimeTrack final
    static wxString GetDefaultName();
 
    // Construct and also build all attachments
-   static TimeTrack *New(AudacityProject &project);
+   static TimeTrack *New(WavacityProject &project);
 
    TimeTrack();
    /** @brief Copy-Constructor - create a NEW TimeTrack:: which is an independent copy of the original
@@ -50,7 +50,7 @@ class TIME_TRACK_API TimeTrack final
 
    bool SupportsBasicEditing() const override;
 
-   Track::Holder PasteInto(AudacityProject &project, TrackList &list)
+   Track::Holder PasteInto(WavacityProject &project, TrackList &list)
       const override;
 
    Track::Holder Cut(double t0, double t1) override;
@@ -127,5 +127,5 @@ private:
 ENUMERATE_TRACK_TYPE(TimeTrack);
 
 
-#endif // __AUDACITY_TIMETRACK__
+#endif // __WAVACITY_TIMETRACK__
 

@@ -8,8 +8,8 @@ Paul Licameli split from class LabelTrack
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LABEL_TRACK_VIEW__
-#define __AUDACITY_LABEL_TRACK_VIEW__
+#ifndef __WAVACITY_LABEL_TRACK_VIEW__
+#define __WAVACITY_LABEL_TRACK_VIEW__
 
 #include "../../ui/CommonChannelView.h"
 #include "Observer.h"
@@ -37,7 +37,7 @@ constexpr int MAX_NUM_ROWS =80;
 
 class wxKeyEvent;
 
-class AUDACITY_DLL_API LabelTrackView final : public CommonChannelView
+class WAVACITY_DLL_API LabelTrackView final : public CommonChannelView
 {
    LabelTrackView( const LabelTrackView& ) = delete;
    LabelTrackView &operator=( const LabelTrackView& ) = delete;
@@ -58,11 +58,11 @@ public:
    static LabelTrackView &Get( LabelTrack& );
    static const LabelTrackView &Get( const LabelTrack& );
 
-   bool DoCaptureKey( AudacityProject &project, wxKeyEvent &event );
+   bool DoCaptureKey( WavacityProject &project, wxKeyEvent &event );
    bool DoKeyDown(
-      AudacityProject &project, NotifyingSelectedRegion &sel, wxKeyEvent & event);
+      WavacityProject &project, NotifyingSelectedRegion &sel, wxKeyEvent & event);
    bool DoChar(
-      AudacityProject &project, NotifyingSelectedRegion &sel, wxKeyEvent & event);
+      WavacityProject &project, NotifyingSelectedRegion &sel, wxKeyEvent & event);
 
    //This returns the index of the label we just added.
    int AddLabel(const SelectedRegion &region,
@@ -74,20 +74,20 @@ private:
 
    std::vector<UIHandlePtr> DetailedHitTest
       (const TrackPanelMouseState &state,
-       const AudacityProject *pProject, int currentTool, bool bMultiTool)
+       const WavacityProject *pProject, int currentTool, bool bMultiTool)
       override;
 
    unsigned CaptureKey
      (wxKeyEvent &event, ViewInfo &viewInfo, wxWindow *pParent,
-      AudacityProject *project) override;
+      WavacityProject *project) override;
 
    unsigned KeyDown
       (wxKeyEvent &event, ViewInfo &viewInfo, wxWindow *pParent,
-      AudacityProject *project) override;
+      WavacityProject *project) override;
 
    unsigned Char
       (wxKeyEvent &event, ViewInfo &viewInfo, wxWindow *pParent,
-      AudacityProject *project) override;
+      WavacityProject *project) override;
 
    std::shared_ptr<ChannelVRulerControls> DoGetVRulerControls() override;
 
@@ -96,13 +96,13 @@ private:
 
 public:
    static void DoEditLabels(
-      AudacityProject &project, LabelTrack *lt = nullptr, int index = -1);
+      WavacityProject &project, LabelTrack *lt = nullptr, int index = -1);
 
    static int DialogForLabelName(
-      AudacityProject &project, const SelectedRegion& region,
+      WavacityProject &project, const SelectedRegion& region,
       const wxString& initialValue, wxString& value);
 
-   bool IsTextSelected( AudacityProject &project ) const;
+   bool IsTextSelected( WavacityProject &project ) const;
 
 private:
    void CreateCustomGlyphs();
@@ -113,12 +113,12 @@ public:
 
    void Draw( TrackPanelDrawingContext &context, const wxRect & r ) const;
 
-   bool CutSelectedText( AudacityProject &project );
-   bool CopySelectedText( AudacityProject &project );
-   bool SelectAllText(AudacityProject& project);
+   bool CutSelectedText( WavacityProject &project );
+   bool CopySelectedText( WavacityProject &project );
+   bool SelectAllText(WavacityProject& project);
    
    bool PasteSelectedText(
-      AudacityProject &project, double sel0, double sel1 );
+      WavacityProject &project, double sel0, double sel1 );
 
    static void OverGlyph(
       const LabelTrack &track, LabelTrackHit &hit, int x, int y );
@@ -173,16 +173,16 @@ private:
 public:
    //get current cursor position,
    // relative to the left edge of the track panel
-   bool CalcCursorX( AudacityProject &project, int * x ) const;
+   bool CalcCursorX( WavacityProject &project, int * x ) const;
 
 private:
    void CalcHighlightXs(int *x1, int *x2) const;
 
 public:
-   void ShowContextMenu( AudacityProject &project );
+   void ShowContextMenu( WavacityProject &project );
 
 private:
-   void OnContextMenu( AudacityProject &project, wxCommandEvent & evt);
+   void OnContextMenu( WavacityProject &project, wxCommandEvent & evt);
 
    /// Keeps track of the currently selected label (not same as selection region)
    /// used for navigation between labels
@@ -229,11 +229,11 @@ public:
    /// Sets the label with specified index for editing,
    /// optionally selection may be specified with [start, end]
    void SetTextSelection(int labelIndex, int start = 1, int end = 1);
-   int GetTextEditIndex(AudacityProject& project) const;
+   int GetTextEditIndex(WavacityProject& project) const;
    void ResetTextSelection();
 
    void SetNavigationIndex(int index);
-   int GetNavigationIndex(AudacityProject& project) const;
+   int GetNavigationIndex(WavacityProject& project) const;
 
 private:
 
@@ -244,7 +244,7 @@ private:
 
    static void calculateFontHeight(wxDC & dc);
 
-   bool IsValidIndex(const Index& index, AudacityProject& project) const;
+   bool IsValidIndex(const Index& index, WavacityProject& project) const;
 
 private:
    void RemoveSelectedText();

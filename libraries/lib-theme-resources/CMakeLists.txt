@@ -5,7 +5,7 @@ A library holding image and color data for the four built-in themes
 # Names of the image files (and Colors.txt) expected in each theme
 set( IMAGE_LIST
    AnonymousUser.png
-   AudacityLogo48x48.png
+   WavacityLogo48x48.png
    BandWidthCursor.png
    BottomFrequencyCursor.png
    Cloud.png
@@ -204,6 +204,6 @@ set( SOURCES
 set( LIBRARIES
    lib-theme-interface
  )
-audacity_library( lib-theme-resources "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-theme-resources "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -263,7 +263,7 @@ public:
 
    ~MP2ExportProcessor() override;
 
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -330,7 +330,7 @@ MP2ExportProcessor::~MP2ExportProcessor()
 }
 
 
-bool MP2ExportProcessor::Initialize(AudacityProject& project,
+bool MP2ExportProcessor::Initialize(WavacityProject& project,
    const Parameters& parameters,
    const wxFileNameWrapper& fName,
    double t0, double t1, bool selectionOnly,

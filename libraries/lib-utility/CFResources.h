@@ -10,8 +10,8 @@
  
  **********************************************************************/
 
-#ifndef __AUDACITY_CFRESOURCES__
-#define __AUDACITY_CFRESOURCES__
+#ifndef __WAVACITY_CFRESOURCES__
+#define __WAVACITY_CFRESOURCES__
 
 #ifdef __APPLE__
 

@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_NOTE_TRACK_SLIDER_HANDLES__
-#define __AUDACITY_NOTE_TRACK_SLIDER_HANDLES__
+#ifndef __WAVACITY_NOTE_TRACK_SLIDER_HANDLES__
+#define __WAVACITY_NOTE_TRACK_SLIDER_HANDLES__
 
 #include "../../../ui/SliderHandle.h"
 
@@ -34,12 +34,12 @@ public:
 protected:
    float GetValue() override;
    Result SetValue
-   (AudacityProject *pProject, float newValue) override;
+   (WavacityProject *pProject, float newValue) override;
    Result CommitChanges
-   (const wxMouseEvent &event, AudacityProject *pProject) override;
+   (const wxMouseEvent &event, WavacityProject *pProject) override;
 
    TranslatableString Tip(
-      const wxMouseState &state, AudacityProject &) const override;
+      const wxMouseState &state, WavacityProject &) const override;
 
    bool StopsOnKeystroke () override { return true; }
 

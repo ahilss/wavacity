@@ -12,8 +12,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_MIXER_OPTIONS__
-#define __AUDACITY_MIXER_OPTIONS__
+#ifndef __WAVACITY_MIXER_OPTIONS__
+#define __WAVACITY_MIXER_OPTIONS__
 
 #include "EffectInterface.h" // for EffectSettings
 #include "GlobalVariable.h"
@@ -21,7 +21,7 @@
 #include <functional>
 #include <vector>
 
-class AudacityProject;
+class WavacityProject;
 class BoundedEnvelope;
 class EffectInstanceEx;
 class WideSampleSequence;
@@ -56,11 +56,11 @@ public:
 struct MIXER_API Warp final {
    //! Hook function for default time warp
    struct MIXER_API DefaultWarp : GlobalHook<DefaultWarp,
-      const BoundedEnvelope*(const AudacityProject*)
+      const BoundedEnvelope*(const WavacityProject*)
    >{};
 
    //! Construct using the default warp function
-   explicit Warp(const AudacityProject *pProject);
+   explicit Warp(const WavacityProject *pProject);
 
    //! Construct with an explicit warp
    explicit Warp(const BoundedEnvelope *e);

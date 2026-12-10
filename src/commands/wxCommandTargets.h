@@ -24,8 +24,8 @@ should be reference-counted.
 to the LongMessageDialog.
 
 *//*******************************************************************/
-#ifndef __AUDACITY_WX_COMMANDTARGETS__
-#define __AUDACITY_WX_COMMANDTARGETS__
+#ifndef __WAVACITY_WX_COMMANDTARGETS__
+#define __WAVACITY_WX_COMMANDTARGETS__
 
 #include "CommandTargets.h"
 
@@ -58,7 +58,7 @@ public:
 #endif
 
 /// Displays messages from a command in a wxStatusBar
-class AUDACITY_DLL_API StatusBarTarget final : public CommandMessageTarget
+class WAVACITY_DLL_API StatusBarTarget final : public CommandMessageTarget
 {
 private:
    wxStatusBar &mStatus;

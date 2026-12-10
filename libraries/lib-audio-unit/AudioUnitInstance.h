@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_UNIT_INSTANCE__
-#define __AUDACITY_AUDIO_UNIT_INSTANCE__
+#ifndef __WAVACITY_AUDIO_UNIT_INSTANCE__
+#define __WAVACITY_AUDIO_UNIT_INSTANCE__
 
 #include "PerTrackEffect.h"
 #include "AudioUnitWrapper.h"

@@ -11,8 +11,8 @@
   Paul Licameli split from PerTrackEffect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_WIDE_SAMPLE_SOURCE__
-#define __AUDACITY_WIDE_SAMPLE_SOURCE__
+#ifndef __WAVACITY_WIDE_SAMPLE_SOURCE__
+#define __WAVACITY_WIDE_SAMPLE_SOURCE__
 
 #include "AudioGraphSource.h" // to inherit
 #include "SampleCount.h"

@@ -23,7 +23,7 @@
   normal project window, or within a ToolBarFrame.
 
   All of the controls in this window were custom-written for
-  Audacity - they are not native controls on any platform -
+  Wavacity - they are not native controls on any platform -
   however, it is intended that the images could be easily
   replaced to allow "skinning" or just customization to
   match the look and feel of each platform.
@@ -88,15 +88,15 @@ namespace
 {
 
 const TranslatableString
-   /* i18n-hint: These are strings for the status bar, and indicate whether Audacity
+   /* i18n-hint: These are strings for the status bar, and indicate whether Wavacity
    is playing or recording or stopped, and whether it is paused;
    progressive verb form */
      sStatePlay = XO("Playing")
-   /* i18n-hint: These are strings for the status bar, and indicate whether Audacity
+   /* i18n-hint: These are strings for the status bar, and indicate whether Wavacity
    is playing or recording or stopped, and whether it is paused;
    progressive verb form */
    , sStateStop = XO("Stopped")
-   /* i18n-hint: These are strings for the status bar, and indicate whether Audacity
+   /* i18n-hint: These are strings for the status bar, and indicate whether Wavacity
    is playing or recording or stopped, and whether it is paused;
    progressive verb form */
    , sStateRecord = XO("Recording")
@@ -137,7 +137,7 @@ Identifier ControlToolBar::ID()
 // Note that we use the legacy "Control" string as the section because this
 // gets written to prefs and cannot be changed in prefs to maintain backwards
 // compatibility
-ControlToolBar::ControlToolBar( AudacityProject &project )
+ControlToolBar::ControlToolBar( WavacityProject &project )
 : ToolBar(project, XO("Transport"), ID())
 {
    mStrLocale = gPrefs->Read(wxT("/Locale/Language"), wxT(""));
@@ -150,23 +150,23 @@ ControlToolBar::~ControlToolBar()
 }
 
 
-ControlToolBar *ControlToolBar::Find( AudacityProject &project )
+ControlToolBar *ControlToolBar::Find( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return static_cast<ControlToolBar*>(
       toolManager.GetToolBar(ID()));
 }
 
-ControlToolBar &ControlToolBar::Get( AudacityProject &project )
+ControlToolBar &ControlToolBar::Get( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<ControlToolBar*>(
       toolManager.GetToolBar(ID()));
 }
 
-const ControlToolBar &ControlToolBar::Get( const AudacityProject &project )
+const ControlToolBar &ControlToolBar::Get( const WavacityProject &project )
 {
-   return Get( const_cast<AudacityProject&>( project )) ;
+   return Get( const_cast<WavacityProject&>( project )) ;
 }
 
 void ControlToolBar::Create(wxWindow * parent)
@@ -485,7 +485,7 @@ void ControlToolBar::Repaint( wxDC *dc )
 
 void ControlToolBar::EnableDisableButtons()
 {
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
    auto &projectAudioManager = ProjectAudioManager::Get( mProject );
    bool canStop = projectAudioManager.CanStopAudioStream();
 
@@ -698,7 +698,7 @@ void ControlToolBar::OnRewind(wxCommandEvent & WXUNUSED(evt))
    mRewind->PushDown();
    mRewind->PopUp();
 
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
    {
       ProjectAudioManager::Get( *p ).StopIfPaused();
       Viewport::Get(*p).ScrollToStart(mRewind->WasShiftDown());
@@ -710,7 +710,7 @@ void ControlToolBar::OnFF(wxCommandEvent & WXUNUSED(evt))
    mFF->PushDown();
    mFF->PopUp();
 
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
 
    {
       ProjectAudioManager::Get( *p ).StopIfPaused();
@@ -721,7 +721,7 @@ void ControlToolBar::OnFF(wxCommandEvent & WXUNUSED(evt))
 // works out the width of the field in the status bar needed for the state (eg play, record pause)
 static ProjectStatus::RegisteredStatusWidthFunction
 registeredStatusWidthFunction{
-   []( const AudacityProject &, StatusBarField field )
+   []( const WavacityProject &, StatusBarField field )
       -> ProjectStatus::StatusWidthResult
    {
       if ( field == StateStatusBarField() ) {
@@ -730,7 +730,7 @@ registeredStatusWidthFunction{
             { &sStatePlay, &sStateStop, &sStateRecord } )
          {
             strings.push_back(
-   /* i18n-hint: These are strings for the status bar, and indicate whether Audacity
+   /* i18n-hint: These are strings for the status bar, and indicate whether Wavacity
    is playing or recording or stopped, and whether it is paused. */
                XO("%s Paused.").Format(*pString) );
          }
@@ -833,7 +833,7 @@ void ControlToolBar::StopScrolling()
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew ControlToolBar{ project } }; }
 };
 

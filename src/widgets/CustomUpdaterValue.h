@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CUSTOM_UPDATER_VALUE__
-#define __AUDACITY_CUSTOM_UPDATER_VALUE__
+#ifndef __WAVACITY_CUSTOM_UPDATER_VALUE__
+#define __WAVACITY_CUSTOM_UPDATER_VALUE__
 
 #include "CustomUpdater.h"
 

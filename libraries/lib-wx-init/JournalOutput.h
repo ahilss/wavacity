@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_JOURNAL_OUTPUT__
-#define __AUDACITY_JOURNAL_OUTPUT__
+#ifndef __WAVACITY_JOURNAL_OUTPUT__
+#define __WAVACITY_JOURNAL_OUTPUT__
 
 #include <initializer_list>
 

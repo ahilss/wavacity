@@ -10,13 +10,13 @@
   Paul Licameli split from Effect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_STATEFUL_EFFECT_UI_SERVICES__
-#define __AUDACITY_STATEFUL_EFFECT_UI_SERVICES__
+#ifndef __WAVACITY_STATEFUL_EFFECT_UI_SERVICES__
+#define __WAVACITY_STATEFUL_EFFECT_UI_SERVICES__
 
 #include "BasicEffectUIServices.h"
 #include <wx/event.h>
 
-class AUDACITY_DLL_API StatefulEffectUIServices
+class WAVACITY_DLL_API StatefulEffectUIServices
    : public wxEvtHandler
    , public BasicEffectUIServices
 {

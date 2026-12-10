@@ -76,7 +76,7 @@ BEGIN_EVENT_TABLE(DevicePrefs, PrefsPanel)
 #endif
 END_EVENT_TABLE()
 
-DevicePrefs::DevicePrefs(wxWindow * parent, wxWindowID winid, AudacityProject* project)
+DevicePrefs::DevicePrefs(wxWindow * parent, wxWindowID winid, WavacityProject* project)
 :  PrefsPanel(parent, winid, XO("Audio Settings"))
 , mProject(project)
 {
@@ -646,7 +646,7 @@ bool DevicePrefs::Commit()
    return true;
 }
 
-PrefsPanel *DevicePrefsFactory(wxWindow *parent, wxWindowID winid, AudacityProject *project)
+PrefsPanel *DevicePrefsFactory(wxWindow *parent, wxWindowID winid, WavacityProject *project)
 {
    wxASSERT(parent); // to justify safenew
    return safenew DevicePrefs(parent, winid, project);

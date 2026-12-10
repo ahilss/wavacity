@@ -9,10 +9,10 @@
 **********************************************************************/
 
 //! A table of values, whose names correspond to the
-//! AUDACITY_AV_CODEC_ID_* names, but depending on the version of the ffmpeg
+//! WAVACITY_AV_CODEC_ID_* names, but depending on the version of the ffmpeg
 //! headers, the values might not be sequential.  So use the table to convert
-//! version-indepdendent Audacity values to the version-specific ones.
-AVCodecIDFwd AVCodecIDLookup[AUDACITY_AV_CODEC_ID_LAST] = {
+//! version-indepdendent Wavacity values to the version-specific ones.
+AVCodecIDFwd AVCodecIDLookup[WAVACITY_AV_CODEC_ID_LAST] = {
     AV_CODEC_ID_NONE,
 
     AV_CODEC_ID_MPEG1VIDEO,
@@ -426,21 +426,21 @@ AVCodecIDFwd AVCodecIDLookup[AUDACITY_AV_CODEC_ID_LAST] = {
     AV_CODEC_ID_FFMETADATA,
 };
 
-AVCodecIDFwd GetAVCodeID(AudacityAVCodecID codecID)
+AVCodecIDFwd GetAVCodeID(WavacityAVCodecID codecID)
 {
-   return codecID.value < AUDACITY_AV_CODEC_ID_LAST ?
+   return codecID.value < WAVACITY_AV_CODEC_ID_LAST ?
       AVCodecIDLookup[codecID.value] :
       AV_CODEC_ID_NONE;
 }
 
-AudacityAVCodecID GetAudacityCodecID(AVCodecIDFwd codecID)
+WavacityAVCodecID GetWavacityCodecID(AVCodecIDFwd codecID)
 {
-   for (int id = AUDACITY_AV_CODEC_ID_NONE;
-        id < AUDACITY_AV_CODEC_ID_LAST; ++id)
+   for (int id = WAVACITY_AV_CODEC_ID_NONE;
+        id < WAVACITY_AV_CODEC_ID_LAST; ++id)
    {
       if (AVCodecIDLookup[id] == codecID)
-         return static_cast<AudacityAVCodecIDValue>(id);
+         return static_cast<WavacityAVCodecIDValue>(id);
    }
 
-   return AUDACITY_AV_CODEC_ID_NONE;
+   return WAVACITY_AV_CODEC_ID_NONE;
 }

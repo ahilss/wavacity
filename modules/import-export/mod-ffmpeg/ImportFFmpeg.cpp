@@ -150,7 +150,7 @@ static const auto exts = {
 class FFmpegImportFileHandle;
 
 /// A representative of FFmpeg loader in
-/// the Audacity import plugin list
+/// the Wavacity import plugin list
 class FFmpegImportPlugin final : public ImportPlugin
 {
 public:
@@ -172,7 +172,7 @@ public:
 
    ///! Probes the file and opens it if appropriate
    std::unique_ptr<ImportFileHandle> Open(
-      const FilePath &Filename, AudacityProject*) override;
+      const FilePath &Filename, WavacityProject*) override;
 };
 
 struct StreamContext final
@@ -223,12 +223,12 @@ public:
 
    ///! Writes extracted metadata to tags object
    ///\param avf - file context
-   ///\ tags - Audacity tags object
+   ///\ tags - Wavacity tags object
    void WriteMetadata(Tags *tags);
 
    ///! Retrieves metadata from FFmpeg and converts to wxString
    ///\param avf - file context
-   ///\ tags - Audacity tags object
+   ///\ tags - Wavacity tags object
    ///\ tag - name of tag to set
    ///\ name - name of metadata item to retrieve
    void GetMetadata(Tags &tags, const wxChar *tag, const char *name);
@@ -283,7 +283,7 @@ TranslatableString FFmpegImportPlugin::GetPluginFormatDescription()
 }
 
 std::unique_ptr<ImportFileHandle> FFmpegImportPlugin::Open(
-   const FilePath &filename, AudacityProject*)
+   const FilePath &filename, WavacityProject*)
 {
    auto ffmpeg = FFmpegFunctions::Load();
 
@@ -291,11 +291,11 @@ std::unique_ptr<ImportFileHandle> FFmpegImportPlugin::Open(
    wxString extension = filename.AfterLast(wxT('.'));
    if (SupportsExtension(extension))
    {
-      //Audacity is trying to load something that is declared as
+      //Wavacity is trying to load something that is declared as
       //officially supported by this plugin.
       //If we don't have FFmpeg configured - tell the user about it.
       //Since this will be happening often, use disableable "FFmpeg not found" dialog
-      //insdead of usual AudacityMessageBox()
+      //insdead of usual WavacityMessageBox()
       bool newsession = NewImportingSession.Read();
       if (!ffmpeg)
       {
@@ -393,7 +393,7 @@ bool FFmpegImportFileHandle::InitCodecs()
 
          const int channels = codecContextPtr->GetChannels();
          const sampleFormat preferredFormat =
-            codecContextPtr->GetPreferredAudacitySampleFormat();
+            codecContextPtr->GetPreferredWavacitySampleFormat();
 
          auto codecContext = codecContextPtr.get();
 
@@ -406,7 +406,7 @@ bool FFmpegImportFileHandle::InitCodecs()
          if (stream->GetDuration() > 0)
             duration = stream->GetDuration() * stream->GetTimeBase().num / stream->GetTimeBase().den;
          else
-            duration = mAVFormatContext->GetDuration() / AUDACITY_AV_TIME_BASE;
+            duration = mAVFormatContext->GetDuration() / WAVACITY_AV_TIME_BASE;
 
          wxString bitrate;
          if (codecContext->GetBitRate() > 0)
@@ -480,7 +480,7 @@ void FFmpegImportFileHandle::Import(
       const int64_t streamStartTime =
          mAVFormatContext->GetStream(sc.StreamIndex)->GetStartTime();
 
-      if (streamStartTime != int64_t(AUDACITY_AV_NOPTS_VALUE) && streamStartTime > 0)
+      if (streamStartTime != int64_t(WAVACITY_AV_NOPTS_VALUE) && streamStartTime > 0)
       {
          stream_delay = streamStartTime;
 
@@ -492,7 +492,7 @@ void FFmpegImportFileHandle::Import(
       {
          for (auto track : *tracks)
          {
-            track->InsertSilence(0, double(stream_delay) / AUDACITY_AV_TIME_BASE);
+            track->InsertSilence(0, double(stream_delay) / WAVACITY_AV_TIME_BASE);
          }
       }
 
@@ -637,8 +637,8 @@ void FFmpegImportFileHandle::WriteData(StreamContext *sc, const AVPacketWrapper*
    int64_t filesize = mFFmpeg->avio_size(mAVFormatContext->GetAVIOContext()->GetWrappedValue());
    // PTS (presentation time) is the proper way of getting current position
    if (
-      packet->GetPresentationTimestamp() != AUDACITY_AV_NOPTS_VALUE &&
-      mAVFormatContext->GetDuration() != AUDACITY_AV_NOPTS_VALUE)
+      packet->GetPresentationTimestamp() != WAVACITY_AV_NOPTS_VALUE &&
+      mAVFormatContext->GetDuration() != WAVACITY_AV_NOPTS_VALUE)
    {
       auto timeBase = avStream->GetTimeBase();
 
@@ -647,7 +647,7 @@ void FFmpegImportFileHandle::WriteData(StreamContext *sc, const AVPacketWrapper*
 
       mProgressLen =
          (mAVFormatContext->GetDuration() > 0 ?
-             mAVFormatContext->GetDuration() / AUDACITY_AV_TIME_BASE :
+             mAVFormatContext->GetDuration() / WAVACITY_AV_TIME_BASE :
              1);
    }
    // When PTS is not set, use number of frames and number of current frame

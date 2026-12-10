@@ -6,7 +6,7 @@ Audacity: A Digital Audio Editor
 
 #include "Observer.h"
 
-class AUDACITY_DLL_API CloudLoginHelper final : public Observer::Publisher<Observer::Message, false>
+class WAVACITY_DLL_API CloudLoginHelper final : public Observer::Publisher<Observer::Message, false>
 {
 private:
    CloudLoginHelper() = default;

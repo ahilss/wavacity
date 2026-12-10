@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SAMPLE_FORMAT__
-#define __AUDACITY_SAMPLE_FORMAT__
+#ifndef __WAVACITY_SAMPLE_FORMAT__
+#define __WAVACITY_SAMPLE_FORMAT__
 
 #include "MemoryX.h"
 #include <cstdlib>

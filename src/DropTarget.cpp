@@ -12,7 +12,7 @@
 #include <wx/dataobj.h>
 #include <wx/dnd.h>
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 #include "FileNames.h"
 #include "Project.h"
 #include "ProjectFileManager.h"
@@ -48,7 +48,7 @@ public:
 class DropTarget final : public wxFileDropTarget
 {
 public:
-   DropTarget(AudacityProject *proj)
+   DropTarget(WavacityProject *proj)
    {
       mProject = proj;
 
@@ -161,15 +161,15 @@ public:
    }
 
 private:
-   AudacityProject *mProject;
+   WavacityProject *mProject;
 };
 
 // Hook the construction of projects
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-   [](AudacityProject &project) {
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+   [](WavacityProject &project) {
       // We can import now, so become a drag target
-      //   SetDropTarget(safenew AudacityDropTarget(this));
-      //   mTrackPanel->SetDropTarget(safenew AudacityDropTarget(this));
+      //   SetDropTarget(safenew WavacityDropTarget(this));
+      //   mTrackPanel->SetDropTarget(safenew WavacityDropTarget(this));
 
       TrackPanel::Get( project )
          .SetDropTarget(

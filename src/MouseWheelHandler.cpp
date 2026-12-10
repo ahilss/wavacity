@@ -21,7 +21,7 @@ Paul Licameli split from ProjectWindow.cpp
 static CommonTrackPanelCell::MouseWheelHook::Scope scope{
 // Need a bit of memory from one call to the next
 [mVertScrollRemainder = 0.0](
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject )
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject )
 mutable -> unsigned {
    using namespace RefreshCode;
 
@@ -53,11 +53,11 @@ mutable -> unsigned {
    {
 #if 0
          // JKC: Alternative scroll wheel zooming code
-         // using AudacityProject zooming, which is smarter,
+         // using WavacityProject zooming, which is smarter,
          // it keeps selections on screen and centred if it can,
          // also this ensures mousewheel and zoom buttons give same result.
          double ZoomFactor = pow(2.0, steps);
-         AudacityProject *p = GetProject();
+         WavacityProject *p = GetProject();
          if( steps > 0 )
             // PRL:  Track panel refresh may be needed if you reenable this
             // code, but we don't want this file dependent on TrackPanel.cpp

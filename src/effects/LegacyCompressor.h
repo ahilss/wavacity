@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_COMPRESSOR__
-#define __AUDACITY_EFFECT_COMPRESSOR__
+#ifndef __WAVACITY_EFFECT_COMPRESSOR__
+#define __WAVACITY_EFFECT_COMPRESSOR__
 
 #include "LegacyCompressorBase.h"
 #include "StatefulEffectUIServices.h"

@@ -11,8 +11,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_EQUALIZATION_PANEL__
-#define __AUDACITY_EQUALIZATION_PANEL__
+#ifndef __WAVACITY_EQUALIZATION_PANEL__
+#define __WAVACITY_EQUALIZATION_PANEL__
 
 #define PANELBORDER 1   // only increase from '1' for testing purposes - MJS
 

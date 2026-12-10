@@ -4,12 +4,12 @@ Audacity: A Digital Audio Editor
 
 LogWindow.h
 
-Paul Licameli split from AudacityLogger.h
+Paul Licameli split from WavacityLogger.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LOG_WINDOW__
-#define __AUDACITY_LOG_WINDOW__
+#ifndef __WAVACITY_LOG_WINDOW__
+#define __WAVACITY_LOG_WINDOW__
 
 //! Maintains the unique logging window which displays debug information
 class WX_INIT_API LogWindow

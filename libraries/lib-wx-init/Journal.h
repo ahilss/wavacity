@@ -8,15 +8,15 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_JOURNAL__
-#define __AUDACITY_JOURNAL__
+#ifndef __WAVACITY_JOURNAL__
+#define __WAVACITY_JOURNAL__
 
 #include "Identifier.h"
 class wxArrayString;
 class wxArrayStringEx;
 class wxString;
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 
 // Whether the journalling feature is shown to the end user
 #undef END_USER_JOURNALLING
@@ -96,7 +96,7 @@ namespace Journal
    int GetExitCode();
 
    //\brief thrown when playback of a journal doesn't match the recording
-   class WX_INIT_API SyncException : public AudacityException {
+   class WX_INIT_API SyncException : public WavacityException {
    public:
       //! Constructs an exception with a message; message is logged into the `journallog.txt` file.
       explicit SyncException(const wxString& message);
@@ -104,7 +104,7 @@ namespace Journal
 
       // The delayed handler action forces the program to quit gracefully,
       // so that the test playback failure is prompty reported.  This is
-      // unlike other AudacityExceptions that roll back the project and
+      // unlike other WavacityExceptions that roll back the project and
       // continue.
       void DelayedHandlerAction() override;
    };

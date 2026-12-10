@@ -35,7 +35,7 @@
 #include <wx/event.h>
 
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "ProjectWindows.h"
 #include "Theme.h"
 #include "HelpSystem.h"
@@ -54,7 +54,7 @@ namespace
 {
 const bool hookRegistered = [] {
    ExportUtils::RegisterExportHook(
-      [](AudacityProject& project, const FileExtension& format,
+      [](WavacityProject& project, const FileExtension& format,
          AudiocomTrace /*ignore*/, bool selectedOnly) {
          const auto mode = selectedOnly ? ExportAudioDialog::ExportMode::SelectedOnly
                                         : ExportAudioDialog::ExportMode::Auto;
@@ -141,7 +141,7 @@ enum {
 }
 
 BEGIN_EVENT_TABLE(ExportAudioDialog, wxDialogWrapper)
-   EVT_COMMAND(ExportFilePanelID, AUDACITY_EXPORT_FORMAT_CHANGE_EVENT, ExportAudioDialog::OnFormatChange)
+   EVT_COMMAND(ExportFilePanelID, WAVACITY_EXPORT_FORMAT_CHANGE_EVENT, ExportAudioDialog::OnFormatChange)
 
    EVT_RADIOBUTTON(ExportRangeProjectID, ExportAudioDialog::OnExportRangeChange)
    EVT_RADIOBUTTON(ExportRangeSelectionID, ExportAudioDialog::OnExportRangeChange)
@@ -166,7 +166,7 @@ BEGIN_EVENT_TABLE(ExportAudioDialog, wxDialogWrapper)
 END_EVENT_TABLE()
 
 ExportAudioDialog::ExportAudioDialog(wxWindow* parent,
-                                     AudacityProject& project,
+                                     WavacityProject& project,
                                      const wxString& defaultName,
                                      const wxString& defaultFormat,
                                      ExportMode mode)
@@ -509,7 +509,7 @@ void ExportAudioDialog::OnExport(wxCommandEvent &event)
 
    if(!wxDirExists(path))
    {
-      AudacityMessageBox(XO("Unable to create destination folder"),
+      WavacityMessageBox(XO("Unable to create destination folder"),
                          XO("Export Audio"),
                          wxOK | wxCENTER,
                          this);
@@ -568,7 +568,7 @@ void ExportAudioDialog::OnExport(wxCommandEvent &event)
       wxFileName filename(path, mExportOptionsPanel->GetFullName());
 
       if (filename.FileExists()) {
-         auto result = AudacityMessageBox(
+         auto result = WavacityMessageBox(
             XO("A file named \"%s\" already exists. Replace?")
               .Format( filename.GetFullPath() ),
             XO("Export Audio"),
@@ -912,7 +912,7 @@ ExportResult ExportAudioDialog::DoExportSplitByLabels(const ExportPlugin& plugin
          activeSetting.t0, activeSetting.t1, false, activeSetting.tags, exporterFiles);
 
       if (ok == ExportResult::Stopped) {
-         AudacityMessageDialog dlgMessage(
+         WavacityMessageDialog dlgMessage(
             nullptr,
             XO("Continue to export remaining files?"),
             XO("Export"),
@@ -972,7 +972,7 @@ ExportResult ExportAudioDialog::DoExportSplitByTracks(const ExportPlugin& plugin
          activeSetting.t0, activeSetting.t1, true, activeSetting.tags, exporterFiles);
 
       if (ok == ExportResult::Stopped) {
-         AudacityMessageDialog dlgMessage(
+         WavacityMessageDialog dlgMessage(
             nullptr,
             XO("Continue to export remaining files?"),
             XO("Export"),

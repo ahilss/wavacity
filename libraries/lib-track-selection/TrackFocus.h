@@ -9,15 +9,15 @@
   Paul Licameli split from TrackPanelAx.h
 
 **********************************************************************/
-#ifndef __AUDACITY_TRACK_FOCUS__
-#define __AUDACITY_TRACK_FOCUS__
+#ifndef __WAVACITY_TRACK_FOCUS__
+#define __WAVACITY_TRACK_FOCUS__
 
 #include <memory>
 
 #include "ClientData.h" // to inherit
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 class Track;
 class TrackList;
 
@@ -41,10 +41,10 @@ class TRACK_SELECTION_API TrackFocus final
    , public std::enable_shared_from_this<TrackFocus>
 {
 public:
-   static TrackFocus &Get(AudacityProject &project);
-   static const TrackFocus &Get(const AudacityProject &project);
+   static TrackFocus &Get(WavacityProject &project);
+   static const TrackFocus &Get(const WavacityProject &project);
 
-   explicit TrackFocus(AudacityProject &project);
+   explicit TrackFocus(WavacityProject &project);
    ~TrackFocus() final;
 
    TrackFocus(const TrackFocus &) = delete;
@@ -95,10 +95,10 @@ public:
 private:
    TrackList &GetTracks();
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    std::unique_ptr<TrackFocusCallbacks> mpCallbacks;
    std::weak_ptr<Track> mFocusedTrack;
    int mNumFocusedTrack{ 0 };
 };
 
-#endif // __AUDACITY_TRACK_FOCUS__
+#endif // __WAVACITY_TRACK_FOCUS__

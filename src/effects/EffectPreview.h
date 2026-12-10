@@ -10,8 +10,8 @@
   Paul Licameli split from EffectBase.h
 
 **********************************************************************/
-#ifndef __AUDACITY_EFFECT_PREVIEW__
-#define __AUDACITY_EFFECT_PREVIEW__
+#ifndef __WAVACITY_EFFECT_PREVIEW__
+#define __WAVACITY_EFFECT_PREVIEW__
 
 #include <functional>
 

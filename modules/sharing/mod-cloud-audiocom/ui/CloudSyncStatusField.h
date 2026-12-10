@@ -18,7 +18,7 @@
 #include "ClientData.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 
 class wxRect;
 
@@ -31,11 +31,11 @@ class CloudSyncStatusField final :
     public ClientData::Base
 {
 public:
-   explicit CloudSyncStatusField(AudacityProject& project);
+   explicit CloudSyncStatusField(WavacityProject& project);
    ~CloudSyncStatusField() override;
 
-   static CloudSyncStatusField& Get(AudacityProject& project);
-   static const CloudSyncStatusField& Get(const AudacityProject& project);
+   static CloudSyncStatusField& Get(WavacityProject& project);
+   static const CloudSyncStatusField& Get(const WavacityProject& project);
 
    int GetWidth() const;
    void OnSize(const wxRect& rect);
@@ -52,7 +52,7 @@ private:
    StatusWidget& GetStatusWidget();
    const StatusWidget& GetStatusWidget() const;
 
-   AudacityProject& mProject;
+   WavacityProject& mProject;
    ProjectCloudExtension& mCloudExtension;
 
    enum class State

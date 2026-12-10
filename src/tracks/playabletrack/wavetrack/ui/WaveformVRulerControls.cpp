@@ -88,7 +88,7 @@ void RegenerateLinearDBValues(int dBRange, float min, float max, int height)
 
 std::vector<UIHandlePtr> WaveformVRulerControls::HitTest(
    const TrackPanelMouseState &st,
-   const AudacityProject *pProject)
+   const WavacityProject *pProject)
 {
    std::vector<UIHandlePtr> results;
 
@@ -113,7 +113,7 @@ std::shared_ptr<WaveChannel> WaveformVRulerControls::FindWaveChannel()
 }
 
 unsigned WaveformVRulerControls::HandleWheelRotation(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject)
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject)
 {
    using namespace RefreshCode;
    const auto pChannel = FindWaveChannel();
@@ -137,7 +137,7 @@ void SetLastScaleType(
 }
 
 unsigned WaveformVRulerControls::DoHandleWheelRotation(
-   const TrackPanelMouseEvent &evt, AudacityProject *pProject, WaveChannel &wc)
+   const TrackPanelMouseEvent &evt, WavacityProject *pProject, WaveChannel &wc)
 {
    using namespace RefreshCode;
    const wxMouseEvent &event = evt.event;

@@ -13,6 +13,6 @@ set( LIBRARIES
       lib-fft-interface
       lib-wave-track-interface
 )
-audacity_library( lib-wave-track-settings "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-wave-track-settings "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

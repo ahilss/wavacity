@@ -22,7 +22,7 @@
   window, or within a ToolBarFrame.
 
   All of the controls in this window were custom-written for
-  Audacity - they are not native controls on any platform -
+  Wavacity - they are not native controls on any platform -
   however, it is intended that the images could be easily
   replaced to allow "skinning" or just customization to
   match the look and feel of each platform.
@@ -120,7 +120,7 @@ Identifier EditToolBar::ID()
 }
 
 //Standard constructor
-EditToolBar::EditToolBar( AudacityProject &project )
+EditToolBar::EditToolBar( WavacityProject &project )
 : ToolBar(project, XO("Edit"), ID())
 , mButtons{ this, project, EditToolbarButtonList, ETBNumButtons, first_ETB_ID }
 {
@@ -242,7 +242,7 @@ void EditToolBar::OnButton(wxCommandEvent &event)
 }
 
 static RegisteredToolbarFactory factory{
-   []( AudacityProject &project ){
+   []( WavacityProject &project ){
       return ToolBar::Holder{ safenew EditToolBar{ project } }; }
 };
 

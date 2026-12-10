@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SLIDER_HANDLE__
-#define __AUDACITY_SLIDER_HANDLE__
+#ifndef __WAVACITY_SLIDER_HANDLE__
+#define __WAVACITY_SLIDER_HANDLE__
 
 #include "../../UIHandle.h"
 
@@ -19,12 +19,12 @@ class LWSlider;
 class Track;
 class TranslatableString;
 
-class AUDACITY_DLL_API SliderHandle /* not final */ : public UIHandle
+class WAVACITY_DLL_API SliderHandle /* not final */ : public UIHandle
 {
    SliderHandle(const SliderHandle&) = delete;
 
 public:
-   using SliderFn = LWSlider *(*)( AudacityProject*, const wxRect&, Track* );
+   using SliderFn = LWSlider *(*)( WavacityProject*, const wxRect&, Track* );
 
    explicit SliderHandle
       ( SliderFn sliderFn, const wxRect &rect,
@@ -44,39 +44,39 @@ protected:
    // change.
    // Subclass can decide to refresh other things and the results will be ORed.
    virtual float GetValue() = 0;
-   virtual Result SetValue(AudacityProject *pProject, float newValue) = 0;
+   virtual Result SetValue(WavacityProject *pProject, float newValue) = 0;
    virtual Result CommitChanges
-      (const wxMouseEvent &event, AudacityProject *pProject) = 0;
+      (const wxMouseEvent &event, WavacityProject *pProject) = 0;
 
    // Define a message for the status bar and tooltip.
    virtual TranslatableString Tip(
-      const wxMouseState &state, AudacityProject &project) const = 0;
+      const wxMouseState &state, WavacityProject &project) const = 0;
  
-   void Enter(bool forward, AudacityProject *) override;
+   void Enter(bool forward, WavacityProject *) override;
 
    Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject)
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject)
       final override;
 
    Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject)
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject)
       final override;
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject)
+      (const TrackPanelMouseState &state, WavacityProject *pProject)
       final override;
 
    Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
        wxWindow *pParent) final override;
 
-   Result Cancel(AudacityProject *pProject) final override;
+   Result Cancel(WavacityProject *pProject) final override;
 
    // Derived class is expected to set these two before Click():
    std::weak_ptr<Track> mpTrack;
    wxRect mRect{};
    SliderFn mSliderFn;
-   LWSlider *GetSlider( AudacityProject *pProject );
+   LWSlider *GetSlider( WavacityProject *pProject );
 
    float mStartingValue {};
 

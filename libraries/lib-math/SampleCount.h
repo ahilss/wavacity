@@ -4,11 +4,11 @@
 
   @file SampleCount.h
 
-  Paul Licameli split from audacity/Types.h
+  Paul Licameli split from wavacity/Types.h
 
 **********************************************************************/
-#ifndef __AUDACITY_SAMPLE_COUNT__
-#define __AUDACITY_SAMPLE_COUNT__
+#ifndef __WAVACITY_SAMPLE_COUNT__
+#define __WAVACITY_SAMPLE_COUNT__
 
 #include <cstddef>
 #include <limits>

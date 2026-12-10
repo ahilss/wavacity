@@ -17,25 +17,25 @@ Paul Licameli
 #include "AppEvents.h"
 #include "BasicUI.h"
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-  []( AudacityProject &parent ){
+static const WavacityProject::AttachedObjects::RegisteredFactory key{
+  []( WavacityProject &parent ){
      return std::make_shared< ProjectStatus >( parent );
    }
 };
 
-ProjectStatus &ProjectStatus::Get( AudacityProject &project )
+ProjectStatus &ProjectStatus::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectStatus >( key );
 }
 
-const ProjectStatus &ProjectStatus::Get( const AudacityProject &project )
+const ProjectStatus &ProjectStatus::Get( const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
 ProjectStatus::DefaultFieldsRegistrator ProjectStatus::sDefaultFieldsRegistrator;
 
-ProjectStatus::ProjectStatus(AudacityProject& project)
+ProjectStatus::ProjectStatus(WavacityProject& project)
     : mProject { project }
     , mFieldChangedSubscription { ProjectStatusFieldsRegistry::Subscribe(
          [this](const auto& project, const auto& field)
@@ -110,20 +110,20 @@ const auto PathStart = L"StatusBarFieldRegistry";
 
 struct Message final
 {
-   const AudacityProject& project;
+   const WavacityProject& project;
    const StatusBarField& identifier;
 };
 
 struct Dispatcher final : Observer::Publisher<Message>
 {
    void
-   Dispatch(const AudacityProject& project, const StatusBarField& identifier)
+   Dispatch(const WavacityProject& project, const StatusBarField& identifier)
    {
       Publish(Message { project, identifier });
    }
 
    Observer::Subscription
-   Subscribe(std::function<void(const AudacityProject&, const StatusBarField&)>
+   Subscribe(std::function<void(const WavacityProject&, const StatusBarField&)>
                 handler)
    {
       return Observer::Publisher<Message>::Subscribe(
@@ -181,11 +181,11 @@ StatusBarFieldItem::~StatusBarFieldItem()
 {
 }
 
-void StatusBarFieldItem::OnSize(AudacityProject&)
+void StatusBarFieldItem::OnSize(WavacityProject&)
 {
 }
 
-void StatusBarFieldItem::DispatchFieldChanged(const AudacityProject& project)
+void StatusBarFieldItem::DispatchFieldChanged(const WavacityProject& project)
 {
    Dispatcher::Get().Dispatch(project, name);
 }
@@ -211,7 +211,7 @@ void ProjectStatusFieldsRegistry::Visit(
    Registry::VisitWithFunctions(visitor, &top, &Registry());
 }
 
-std::size_t ProjectStatusFieldsRegistry::Count(const AudacityProject* project)
+std::size_t ProjectStatusFieldsRegistry::Count(const WavacityProject* project)
 {
    if (project == nullptr)
       return Registry().size();
@@ -244,7 +244,7 @@ StatusBarFieldItem* ProjectStatusFieldsRegistry::Get(const StatusBarField& ident
 }
 
 int ProjectStatusFieldsRegistry::GetFieldIndex(
-   const AudacityProject& project, const StatusBarField& identifier)
+   const WavacityProject& project, const StatusBarField& identifier)
 {
    int result = -1;
    int currentIndex = 1;
@@ -262,14 +262,14 @@ int ProjectStatusFieldsRegistry::GetFieldIndex(
    return result;
 }
 
-void ProjectStatusFieldsRegistry::OnSize(AudacityProject& project)
+void ProjectStatusFieldsRegistry::OnSize(WavacityProject& project)
 {
    Visit([&](const StatusBarFieldItem& item, const auto&)
          { const_cast<StatusBarFieldItem&>(item).OnSize(project); });
 }
 
 Observer::Subscription ProjectStatusFieldsRegistry::Subscribe(
-   std::function<void(const AudacityProject&, const StatusBarField&)> handler)
+   std::function<void(const WavacityProject&, const StatusBarField&)> handler)
 {
    return Dispatcher::Get().Subscribe(std::move(handler));
 }
@@ -285,7 +285,7 @@ public:
 
    ~ProjectStatusTextField() override = default;
 
-   void SetText(AudacityProject& project, const TranslatableString& text) override
+   void SetText(WavacityProject& project, const TranslatableString& text) override
    {
       auto& projectStatus = ProjectStatus::Get(project);
 
@@ -305,7 +305,7 @@ public:
       }
    }
 
-   TranslatableString GetText(const AudacityProject& project) const
+   TranslatableString GetText(const WavacityProject& project) const
    {
       auto& projectStatus = ProjectStatus::Get(project);
 
@@ -314,12 +314,12 @@ public:
                                                         TranslatableString {};
    }
 
-   int GetDefaultWidth(const AudacityProject&) const override
+   int GetDefaultWidth(const WavacityProject&) const override
    {
       return mDefaultWidth;
    }
 
-   bool IsVisible(const AudacityProject&) const override
+   bool IsVisible(const WavacityProject&) const override
    {
       return true;
    }

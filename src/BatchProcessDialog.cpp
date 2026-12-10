@@ -61,8 +61,8 @@
 #include "FileDialog/FileDialog.h"
 #include "FileNames.h"
 #include "Import.h"
-#include "AudacityMessageBox.h"
-#include "AudacityTextEntryDialog.h"
+#include "WavacityMessageBox.h"
+#include "WavacityTextEntryDialog.h"
 #include "HelpSystem.h"
 
 #if wxUSE_ACCESSIBILITY
@@ -91,7 +91,7 @@ BEGIN_EVENT_TABLE(ApplyMacroDialog, wxDialogWrapper)
 END_EVENT_TABLE()
 
 ApplyMacroDialog::ApplyMacroDialog(
-   wxWindow * parent, AudacityProject &project, bool bInherited):
+   wxWindow * parent, WavacityProject &project, bool bInherited):
    wxDialogWrapper(parent, wxID_ANY, MacrosPaletteTitle,
             wxDefaultPosition, wxDefaultSize,
             wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER)
@@ -236,7 +236,7 @@ void ApplyMacroDialog::OnApplyToProject(wxCommandEvent & WXUNUSED(event))
                                     wxLIST_STATE_SELECTED);
 
    if (item == -1) {
-      AudacityMessageBox(XO("No macro selected"));
+      WavacityMessageBox(XO("No macro selected"));
       return;
    }
    ApplyMacroToProject( item );
@@ -334,7 +334,7 @@ void ApplyMacroDialog::OnApplyToFiles(wxCommandEvent & WXUNUSED(event))
                                     wxLIST_NEXT_ALL,
                                     wxLIST_STATE_SELECTED);
    if (item == -1) {
-      AudacityMessageBox( XO("No macro selected") );
+      WavacityMessageBox( XO("No macro selected") );
       return;
    }
 
@@ -342,9 +342,9 @@ void ApplyMacroDialog::OnApplyToFiles(wxCommandEvent & WXUNUSED(event))
    gPrefs->Write(wxT("/Batch/ActiveMacro"), name);
    gPrefs->Flush();
 
-   AudacityProject *project = &mProject;
+   WavacityProject *project = &mProject;
    if (!TrackList::Get( *project ).empty()) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO("Please save and close the current project first.") );
       return;
    }
@@ -565,7 +565,7 @@ enum {
 
 /// Constructor
 MacrosWindow::MacrosWindow(
-   wxWindow * parent, AudacityProject &project, bool bExpanded):
+   wxWindow * parent, WavacityProject &project, bool bExpanded):
    ApplyMacroDialog(parent, project, true)
    , mProject{ project }
 {
@@ -836,7 +836,7 @@ bool MacrosWindow::ChangeOK()
       auto title = XO("%s changed").Format( mActiveMacro );
       auto msg = XO("Do you want to save the changes?");
 
-      id = AudacityMessageBox(
+      id = WavacityMessageBox(
          msg,
          title,
          wxYES_NO | wxCANCEL);
@@ -1006,7 +1006,7 @@ void MacrosWindow::OnAdd(wxCommandEvent & WXUNUSED(event))
    }
 
    while (true) {
-      AudacityTextEntryDialog d(this,
+      WavacityTextEntryDialog d(this,
          XO("Enter name of new macro"),
          XO("Name of new macro"));
       d.SetName(d.GetTitle());
@@ -1021,7 +1021,7 @@ void MacrosWindow::OnAdd(wxCommandEvent & WXUNUSED(event))
       name = d.GetValue().Strip(wxString::both);
 
       if (name.length() == 0) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("Name must not be blank"),
             WindowTitle(),
             wxOK | wxICON_ERROR,
@@ -1031,7 +1031,7 @@ void MacrosWindow::OnAdd(wxCommandEvent & WXUNUSED(event))
 
       if (name.Contains(wxFILE_SEP_PATH) ||
           name.Contains(wxFILE_SEP_PATH_UNIX)) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             /*i18n-hint: The %c will be replaced with 'forbidden characters', like '/' and '\'.*/
             XO("Names may not contain '%c' and '%c'")
                .Format(wxFILE_SEP_PATH, wxFILE_SEP_PATH_UNIX),
@@ -1063,7 +1063,7 @@ void MacrosWindow::OnRemove(wxCommandEvent & WXUNUSED(event))
    }
 
    wxString name = mMacros->GetItemText(item);
-   AudacityMessageDialog m(
+   WavacityMessageDialog m(
       this,
       /*i18n-hint: %s will be replaced by the name of a file.*/
       XO("Are you sure you want to delete %s?").Format( name ),
@@ -1348,7 +1348,7 @@ bool MacrosWindow::SaveChanges(){
    return true;
 }
 
-/// Send changed values back to Prefs, and update Audacity.
+/// Send changed values back to Prefs, and update Wavacity.
 void MacrosWindow::OnOK(wxCommandEvent & WXUNUSED(event))
 {
    if( !SaveChanges() )
@@ -1401,7 +1401,7 @@ void MacrosWindow::UpdatePrefs()
 namespace {
 
 AttachedWindows::RegisteredFactory sMacrosWindowKey{
-   []( AudacityProject &parent ) -> wxWeakRef< wxWindow > {
+   []( WavacityProject &parent ) -> wxWeakRef< wxWindow > {
       auto &window = GetProjectFrame(parent);
       return safenew MacrosWindow(
          &window, parent, true
@@ -1525,7 +1525,7 @@ void PopulateMacrosMenu(MenuRegistry::MenuItems &items, CommandFlag flags)
 
 const ReservedCommandFlag&
    HasLastToolFlag() { static ReservedCommandFlag flag{
-      [](const AudacityProject &project) {
+      [](const WavacityProject &project) {
       auto& commandManager = CommandManager::Get(project);
          if (commandManager.mLastToolRegistration ==
              CommandManager::repeattypeunique)
@@ -1544,7 +1544,7 @@ auto PluginMenuItems()
    Items( "Macros",
       Section( "RepeatLast",
          // Delayed evaluation:
-         [](AudacityProject &project)
+         [](WavacityProject &project)
          {
             const auto &lastTool = CommandManager::Get(project).mLastTool;
             TranslatableString buildMenuLabel;
@@ -1576,7 +1576,7 @@ auto PluginMenuItems()
 
          Section( "",
             // Delayed evaluation:
-            [](AudacityProject&) {
+            [](WavacityProject&) {
                auto result = Items("");
                PopulateMacrosMenu(*result, AudioIONotBusyFlag());
                return result;

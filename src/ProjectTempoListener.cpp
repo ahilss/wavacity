@@ -12,11 +12,11 @@
 class ProjectTempoListener final : public ClientData::Base
 {
 public:
-   ProjectTempoListener(AudacityProject& project, TrackList& trackList);
+   ProjectTempoListener(WavacityProject& project, TrackList& trackList);
    void OnProjectTempoChange(double newTempo);
 
 private:
-   AudacityProject& mProject;
+   WavacityProject& mProject;
    ViewInfo& mViewInfo;
    double mTempo { 0 };
    TrackList& mTrackList;
@@ -25,14 +25,14 @@ private:
 };
 
 static const AttachedProjectObjects::RegisteredFactory key {
-   [](AudacityProject& project) {
+   [](WavacityProject& project) {
       return std::make_shared<ProjectTempoListener>(
          project, TrackList::Get(project));
    }
 };
 
 ProjectTempoListener::ProjectTempoListener(
-   AudacityProject& project, TrackList& trackList)
+   WavacityProject& project, TrackList& trackList)
     : mProject { project }
     , mViewInfo { ViewInfo::Get(project) }
     , mTempo { ProjectTimeSignature::Get(project).GetTempo() }

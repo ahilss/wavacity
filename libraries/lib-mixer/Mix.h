@@ -9,8 +9,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_MIX__
-#define __AUDACITY_MIX__
+#ifndef __WAVACITY_MIX__
+#define __WAVACITY_MIX__
 
 #include "AudioGraphBuffers.h"
 #include "AudioGraphSource.h"

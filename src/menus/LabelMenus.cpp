@@ -30,7 +30,7 @@ namespace {
 
 const ReservedCommandFlag
 &LabelsSelectedFlag() { static ReservedCommandFlag flag{
-   [](const AudacityProject &project){
+   [](const WavacityProject &project){
       // At least one label track selected, having at least one label
       // completely within the time selection.
       const auto &selectedRegion = ViewInfo::Get( project ).selectedRegion;
@@ -54,7 +54,7 @@ const ReservedCommandFlag
 
 //Adds label and returns index of label in labeltrack.
 int DoAddLabel(
-   AudacityProject &project, const SelectedRegion &region,
+   WavacityProject &project, const SelectedRegion &region,
    bool preserveFocus = false)
 {
    auto &tracks = TrackList::Get( project );
@@ -161,7 +161,7 @@ void GetRegionsByLabel(
 }
 
 
-auto GetTracksToEditByLabel(const AudacityProject& project, const TrackList& tracks)
+auto GetTracksToEditByLabel(const WavacityProject& project, const TrackList& tracks)
 {
    const bool syncLocked = SyncLockState::Get(project).IsSyncLocked();
    const bool playableTrackSelected = !tracks.Selected<const PlayableTrack>().empty();
@@ -196,7 +196,7 @@ using EditFunctionWithProgress =
 // selected tracks.
 // If `progress` is non-null, `action` is passed a callable `ProgressReporter`.
 void EditByLabel(
-   AudacityProject& project, TrackList& tracks,
+   WavacityProject& project, TrackList& tracks,
    const SelectedRegion& selectedRegion, EditFunctionWithProgress action,
    ProgressReporter progress)
 {
@@ -225,7 +225,7 @@ void EditByLabel(
 }
 
 void EditByLabel(
-   AudacityProject& project, TrackList& tracks,
+   WavacityProject& project, TrackList& tracks,
    const SelectedRegion& selectedRegion, EditFunction action)
 {
    EditByLabel(
@@ -245,7 +245,7 @@ using EditDestFunction =
 //Functions copy the edited regions to clipboard, possibly in multiple tracks
 //This probably should not be called if *action() changes the timeline, because
 // the copy needs to happen by track, and the timeline change by group.
-void EditClipboardByLabel(AudacityProject &project,
+void EditClipboardByLabel(WavacityProject &project,
    TrackList &tracks, const SelectedRegion &selectedRegion,
    EditDestFunction action)
 {
@@ -456,7 +456,7 @@ void OnCutLabels(const CommandContext &context)
    selectedRegion.collapseToT0();
 
    ProjectHistory::Get(project).PushState(
-   /* i18n-hint: (verb) past tense.  Audacity has just cut the labeled audio
+   /* i18n-hint: (verb) past tense.  Wavacity has just cut the labeled audio
       regions.*/
       XO("Cut labeled audio regions to clipboard"),
    /* i18n-hint: (verb)*/
@@ -480,7 +480,7 @@ void OnDeleteLabels(const CommandContext &context)
    selectedRegion.collapseToT0();
 
    ProjectHistory::Get(project).PushState(
-      /* i18n-hint: (verb) Audacity has just deleted the labeled audio regions*/
+      /* i18n-hint: (verb) Wavacity has just deleted the labeled audio regions*/
       XO("Deleted labeled audio regions"),
       /* i18n-hint: (verb)*/
       XO("Delete Labeled Audio"));
@@ -537,7 +537,7 @@ void OnSplitDeleteLabels(const CommandContext &context)
    EditByLabel(project, tracks, selectedRegion, editfunc);
 
    ProjectHistory::Get(project).PushState(
-      /* i18n-hint: (verb) Audacity has just done a special kind of DELETE on
+      /* i18n-hint: (verb) Wavacity has just done a special kind of DELETE on
          the labeled audio regions */
       XO("Split Deleted labeled audio regions"),
       /* i18n-hint: (verb) Do a special kind of DELETE on labeled audio
@@ -605,7 +605,7 @@ void OnSplitLabels(const CommandContext &context)
    EditByLabel(project, tracks, selectedRegion, editfunc);
 
    ProjectHistory::Get(project).PushState(
-      /* i18n-hint: (verb) past tense.  Audacity has just split the labeled
+      /* i18n-hint: (verb) past tense.  Wavacity has just split the labeled
          audio (a point or a region)*/
       XO("Split labeled audio (points or regions)"),
       /* i18n-hint: (verb)*/
@@ -636,7 +636,7 @@ void OnJoinLabels(const CommandContext &context)
       });
 
    ProjectHistory::Get(project).PushState(
-      /* i18n-hint: (verb) Audacity has just joined the labeled audio (points or
+      /* i18n-hint: (verb) Wavacity has just joined the labeled audio (points or
          regions) */
       XO("Joined labeled audio (points or regions)"),
       /* i18n-hint: (verb) */
@@ -661,9 +661,9 @@ void OnDisjoinLabels(const CommandContext &context)
    EditByLabel(project, tracks, selectedRegion, editfunc);
 
    ProjectHistory::Get(project).PushState(
-      /* i18n-hint: (verb) Audacity has just detached the labeled audio regions.
+      /* i18n-hint: (verb) Wavacity has just detached the labeled audio regions.
       This message appears in history and tells you about something
-      Audacity has done.*/
+      Wavacity has done.*/
       XO("Detached labeled audio regions"),
       /* i18n-hint: (verb)*/
       XO("Detach Labeled Audio"));

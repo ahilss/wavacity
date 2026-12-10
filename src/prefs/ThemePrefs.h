@@ -6,13 +6,13 @@
 
   James Crook
 
-  Audacity is free software.
+  Wavacity is free software.
   This file is licensed under the wxWidgets license, see License.txt
 
 **********************************************************************/
 
-#ifndef __AUDACITY_THEME_PREFS__
-#define __AUDACITY_THEME_PREFS__
+#ifndef __WAVACITY_THEME_PREFS__
+#define __WAVACITY_THEME_PREFS__
 
 #include <wx/defs.h>
 

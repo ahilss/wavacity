@@ -13,8 +13,8 @@ Describes shared object that is used to access FFmpeg libraries.
 
 *//*******************************************************************/
 
-#if !defined(__AUDACITY_FFMPEG__)
-#define __AUDACITY_FFMPEG__
+#if !defined(__WAVACITY_FFMPEG__)
+#define __WAVACITY_FFMPEG__
 
 #include "wxPanelWrapper.h" // to inherit
 #include "Prefs.h"
@@ -33,7 +33,7 @@ bool LoadFFmpeg(bool showerror);
 
 bool FindFFmpegLibs(wxWindow* parent = nullptr);
 
-/// If Audacity failed to load libav*, this dialog
+/// If Wavacity failed to load libav*, this dialog
 /// shows up and tells user about that. It will pop-up
 /// again and again until it is disabled.
 class FFmpegNotFoundDialog final : public wxDialogWrapper

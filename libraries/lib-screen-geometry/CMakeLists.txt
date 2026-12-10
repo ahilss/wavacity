@@ -10,6 +10,6 @@ set( SOURCES
 )
 set( LIBRARIES
 )
-audacity_library( lib-screen-geometry "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-screen-geometry "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

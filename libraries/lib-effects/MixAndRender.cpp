@@ -199,7 +199,7 @@ GetEffectStages(const WaveTrack& track)
 }
 
 std::vector<MixerOptions::StageSpecification>
-GetMasterEffectStages(const AudacityProject& project)
+GetMasterEffectStages(const WavacityProject& project)
 {
    return GetEffectStagesImpl(project);
 }
@@ -208,7 +208,7 @@ GetMasterEffectStages(const AudacityProject& project)
  dependency either way between WaveTrack or RealtimeEffectList, which need to
  be in different libraries that do not depend either on the other.
 
- WaveTrack, like AudacityProject, has a registry for attachment of serializable
+ WaveTrack, like WavacityProject, has a registry for attachment of serializable
  data.  RealtimeEffectList exposes an interface for serialization.  This is
  where we connect them.
 
@@ -218,11 +218,11 @@ GetMasterEffectStages(const AudacityProject& project)
 #include "Project.h"
 static ProjectFileIORegistry::ObjectReaderEntry projectAccessor {
    RealtimeEffectList::XMLTag(),
-   [](AudacityProject &project) { return &RealtimeEffectList::Get(project); }
+   [](WavacityProject &project) { return &RealtimeEffectList::Get(project); }
 };
 
 static ProjectFileIORegistry::ObjectWriterEntry projectWriter {
-[](const AudacityProject &project, XMLWriter &xmlFile){
+[](const WavacityProject &project, XMLWriter &xmlFile){
    RealtimeEffectList::Get(project).WriteXML(xmlFile);
 } };
 

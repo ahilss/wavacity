@@ -22,7 +22,7 @@
 #include <wx/cursor.h>
 #include <wx/event.h>
 
-HitTestPreview AffordanceHandle::HitPreview(const AudacityProject*, bool unsafe, bool moving)
+HitTestPreview AffordanceHandle::HitPreview(const WavacityProject*, bool unsafe, bool moving)
 {
     static wxCursor arrowCursor{ wxCURSOR_ARROW };
     static auto handOpenCursor =
@@ -43,13 +43,13 @@ HitTestPreview AffordanceHandle::HitPreview(const AudacityProject*, bool unsafe,
     };
 }
 
-void AffordanceHandle::Enter(bool forward, AudacityProject* pProject)
+void AffordanceHandle::Enter(bool forward, WavacityProject* pProject)
 {
     SetChangeHighlight(RefreshCode::RefreshCell | RefreshCode::RefreshLatestCell);
     TimeShiftHandle::Enter(forward, pProject);
 }
 
-HitTestPreview AffordanceHandle::Preview(const TrackPanelMouseState& mouseState, AudacityProject* pProject)
+HitTestPreview AffordanceHandle::Preview(const TrackPanelMouseState& mouseState, WavacityProject* pProject)
 {
     const bool unsafe = ProjectAudioIO::Get(*pProject).IsAudioActive();
     return HitPreview(pProject, unsafe, Clicked());
@@ -60,14 +60,14 @@ AffordanceHandle::AffordanceHandle(const std::shared_ptr<Track>& track)
 {
 }
 
-UIHandle::Result AffordanceHandle::Click(const TrackPanelMouseEvent& evt, AudacityProject* pProject)
+UIHandle::Result AffordanceHandle::Click(const TrackPanelMouseEvent& evt, WavacityProject* pProject)
 {
     auto result = TimeShiftHandle::Click(evt, pProject);
     mClickPosition = evt.event.GetPosition();
     return result | RefreshCode::RefreshCell;
 }
 
-UIHandle::Result AffordanceHandle::Drag(const TrackPanelMouseEvent& event, AudacityProject* pProject)
+UIHandle::Result AffordanceHandle::Drag(const TrackPanelMouseEvent& event, WavacityProject* pProject)
 {
     if(!mMoving)
     {
@@ -82,7 +82,7 @@ UIHandle::Result AffordanceHandle::Drag(const TrackPanelMouseEvent& event, Audac
     return TimeShiftHandle::Drag(event, pProject);
 }
 
-UIHandle::Result AffordanceHandle::Release(const TrackPanelMouseEvent& event, AudacityProject* pProject, wxWindow* pParent)
+UIHandle::Result AffordanceHandle::Release(const TrackPanelMouseEvent& event, WavacityProject* pProject, wxWindow* pParent)
 {
     auto result = TimeShiftHandle::Release(event, pProject, pParent);
     if (!WasMoved())
@@ -90,7 +90,7 @@ UIHandle::Result AffordanceHandle::Release(const TrackPanelMouseEvent& event, Au
     return result;
 }
 
-UIHandle::Result AffordanceHandle::UpdateTrackSelection(const TrackPanelMouseEvent& event, AudacityProject* pProject)
+UIHandle::Result AffordanceHandle::UpdateTrackSelection(const TrackPanelMouseEvent& event, WavacityProject* pProject)
 {
     auto& trackList = TrackList::Get(*pProject);
 

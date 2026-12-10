@@ -16,8 +16,8 @@
   input values from XML files.
 
 **********************************************************************/
-#ifndef __AUDACITY_XML_TAG_HANDLER__
-#define __AUDACITY_XML_TAG_HANDLER__
+#ifndef __WAVACITY_XML_TAG_HANDLER__
+#define __WAVACITY_XML_TAG_HANDLER__
 
 #include <string_view>
 #include <vector>
@@ -77,5 +77,5 @@ class XML_API XMLTagHandler /* not final */ {
    XMLTagHandler *ReadXMLChild(const char *tag);
 };
 
-#endif // define __AUDACITY_XML_TAG_HANDLER__
+#endif // define __WAVACITY_XML_TAG_HANDLER__
 

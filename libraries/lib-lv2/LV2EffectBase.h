@@ -10,8 +10,8 @@
   License: GPL v2 or later.  See License.txt.
 
 *********************************************************************/
-#ifndef __AUDACITY_LV2_EFFECT_BASE__
-#define __AUDACITY_LV2_EFFECT_BASE__
+#ifndef __WAVACITY_LV2_EFFECT_BASE__
+#define __WAVACITY_LV2_EFFECT_BASE__
 
 #if USE_LV2
 

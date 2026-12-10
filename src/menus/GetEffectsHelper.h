@@ -12,7 +12,7 @@ enum class GetEffectsHandlerType
    Custom   // Custom handler that overrides the default behavior
 };
 
-class AUDACITY_DLL_API GetEffectsHelper final : public Observer::Publisher<Observer::Message, false>
+class WAVACITY_DLL_API GetEffectsHelper final : public Observer::Publisher<Observer::Message, false>
 {
 private:
    GetEffectsHelper() = default;

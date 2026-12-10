@@ -25,7 +25,7 @@
 #include "WindowAccessible.h"
 #endif
 
-wxDEFINE_EVENT(AUDACITY_EXPORT_FORMAT_CHANGE_EVENT, wxCommandEvent);
+wxDEFINE_EVENT(WAVACITY_EXPORT_FORMAT_CHANGE_EVENT, wxCommandEvent);
 
 namespace
 {
@@ -129,7 +129,7 @@ BEGIN_EVENT_TABLE(ExportFilePanel, wxPanelWrapper)
 END_EVENT_TABLE()
 
 
-ExportFilePanel::ExportFilePanel(AudacityProject& project,
+ExportFilePanel::ExportFilePanel(WavacityProject& project,
                                        bool monoStereoMode,
                                        wxWindow* parent,
                                        wxWindowID winid)
@@ -559,7 +559,7 @@ void ExportFilePanel::ChangeFormat(int index)
       
       mAudioOptionsPanel->Layout();
       
-      wxPostEvent(GetParent(), wxCommandEvent { AUDACITY_EXPORT_FORMAT_CHANGE_EVENT, GetId() });
+      wxPostEvent(GetParent(), wxCommandEvent { WAVACITY_EXPORT_FORMAT_CHANGE_EVENT, GetId() });
       
       return;
    }

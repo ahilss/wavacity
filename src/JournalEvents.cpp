@@ -26,7 +26,7 @@
 #include <wx/valgen.h>
 #include <wx/window.h>
 
-#include "AudacityException.h"
+#include "WavacityException.h"
 #include "BasicUI.h"
 #include "Identifier.h"
 #include "wxArrayStringEx.h"

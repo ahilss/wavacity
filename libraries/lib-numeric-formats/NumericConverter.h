@@ -13,8 +13,8 @@
   Paul Licameli split from NumericTextCtrl.h
 
 **********************************************************************/
-#ifndef __AUDACITY_NUMERIC_CONVERTER__
-#define __AUDACITY_NUMERIC_CONVERTER__
+#ifndef __WAVACITY_NUMERIC_CONVERTER__
+#define __WAVACITY_NUMERIC_CONVERTER__
 
 #include <memory>
 #include <numeric>
@@ -108,4 +108,4 @@ protected:
 private:
    int GetSafeFocusedDigit(int focusedDigit) const noexcept;
 };
-#endif // __AUDACITY_NUMERIC_CONVERTER__
+#endif // __WAVACITY_NUMERIC_CONVERTER__

@@ -22,7 +22,7 @@
 #include "RealtimeEffectState.h"
 #include "Import.h"
 #include "../import/ImportRaw.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "ErrorDialog.h"
 #include "../widgets/FileHistory.h"
 #include "../widgets/MissingPluginsErrorDialog.h"
@@ -43,7 +43,7 @@
 namespace {
 
 void DoExport(
-   AudacityProject& project, const FileExtension& format, AudiocomTrace trace)
+   WavacityProject& project, const FileExtension& format, AudiocomTrace trace)
 {
    auto &tracks = TrackList::Get( project );
 
@@ -129,7 +129,7 @@ void DoExport(
       FilePath fullPath = fileName.GetFullPath();
 
       if (wxFileName::FileExists(fileName.GetPath())) {
-         AudacityMessageBox(
+         WavacityMessageBox(
             XO("Cannot create directory '%s'. \n"
                "File already exists that is not a directory"),
             Verbatim(fullPath));
@@ -187,7 +187,7 @@ void DoImport(const CommandContext &context, bool isRaw)
 
          // PRL:  This affects FFmpegImportPlugin::Open which resets the preference
          // to false.  Should it also be set to true on other paths that reach
-         // AudacityProject::Import ?
+         // WavacityProject::Import ?
          NewImportingSession.Write(false);
 
          selectedFiles.Sort(FileNames::CompareNoCase);
@@ -353,7 +353,7 @@ void OnExportAudio(const CommandContext &context)
       AudiocomTrace::ShareAudioExportMenu);
 }
 
-void WriteLabels(AudacityProject& project, const wxString& fName)
+void WriteLabels(WavacityProject& project, const wxString& fName)
 {
    if (fName.empty())
       return;
@@ -380,7 +380,7 @@ void WriteLabels(AudacityProject& project, const wxString& fName)
    f.Create();
    f.Open();
    if (!f.IsOpened()) {
-      AudacityMessageBox(
+      WavacityMessageBox(
          XO( "Couldn't write to file: %s" ).Format( fName ) );
       return;
    }
@@ -414,7 +414,7 @@ void ExportLabels(const CommandContext &context, const wxString &extension)
    auto numLabelTracks = trackRange.size();
 
    if (numLabelTracks == 0) {
-      AudacityMessageBox( XO("There are no label tracks to export.") );
+      WavacityMessageBox( XO("There are no label tracks to export.") );
       return;
    }
    else
@@ -486,7 +486,7 @@ void OnImportLabels(const CommandContext &context)
 
         f.Open(fileName);
         if (!f.IsOpened()) {
-           AudacityMessageBox(
+           WavacityMessageBox(
               XO("Could not open file: %s").Format( fileName ) );
            return;
         }
@@ -576,7 +576,7 @@ auto FileMenu()
    #endif
             ,
             MenuCreator::Special( wxT("PopulateRecentFilesStep"),
-            [](AudacityProject &, wxMenu &theMenu){
+            [](WavacityProject &, wxMenu &theMenu){
                // Recent Files and Recent Projects menus
                auto &history = FileHistory::Global();
                history.UseMenu( &theMenu );
@@ -656,9 +656,9 @@ auto FileMenu()
       Section( "Exit",
          // On the Mac, the Exit item doesn't actually go here...wxMac will
          // pull it out
-         // and put it in the Audacity menu for us based on its ID.
+         // and put it in the Wavacity menu for us based on its ID.
          /* i18n-hint: (verb) It's item on a menu. */
-         Command( wxT("Exit"), XXO("&Quit Audacity"), OnExit,
+         Command( wxT("Exit"), XXO("&Quit Wavacity"), OnExit,
             AlwaysEnabledFlag, wxT("Ctrl+Q") )
       )
 #endif

@@ -8,15 +8,15 @@ Paul Licameli split from HelpMenus.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_HELP_UTILITIES__
-#define __AUDACITY_HELP_UTILITIES__
+#ifndef __WAVACITY_HELP_UTILITIES__
+#define __WAVACITY_HELP_UTILITIES__
 
-class AudacityProject;
+class WavacityProject;
 class wxString;
 class TranslatableString;
 
-void AUDACITY_DLL_API ShowDiagnostics(
-   AudacityProject &project, const wxString &info,
+void WAVACITY_DLL_API ShowDiagnostics(
+   WavacityProject &project, const wxString &info,
    const TranslatableString &description, const wxString &defaultPath,
    bool fixedWidth = false);
 

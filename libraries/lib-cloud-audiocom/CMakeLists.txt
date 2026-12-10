@@ -75,4 +75,4 @@ set ( DEFINES
       HAS_AUDIOCOM_UPLOAD=1
 )
 
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "" )
+wavacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "" )

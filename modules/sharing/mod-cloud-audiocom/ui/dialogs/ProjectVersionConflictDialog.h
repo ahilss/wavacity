@@ -26,7 +26,7 @@ class ProjectVersionConflictDialog final : public AudioComDialogBase
 {
 public:
    ProjectVersionConflictDialog(
-      const AudacityProject* project, ProjectVersionConflictDialogMode openMode);
+      const WavacityProject* project, ProjectVersionConflictDialogMode openMode);
 
    static DialogButtonIdentifier UseLocalIdentifier();
    static DialogButtonIdentifier UseRemoteIdentifier();

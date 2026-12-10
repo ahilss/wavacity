@@ -41,8 +41,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_UNDOMANAGER__
-#define __AUDACITY_UNDOMANAGER__
+#ifndef __WAVACITY_UNDOMANAGER__
+#define __WAVACITY_UNDOMANAGER__
 
 #include <functional>
 #include <memory>
@@ -77,7 +77,7 @@ struct UndoRedoMessage {
    const size_t begin = 0, end = 0;
 };
 
-class AudacityProject;
+class WavacityProject;
 
 //! Base class for extra information attached to undo/redo states
 class PROJECT_HISTORY_API UndoStateExtension {
@@ -85,10 +85,10 @@ public:
    virtual ~UndoStateExtension();
 
    //! Modify the project when undoing or redoing to some state in history
-   virtual void RestoreUndoRedoState(AudacityProject &project) = 0;
+   virtual void RestoreUndoRedoState(WavacityProject &project) = 0;
 
    //! Whether undo or redo is now permitted; default returns true
-   virtual bool CanUndoOrRedo(const AudacityProject &project);
+   virtual bool CanUndoOrRedo(const WavacityProject &project);
 };
 
 class PROJECT_HISTORY_API UndoRedoExtensionRegistry {
@@ -96,7 +96,7 @@ public:
    //! Type of function that produces an UndoStateExtension object when saving state of a project
    /*! Shared pointer allows easy sharing of unchanging parts of project state among history states */
    using Saver =
-      std::function<std::shared_ptr<UndoStateExtension>(AudacityProject&)>;
+      std::function<std::shared_ptr<UndoStateExtension>(WavacityProject&)>;
 
    //! Typically statically constructed
    struct PROJECT_HISTORY_API Entry {
@@ -154,11 +154,11 @@ class PROJECT_HISTORY_API UndoManager final
    , public std::enable_shared_from_this<UndoManager>
 {
  public:
-   static UndoManager &Get( AudacityProject &project );
-   static const UndoManager &Get( const AudacityProject &project );
+   static UndoManager &Get( WavacityProject &project );
+   static const UndoManager &Get( const WavacityProject &project );
 
    explicit
-   UndoManager( AudacityProject &project );
+   UndoManager( WavacityProject &project );
    ~UndoManager();
 
    UndoManager( const UndoManager& ) = delete;
@@ -216,7 +216,7 @@ class PROJECT_HISTORY_API UndoManager final
    void RemoveStateAt(int n);
    void AbandonRedo();
 
-   AudacityProject &mProject;
+   WavacityProject &mProject;
  
    int current;
    int saved;

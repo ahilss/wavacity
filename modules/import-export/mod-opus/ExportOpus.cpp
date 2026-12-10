@@ -380,7 +380,7 @@ class OpusExportProcessor final : public ExportProcessor
          {
             // As per OGG docs - stream serialno should be a random
             // number. It is used to stitch the streams, this doesn't
-            // matter much for Audacity
+            // matter much for Wavacity
             std::mt19937 gen(std::time(nullptr));
             ogg_stream_init(&stream, gen());
          }
@@ -454,7 +454,7 @@ public:
 
    ~OpusExportProcessor();
 
-   bool Initialize(AudacityProject& project,
+   bool Initialize(WavacityProject& project,
       const Parameters& parameters,
       const wxFileNameWrapper& filename,
       double t0, double t1, bool selectedOnly,
@@ -609,7 +609,7 @@ OpusExportProcessor::~OpusExportProcessor()
 }
 
 bool OpusExportProcessor::Initialize(
-   AudacityProject& project, const Parameters& parameters,
+   WavacityProject& project, const Parameters& parameters,
    const wxFileNameWrapper& fName, double t0, double t1, bool selectionOnly,
    double sampleRate, unsigned numChannels, MixerOptions::Downmix* mixerSpec,
    const Tags* metadata)

@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_FREQ_WINDOW__
-#define __AUDACITY_FREQ_WINDOW__
+#ifndef __WAVACITY_FREQ_WINDOW__
+#define __WAVACITY_FREQ_WINDOW__
 
 #include "PlotSpectrumBase.h"
 #include <vector>
@@ -25,12 +25,12 @@ class wxButton;
 class wxCheckBox;
 class wxChoice;
 
-class AudacityProject;
+class WavacityProject;
 class FrequencyPlotDialog;
 class FreqGauge;
 class RulerPanel;
 
-DECLARE_EXPORTED_EVENT_TYPE(AUDACITY_DLL_API, EVT_FREQWINDOW_RECALC, -1);
+DECLARE_EXPORTED_EVENT_TYPE(WAVACITY_DLL_API, EVT_FREQWINDOW_RECALC, -1);
 
 class FreqPlot final : public wxWindow
 {
@@ -58,7 +58,7 @@ class FrequencyPlotDialog final :
 {
 public:
    FrequencyPlotDialog(wxWindow *parent, wxWindowID id,
-              AudacityProject &project,
+              WavacityProject &project,
               const TranslatableString & title, const wxPoint & pos);
    virtual ~ FrequencyPlotDialog();
 

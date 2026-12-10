@@ -29,7 +29,7 @@
 
    The filter is applied using overlap/add of Hann windows.
 
-   Clone of the FFT Filter effect, no longer part of Audacity.
+   Clone of the FFT Filter effect, no longer part of Wavacity.
 
 *//*******************************************************************/
 #include "Equalization.h"

@@ -438,11 +438,11 @@ AttachedItem sAttachment1{
       // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
       // you would have to use "CompareAudio" here.)
       Command( wxT("SetTrackStatus"), XXO("Set Track Status..."),
-         CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+         CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
       Command( wxT("SetTrackAudio"), XXO("Set Track Audio..."),
-         CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+         CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
       Command( wxT("SetTrackVisuals"), XXO("Set Track Visuals..."),
-         CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() )
+         CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() )
    ),
    wxT("Optional/Extra/Part2/Scriptables1")
 };
@@ -453,7 +453,7 @@ AttachedItem sAttachment2{
    // (So if you did write "Compare Audio" for the PLUGIN_SYMBOL name, then
    // you would have to use "CompareAudio" here.)
    Command( wxT("SetTrack"), XXO("Set Track..."),
-      CommandDispatch::OnAudacityCommand, AudioIONotBusyFlag() ),
+      CommandDispatch::OnWavacityCommand, AudioIONotBusyFlag() ),
    wxT("Optional/Extra/Part2/Scriptables2")
 };
 }

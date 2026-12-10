@@ -101,7 +101,7 @@ TruncSilenceBase::TruncSilenceBase()
 
    SetLinearEffectFlag(false);
 
-   // This used to be changeable via the audacity.cfg/registry.  Doubtful that
+   // This used to be changeable via the wavacity.cfg/registry.  Doubtful that
    // was ever done.
    //
    // Original comment:

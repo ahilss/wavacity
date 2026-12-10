@@ -8,8 +8,8 @@ Audacity: A Digital Audio Editor
 Paul Licameli split from Track.cpp
 
 **********************************************************************/
-#ifndef __AUDACITY_SYNC_LOCK__
-#define __AUDACITY_SYNC_LOCK__
+#ifndef __WAVACITY_SYNC_LOCK__
+#define __WAVACITY_SYNC_LOCK__
 
 #include "Prefs.h"
 #include "Track.h" // for TrackIterRange
@@ -24,9 +24,9 @@ class TRACK_SELECTION_API SyncLockState final
    , public Observer::Publisher<SyncLockChangeMessage>
 {
 public:
-   static SyncLockState &Get( AudacityProject &project );
-   static const SyncLockState &Get( const AudacityProject &project );
-   explicit SyncLockState( AudacityProject &project );
+   static SyncLockState &Get( WavacityProject &project );
+   static const SyncLockState &Get( const WavacityProject &project );
+   explicit SyncLockState( WavacityProject &project );
    SyncLockState( const SyncLockState & ) = delete;
    SyncLockState &operator=( const SyncLockState & ) = delete;
 
@@ -34,7 +34,7 @@ public:
    void SetSyncLock(bool flag);
 
 private:
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    bool mIsSyncLocked{ false };
 };
 

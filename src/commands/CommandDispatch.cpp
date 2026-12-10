@@ -3,8 +3,8 @@
   Audacity: A Digital Audio Editor
 
   @file CommandDispatch.cpp
-  @brief implements functions HandleTextualCommand, DoAudacityCommand,
-    OnAudacityCommand
+  @brief implements functions HandleTextualCommand, DoWavacityCommand,
+    OnWavacityCommand
 
   Paul Licameli split from BatchCommands.cpp
 
@@ -53,11 +53,11 @@ bool CommandDispatch::HandleTextualCommand(
    return false;
 }
 
-/// DoAudacityCommand() takes a PluginID and executes the associated command.
+/// DoWavacityCommand() takes a PluginID and executes the associated command.
 ///
 /// At the moment flags are used only to indicate whether to prompt for
 /// parameters
-bool CommandDispatch::DoAudacityCommand(
+bool CommandDispatch::DoWavacityCommand(
    const PluginID & ID, const CommandContext & context, unsigned flags )
 {
    auto &project = context.project;
@@ -71,7 +71,7 @@ bool CommandDispatch::DoAudacityCommand(
 //    SelectAllIfNone();
    }
 
-   bool success = EffectAndCommandPluginManager::Get().DoAudacityCommand(ID,
+   bool success = EffectAndCommandPluginManager::Get().DoWavacityCommand(ID,
       context,
       (flags & EffectManager::kConfigured) == 0);
 
@@ -93,12 +93,12 @@ bool CommandDispatch::DoAudacityCommand(
    return true;
 }
 
-void CommandDispatch::OnAudacityCommand(const CommandContext & ctx)
+void CommandDispatch::OnWavacityCommand(const CommandContext & ctx)
 {
    // using GET in a log message for devs' eyes only
    wxLogDebug( "Command was: %s", ctx.parameter.GET());
    // Not configured, so prompt user.
-   CommandDispatch::DoAudacityCommand(
+   CommandDispatch::DoWavacityCommand(
       PluginManager::Get().GetByCommandIdentifier(ctx.parameter), ctx,
       EffectManager::kNone);
 }

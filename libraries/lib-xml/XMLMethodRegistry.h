@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_XML_METHOD_REGISTRY__
-#define __AUDACITY_XML_METHOD_REGISTRY__
+#ifndef __WAVACITY_XML_METHOD_REGISTRY__
+#define __WAVACITY_XML_METHOD_REGISTRY__
 
 #include <forward_list>
 #include <string>

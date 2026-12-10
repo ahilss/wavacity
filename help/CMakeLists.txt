@@ -14,7 +14,7 @@ endif()
 set( dst "${_DEST}/help/manual" )
 set( out "${CMAKE_BINARY_DIR}/help/manual/index.html" )
 
-set(manual_version "${AUDACITY_VERSION}.${AUDACITY_RELEASE}.${AUDACITY_REVISION}")
+set(manual_version "${WAVACITY_VERSION}.${WAVACITY_RELEASE}.${WAVACITY_REVISION}")
 
 add_custom_command(
    COMMENT
@@ -26,7 +26,7 @@ add_custom_command(
          -P "${CMAKE_SOURCE_DIR}/help/DownloadManual.cmake"
    COMMAND
       ${CMAKE_COMMAND}
-         -E tar "xf" "audacity-manual-${manual_version}.tar.gz"
+         -E tar "xf" "wavacity-manual-${manual_version}.tar.gz"
    COMMAND
       ${CMAKE_COMMAND} -E copy_directory "help/manual" "${dst}"
 
@@ -59,10 +59,10 @@ endif()
 if( NOT CMAKE_SYSTEM_NAME MATCHES "Darwin" )
    if( NOT "${CMAKE_GENERATOR}" MATCHES "Visual Studio*")
       install( DIRECTORY "${dst}" OPTIONAL
-               DESTINATION "${_DATADIR}/audacity/help" )
-      install( FILES "${_SRCDIR}/audacity.1"
+               DESTINATION "${_DATADIR}/wavacity/help" )
+      install( FILES "${_SRCDIR}/wavacity.1"
                DESTINATION "${_MANDIR}/man1" )
-      install( FILES "${_SRCDIR}/audacity.appdata.xml"
+      install( FILES "${_SRCDIR}/wavacity.appdata.xml"
                DESTINATION "${_DATADIR}/metainfo" )
    endif()
 endif()

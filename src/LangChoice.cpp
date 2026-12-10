@@ -10,7 +10,7 @@
 
 \class LangChoiceDialog
 \brief A dialog used (at start up) to present the user with a choice
-of languages for Audacity.
+of languages for Wavacity.
 
 *//*******************************************************************/
 #include "LangChoice.h"
@@ -22,7 +22,7 @@ of languages for Audacity.
 
 #include "Languages.h"
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "wxPanelWrapper.h"
 
 class LangChoiceDialog final : public wxDialogWrapper {
@@ -51,8 +51,8 @@ wxString ChooseLanguage(wxWindow *parent)
    wxString returnVal;
 
    /* i18n-hint: Title on a dialog indicating that this is the first
-    * time Audacity has been run. */
-   LangChoiceDialog dlog(parent, -1, XO("Audacity First Run"));
+    * time Wavacity has been run. */
+   LangChoiceDialog dlog(parent, -1, XO("Wavacity First Run"));
    dlog.CentreOnParent();
    dlog.ShowModal();
    returnVal = dlog.GetLang();
@@ -70,7 +70,7 @@ LangChoiceDialog::LangChoiceDialog(wxWindow * parent,
    wxDialogWrapper(parent, id, title)
 {
    SetName();
-   const auto &paths = FileNames::AudacityPathList();
+   const auto &paths = FileNames::WavacityPathList();
    Languages::GetLanguages(paths, mLangCodes, mLangNames);
    int lang = make_iterator_range( mLangCodes )
       .index( Languages::GetSystemLanguageCode(paths) );
@@ -82,7 +82,7 @@ LangChoiceDialog::LangChoiceDialog(wxWindow * parent,
       S.StartHorizontalLay();
       {
          S.SetBorder(15);
-         mChoice = S.AddChoice(XXO("Choose Language for Audacity to use:"),
+         mChoice = S.AddChoice(XXO("Choose Language for Wavacity to use:"),
             mLangNames,
             lang);
       }
@@ -102,7 +102,7 @@ void LangChoiceDialog::OnOk(wxCommandEvent & WXUNUSED(event))
    mLang = mLangCodes[ndx];
 
    auto slang =
-      Languages::GetSystemLanguageCode(FileNames::AudacityPathList());
+      Languages::GetSystemLanguageCode(FileNames::WavacityPathList());
    int sndx = make_iterator_range( mLangCodes ).index( slang );
    wxString sname;
 
@@ -124,7 +124,7 @@ void LangChoiceDialog::OnOk(wxCommandEvent & WXUNUSED(event))
                  mLang,
                  sname,
                  slang);
-      if ( wxNO == AudacityMessageBox( msg, XO("Confirm"), wxYES_NO ) ) {
+      if ( wxNO == WavacityMessageBox( msg, XO("Confirm"), wxYES_NO ) ) {
          return;
       }
    }

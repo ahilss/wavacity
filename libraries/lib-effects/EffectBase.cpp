@@ -13,7 +13,7 @@
 *******************************************************************//**
 
 \class EffectBase
-\brief Base class for many of the effects in Audacity.
+\brief Base class for many of the effects in Wavacity.
 
 *//*******************************************************************/
 #include "EffectBase.h"
@@ -156,7 +156,7 @@ bool EffectBase::DoEffect(EffectSettings &settings,
 
    auto apply = [this, &selectedRegion, flags](
       EffectInstanceEx &instance, EffectSettings &current) {
-      auto &project = *const_cast<AudacityProject *>(FindProject());
+      auto &project = *const_cast<WavacityProject *>(FindProject());
       TransactionScope transaction(project, "Effect");
       auto restoreFlags = valueRestorer(mUIFlags, flags);
       bool applied = true;
@@ -230,7 +230,7 @@ void EffectBase::SetPreviewFullSelectionFlag(bool previewDurationFlag)
    mPreviewFullSelection = previewDurationFlag;
 }
 
-const AudacityProject *EffectBase::FindProject() const
+const WavacityProject *EffectBase::FindProject() const
 {
    if (!inputTracks())
       return nullptr;

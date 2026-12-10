@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LINEAR_UPDATER__
-#define __AUDACITY_LINEAR_UPDATER__
+#ifndef __WAVACITY_LINEAR_UPDATER__
+#define __WAVACITY_LINEAR_UPDATER__
 
 #include "GeneratedUpdater.h"
 

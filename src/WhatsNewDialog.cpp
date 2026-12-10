@@ -70,7 +70,7 @@ const char* WhatsNewURL = "https://youtu.be/QYM3TWf_G38?utm_source=au-app-au4-vi
 const char* ChangeLogURL = "https://support.audacityteam.org/additional-resources/changelog";
 const char* PromoURL = "https://audacityteam.org/audacitypromo";
 const char* AudioComURL = "https://audio.com/audacity/auth/sign-in?mtm_campaign=audacitydesktop&mtm_content=app_launch_popup";
-const char* AudacitySurveyURL = "https://audacityteam.org/survey";
+const char* WavacitySurveyURL = "https://audacityteam.org/survey";
 const char* AudacityMerchStoreURL = "https://audacity-shop.fourthwall.com/en-gbp/?utm_source=au-app-merch-store&utm_medium=merch-25y&utm_campaign=au-app-welcome-au-app-merch-store-merch-25y&utm_id=au-app-welcome";
 const char* MuseHubURL = "https://www.musehub.com/plugin/soap-voice-cleaner?utm_medium=Referral&utm_source=au&utm_campaign=MH_WW_REF_AU_DESKTOP_ALL_170826_crosslink&utm_content=welcome_screen";
 
@@ -87,7 +87,7 @@ constexpr auto WindowWidth = 812;
 
 }
 AttachedWindows::RegisteredFactory sWhatsNewWindow{
-   []( AudacityProject &project ) -> wxWeakRef< wxWindow > {
+   []( WavacityProject &project ) -> wxWeakRef< wxWindow > {
       auto &window = GetProjectFrame(project);
       return safenew WhatsNewDialog(&window, wxID_ANY);
    }
@@ -109,7 +109,7 @@ BEGIN_EVENT_TABLE(WhatsNewDialog, wxDialogWrapper)
 END_EVENT_TABLE()
 
 WhatsNewDialog::WhatsNewDialog(wxWindow* parent, wxWindowID id)
-   : wxDialogWrapper(parent, id, XO("Welcome to Audacity!"))
+   : wxDialogWrapper(parent, id, XO("Welcome to Wavacity!"))
 {
 
    SetSize(FromDIP(wxSize(WindowWidth, WindowHeight)));
@@ -122,7 +122,7 @@ WhatsNewDialog::WhatsNewDialog(wxWindow* parent, wxWindowID id)
 
 WhatsNewDialog::~WhatsNewDialog() = default;
 
-void WhatsNewDialog::Show(AudacityProject& project)
+void WhatsNewDialog::Show(WavacityProject& project)
 {
    auto dialog = &GetAttachedWindows(project)
       .Get<WhatsNewDialog>(sWhatsNewWindow);
@@ -185,7 +185,7 @@ void WhatsNewDialog::Populate(ShuttleGui& S)
          : AudioDotComPromoLight_png_len;
 
       snapshots.push_back(CarouselSnapshot(
-         XXO("Complete your Audacity cloud setup with audio.com"),
+         XXO("Complete your Wavacity cloud setup with audio.com"),
          makeBitmap(audioDotComData, audioDotComLen),
          displayLoginDialog,
          XXO("Continue"),
@@ -219,9 +219,9 @@ void WhatsNewDialog::Populate(ShuttleGui& S)
    }
 
    snapshots.push_back(CarouselSnapshot(
-      XXO("Help us decide the future of Audacity"),
+      XXO("Help us decide the future of Wavacity"),
       makeBitmap(AudacityFeatureSurvey_png, AudacityFeatureSurvey_png_len),
-      AudacitySurveyURL,
+      WavacitySurveyURL,
       XXO("Take part in survey"),
       XXO("")
    ));

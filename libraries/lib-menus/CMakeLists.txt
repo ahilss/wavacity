@@ -29,5 +29,5 @@ set( LIBRARIES
    lib-project-history-interface
 )
 
-audacity_library(lib-menus "${SOURCES}" "${LIBRARIES}"
+wavacity_library(lib-menus "${SOURCES}" "${LIBRARIES}"
    "" "" )

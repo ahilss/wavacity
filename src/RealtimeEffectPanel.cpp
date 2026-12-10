@@ -63,7 +63,7 @@ namespace
 {
 
    void ToggleUi(
-      AudacityProject& project, RealtimeEffectState& state, wxString sourceName)
+      WavacityProject& project, RealtimeEffectState& state, wxString sourceName)
    {
       const auto ID = state.GetID();
       const auto effectPlugin = EffectManager::Get().GetEffect(ID);
@@ -133,7 +133,7 @@ namespace
    public:
 
       static void PickEffect(
-         AudacityProject& project,
+         WavacityProject& project,
          wxWindow* parent,
          const wxString& selectedEffectID,
          std::function<void(const wxString&)> choose)
@@ -183,7 +183,7 @@ namespace
          return helper;
       }
 
-      void Populate(AudacityProject& project, Visitor<Traits>& visitor)
+      void Populate(WavacityProject& project, Visitor<Traits>& visitor)
       {
          auto cachedMenuItem = GetMenuItem();
          if(!cachedMenuItem)
@@ -295,7 +295,7 @@ namespace
          RealtimeEffectList::Get(track), [&](auto& ui) { ui.SetTargetName(name); });
    }
 
-   void UpdateRealtimeEffectUIData(const AudacityProject& project)
+   void UpdateRealtimeEffectUIData(const WavacityProject& project)
    {
       const auto& name = project.GetProjectName();
       VisitRealtimeEffectStateUIs(
@@ -303,7 +303,7 @@ namespace
       );
    }
 
-   void ReopenRealtimeEffectUIData(AudacityProject& project, SampleTrack& track)
+   void ReopenRealtimeEffectUIData(WavacityProject& project, SampleTrack& track)
    {
       VisitRealtimeEffectStateUIs(
          RealtimeEffectList::Get(track),
@@ -471,7 +471,7 @@ namespace
    //UI control that represents individual effect from the effect list
    class RealtimeEffectControl : public ListNavigationEnabled<MovableControl>
    {
-      wxWeakRef<AudacityProject> mProject;
+      wxWeakRef<WavacityProject> mProject;
       std::shared_ptr<EffectListUIDelegate> mDelegate;
       //std::shared_ptr<SampleTrack> mTrack;
       std::shared_ptr<RealtimeEffectState> mEffectState;
@@ -580,7 +580,7 @@ namespace
 #endif
       }
 
-      void SetEffect(AudacityProject& project,
+      void SetEffect(WavacityProject& project,
                      const std::shared_ptr<EffectListUIDelegate>& delegate,
                      const std::shared_ptr<RealtimeEffectState> &pState)
       {
@@ -782,7 +782,7 @@ class ProjectEffectListDelegate final
    std::shared_ptr<RealtimeEffectList> mEffectList;
 public:
 
-   ProjectEffectListDelegate(AudacityProject& project)
+   ProjectEffectListDelegate(WavacityProject& project)
    {
       mEffectList = RealtimeEffectList::Get(project).shared_from_this();
       UpdateRealtimeEffectUIData(project);
@@ -807,7 +807,7 @@ public:
 class RealtimeEffectListWindow
    : public wxScrolledWindow
 {
-   wxWeakRef<AudacityProject> mProject;
+   wxWeakRef<WavacityProject> mProject;
    AButton* mAddEffect{nullptr};
    wxWindow* mEffectListContainer{nullptr};
    wxWindow* mFooter{nullptr};
@@ -1050,7 +1050,7 @@ public:
       ReloadEffectsList();
    }
 
-   void SetDelegate(AudacityProject& project, const std::shared_ptr<EffectListUIDelegate>& delegate)
+   void SetDelegate(WavacityProject& project, const std::shared_ptr<EffectListUIDelegate>& delegate)
    {
       mEffectListItemMovedSubscription.Reset();
 
@@ -1170,9 +1170,9 @@ public:
 
 struct RealtimeEffectPanel::PrefsListenerHelper : PrefsListener
 {
-   AudacityProject& mProject;
+   WavacityProject& mProject;
 
-   explicit PrefsListenerHelper(AudacityProject& project)
+   explicit PrefsListenerHelper(WavacityProject& project)
        : mProject { project }
    {}
 
@@ -1186,7 +1186,7 @@ struct RealtimeEffectPanel::PrefsListenerHelper : PrefsListener
 
 namespace {
 AttachedWindows::RegisteredFactory sKey{
-[](AudacityProject &project) -> wxWeakRef<wxWindow> {
+[](WavacityProject &project) -> wxWeakRef<wxWindow> {
    constexpr auto EffectsPanelMinWidth { 255 };
 
    const auto pProjectWindow = &ProjectWindow::Get(project);
@@ -1207,19 +1207,19 @@ AttachedWindows::RegisteredFactory sKey{
 };
 }
 
-RealtimeEffectPanel &RealtimeEffectPanel::Get(AudacityProject &project)
+RealtimeEffectPanel &RealtimeEffectPanel::Get(WavacityProject &project)
 {
    return GetAttachedWindows(project).Get<RealtimeEffectPanel>(sKey);
 }
 
 const RealtimeEffectPanel &
-RealtimeEffectPanel::Get(const AudacityProject &project)
+RealtimeEffectPanel::Get(const WavacityProject &project)
 {
-   return Get(const_cast<AudacityProject &>(project));
+   return Get(const_cast<WavacityProject &>(project));
 }
 
 RealtimeEffectPanel::RealtimeEffectPanel(
-   AudacityProject& project, wxWindow* parent, wxWindowID id, const wxPoint& pos,
+   WavacityProject& project, wxWindow* parent, wxWindowID id, const wxPoint& pos,
    const wxSize& size,
    long style, const wxString& name)
       : wxSplitterWindow(parent, id, pos, size, style, name)

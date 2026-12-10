@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VST_EFFECT_BASE__
-#define __AUDACITY_VST_EFFECT_BASE__
+#ifndef __WAVACITY_VST_EFFECT_BASE__
+#define __WAVACITY_VST_EFFECT_BASE__
 
 #include "VSTWrapper.h"
 #include "PerTrackEffect.h"
@@ -21,7 +21,7 @@
    developed by Steinberg GmbH */
 #define VSTPLUGINTYPE XO("VST")
 
-#define audacityVSTID CCONST('a', 'u', 'D', 'y');
+#define wavacityVSTID CCONST('a', 'u', 'D', 'y');
 
 class VST_API VSTEffectBase
    : public VSTWrapper

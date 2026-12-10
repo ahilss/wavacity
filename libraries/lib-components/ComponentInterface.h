@@ -39,8 +39,8 @@
    
 **********************************************************************/
 
-#ifndef __AUDACITY_COMPONENT_INTERFACE_H__
-#define __AUDACITY_COMPONENT_INTERFACE_H__
+#ifndef __WAVACITY_COMPONENT_INTERFACE_H__
+#define __WAVACITY_COMPONENT_INTERFACE_H__
 
 #include "Identifier.h"
 #include "Internat.h"
@@ -65,7 +65,7 @@ public:
    virtual PluginPath GetPath() const = 0;
 
    // The internal string persists in configuration files
-   // So config compatibility will break if it is changed across Audacity versions
+   // So config compatibility will break if it is changed across Wavacity versions
    virtual ComponentInterfaceSymbol GetSymbol() const = 0;
 
    virtual VendorSymbol GetVendor() const = 0;
@@ -80,4 +80,4 @@ public:
    TranslatableString GetName() const;
 };
 
-#endif // __AUDACITY_IDENTINTERFACE_H__
+#endif // __WAVACITY_IDENTINTERFACE_H__

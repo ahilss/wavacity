@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_NORMALIZE__
-#define __AUDACITY_EFFECT_NORMALIZE__
+#ifndef __WAVACITY_EFFECT_NORMALIZE__
+#define __WAVACITY_EFFECT_NORMALIZE__
 
 #include "NormalizeBase.h"
 #include "StatefulEffectUIServices.h"

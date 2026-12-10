@@ -15,4 +15,4 @@ if ( ${_OPT}has_audiocom_upload)
    )
 endif()
 
-audacity_module_subdirectory("${MODULES}")
+wavacity_module_subdirectory("${MODULES}")

@@ -45,29 +45,29 @@ Paul Licameli split from ProjectManager.cpp
 #include "tracks/ui/Scrubbing.h"
 #include "tracks/ui/ChannelView.h"
 #include "widgets/MeterPanelBase.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 
-static AudacityProject::AttachedObjects::RegisteredFactory
+static WavacityProject::AttachedObjects::RegisteredFactory
 sProjectAudioManagerKey {
-   []( AudacityProject &project ) {
+   []( WavacityProject &project ) {
       return std::make_shared< ProjectAudioManager >( project );
    }
 };
 
-ProjectAudioManager &ProjectAudioManager::Get( AudacityProject &project )
+ProjectAudioManager &ProjectAudioManager::Get( WavacityProject &project )
 {
    return project.AttachedObjects::Get< ProjectAudioManager >(
       sProjectAudioManagerKey );
 }
 
 const ProjectAudioManager &ProjectAudioManager::Get(
-   const AudacityProject &project )
+   const WavacityProject &project )
 {
-   return Get( const_cast< AudacityProject & >( project ) );
+   return Get( const_cast< WavacityProject & >( project ) );
 }
 
-ProjectAudioManager::ProjectAudioManager( AudacityProject &project )
+ProjectAudioManager::ProjectAudioManager( WavacityProject &project )
    : mProject{ project }
 {
    static ProjectStatus::RegisteredStatusWidthFunction
@@ -89,7 +89,7 @@ static TranslatableString FormatRate( int rate )
 }
 
 auto ProjectAudioManager::StatusWidthFunction(
-   const AudacityProject &project, StatusBarField field )
+   const WavacityProject &project, StatusBarField field )
    -> ProjectStatus::StatusWidthResult
 {
    if ( field == RateStatusBarField() ) {
@@ -331,7 +331,7 @@ int ProjectAudioManager::PlayPlayRegion(const SelectedRegion &selectedRegion,
    if (cutpreview && t0==t1)
       return -1; /* msmeyer: makes no sense */
 
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
 
    auto &tracks = TrackList::Get(*p);
 
@@ -478,7 +478,7 @@ void ProjectAudioManager::PlayCurrentRegion(bool newDefault /* = false */,
    if ( !canStop )
       return;
 
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
 
    {
 
@@ -501,7 +501,7 @@ void ProjectAudioManager::PlayCurrentRegion(bool newDefault /* = false */,
 
 void ProjectAudioManager::Stop(bool stopStream /* = true*/)
 {
-   AudacityProject *project = &mProject;
+   WavacityProject *project = &mProject;
    auto &projectAudioManager = *this;
    bool canStop = projectAudioManager.CanStopAudioStream();
 
@@ -560,7 +560,7 @@ void ProjectAudioManager::Stop(bool stopStream /* = true*/)
 
 
 WritableSampleTrackArray ProjectAudioManager::ChooseExistingRecordingTracks(
-   AudacityProject &proj, bool selectedOnly, double targetRate)
+   WavacityProject &proj, bool selectedOnly, double targetRate)
 {
    auto p = &proj;
    size_t recordingChannels = std::max(0, AudioIORecordChannels.Read());
@@ -641,7 +641,7 @@ void ProjectAudioManager::OnRecord(bool altAppearance)
    const bool appendRecord = (altAppearance == bPreferNewTrack);
 
    // Code from CommandHandler start...
-   AudacityProject *p = &mProject;
+   WavacityProject *p = &mProject;
 
    if (p) {
       const auto &selectedRegion = ViewInfo::Get( *p ).selectedRegion;
@@ -662,7 +662,7 @@ void ProjectAudioManager::OnRecord(bool altAppearance)
       const bool allSameRate{ selectedTracks.allSameRate };
 
       if (!allSameRate) {
-         AudacityMessageBox(XO("The tracks selected "
+         WavacityMessageBox(XO("The tracks selected "
             "for recording must all have the same sampling rate"),
             XO("Mismatched Sampling Rates"),
             wxICON_ERROR | wxCENTRE);
@@ -682,9 +682,9 @@ void ProjectAudioManager::OnRecord(bool altAppearance)
          }
          else {
             if (anySelected && rateOfSelected != options.rate) {
-               AudacityMessageBox(XO(
+               WavacityMessageBox(XO(
                   "Too few tracks are selected for recording at this sample rate.\n"
-                  "(Audacity requires two channels at the same sample rate for\n"
+                  "(Wavacity requires two channels at the same sample rate for\n"
                   "each stereo track)"),
                   XO("Too Few Compatible Tracks Selected"),
                   wxICON_ERROR | wxCENTRE);
@@ -755,7 +755,7 @@ bool ProjectAudioManager::UseDuplex()
    return duplex;
 }
 
-bool ProjectAudioManager::DoRecord(AudacityProject &project,
+bool ProjectAudioManager::DoRecord(WavacityProject &project,
    const TransportSequences &sequences,
    double t0, double t1,
    bool altAppearance,
@@ -1196,7 +1196,7 @@ bool ProjectAudioManager::CanStopAudioStream() const
 
 const ReservedCommandFlag&
    CanStopAudioStreamFlag(){ static ReservedCommandFlag flag{
-      [](const AudacityProject &project){
+      [](const WavacityProject &project){
          auto &projectAudioManager = ProjectAudioManager::Get( project );
          bool canStop = projectAudioManager.CanStopAudioStream();
          return canStop;
@@ -1205,7 +1205,7 @@ const ReservedCommandFlag&
 
 //! Install an implementation in a library hook
 static ProjectAudioIO::DefaultOptions::Scope sScope {
-[](AudacityProject &project, bool newDefault) -> AudioIOStartStreamOptions {
+[](WavacityProject &project, bool newDefault) -> AudioIOStartStreamOptions {
    //! Invoke the library default implemantation directly bypassing the hook
    auto options = ProjectAudioIO::DefaultOptionsFactory(project, newDefault);
 
@@ -1235,7 +1235,7 @@ static ProjectAudioIO::DefaultOptions::Scope sScope {
 } };
 
 AudioIOStartStreamOptions
-DefaultSpeedPlayOptions( AudacityProject &project )
+DefaultSpeedPlayOptions( WavacityProject &project )
 {
    auto result = ProjectAudioIO::GetDefaultOptions( project );
    auto gAudioIO = AudioIO::Get();
@@ -1327,9 +1327,9 @@ void ProjectAudioManager::DoPlayStopSelect()
 static RegisteredMenuItemEnabler stopIfPaused{{
    []{ return PausedFlag(); },
    []{ return AudioIONotBusyFlag(); },
-   []( const AudacityProject &project ){
+   []( const WavacityProject &project ){
       return CommandManager::Get( project ).mStopIfWasPaused; },
-   []( AudacityProject &project, CommandFlag ){
+   []( WavacityProject &project, CommandFlag ){
       if ( CommandManager::Get( project ).mStopIfWasPaused )
          ProjectAudioManager::Get( project ).StopIfPaused();
    }
@@ -1338,7 +1338,7 @@ static RegisteredMenuItemEnabler stopIfPaused{{
 // GetSelectedProperties collects information about
 // currently selected audio tracks
 PropertiesOfSelected
-GetPropertiesOfSelected(const AudacityProject &proj)
+GetPropertiesOfSelected(const WavacityProject &proj)
 {
    double rateOfSelection{ RATE_NOT_SELECTED };
 

@@ -9,8 +9,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CLIENT_DATA__
-#define __AUDACITY_CLIENT_DATA__
+#ifndef __WAVACITY_CLIENT_DATA__
+#define __WAVACITY_CLIENT_DATA__
 
 #include "ClientDataHelpers.h"
 

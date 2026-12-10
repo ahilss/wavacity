@@ -90,8 +90,8 @@ MemoryStream ProjectSerializer::mDict;
 TranslatableString ProjectSerializer::FailureMessage( const FilePath &/*filePath*/ )
 {
    return 
-XO("This recovery file was saved by Audacity 2.3.0 or before.\n"
-   "You need to run that version of Audacity to recover the project." );
+XO("This recovery file was saved by Wavacity 2.3.0 or before.\n"
+   "You need to run that version of Wavacity to recover the project." );
 }
 
 namespace

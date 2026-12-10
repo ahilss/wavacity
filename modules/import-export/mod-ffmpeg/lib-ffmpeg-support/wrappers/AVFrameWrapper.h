@@ -56,7 +56,7 @@ public:
 
    virtual int GetKeyFrame() const noexcept = 0;
 
-   virtual AudacityAVRational GetSampleAspectRatio() const noexcept = 0;
+   virtual WavacityAVRational GetSampleAspectRatio() const noexcept = 0;
    virtual int64_t GetPresentationTimestamp() const noexcept = 0;
    virtual int64_t GetPacketPresentationTimestamp() const noexcept = 0;
    virtual int64_t GetPacketDecompressionTimestamp() const noexcept = 0;

@@ -51,8 +51,8 @@ void EQCurveReader::LoadCurves(const wxString &fileName, bool append)
    //
    // LLL:  Wouldn't you know that as of WX 2.6.2, there is a conflict
    //       between wxStandardPaths and wxConfig under Linux.  The latter
-   //       creates a normal file as "$HOME/.audacity", while the former
-   //       expects the ".audacity" portion to be a directory.
+   //       creates a normal file as "$HOME/.wavacity", while the former
+   //       expects the ".wavacity" portion to be a directory.
    // MJS:  I don't know what the above means, or if I have broken it.
    wxFileName fn;
 
@@ -131,7 +131,7 @@ void EQCurveReader::LoadCurves(const wxString &fileName, bool append)
 }
 
 //
-// Update presets to match Audacity version.
+// Update presets to match Wavacity version.
 //
 void EQCurveReader::UpdateDefaultCurves(bool updateAll /* false */)
 {
@@ -288,8 +288,8 @@ void EQCurveWriter::SaveCurves(const wxString &fileName)
       //
       // LLL:  Wouldn't you know that as of WX 2.6.2, there is a conflict
       //       between wxStandardPaths and wxConfig under Linux.  The latter
-      //       creates a normal file as "$HOME/.audacity", while the former
-      //       expects the ".audacity" portion to be a directory.
+      //       creates a normal file as "$HOME/.wavacity", while the former
+      //       expects the ".wavacity" portion to be a directory.
       fn = wxFileName( FileNames::DataDir(), wxT("EQCurves.xml") );
 
       // If the directory doesn't exist...

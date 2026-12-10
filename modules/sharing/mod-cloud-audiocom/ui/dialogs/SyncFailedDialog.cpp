@@ -21,18 +21,18 @@ const auto MessageAuthorizationFailed =
 const auto MessageExpired =
    XO("You tried to access a project that has expired.");
 const auto MessageConnectionFailed =
-   XO("Audacity had trouble connecting to the server.");
+   XO("Wavacity had trouble connecting to the server.");
 const auto MessageTooLarge = XO(
    "The project is too large to upload. Please save it to your computer instead.");
 const auto MessageForbidden = XO("You don't have access to this project.");
 const auto MessageNotFound  = XO("The project could not be found.");
 const auto MessageUnexpectedResponse =
-   XO("The server responded with something Audacity could not understand.");
+   XO("The server responded with something Wavacity could not understand.");
 const auto MessageInternalClientError =
-   XO("Audacity encountered an internal error.");
+   XO("Wavacity encountered an internal error.");
 const auto MessageInternalServerError =
    XO("Audio.com encountered an internal error.");
-const auto MessageUnknownError = XO("Audacity encountered an unknown error.");
+const auto MessageUnknownError = XO("Wavacity encountered an unknown error.");
 
 TranslatableString GetMessage(const CloudSyncError& error)
 {
@@ -126,7 +126,7 @@ void SyncFailedDialog::OnSave(const ResponseResult& error)
 }
 
 SyncFailedDialog::SyncFailedDialog(
-   const AudacityProject* project, const TranslatableString& message,
+   const WavacityProject* project, const TranslatableString& message,
    const std::string& log, DialogMode dialogMode)
     : AudioComDialogBase { project, {}, dialogMode }
 {

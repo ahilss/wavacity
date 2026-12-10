@@ -9,8 +9,8 @@
  Paul Licameli
  
  **********************************************************************/
-#ifndef __AUDACITY_COMPOSITE__
-#define __AUDACITY_COMPOSITE__
+#ifndef __WAVACITY_COMPOSITE__
+#define __WAVACITY_COMPOSITE__
 
 #include <algorithm>
 #include <cassert>

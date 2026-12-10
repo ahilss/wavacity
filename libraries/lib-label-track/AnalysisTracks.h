@@ -10,8 +10,8 @@
   Paul Licameli split from Effect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_ANALYSIS_TRACKS__
-#define __AUDACITY_ANALYSIS_TRACKS__
+#ifndef __WAVACITY_ANALYSIS_TRACKS__
+#define __WAVACITY_ANALYSIS_TRACKS__
 
 #include <wx/string.h>
 #include <memory>

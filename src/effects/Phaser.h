@@ -13,8 +13,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_PHASER__
-#define __AUDACITY_EFFECT_PHASER__
+#ifndef __WAVACITY_EFFECT_PHASER__
+#define __WAVACITY_EFFECT_PHASER__
 
 #include "PhaserBase.h"
 #include "StatelessPerTrackEffect.h"

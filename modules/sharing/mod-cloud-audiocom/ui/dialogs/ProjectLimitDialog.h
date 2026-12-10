@@ -17,7 +17,7 @@ namespace audacity::cloud::audiocom::sync
 class ProjectLimitDialog final : public AudioComDialogBase
 {
 public:
-   ProjectLimitDialog(const AudacityProject* project);
+   ProjectLimitDialog(const WavacityProject* project);
 
    static DialogButtonIdentifier SaveLocallyButtonIdentifier();
    static DialogButtonIdentifier VisitAudioComIdentifier();

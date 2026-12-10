@@ -32,10 +32,10 @@ public:
       mFFmpeg.av_init_packet(mAVPacket);
    }
 
-   AudacityAVBufferRef* GetBuf() const noexcept override
+   WavacityAVBufferRef* GetBuf() const noexcept override
    {
       if (mAVPacket != nullptr)
-         return reinterpret_cast<AudacityAVBufferRef*>(mAVPacket->buf);
+         return reinterpret_cast<WavacityAVBufferRef*>(mAVPacket->buf);
 
       return {};
    }
@@ -178,7 +178,7 @@ public:
       return std::move(copy);
    }
 
-   void RescalePresentationTimestamp(AudacityAVRational bq, AudacityAVRational cq)
+   void RescalePresentationTimestamp(WavacityAVRational bq, WavacityAVRational cq)
    noexcept override
    {
       if (mAVPacket == nullptr)
@@ -186,7 +186,7 @@ public:
 
       mFFmpeg.av_rescale_q(mAVPacket->pts, { bq.num, bq.den }, { cq.num, cq.den });
    }
-   void RescaleDecompressionTimestamp(AudacityAVRational bq, AudacityAVRational cq)
+   void RescaleDecompressionTimestamp(WavacityAVRational bq, WavacityAVRational cq)
    noexcept override
    {
       if (mAVPacket == nullptr)
@@ -194,7 +194,7 @@ public:
 
       mFFmpeg.av_rescale_q(mAVPacket->dts, { bq.num, bq.den }, { cq.num, cq.den });
    }
-   void RescaleDuration(AudacityAVRational bq, AudacityAVRational cq)
+   void RescaleDuration(WavacityAVRational bq, WavacityAVRational cq)
    noexcept override
    {
       if (mAVPacket == nullptr)

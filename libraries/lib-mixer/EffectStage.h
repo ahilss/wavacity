@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_STAGE__
-#define __AUDACITY_EFFECT_STAGE__
+#ifndef __WAVACITY_EFFECT_STAGE__
+#define __WAVACITY_EFFECT_STAGE__
 
 #include "AudioGraphSource.h" // to inherit
 #include "EffectInterface.h"

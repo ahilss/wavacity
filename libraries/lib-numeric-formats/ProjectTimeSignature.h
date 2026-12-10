@@ -13,7 +13,7 @@
 #include "ClientData.h"
 #include "Observer.h"
 
-class AudacityProject;
+class WavacityProject;
 
 struct TimeSignatureChangedMessage final
 {
@@ -27,8 +27,8 @@ class NUMERIC_FORMATS_API ProjectTimeSignature final :
     public Observer::Publisher<TimeSignatureChangedMessage>
 {
 public:
-   static ProjectTimeSignature& Get(AudacityProject& project);
-   static const ProjectTimeSignature& Get(const AudacityProject& project);
+   static ProjectTimeSignature& Get(WavacityProject& project);
+   static const ProjectTimeSignature& Get(const WavacityProject& project);
 
    ProjectTimeSignature();
    ~ProjectTimeSignature() override;

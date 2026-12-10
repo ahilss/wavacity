@@ -39,7 +39,7 @@ capture the more lengthy output from some commands.
 GUIProgressTarget::~GUIProgressTarget() = default;
 #endif
 
-class AUDACITY_DLL_API LongMessageDialog /* not final */ : public wxDialogWrapper
+class WAVACITY_DLL_API LongMessageDialog /* not final */ : public wxDialogWrapper
 {
 public:
    // constructors and destructors

@@ -9,10 +9,10 @@ Very much not toolkit-neutral!
 set( SOURCES
    AccessibilityUtils.cpp
    AccessibilityUtils.h
-   AudacityTextEntryDialog.cpp
-   AudacityTextEntryDialog.h
-   AudacityDontAskAgainMessageDialog.cpp
-   AudacityDontAskAgainMessageDialog.h
+   WavacityTextEntryDialog.cpp
+   WavacityTextEntryDialog.h
+   WavacityDontAskAgainMessageDialog.cpp
+   WavacityDontAskAgainMessageDialog.h
    SpinControl.cpp
    SpinControl.h
    FileDialog/FileDialog.cpp
@@ -55,7 +55,7 @@ set( LIBRARIES
    wxwidgets::wxwidgets
 )
 
-audacity_library( lib-wx-wrappers "${SOURCES}" "${LIBRARIES}"
+wavacity_library( lib-wx-wrappers "${SOURCES}" "${LIBRARIES}"
    ""
    "$<$<AND:$<NOT:$<BOOL:${WASM}>>,$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,NetBSD,CYGWIN>>:PkgConfig::GTK>"
 )

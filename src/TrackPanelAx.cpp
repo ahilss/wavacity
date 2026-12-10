@@ -277,7 +277,7 @@ wxAccStatus TrackPanelAx::GetLocation( wxRect& rect, int elementId )
       }
 
       rect = mFinder ? mFinder( *t ) : wxRect{};
-      // Inflate the screen reader's rectangle so it overpaints Audacity's own
+      // Inflate the screen reader's rectangle so it overpaints Wavacity's own
       // yellow focus rectangle.
 #ifdef __WXMAC__
       const int dx = 2;

@@ -12,8 +12,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_EDITOR__
-#define __AUDACITY_LV2_EDITOR__
+#ifndef __WAVACITY_LV2_EDITOR__
+#define __WAVACITY_LV2_EDITOR__
 
 #if USE_LV2
 

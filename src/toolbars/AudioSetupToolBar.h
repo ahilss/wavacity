@@ -7,8 +7,8 @@
   K. Soze
 
   **********************************************************************/
-#ifndef __AUDACITY_AUDIO_SETUP_TOOLBAR__
-#define __AUDACITY_AUDIO_SETUP_TOOLBAR__
+#ifndef __WAVACITY_AUDIO_SETUP_TOOLBAR__
+#define __WAVACITY_AUDIO_SETUP_TOOLBAR__
 
 #include <optional>
 #include <vector>
@@ -30,11 +30,11 @@ class AudioSetupToolBar final : public ToolBar {
  public:
    static Identifier ID();
 
-   explicit AudioSetupToolBar( AudacityProject &project );
+   explicit AudioSetupToolBar( WavacityProject &project );
    virtual ~AudioSetupToolBar();
 
-   static AudioSetupToolBar &Get( AudacityProject &project );
-   static const AudioSetupToolBar &Get( const AudacityProject &project );
+   static AudioSetupToolBar &Get( WavacityProject &project );
+   static const AudioSetupToolBar &Get( const WavacityProject &project );
 
    bool ShownByDefault() const override;
    void Create(wxWindow * parent) override;

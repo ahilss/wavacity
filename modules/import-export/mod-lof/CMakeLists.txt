@@ -12,7 +12,7 @@ set( SOURCES
 
 set( LIBRARIES
    PRIVATE
-      Audacity
+      Wavacity
 )
 
-audacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )
+wavacity_module( ${TARGET} "${SOURCES}" "${LIBRARIES}" "" "" )

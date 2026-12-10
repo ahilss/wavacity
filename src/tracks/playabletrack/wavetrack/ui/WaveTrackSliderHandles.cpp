@@ -43,7 +43,7 @@ float VolumeSliderHandle::GetValue()
 }
 
 UIHandle::Result VolumeSliderHandle::SetValue
-(AudacityProject *pProject, float newValue)
+(WavacityProject *pProject, float newValue)
 {
    (void)pProject;//Compiler food
    auto pTrack = GetWaveTrack();
@@ -55,7 +55,7 @@ UIHandle::Result VolumeSliderHandle::SetValue
 }
 
 UIHandle::Result VolumeSliderHandle::CommitChanges
-(const wxMouseEvent &, AudacityProject *pProject)
+(const wxMouseEvent &, WavacityProject *pProject)
 {
    ProjectHistory::Get( *pProject )
       .PushState(XO("Moved volume slider"), XO("Volume"), UndoPush::CONSOLIDATE);
@@ -63,7 +63,7 @@ UIHandle::Result VolumeSliderHandle::CommitChanges
 }
 
 TranslatableString VolumeSliderHandle::Tip(
-   const wxMouseState &, AudacityProject &project) const
+   const wxMouseState &, WavacityProject &project) const
 {
    TranslatableString val;
    float value = 0;
@@ -98,7 +98,7 @@ UIHandlePtr VolumeSliderHandle::HitTest
       wxRect sliderRect2;
       WaveTrackControls::GetVolumeRect(rect, sliderRect2);
       auto sliderFn =
-      []( AudacityProject *pProject, const wxRect &sliderRect, Track *pTrack ) {
+      []( WavacityProject *pProject, const wxRect &sliderRect, Track *pTrack ) {
          return WaveTrackControls::VolumeSlider
             (sliderRect, static_cast<WaveTrack*>( pTrack ), true,
              &TrackPanel::Get( *pProject ));
@@ -137,7 +137,7 @@ float PanSliderHandle::GetValue()
       return 0;
 }
 
-UIHandle::Result PanSliderHandle::SetValue(AudacityProject *pProject, float newValue)
+UIHandle::Result PanSliderHandle::SetValue(WavacityProject *pProject, float newValue)
 {
    (void)pProject;//Compiler food
    using namespace RefreshCode;
@@ -151,7 +151,7 @@ UIHandle::Result PanSliderHandle::SetValue(AudacityProject *pProject, float newV
 }
 
 UIHandle::Result PanSliderHandle::CommitChanges
-(const wxMouseEvent &, AudacityProject *pProject)
+(const wxMouseEvent &, WavacityProject *pProject)
 {
    ProjectHistory::Get( *pProject )
       .PushState(XO("Moved pan slider"), XO("Pan"), UndoPush::CONSOLIDATE);
@@ -159,7 +159,7 @@ UIHandle::Result PanSliderHandle::CommitChanges
 }
 
 TranslatableString PanSliderHandle::Tip(
-   const wxMouseState &, AudacityProject &project) const
+   const wxMouseState &, WavacityProject &project) const
 {
    TranslatableString val;
    float value = 0.0;
@@ -204,7 +204,7 @@ UIHandlePtr PanSliderHandle::HitTest
       return {};
    if (sliderRect.Contains(state.m_x, state.m_y)) {
       auto sliderFn =
-      []( AudacityProject *pProject, const wxRect &sliderRect, Track *pTrack ) {
+      []( WavacityProject *pProject, const wxRect &sliderRect, Track *pTrack ) {
          return WaveTrackControls::PanSlider
             (sliderRect, static_cast<WaveTrack*>( pTrack ), true,
              &TrackPanel::Get( *pProject ));

@@ -31,8 +31,8 @@ lib-src/soundtouch/include/soundtouch_config.h
 lib-src/twolame/doc/html/Doxyfile
 lib-src/twolame/libtwolame/config.h
 locale/POTFILES
-src/audacity.desktop
-src/audacity-url-handler.desktop
+src/wavacity.desktop
+src/wavacity-url-handler.desktop
 src/RevisionIdent.h
 src/configunix.h
 src/configwin.h
@@ -54,8 +54,8 @@ lib-src/lv2/srcdir.mk
 .lock-waf_linux2_build
 
 # Mac build outputs
-mac/Audacity.xcodeproj/project.xcworkspace/contents.xcworkspacedata
-mac/Audacity.xcodeproj/project.xcworkspace/xcshareddata/Audacity.xccheckout
+mac/Wavacity.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+mac/Wavacity.xcodeproj/project.xcworkspace/xcshareddata/Wavacity.xccheckout
 mac/Makefile
 mac/confdefs.h
 mac/config.status
@@ -118,8 +118,8 @@ dox/
 *.app
 
 # Executable without extension
-/audacity
-src/audacity
+/wavacity
+src/wavacity
 
 lib-src/libsoxr/examples/1a-lsr
 lib-src/libsoxr/examples/3-options-input-fn
@@ -159,7 +159,7 @@ libraries/lib-music-information-retrieval/tests/TatumQuantizationFitVisualizatio
 
 # Emacs backup files
 *~
-win/xaudacity.ico
+win/xwavacity.ico
 *.sublime-project
 *.sublime-workspace
 /tests/results/*.png

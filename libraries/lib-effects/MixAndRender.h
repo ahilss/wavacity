@@ -9,14 +9,14 @@ Paul Licameli split from Mix.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MIX_AND_RENDER_H
-#define __AUDACITY_MIX_AND_RENDER_H
+#ifndef __WAVACITY_MIX_AND_RENDER_H
+#define __WAVACITY_MIX_AND_RENDER_H
 
 #include "Mix.h"
 #include "SampleFormat.h"
 #include "Track.h"
 
-class AudacityProject;
+class WavacityProject;
 class WaveTrack;
 class WaveTrackFactory;
 
@@ -56,6 +56,6 @@ GetEffectStages(const WaveTrack &track);
 
 EFFECTS_API
 std::vector<MixerOptions::StageSpecification>
-GetMasterEffectStages(const AudacityProject& project);
+GetMasterEffectStages(const WavacityProject& project);
 
 #endif

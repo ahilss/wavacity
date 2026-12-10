@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMAND_CONTEXT__
-#define __AUDACITY_COMMAND_CONTEXT__
+#ifndef __WAVACITY_COMMAND_CONTEXT__
+#define __WAVACITY_COMMAND_CONTEXT__
 
 #include <memory>
 #include "Callable.h"
@@ -17,7 +17,7 @@
 #include "GlobalVariable.h"
 #include "Identifier.h"
 
-class AudacityProject;
+class WavacityProject;
 class wxEvent;
 class CommandOutputTargets;
 using CommandParameter = CommandID;
@@ -41,14 +41,14 @@ public:
    >{};
 
    CommandContext(
-      AudacityProject &p
+      WavacityProject &p
       , const wxEvent *e = nullptr
       , int ii = 0
       , const CommandParameter &param = CommandParameter{}
    );
 
    CommandContext(
-      AudacityProject &p,
+      WavacityProject &p,
       std::unique_ptr<CommandOutputTargets> target);
 
    ~CommandContext();
@@ -68,7 +68,7 @@ public:
    void AddBool(const bool value      , const wxString &name = {} ) const;
    void AddItem(const double value    , const wxString &name = {} ) const;
 
-   AudacityProject &project;
+   WavacityProject &project;
    std::unique_ptr<CommandOutputTargets> pOutput;
    const wxEvent *pEvt;
    int index;

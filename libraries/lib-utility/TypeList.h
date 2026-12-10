@@ -10,8 +10,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPELIST__
-#define __AUDACITY_TYPELIST__
+#ifndef __WAVACITY_TYPELIST__
+#define __WAVACITY_TYPELIST__
 
 #include <cstddef>
 #include <tuple>

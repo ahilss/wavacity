@@ -10,8 +10,8 @@
   Paul Licameli split from Track.h
 
 **********************************************************************/
-#ifndef __AUDACITY_PLAYABLE_TRACK__
-#define __AUDACITY_PLAYABLE_TRACK__
+#ifndef __WAVACITY_PLAYABLE_TRACK__
+#define __WAVACITY_PLAYABLE_TRACK__
 
 #include "Prefs.h"
 #include "Track.h"

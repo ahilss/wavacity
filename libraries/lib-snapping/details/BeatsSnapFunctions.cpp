@@ -21,7 +21,7 @@ bps = tempo / 60
 1/lower takes 1/bps
 */
 
-double SnapToBar(const AudacityProject& project)
+double SnapToBar(const WavacityProject& project)
 {
    auto& timeSignature = ProjectTimeSignature::Get(project);
    
@@ -33,7 +33,7 @@ double SnapToBar(const AudacityProject& project)
 
 MultiplierFunctor SnapToBeat(int divisor)
 {
-   return [divisor](const AudacityProject& project)
+   return [divisor](const WavacityProject& project)
    {
       auto& timeSignature = ProjectTimeSignature::Get(project);
 
@@ -50,7 +50,7 @@ MultiplierFunctor SnapToBeat(int divisor)
 
 MultiplierFunctor SnapToTriplets(int divisor)
 {
-   return [divisor](const AudacityProject& project)
+   return [divisor](const WavacityProject& project)
    {
       auto& timeSignature = ProjectTimeSignature::Get(project);
 

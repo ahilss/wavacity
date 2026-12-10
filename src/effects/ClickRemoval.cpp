@@ -15,7 +15,7 @@
 #include <wx/valgen.h>
 
 #include "ShuttleGui.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "../widgets/valnum.h"
 
 enum

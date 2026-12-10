@@ -32,7 +32,7 @@
 #include "JournalRegistry.h"
 #include "Registry.h"
 #include "ProjectWindows.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 #include <wx/evtloop.h>
 #include <wx/frame.h>
@@ -81,19 +81,19 @@ SubMenuListEntry::~SubMenuListEntry()
 
 MenuCreator::SpecialItem::~SpecialItem() = default;
 
-MenuCreator::MenuCreator(AudacityProject &project)
+MenuCreator::MenuCreator(WavacityProject &project)
    : CommandManager{ project }
 {
 }
 
 MenuCreator::~MenuCreator() = default;
 
-MenuCreator &MenuCreator::Get(AudacityProject &project)
+MenuCreator &MenuCreator::Get(WavacityProject &project)
 {
    return static_cast<MenuCreator&>(CommandManager::Get(project));
 }
 
-const MenuCreator &MenuCreator::Get(const AudacityProject &project)
+const MenuCreator &MenuCreator::Get(const WavacityProject &project)
 {
    return static_cast<const MenuCreator&>(CommandManager::Get(project));
 }
@@ -107,7 +107,7 @@ namespace {
 using namespace MenuRegistry;
 
 struct MenuItemVisitor final : CommandManager::Populator {
-   explicit MenuItemVisitor(AudacityProject &proj)
+   explicit MenuItemVisitor(WavacityProject &proj)
    : CommandManager::Populator { proj,
       // leaf visit
       [this](const auto &item, const auto&) {
@@ -146,7 +146,7 @@ struct MenuItemVisitor final : CommandManager::Populator {
 
    struct CommandListEntryEx final : CommandManager::CommandListEntry {
       ~CommandListEntryEx() final;
-      void UpdateCheckmark(AudacityProject &project) final;
+      void UpdateCheckmark(WavacityProject &project) final;
       void Modify(const TranslatableString &newLabel) final;
       bool GetEnabled() const final;
       void Check(bool checked) final;
@@ -186,7 +186,7 @@ private:
 MenuItemVisitor::CommandListEntryEx::~CommandListEntryEx() = default;
 
 void
-MenuItemVisitor::CommandListEntryEx::UpdateCheckmark(AudacityProject &project)
+MenuItemVisitor::CommandListEntryEx::UpdateCheckmark(WavacityProject &project)
 {
    if (menu && checkmarkFn && !isOccult) {
       menu->Check(id, checkmarkFn(project));
@@ -514,7 +514,7 @@ void MenuCreator::RebuildAllMenuBars()
       //
       //   http://bugzilla.audacityteam.org/show_bug.cgi?id=458
       //
-      // This workaround should be removed when Audacity updates to wxWidgets 3.x which has a fix.
+      // This workaround should be removed when Wavacity updates to wxWidgets 3.x which has a fix.
       auto &window = GetProjectFrame( *p );
       wxRect r = window.GetRect();
       window.SetSize(wxSize(1,1));
@@ -531,7 +531,7 @@ void MenuCreator::RemoveDuplicateShortcuts()
       " because their default shortcut is new or changed, and is the same shortcut"
       " that you have assigned to another command.")
          + disabledShortcuts;
-      AudacityMessageBox(message, XO("Shortcuts have been removed"), wxOK | wxCENTRE);
+      WavacityMessageBox(message, XO("Shortcuts have been removed"), wxOK | wxCENTRE);
 
       gPrefs->Flush();
       RebuildAllMenuBars();
@@ -566,7 +566,7 @@ Journal::RegisteredCommand sCommand{ JournalCode,
 }
 
 bool MenuCreator::FilterKeyEvent(
-   AudacityProject &project, const wxKeyEvent & evt, bool permit)
+   WavacityProject &project, const wxKeyEvent & evt, bool permit)
 {
    auto &cm = Get(project);
    

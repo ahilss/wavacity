@@ -68,7 +68,7 @@ static PreferencesResetHandler::Registration<ModuleSettingsResetHandler> preserv
 
 static const std::unordered_set<wxString> &autoEnabledModules()
 {
-   // Add names to this list, of modules that are expected to ship with Audacity
+   // Add names to this list, of modules that are expected to ship with Wavacity
    // or widely used third-party modules to enable automatically.
    static std::unordered_set<wxString> modules{
       "mod-ogg",

@@ -8,15 +8,15 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMAND_MANAGER_WINDOW_CLASSES__
-#define __AUDACITY_COMMAND_MANAGER_WINDOW_CLASSES__
+#ifndef __WAVACITY_COMMAND_MANAGER_WINDOW_CLASSES__
+#define __WAVACITY_COMMAND_MANAGER_WINDOW_CLASSES__
 
 /*
  \brief By default, windows when focused override the association of the digits
  and certain navigation keys with commands, but certain windows do not, and
  those inherit this class.
  */
-struct AUDACITY_DLL_API NonKeystrokeInterceptingWindow
+struct WAVACITY_DLL_API NonKeystrokeInterceptingWindow
 {
    virtual ~NonKeystrokeInterceptingWindow();
 };
@@ -25,7 +25,7 @@ struct AUDACITY_DLL_API NonKeystrokeInterceptingWindow
  \brief Top-level windows that do redirect keystrokes to the associated
  project's CommandManager inherit this class.
 */
-struct AUDACITY_DLL_API TopLevelKeystrokeHandlingWindow
+struct WAVACITY_DLL_API TopLevelKeystrokeHandlingWindow
 {
    virtual ~TopLevelKeystrokeHandlingWindow();
 

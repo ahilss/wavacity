@@ -22,7 +22,7 @@
 #include "CommandContext.h"
 #include "../toolbars/ControlToolBar.h"
 #include "../toolbars/ToolManager.h"
-#include "AudacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "BasicUI.h"
 #include "ProgressDialog.h"
 
@@ -40,7 +40,7 @@ namespace {
 /// and pops the play button up.  Then, if nothing is now
 /// playing, it pushes the play button down and enables
 /// the stop button.
-bool MakeReadyToPlay(AudacityProject &project)
+bool MakeReadyToPlay(WavacityProject &project)
 {
    auto &toolbar = ControlToolBar::Get( project );
    wxCommandEvent evt;
@@ -67,7 +67,7 @@ bool MakeReadyToPlay(AudacityProject &project)
    return true;
 }
 
-void DoMoveToLabel(AudacityProject &project, bool next)
+void DoMoveToLabel(WavacityProject &project, bool next)
 {
    auto &tracks = TrackList::Get( project );
    auto &trackFocus = TrackFocus::Get( project );
@@ -131,7 +131,7 @@ void DoMoveToLabel(AudacityProject &project, bool next)
    }
 }
 
-bool IsLoopingEnabled(const AudacityProject& project)
+bool IsLoopingEnabled(const WavacityProject& project)
 {
    auto &playRegion = ViewInfo::Get(project).playRegion;
     return playRegion.Active();
@@ -198,7 +198,7 @@ void OnRecord2ndChoice(const CommandContext &context)
 
 void OnPunchAndRoll(const CommandContext &context)
 {
-   AudacityProject &project = context.project;
+   WavacityProject &project = context.project;
    auto &viewInfo = ViewInfo::Get( project );
 
    static const auto url =
@@ -218,7 +218,7 @@ void OnPunchAndRoll(const CommandContext &context)
    const bool allSameRate{ selectedTracks.allSameRate };
 
    if (!allSameRate) {
-      AudacityMessageBox(XO("The tracks selected "
+      WavacityMessageBox(XO("The tracks selected "
          "for recording must all have the same sampling rate"),
          XO("Mismatched Sampling Rates"),
          wxICON_ERROR | wxCENTRE);
@@ -404,7 +404,7 @@ void OnRescanDevices(const CommandContext &WXUNUSED(context) )
 
 void OnSoundActivated(const CommandContext &context)
 {
-   AudacityProject &project = context.project;
+   WavacityProject &project = context.project;
 
    SoundActivatedRecordDialog *dialog = safenew SoundActivatedRecordDialog( &GetProjectFrame( project ) /* parent */ );
    dialog->ShowModal([dialog](int retCode) {
@@ -755,7 +755,7 @@ auto TransportMenu()
             // it records below, if normal record records below, it records beside.
             // TODO: Do 'the right thing' with other options like TimerRecord.
             // Delayed evaluation in case gPrefs is not yet defined
-            [](const AudacityProject&)
+            [](const WavacityProject&)
             { return Command( wxT("Record2ndChoice"),
                // Our first choice is bound to R (by default)
                // and gets the prime position.
@@ -785,7 +785,7 @@ auto TransportMenu()
             Menu( wxT("PlayRegion"), XXO("&Looping"),
                Command( wxT("TogglePlayRegion"), LoopToggleText,
                   OnTogglePlayRegion, AlwaysEnabledFlag,
-                     Options(L"L").CheckTest([](const AudacityProject& project){
+                     Options(L"L").CheckTest([](const WavacityProject& project){
                          return IsLoopingEnabled(project);
                      } )),
                Command( wxT("ClearPlayRegion"), XXO("&Clear Loop"),

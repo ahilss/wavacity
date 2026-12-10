@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_UPDATER__
-#define __AUDACITY_UPDATER__
+#ifndef __WAVACITY_UPDATER__
+#define __WAVACITY_UPDATER__
 
 #include "ViewInfo.h" // for children
 #include "Envelope.h"
@@ -124,4 +124,4 @@ protected:
    ) const;
 };
 
-#endif //define __AUDACITY_UPDATER__
+#endif //define __WAVACITY_UPDATER__

@@ -14,8 +14,8 @@
 
 #if USE_SOUNDTOUCH
 
-#ifndef __AUDACITY_EFFECT_CHANGETEMPO__
-#define __AUDACITY_EFFECT_CHANGETEMPO__
+#ifndef __WAVACITY_EFFECT_CHANGETEMPO__
+#define __WAVACITY_EFFECT_CHANGETEMPO__
 
 #include "ChangeTempoBase.h"
 #include "StatefulEffectUIServices.h"
@@ -68,6 +68,6 @@ private:
 #endif
 };
 
-#endif // __AUDACITY_EFFECT_CHANGETEMPO__
+#endif // __WAVACITY_EFFECT_CHANGETEMPO__
 
 #endif // USE_SOUNDTOUCH

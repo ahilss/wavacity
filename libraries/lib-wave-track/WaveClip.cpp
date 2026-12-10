@@ -1410,7 +1410,7 @@ WaveClip::ClearSequenceFinisher::~ClearSequenceFinisher() noexcept
 }
 
 /*! @excsafety{Weak}
--- This WaveClip remains destructible in case of AudacityException.
+-- This WaveClip remains destructible in case of WavacityException.
 But some cutlines may be deleted */
 void WaveClip::ClearAndAddCutLine(double t0, double t1)
 {

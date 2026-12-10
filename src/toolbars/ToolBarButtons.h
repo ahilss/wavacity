@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TOOLBAR_BUTTONS__
-#define __AUDACITY_TOOLBAR_BUTTONS__
+#ifndef __WAVACITY_TOOLBAR_BUTTONS__
+#define __WAVACITY_TOOLBAR_BUTTONS__
 
 #include <functional>
 #include <vector>
@@ -18,7 +18,7 @@
 
 class wxCommandEvent;
 
-class AudacityProject;
+class WavacityProject;
 class AButton;
 
 class ToolBarButtons final {
@@ -31,7 +31,7 @@ public:
 
    using ButtonList = std::vector<Entry>;
    
-   ToolBarButtons(ToolBar *const parent, AudacityProject & project, ButtonList buttonList, int size, int firstButtonId);
+   ToolBarButtons(ToolBar *const parent, WavacityProject & project, ButtonList buttonList, int size, int firstButtonId);
 
    void OnButton(wxCommandEvent & event);
 
@@ -53,7 +53,7 @@ private:
 
 private:
    ToolBar *mParent;
-   AudacityProject &mProject;
+   WavacityProject &mProject;
    int mFirstButtonId;
 
    std::vector<AButton*> mButtons;

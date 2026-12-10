@@ -16,25 +16,25 @@
 #include "ProjectRate.h"
 #include "ProjectTimeSignature.h"
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sKey {
-   [](AudacityProject& project)
+static const WavacityProject::AttachedObjects::RegisteredFactory sKey {
+   [](WavacityProject& project)
    {
       auto result = std::make_shared<ProjectSnap>(project);
       return result;
    }
 };
 
-ProjectSnap& ProjectSnap::Get(AudacityProject& project)
+ProjectSnap& ProjectSnap::Get(WavacityProject& project)
 {
    return project.AttachedObjects::Get<ProjectSnap>(sKey);
 }
 
-const ProjectSnap& ProjectSnap::Get(const AudacityProject& project)
+const ProjectSnap& ProjectSnap::Get(const WavacityProject& project)
 {
-   return Get(const_cast<AudacityProject&>(project));
+   return Get(const_cast<WavacityProject&>(project));
 }
 
-ProjectSnap::ProjectSnap(const AudacityProject& project)
+ProjectSnap::ProjectSnap(const WavacityProject& project)
     : mProject(project)
 {}
 
@@ -91,7 +91,7 @@ SnapResult ProjectSnap::SingleStep(double time, bool upwards) const
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-   [](const AudacityProject& project, XMLWriter& xmlFile)
+   [](const WavacityProject& project, XMLWriter& xmlFile)
    {
       // Keep this attr for compatibility
       auto& snapSettings = ProjectSnap::Get(project);
@@ -104,7 +104,7 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 
 static ProjectFileIORegistry::AttributeReaderEntries entries {
    // Just a pointer to function, but needing overload resolution as non-const:
-   (ProjectSnap & (*)(AudacityProject&)) & ProjectSnap::Get,
+   (ProjectSnap & (*)(WavacityProject&)) & ProjectSnap::Get,
    {
       // PRL:  The following has persisted as a per-project setting for long.
       // Maybe that should be abandoned.  Enough to save changes in the user

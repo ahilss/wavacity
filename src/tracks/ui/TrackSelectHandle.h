@@ -8,8 +8,8 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_SELECT_HANDLE__
-#define __AUDACITY_TRACK_SELECT_HANDLE__
+#ifndef __WAVACITY_TRACK_SELECT_HANDLE__
+#define __WAVACITY_TRACK_SELECT_HANDLE__
 
 #include "../../UIHandle.h"
 
@@ -34,20 +34,20 @@ public:
    std::shared_ptr<const Track> FindTrack() const override;
 
    Result Click
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    Result Drag
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject) override;
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 
    HitTestPreview Preview
-      (const TrackPanelMouseState &state, AudacityProject *pProject)
+      (const TrackPanelMouseState &state, WavacityProject *pProject)
       override;
 
    Result Release
-      (const TrackPanelMouseEvent &event, AudacityProject *pProject,
+      (const TrackPanelMouseEvent &event, WavacityProject *pProject,
        wxWindow *pParent) override;
 
-   Result Cancel(AudacityProject *) override;
+   Result Cancel(WavacityProject *) override;
 
    bool StopsOnKeystroke() override { return true; }
 
@@ -62,7 +62,7 @@ private:
    int mRearrangeCount {};
 
    void CalculateRearrangingThresholds(
-      const wxMouseEvent & event, AudacityProject *project);
+      const wxMouseEvent & event, WavacityProject *project);
 };
 
 #endif

@@ -11,8 +11,8 @@
   Paul Licameli split from EffectPlugin.h
 
 **********************************************************************/
-#ifndef __AUDACITY_EFFECT_EDITOR__
-#define __AUDACITY_EFFECT_EDITOR__
+#ifndef __WAVACITY_EFFECT_EDITOR__
+#define __WAVACITY_EFFECT_EDITOR__
 
 #include "Observer.h"
 #include <wx/event.h>
@@ -28,7 +28,7 @@ struct EffectSettingChanged final
    float newValue {};
 };
 
-class AUDACITY_DLL_API EffectEditor /* not final */
+class WAVACITY_DLL_API EffectEditor /* not final */
     : public Observer::Publisher<EffectSettingChanged>
 {
 public:
