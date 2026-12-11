@@ -102,6 +102,15 @@ if (typeof navigator !== 'undefined') {
   var nextWindowId = 0;
   var windowMap = new Map();
 
+  var resetWindowContext = function (ctx) {
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.imageSmoothingEnabled = false;
+    ctx.textBaseline = 'alphabetic';
+    ctx.depth = 0;
+    ctx.stack = [];
+  };
+
   var createWindow = function (id, needsCanvas, isVisible, classList) {
     //console.log('createWindow: ' + id + ' ' + needsCanvas + ' ' + isVisible);
 
@@ -130,13 +139,20 @@ if (typeof navigator !== 'undefined') {
       document.getElementById('window-container').appendChild(window);
     }
 
+    var context = null;
+
+    if (canvas) {
+      context = canvas.getContext('2d');
+      resetWindowContext(context);
+    }
+
     windowMap.set(id, {
       window: window,
       canvas: canvas,
       width: 0,
       height: 0,
       imageData: null,
-      context: null
+      context: context
     });
 
     return id;
@@ -192,15 +208,7 @@ if (typeof navigator !== 'undefined') {
         windowData.imageData = null;
       }
 
-      var ctx = canvas.getContext('2d');
-      ctx.lineJoin = "round";
-      ctx.lineCap = "round";
-      ctx.imageSmoothingEnabled = false;
-      ctx.textBaseline = 'alphabetic';
-      ctx.depth = 0;
-      ctx.stack = [];
-
-      windowData.context = ctx;
+      resetWindowContext(windowData.context);
     }
   };
 
