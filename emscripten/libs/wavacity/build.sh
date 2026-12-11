@@ -15,6 +15,7 @@ ExtractStep() {
 ConfigureStep() {
   EXTRA_CMAKE_ARGS=" \
     -DWASM=1 \
+    -DWAVACITY_BUILD_LEVEL=2 \
     -DwxWidgets_CONFIG_EXECUTABLE=${NACL_PREFIX}/bin/wx-config \
     -Dwavacity_conan_enabled=OFF \
     -Dwavacity_use_wxwidgets=system \

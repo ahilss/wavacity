@@ -53,4 +53,6 @@ const ProjectFormatVersion SupportedProjectFormatVersion = {
    WAVACITY_PROJECT_FORMAT_VERSION
 };
 
-const ProjectFormatVersion BaseProjectFormatVersion = { WAVACITY_VERSION, WAVACITY_RELEASE, 0, 0 };
+const ProjectFormatVersion BaseProjectFormatVersion = {
+   WAVACITY_BASE_PROJECT_FORMAT_VERSION
+};

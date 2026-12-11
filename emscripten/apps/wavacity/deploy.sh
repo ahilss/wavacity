@@ -44,7 +44,7 @@ CSS_SRC_PATH="${BUILD_DIR}/css/${CSS_SRC_FILENAME}"
 CSS_DST_PATH="${WEB_DIST_DIR}/css/${CSS_DST_FILENAME}"
 
 DATA_SRC_FILENAME=${BASE_NAME}.data
-DATA_DST_FILENAME=${BASE_NAME}.data
+DATA_DST_FILENAME=${BASE_NAME}_${VERSION}.data
 DATA_SRC_PATH="${BUILD_DIR}/${DATA_SRC_FILENAME}"
 DATA_DST_PATH="${WEB_DIST_DIR}/${DATA_DST_FILENAME}"
 DATA_FILE_SIZE=$(($(wc -c <"${DATA_SRC_PATH}")))
@@ -96,6 +96,7 @@ CreateJs() {
   sed "s/APP_VERSION_STRING/${VERSION}/g" ${JS_SRC_PATH} > "${JS_DST_PATH}"
   sed -i '' "s/${WASM_SRC_FILENAME}/${WASM_DST_FILENAME}/g" "${JS_DST_PATH}"
   sed -i '' "s/${AUDIO_JS_SRC_FILENAME}/${AUDIO_JS_DST_FILENAME}/g" "${JS_DST_PATH}"
+  sed -i '' "s/${BASE_NAME}[.]data/${DATA_DST_FILENAME}/g" "${JS_DST_PATH}"
   sed -i '' "s/fetch(binaryFile,/fetchWithProgress(binaryFile,/g" "${JS_DST_PATH}"
 }
 

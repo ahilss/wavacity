@@ -344,10 +344,14 @@ The build preflights the compiler, Node, wxWidgets and repository paths.
 It stores dependencies and browser artifacts under
 `build/emscripten/out/4.0.5`. Only the source download cache is shared between
 Wavacity's SDK versions. The packaged editor is at
-`build/emscripten/out/4.0.5/0.1.37/web`.
+`build/emscripten/out/4.0.5/<version>/web`. The browser version comes from
+`emscripten/tools/wavacity-version.txt` and also appears in Help → About.
+The package uses versioned filenames for the data archive and the Wasm,
+JavaScript, audio worklet, and CSS files.
 
 ```sh
-python3 emscripten/tools/serve-test.py build/emscripten/out/4.0.5/0.1.37/web
+version=$(cat emscripten/tools/wavacity-version.txt)
+python3 emscripten/tools/serve-test.py "build/emscripten/out/4.0.5/$version/web"
 ```
 
 ### Applying the Wavacity rename

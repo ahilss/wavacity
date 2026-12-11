@@ -28,5 +28,6 @@ if grep -F -e "$HOME/Downloads/" -e "$HOME/transitionsdj/" -e "$HOME/emsdk/" \
   exit 1
 fi
 make -j8 "${args[@]}"
-./deploy.sh 0.1.37 --package-only
-echo "Wavacity 0.1.37 browser bundle: $WAVACITY_OUT/0.1.37/web"
+version=$(cat "$PORT_ROOT/wavacity-version.txt")
+./deploy.sh "$version" --package-only
+echo "Wavacity $version browser bundle: $WAVACITY_OUT/$version/web"
