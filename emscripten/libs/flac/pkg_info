@@ -1,0 +1,6 @@
+NAME=flac
+VERSION=1.3.3
+URL=http://downloads.xiph.org/releases/flac/flac-1.3.3.tar.xz
+LICENSE=GPL,LGPL,BSD:COPYING.Xiph
+DEPENDS=(libogg)
+SHA1=6ac2e8f1dd18c9b0214c4d81bd70cdc1e943cffe

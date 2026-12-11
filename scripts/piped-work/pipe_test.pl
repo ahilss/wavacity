@@ -1,20 +1,19 @@
 #!/usr/bin/env perl
 
-# Test script for communicating with audacity via mod-script-pipe
-# Audacity should be running first, with the scripting plugin loaded.
+# Test script for communicating with wavacity via mod-script-pipe
+# Wavacity should be running first, with the scripting plugin loaded.
 #
 # Note that currently, some menu commands require the project to be focused for
 # them to work.  Further information and a list of known problems is available
-# on the 'Scripting' page of the Audacity wiki.
+# on the 'Scripting' page of the Wavacity wiki.
 
 use strict;
 use warnings;
 use Time::HiRes qw( gettimeofday tv_interval );
 use List::Util qw( max );
 
-# Where should screenshots and exported tracks be saved?
+# Where should exported tracks be saved?
 our $home = $ENV{HOME};
-our $screenshotDir = $home.'/pipetest/';
 our $effectTestDir = $home.'/pipetest/';
 
 # Variables for pipe names
@@ -26,19 +25,19 @@ our $FromSrvName;
 # For timing
 our $t0;
 
-# TODO: Maybe get the pipe names from audacity?
+# TODO: Maybe get the pipe names from wavacity?
 if ($^O eq 'MSWin32') {
    $Name = 'Srv';
    $ToSrvName = '\\\\.\\pipe\\To'.$Name.'Pipe';
    $FromSrvName = '\\\\.\\pipe\\From'.$Name.'Pipe';
 } elsif ($^O eq 'linux') {
    $UID = $<;
-   $ToSrvName = '/tmp/audacity_script_pipe.to.'.$UID;
-   $FromSrvName = '/tmp/audacity_script_pipe.from.'.$UID;
+   $ToSrvName = '/tmp/wavacity_script_pipe.to.'.$UID;
+   $FromSrvName = '/tmp/wavacity_script_pipe.from.'.$UID;
 } elsif ($^O eq 'darwin') {
    $UID = $<;
-   $ToSrvName = '/tmp/audacity_script_pipe.to.'.$UID;
-   $FromSrvName = '/tmp/audacity_script_pipe.from.'.$UID;
+   $ToSrvName = '/tmp/wavacity_script_pipe.to.'.$UID;
+   $FromSrvName = '/tmp/wavacity_script_pipe.from.'.$UID;
 }
 
 # Open pipes
@@ -74,7 +73,9 @@ sub stopTiming{
 sub sendCommand{
    my $command = shift;
    if ($^O eq 'MSWin32') {
-      print TO_SRV "$command\r\n\0";
+      print TO_SRV "$command
+
+\r\n\0";
    } else {
       # Don't explicitly send \0 on Linux or reads after the first one fail...
       print TO_SRV "$command\n";
@@ -122,14 +123,6 @@ sub setPref{
    my $name = shift;
    my $val = shift;
    doCommand("SetPreference: PrefName=$name PrefValue=$val");
-}
-
-# Send a screenshot command
-sub screenshot{
-   my $filePath    = shift;
-   my $captureMode = shift;
-   my $background  = shift;
-   doCommand("Screenshot: FilePath=$filePath CaptureMode=$captureMode Background=$background");
 }
 
 # Send a menu command
@@ -197,7 +190,7 @@ sub help{
 
 # Get help on all of the listed commands
 sub fullHelp{
-   my @cmds = qw(BatchCommand CompareAudio MenuCommand GetMenus GetTrackInfo Help Message Screenshot Select SetTrackInfo);
+   my @cmds = qw(BatchCommand CompareAudio MenuCommand GetMenus GetTrackInfo Help Message Select SetTrackInfo);
    foreach my $cmd (@cmds){
       help($cmd);
    }
@@ -299,12 +292,10 @@ sub fullTest{
    syntaxError();
    extraSpaces();
    menuCommand("NewStereoTrack");
-   #screenshot($screenshotDir, "window", "None"); # (Slow)
    doCommand("Select: Mode=All");
    getMenuCommands();
    menuCommand("NewMonoTrack");
    batchFallback();
-   help("Screenshot");
    message("Hello!");
    getTrackInfo(0);
    deleteAll();
@@ -353,7 +344,7 @@ sub testClearAndPasters{
 
    # Since there aren't proper generator commands yet, we use the preferences
    # to control the duration.
-   # This preferences is not read in Audacity 2.2.x where duration
+   # This preferences is not read in Wavacity 2.2.x where duration
    # is read from pluginsettings.cfg
    my $origDuration = getPref("/CsPresets/NoiseGen_Duration");
    setPref("/CsPresets/NoiseGen_Duration", $len);
@@ -397,7 +388,7 @@ sub testClearAndPasters{
 #  Effect testing                                                             #
 ###############################################################################
 
-# A list of effects to test (could be got from Audacity in future)
+# A list of effects to test (could be got from Wavacity in future)
 sub getEffects{
 
    # (These ones will need special handling)
@@ -432,7 +423,7 @@ sub getEffects{
 }
 
 # Create a chirp for an effect to be applied to.
-# The duration setting does not work in Audacity 2.2.x where duration
+# The duration setting does not work in Wavacity 2.2.x where duration
 # is read from pluginsettings.cfg
 sub generateBase{
    my $genCmd = "Chirp";

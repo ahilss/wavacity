@@ -13,6 +13,7 @@ Paul Licameli
 
 #include <wx/defs.h>
 
+#include "Observer.h"
 #include "ToolBar.h"
 
 class wxChoice;
@@ -22,15 +23,20 @@ class wxDC;
 class wxSizeEvent;
 
 class WavacityProject;
-class SpectralSelectionBarListener;
 class NumericTextCtrl;
+struct ProjectNumericFormatsEvent;
 
 class SpectralSelectionBar final : public ToolBar {
 
 public:
 
+   static Identifier ID();
+
    SpectralSelectionBar( WavacityProject &project );
    virtual ~SpectralSelectionBar();
+
+   bool ShownByDefault() const override;
+   DockID DefaultDockID() const override;
 
    static SpectralSelectionBar &Get( WavacityProject &project );
    static const SpectralSelectionBar &Get( const WavacityProject &project );
@@ -43,9 +49,8 @@ public:
    void UpdatePrefs() override;
 
    void SetFrequencies(double bottom, double top);
-   void SetFrequencySelectionFormatName(const NumericFormatSymbol & formatName);
-   void SetBandwidthSelectionFormatName(const NumericFormatSymbol & formatName);
-   void SetListener(SpectralSelectionBarListener *l);
+   void SetFrequencySelectionFormatName(const NumericFormatID & formatName);
+   void SetBandwidthSelectionFormatName(const NumericFormatID & formatName);
 
    void RegenerateTooltips() override {};
 
@@ -53,6 +58,7 @@ private:
 
    void ValuesToControls();
    void SetBounds();
+   void OnFormatsChanged(ProjectNumericFormatsEvent);
    void OnUpdate(wxCommandEvent &evt);
    void OnCtrl(wxCommandEvent &evt);
    void OnChoice(wxCommandEvent &evt);
@@ -62,7 +68,7 @@ private:
 
    void ModifySpectralSelection(bool done = false);
 
-   SpectralSelectionBarListener * mListener;
+   Observer::Subscription mFormatsSubscription;
 
    bool mbCenterAndWidth;
 

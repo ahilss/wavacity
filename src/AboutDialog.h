@@ -12,7 +12,7 @@
 #define __WAVACITY_ABOUT_DLG__
 
 #include <vector>
-#include "widgets/wxPanelWrapper.h" // to inherit
+#include "wxPanelWrapper.h" // to inherit
 
 class wxStaticBitmap;
 class wxTextOutputStream;
@@ -29,7 +29,7 @@ struct AboutDialogCreditItem {
 
 using AboutDialogCreditItemsList = std::vector<AboutDialogCreditItem>;
 
-class AboutDialog final : public wxDialogWrapper {
+class WAVACITY_DLL_API AboutDialog final : public wxDialogWrapper {
    DECLARE_DYNAMIC_CLASS(AboutDialog)
 
  public:

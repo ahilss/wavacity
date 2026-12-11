@@ -4,8 +4,8 @@
  */
 
 #include "../../../ui/TimeShiftHandle.h"
-#include "../../../../NoteTrack.h"
-#include "../../../../ViewInfo.h"
+#include "NoteTrack.h"
+#include "ViewInfo.h"
 
 class NoteTrackShifter final : public TrackShifter {
 public:
@@ -29,9 +29,9 @@ public:
          return HitTestResult::Intervals;
    }
 
-   void SelectInterval( const TrackInterval &interval ) override
+   void SelectInterval(TimeInterval interval) override
    {
-      CommonSelectInterval( interval );
+      CommonSelectInterval(interval);
    }
 
    bool SyncLocks() override { return true; }
@@ -50,15 +50,14 @@ public:
    }
 
 private:
-   std::shared_ptr<NoteTrack> mpTrack;
+   const std::shared_ptr<NoteTrack> mpTrack;
 };
 
 using MakeNoteTrackShifter = MakeTrackShifter::Override<NoteTrack>;
-template<> template<> auto MakeNoteTrackShifter::Implementation() -> Function {
+DEFINE_ATTACHED_VIRTUAL_OVERRIDE(MakeNoteTrackShifter) {
    return [](NoteTrack &track, WavacityProject&) {
       return std::make_unique<NoteTrackShifter>(track);
    };
 }
-static MakeNoteTrackShifter registerMakeNoteTrackShifter;
 
 void RegisterNoteTrackShifter() {}

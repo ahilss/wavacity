@@ -5,6 +5,7 @@
   SelectionBar.h
 
   Dominic Mazzoni
+  Dmitry Vedenko
 
 **********************************************************************/
 
@@ -13,22 +14,12 @@
 
 #include <wx/defs.h>
 
+#include <array>
+
 #include "ToolBar.h"
+#include "widgets/auStaticText.h"
 
-// Column for 
-//   Project rate
-//   Snap To
-//   Option Button
-//   Vertical Line
-//   Selection fields
-//   Vertical Line
-//   Cursor position
-
-#ifdef TIME_IN_SELECT_TOOLBAR
-#define SIZER_COLS 7
-#else
-#define SIZER_COLS 5
-#endif
+#include "Observer.h"
 
 
 class wxChoice;
@@ -39,14 +30,28 @@ class wxSizeEvent;
 class wxStaticText;
 
 class WavacityProject;
-class SelectionBarListener;
 class NumericTextCtrl;
 
-class SelectionBar final : public ToolBar {
+extern IntSetting SelectionToolbarMode;
+
+class WAVACITY_DLL_API SelectionBar final : public ToolBar {
 
  public:
+   enum class SelectionMode
+   {
+      StartEnd,
+      StartLength,
+      LengthEnd,
+      LengthCenter 
+   };
+   
+   static Identifier ID();
+
    SelectionBar( WavacityProject &project );
    virtual ~SelectionBar();
+
+   bool ShownByDefault() const override;
+   DockID DefaultDockID() const override;
 
    static SelectionBar &Get( WavacityProject &project );
    static const SelectionBar &Get( const WavacityProject &project );
@@ -58,62 +63,50 @@ class SelectionBar final : public ToolBar {
    void EnableDisableButtons() override {};
    void UpdatePrefs() override;
 
-   void SetTimes(double start, double end, double audio);
-   void SetSnapTo(int);
-   void SetSelectionFormat(const NumericFormatSymbol & format);
-   void SetRate(double rate);
-   void SetListener(SelectionBarListener *l);
+   void SetTimes(double start, double end);
+
+   void SetSelectionFormat(const NumericFormatID & format);
    void RegenerateTooltips() override;
 
  private:
-   auStaticText * AddTitle( const TranslatableString & Title,
+   AButton* MakeSetupButton();
+   
+   void AddTitle( const TranslatableString & Title,
       wxSizer * pSizer );
-   NumericTextCtrl * AddTime( const TranslatableString &Name, int id, wxSizer * pSizer );
-   void AddVLine(  wxSizer * pSizer );
+   void AddTime( int id, wxSizer * pSizer );
+   void AddSelectionSetupButton(wxSizer* pSizer);
 
-   void SetSelectionMode(int mode);
-   void ShowHideControls(int mode);
-   void SetDrivers( int driver1, int driver2 );
+   void SetSelectionMode(SelectionMode mode);
    void ValuesToControls();
    void OnUpdate(wxCommandEvent &evt);
-   void OnChangedTime(wxCommandEvent &evt);
 
-   void OnRate(wxCommandEvent & event);
-   void OnSnapTo(wxCommandEvent & event);
-   void OnChoice(wxCommandEvent & event);
    void OnFocus(wxFocusEvent &event);
    void OnCaptureKey(wxCommandEvent &event);
    void OnSize(wxSizeEvent &evt);
    void OnIdle( wxIdleEvent &evt );
 
-   void ModifySelection(int newDriver, bool done = false);
-   void UpdateRates();
+   void ModifySelection(int driver, bool done = false);
    void SelectionModeUpdated();
 
-   SelectionBarListener * mListener;
+   void UpdateTimeControlsFormat(const NumericFormatID& format);
+
+   void FitToTimeControls();
+
+   void OnFormatsChanged(struct ProjectNumericFormatsEvent);
+
    double mRate;
-   double mStart, mEnd, mLength, mCenter,  mAudio;
+   double mStart, mEnd, mLength, mCenter;
 
-   // These two numbers say which two controls 
-   // drive the other two.
-   int mDrive1;
-   int mDrive2;
+   SelectionMode mSelectionMode {};
+   SelectionMode mLastSelectionMode {};
 
-   int mSelectionMode{ 0 };
-   int mLastSelectionMode{ 0 };
+   std::array<NumericTextCtrl*, 2> mTimeControls {};
+   AButton* mSetupButton{};
 
-   NumericTextCtrl   *mStartTime;
-   NumericTextCtrl   *mCenterTime;
-   NumericTextCtrl   *mLengthTime;
-   NumericTextCtrl   *mEndTime;
-   NumericTextCtrl   *mAudioTime;
-   wxChoice          *mChoice;
-   wxStaticText      *mProxy;
-   wxChoice          *mRateBox;
-   wxChoice          *mSnapTo;
-   wxWindow          *mRateText;
+   Observer::Subscription mFormatChangedToFitValueSubscription[2];
 
    wxString mLastValidText;
+   const Observer::Subscription mFormatsSubscription;
 
  public:
 

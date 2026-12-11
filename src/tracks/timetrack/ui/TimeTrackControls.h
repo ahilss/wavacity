@@ -22,7 +22,7 @@ public:
    explicit
    TimeTrackControls( std::shared_ptr<Track> pTrack )
       : CommonTrackControls( pTrack ) {}
-   ~TimeTrackControls();
+   ~TimeTrackControls() override;
 
    std::vector<UIHandlePtr> HitTest
       (const TrackPanelMouseState &state,
@@ -51,8 +51,6 @@ protected:
    void InitUserData(void *pUserData) override;
 
 private:
-   void DestroyMenu() override;
-
    CommonTrackControls::InitMenuData *mpData{};
 
    void OnSetTimeTrackRange(wxCommandEvent & /*event*/);

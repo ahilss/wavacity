@@ -11,20 +11,20 @@
 #ifndef __WAVACITY_CLIPBOARD__
 #define __WAVACITY_CLIPBOARD__
 
-#include "Wavacity.h"
+
 
 #include <memory>
-#include <wx/event.h> // to inherit wxEvtHandler
+
+#include "Observer.h"
 
 class WavacityProject;
 class TrackList;
 
-// An event emitted by the clipboard whenever its contents change.
-wxDECLARE_EXPORTED_EVENT( WAVACITY_DLL_API,
-                          EVT_CLIPBOARD_CHANGE, wxCommandEvent );
+//! Message is sent during idle time by the global clipboard
+struct ClipboardChangeMessage {};
 
-class Clipboard final
-   : public wxEvtHandler
+class WAVACITY_DLL_API Clipboard final
+   : public Observer::Publisher<ClipboardChangeMessage>
 {
 public:
    static Clipboard &Get();
@@ -39,21 +39,39 @@ public:
 
    void Clear();
    
+   /*!
+    @pre `!newContents.GetOwner()`
+    */
    void Assign(
      TrackList && newContents, double t0, double t1,
      const std::weak_ptr<WavacityProject> &pProject );
 
-   Clipboard();
    ~Clipboard();
 
    void Swap( Clipboard &other );
 
-private:
+   struct WAVACITY_DLL_API Scope;
 
+private:
+   Clipboard();
+   Clipboard(const Clipboard &) = delete;
+   Clipboard &operator=(const Clipboard &) = delete;
+
+   /*!
+    @invariant `!mTracks->GetOwner()`
+    */
    std::shared_ptr<TrackList> mTracks;
    std::weak_ptr<WavacityProject> mProject{};
    double mT0{ 0 };
    double mT1{ 0 };
+};
+
+//! Empty the clipboard at start of scope; restore its contents after
+struct Clipboard::Scope {
+   Scope();
+   ~Scope();
+private:
+   Clipboard mTempClipboard;
 };
 
 #endif

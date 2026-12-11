@@ -8,14 +8,16 @@
 
 **********************************************************************/
 
-#include "../../Wavacity.h" // for USE_* macros
+
 
 #if defined(USE_VAMP)
 #include "LoadVamp.h"
+#include "ModuleManager.h"
 
 #include <wx/filename.h>
 
 #include "VampEffect.h"
+#include "wxArrayStringEx.h"
 
 #include <iostream>
 #include <map>
@@ -33,17 +35,17 @@ using namespace Vamp::HostExt;
 // When the module is builtin to Wavacity, we use the same function, but it is
 // declared static so as not to clash with other builtin modules.
 // ============================================================================
-DECLARE_MODULE_ENTRY(WavacityModule)
+DECLARE_PROVIDER_ENTRY(WavacityModule)
 {
    // Create and register the importer
    // Trust the module manager not to leak this
-   return safenew VampEffectsModule(path);
+   return std::make_unique<VampEffectsModule>();
 }
 
 // ============================================================================
 // Register this as a builtin module
 // ============================================================================
-DECLARE_BUILTIN_MODULE(VampsEffectBuiltin);
+DECLARE_BUILTIN_PROVIDER(VampsEffectBuiltin);
 
 ///////////////////////////////////////////////////////////////////////////////
 //
@@ -51,12 +53,8 @@ DECLARE_BUILTIN_MODULE(VampsEffectBuiltin);
 //
 ///////////////////////////////////////////////////////////////////////////////
 
-VampEffectsModule::VampEffectsModule(const wxString *path)
+VampEffectsModule::VampEffectsModule()
 {
-   if (path)
-   {
-      mPath = *path;
-   }
 }
 
 VampEffectsModule::~VampEffectsModule()
@@ -67,34 +65,34 @@ VampEffectsModule::~VampEffectsModule()
 // ComponentInterface implementation
 // ============================================================================
 
-PluginPath VampEffectsModule::GetPath()
+PluginPath VampEffectsModule::GetPath() const
 {
-   return mPath;
+   return {};
 }
 
-ComponentInterfaceSymbol VampEffectsModule::GetSymbol()
+ComponentInterfaceSymbol VampEffectsModule::GetSymbol() const
 {
    return XO("Vamp Effects");
 }
 
-VendorSymbol VampEffectsModule::GetVendor()
+VendorSymbol VampEffectsModule::GetVendor() const
 {
    return XO("The Audacity Team");
 }
 
-wxString VampEffectsModule::GetVersion()
+wxString VampEffectsModule::GetVersion() const
 {
    // This "may" be different if this were to be maintained as a separate DLL
    return VAMPEFFECTS_VERSION;
 }
 
-TranslatableString VampEffectsModule::GetDescription()
+TranslatableString VampEffectsModule::GetDescription() const
 {
    return XO("Provides Vamp Effects support to Wavacity");
 }
 
 // ============================================================================
-// ModuleInterface implementation
+// PluginProvider implementation
 // ============================================================================
 
 bool VampEffectsModule::Initialize()
@@ -124,12 +122,11 @@ const FileExtensions &VampEffectsModule::GetFileExtensions()
    return empty;
 }
 
-bool VampEffectsModule::AutoRegisterPlugins(PluginManagerInterface & WXUNUSED(pm))
+void VampEffectsModule::AutoRegisterPlugins(PluginManagerInterface &)
 {
-   return false;
 }
 
-PluginPaths VampEffectsModule::FindPluginPaths(PluginManagerInterface & WXUNUSED(pm))
+PluginPaths VampEffectsModule::FindModulePaths(PluginManagerInterface &)
 {
    PluginPaths names;
 
@@ -146,7 +143,7 @@ PluginPaths VampEffectsModule::FindPluginPaths(PluginManagerInterface & WXUNUSED
       }
 
       // We limit the listed plugin outputs to those whose results can
-      // readily be displayed in an Wavacity label track.
+      // readily be displayed in a Wavacity label track.
       //
       // - Any output whose features have no values (time instants only),
       //   with or without duration, is fine
@@ -228,38 +225,25 @@ unsigned VampEffectsModule::DiscoverPluginsAtPath(
    return 0;
 }
 
-bool VampEffectsModule::IsPluginValid(const PluginPath & path, bool bFast)
-{
-   int output;
-   bool hasParameters;
-   if( bFast )
-      return true;
-
-   auto vp = FindPlugin(path, output, hasParameters);
-   return bool(vp);
-}
-
-ComponentInterface *VampEffectsModule::CreateInstance(const PluginPath & path)
+std::unique_ptr<ComponentInterface>
+VampEffectsModule::LoadPlugin(const PluginPath & path)
 {
    // Acquires a resource for the application.
    int output;
    bool hasParameters;
 
-   auto vp = FindPlugin(path, output, hasParameters);
-   if (vp)
-   {
-      // Safety of this depends on complementary calls to DeleteInstance on the module manager side.
-      return safenew VampEffect(std::move(vp), path, output, hasParameters);
-   }
-
-   return NULL;
+   if (auto vp = FindPlugin(path, output, hasParameters))
+      return std::make_unique<VampEffect>(std::move(vp), path, output, hasParameters);
+   return nullptr;
 }
 
-void VampEffectsModule::DeleteInstance(ComponentInterface *instance)
+bool VampEffectsModule::CheckPluginExist(const PluginPath& path) const
 {
-   std::unique_ptr < VampEffect > {
-      dynamic_cast<VampEffect *>(instance)
-   };
+   PluginLoader::PluginKey key = path.BeforeFirst(wxT('/')).ToUTF8().data();
+   const auto libraryPathUTF8 = PluginLoader::getInstance()->getLibraryPathForPlugin(key);
+   if(!libraryPathUTF8.empty())
+      return wxFileName::FileExists(wxString::FromUTF8(libraryPathUTF8));
+   return wxFileName::FileExists(path);
 }
 
 // VampEffectsModule implementation
@@ -268,7 +252,7 @@ std::unique_ptr<Vamp::Plugin> VampEffectsModule::FindPlugin(const PluginPath & p
                                       int & output,
                                       bool & hasParameters)
 {
-   PluginLoader::PluginKey key = path.BeforeLast(wxT('/')).ToUTF8().data();
+   PluginLoader::PluginKey key = path.BeforeFirst(wxT('/')).ToUTF8().data();
 
    std::unique_ptr<Plugin> vp{ PluginLoader::getInstance()->loadPlugin(key, 48000) }; // rate doesn't matter here
    if (!vp)
@@ -277,7 +261,7 @@ std::unique_ptr<Vamp::Plugin> VampEffectsModule::FindPlugin(const PluginPath & p
    }
 
    // We limit the listed plugin outputs to those whose results can
-   // readily be displayed in an Wavacity label track.
+   // readily be displayed in a Wavacity label track.
    //
    // - Any output whose features have no values (time instants only),
    //   with or without duration, is fine

@@ -18,13 +18,14 @@
 #define __COMMAND__
 
 #include "CommandSignature.h"
-#include "../commands/WavacityCommand.h"
+#include "ComponentInterfaceSymbol.h"
 
+class WavacityProject;
 class WavacityApp;
 class CommandContext;
 class CommandOutputTargets;
 
-// Abstract base class for command interface.  
+// Abstract base class for command interface.
 class OldStyleCommand /* not final */
 {
 public:
@@ -72,7 +73,8 @@ public:
 
 };
 
-class CommandImplementation /* not final */ : public OldStyleCommand
+class WAVACITY_DLL_API CommandImplementation /* not final */
+   : public OldStyleCommand
 {
 private:
    OldStyleCommandType &mType;

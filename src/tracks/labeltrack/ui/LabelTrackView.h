@@ -11,7 +11,8 @@ Paul Licameli split from class LabelTrack
 #ifndef __WAVACITY_LABEL_TRACK_VIEW__
 #define __WAVACITY_LABEL_TRACK_VIEW__
 
-#include "../../ui/CommonTrackView.h"
+#include "../../ui/CommonChannelView.h"
+#include "Observer.h"
 
 class LabelGlyphHandle;
 class LabelTextHandle;
@@ -36,18 +37,22 @@ constexpr int MAX_NUM_ROWS =80;
 
 class wxKeyEvent;
 
-class LabelTrackView final : public CommonTrackView
+class WAVACITY_DLL_API LabelTrackView final : public CommonChannelView
 {
    LabelTrackView( const LabelTrackView& ) = delete;
    LabelTrackView &operator=( const LabelTrackView& ) = delete;
 
-   void Reparent( const std::shared_ptr<Track> &parent ) override;
+   void Reparent(const std::shared_ptr<Track> &parent, size_t iChannel)
+      override;
 
 public:
-   enum : int { DefaultFontSize = 12 };
-   
+   enum : int { DefaultFontSize = 0 }; //system preferred
+   static constexpr int TextFramePadding { 2 };
+   static constexpr int TextFrameYOffset { -1 };
+   static constexpr int LabelBarHeight { 6 }; 
+
    explicit
-   LabelTrackView( const std::shared_ptr<Track> &pTrack );
+   LabelTrackView(const std::shared_ptr<Channel> &pChannel);
    ~LabelTrackView() override;
 
    static LabelTrackView &Get( LabelTrack& );
@@ -66,7 +71,6 @@ public:
 
 private:
    void BindTo( LabelTrack *pParent );
-   void UnbindFrom( LabelTrack *pParent );
 
    std::vector<UIHandlePtr> DetailedHitTest
       (const TrackPanelMouseState &state,
@@ -85,10 +89,10 @@ private:
       (wxKeyEvent &event, ViewInfo &viewInfo, wxWindow *pParent,
       WavacityProject *project) override;
 
-   std::shared_ptr<TrackVRulerControls> DoGetVRulerControls() override;
+   std::shared_ptr<ChannelVRulerControls> DoGetVRulerControls() override;
 
    // Preserve some view state too for undo/redo purposes
-   void CopyTo( Track &track ) const override;
+   void CopyTo(Track &track, size_t iChannel) const override;
 
 public:
    static void DoEditLabels(
@@ -109,11 +113,10 @@ public:
 
    void Draw( TrackPanelDrawingContext &context, const wxRect & r ) const;
 
-   int GetSelectedIndex( WavacityProject &project ) const;
-   void SetSelectedIndex( int index );
-
    bool CutSelectedText( WavacityProject &project );
    bool CopySelectedText( WavacityProject &project );
+   bool SelectAllText(WavacityProject& project);
+   
    bool PasteSelectedText(
       WavacityProject &project, double sel0, double sel1 );
 
@@ -143,19 +146,13 @@ private:
 public:
    struct Flags {
       int mInitialCursorPos, mCurrentCursorPos;
-      Index mSelIndex{-1};
-      bool mDrawCursor;
+      Index mNavigationIndex;
+      Index mTextEditIndex;
       wxString mUndoLabel;
    };
 
    void ResetFlags();
-   Flags SaveFlags() const
-   {
-      return {
-         mInitialCursorPos, mCurrentCursorPos, mSelIndex,
-         mDrawCursor, mUndoLabel
-      };
-   }
+   Flags SaveFlags() const;
    void RestoreFlags( const Flags& flags );
 
    static int OverATextBox( const LabelTrack &track, int xx, int yy );
@@ -187,7 +184,11 @@ public:
 private:
    void OnContextMenu( WavacityProject &project, wxCommandEvent & evt);
 
-   mutable Index mSelIndex{-1};  /// Keeps track of the currently selected label
+   /// Keeps track of the currently selected label (not same as selection region)
+   /// used for navigation between labels
+   mutable Index mNavigationIndex{ -1 };
+   /// Index of the current label text being edited
+   mutable Index mTextEditIndex{ -1 };
 
    mutable wxString mUndoLabel;
 
@@ -202,8 +203,7 @@ private:
    mutable int mCurrentCursorPos;                  /// current cursor position
    mutable int mInitialCursorPos;                  /// initial cursor position
 
-   mutable bool mDrawCursor;                       /// flag to tell if drawing the
-                                                   /// cursor or not
+   
    int mRestoreFocus{-2};                          /// Restore focus to this track
                                                    /// when done editing
 
@@ -212,18 +212,28 @@ private:
    static void DrawLines( wxDC & dc, const LabelStruct &ls, const wxRect & r);
    static void DrawGlyphs( wxDC & dc, const LabelStruct &ls, const wxRect & r,
       int GlyphLeft, int GlyphRight);
+   static int GetTextFrameHeight();
    static void DrawText( wxDC & dc, const LabelStruct &ls, const wxRect & r);
    static void DrawTextBox( wxDC & dc, const LabelStruct &ls, const wxRect & r);
+   static void DrawBar(wxDC& dc, const LabelStruct& ls, const wxRect& r);
    static void DrawHighlight(
       wxDC & dc, const LabelStruct &ls, int xPos1, int xPos2, int charHeight);
 
 public:
    /// convert pixel coordinate to character position in text box
-   int FindCursorPosition(wxCoord xPos);
+   int FindCursorPosition(int labelIndex, wxCoord xPos);
    int GetCurrentCursorPosition() const { return mCurrentCursorPos; }
    void SetCurrentCursorPosition(int pos);
    int GetInitialCursorPosition() const { return mInitialCursorPos; }
-   void SetTextHighlight( int initialPosition, int currentPosition );
+
+   /// Sets the label with specified index for editing,
+   /// optionally selection may be specified with [start, end]
+   void SetTextSelection(int labelIndex, int start = 1, int end = 1);
+   int GetTextEditIndex(WavacityProject& project) const;
+   void ResetTextSelection();
+
+   void SetNavigationIndex(int index);
+   int GetNavigationIndex(WavacityProject& project) const;
 
 private:
 
@@ -234,16 +244,17 @@ private:
 
    static void calculateFontHeight(wxDC & dc);
 
-public:
-   bool HasSelection( WavacityProject &project ) const;
+   bool IsValidIndex(const Index& index, WavacityProject& project) const;
 
 private:
    void RemoveSelectedText();
 
-   void OnLabelAdded( LabelTrackEvent& );
-   void OnLabelDeleted( LabelTrackEvent& );
-   void OnLabelPermuted( LabelTrackEvent& );
-   void OnSelectionChange( LabelTrackEvent& );
+   void OnLabelAdded( const LabelTrackEvent& );
+   void OnLabelDeleted( const LabelTrackEvent& );
+   void OnLabelPermuted( const LabelTrackEvent& );
+   void OnSelectionChange( const LabelTrackEvent& );
+
+   Observer::Subscription mSubscription;
 
    std::shared_ptr<LabelTrack> FindLabelTrack();
    std::shared_ptr<const LabelTrack> FindLabelTrack() const;

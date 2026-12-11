@@ -16,7 +16,8 @@
 #ifndef __COMMANDBUILDER__
 #define __COMMANDBUILDER__
 
-#include "../MemoryX.h"
+#include <memory>
+#include <wx/string.h>
 
 class WavacityProject;
 class ResponseTarget;
@@ -38,12 +39,12 @@ class CommandBuilder
 
       void Failure(const wxString &msg = {});
       void Success(const OldStyleCommandPointer &cmd);
-      void BuildCommand( WavacityProject *project,
+      void BuildCommand( WavacityProject &project,
          const wxString &cmdName, const wxString &cmdParams);
-      void BuildCommand( WavacityProject *project, const wxString &cmdString);
+      void BuildCommand( WavacityProject &project, const wxString &cmdString);
    public:
-      CommandBuilder(WavacityProject *project, const wxString &cmdString);
-      CommandBuilder(WavacityProject *project, const wxString &cmdName,
+      CommandBuilder(WavacityProject &project, const wxString &cmdString);
+      CommandBuilder(WavacityProject &project, const wxString &cmdName,
                      const wxString &cmdParams);
       ~CommandBuilder();
       bool WasValid();

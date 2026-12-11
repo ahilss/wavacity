@@ -22,7 +22,7 @@ Here's the doxygen for the still-remaining going-away classes.
 \class BatchEvalCommandType
 \brief The <something>CommandType classes are classes which are going 
 away.  They all provided a BuildSignature (what parameters they accept)
-and Name, but that is now replaced by the WavacityCommand interface.  
+and Name, but that is now replaced by the WavacityCommand interface.
 
 We in effect merge the <something>CommandType classes into the 
 <something>Command classes.
@@ -30,7 +30,7 @@ We in effect merge the <something>CommandType classes into the
 \class MessageCommandType
 \brief The <something>CommandType classes are classes which are going 
 away.  They all provided a BuildSignature (what parameters they accept)
-and Name, but that is now replaced by the WavacityCommand interface.  
+and Name, but that is now replaced by the WavacityCommand interface.
 
 We in effect merge the <something>CommandType classes into the 
 <something>Command classes.
@@ -75,12 +75,11 @@ classes derived from it.
 
 *//*******************************************************************/
 
-#include "../Wavacity.h"
+
 #include "Command.h"
 
 #include <map>
 #include <wx/log.h>
-#include <wx/string.h>
 #include <wx/variant.h>
 #include <wx/arrstr.h>
 
@@ -89,7 +88,7 @@ classes derived from it.
 
 #include "CommandContext.h"
 
-#include "../WavacityException.h"
+#include "WavacityException.h"
 
 
 

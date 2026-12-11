@@ -5,4 +5,9 @@
     <comment>Wavacity project</comment>
     <glob pattern="*.aup"/>
   </mime-type>
+  <mime-type type="application/x-wavacity-project+sqlite3">
+    <sub-class-of type="application/vdn.sqlite3"/>
+    <comment>Wavacity project</comment>
+    <glob pattern="*.aup3"/>
+  </mime-type>
 </mime-info>

@@ -29,11 +29,7 @@
   match the look and feel of each platform.
 
 *//*******************************************************************/
-
-#include "../Wavacity.h" // for USE_* macros
 #include "ControlToolBar.h"
-
-#include "../Experimental.h"
 
 #include <algorithm>
 #include <cfloat>
@@ -46,31 +42,26 @@
 #ifndef WX_PRECOMP
 #include <wx/app.h>
 #include <wx/dc.h>
-#include <wx/event.h>
-#include <wx/image.h>
-#include <wx/intl.h>
 #include <wx/sizer.h>
 #include <wx/statusbr.h>
-#include <wx/timer.h>
 #endif
 #include <wx/tooltip.h>
 #include <wx/datetime.h>
 
-#include "../AColor.h"
-#include "../AllThemeResources.h"
-#include "../AudioIO.h"
-#include "../ImageManipulation.h"
-#include "../Prefs.h"
-#include "../Project.h"
-#include "../ProjectAudioIO.h"
+#include "AColor.h"
+#include "AllThemeResources.h"
+#include "AudioIO.h"
+#include "PlayableTrack.h"
+#include "Prefs.h"
+#include "Project.h"
+#include "ProjectAudioIO.h"
 #include "../ProjectAudioManager.h"
-#include "../ProjectSettings.h"
-#include "../ProjectStatus.h"
+#include "ProjectStatus.h"
 #include "../ProjectWindow.h"
-#include "../Track.h"
+#include "../SelectUtilities.h"
+#include "ViewInfo.h"
 #include "../widgets/AButton.h"
-#include "../widgets/ErrorDialog.h"
-#include "../FileNames.h"
+#include "FileNames.h"
 
 #include "../tracks/ui/Scrubbing.h"
 #include "../toolbars/ToolManager.h"
@@ -89,20 +80,57 @@ BEGIN_EVENT_TABLE(ControlToolBar, ToolBar)
    EVT_BUTTON(ID_REW_BUTTON,    ControlToolBar::OnRewind)
    EVT_BUTTON(ID_FF_BUTTON,     ControlToolBar::OnFF)
    EVT_BUTTON(ID_PAUSE_BUTTON,  ControlToolBar::OnPause)
+   EVT_BUTTON(ID_LOOP_BUTTON,   ControlToolBar::OnLoop)
    EVT_IDLE(ControlToolBar::OnIdle)
 END_EVENT_TABLE()
 
-static const TranslatableString
+namespace
+{
+
+const TranslatableString
    /* i18n-hint: These are strings for the status bar, and indicate whether Wavacity
-   is playing or recording or stopped, and whether it is paused. */
+   is playing or recording or stopped, and whether it is paused;
+   progressive verb form */
      sStatePlay = XO("Playing")
    /* i18n-hint: These are strings for the status bar, and indicate whether Wavacity
-   is playing or recording or stopped, and whether it is paused. */
+   is playing or recording or stopped, and whether it is paused;
+   progressive verb form */
    , sStateStop = XO("Stopped")
    /* i18n-hint: These are strings for the status bar, and indicate whether Wavacity
-   is playing or recording or stopped, and whether it is paused. */
+   is playing or recording or stopped, and whether it is paused;
+   progressive verb form */
    , sStateRecord = XO("Recording")
 ;
+
+AButton* MakeControlToolBarButton(
+   wxWindow* parent,
+   wxWindowID id,
+   const TranslatableString& label,
+   const wxBitmap& iconUp,
+   const wxBitmap& iconDown,
+   const wxBitmap& iconDisabled)
+{
+   auto button = safenew AButton(parent, id);
+   button->SetButtonType(AButton::FrameButton);
+   button->SetImages(
+      theTheme.Image(bmpRecoloredUpLarge),
+      theTheme.Image(bmpRecoloredUpHiliteLarge),
+      theTheme.Image(bmpRecoloredDownLarge),
+      theTheme.Image(bmpRecoloredHiliteLarge),
+      theTheme.Image(bmpRecoloredUpLarge));
+   button->SetIcons(iconUp, iconDown, iconDisabled);
+   button->SetLabel(label);
+   button->SetMinSize(wxSize { 52, 52 });
+   button->SetFrameMid(2);
+   return button;
+}
+
+}
+
+Identifier ControlToolBar::ID()
+{
+   return wxT("Control");
+}
 
 //Standard constructor
 // This was called "Control" toolbar in the GUI before - now it is "Transport".
@@ -110,9 +138,8 @@ static const TranslatableString
 // gets written to prefs and cannot be changed in prefs to maintain backwards
 // compatibility
 ControlToolBar::ControlToolBar( WavacityProject &project )
-: ToolBar(project, TransportBarID, XO("Transport"), wxT("Control"))
+: ToolBar(project, XO("Transport"), ID())
 {
-   gPrefs->Read(wxT("/GUI/ErgonomicTransportButtons"), &mErgonomicTransportButtons, true);
    mStrLocale = gPrefs->Read(wxT("/Locale/Language"), wxT(""));
 
    mSizer = NULL;
@@ -127,14 +154,14 @@ ControlToolBar *ControlToolBar::Find( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return static_cast<ControlToolBar*>(
-      toolManager.GetToolBar(TransportBarID) );
+      toolManager.GetToolBar(ID()));
 }
 
 ControlToolBar &ControlToolBar::Get( WavacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
    return *static_cast<ControlToolBar*>(
-      toolManager.GetToolBar(TransportBarID) );
+      toolManager.GetToolBar(ID()));
 }
 
 const ControlToolBar &ControlToolBar::Get( const WavacityProject &project )
@@ -148,86 +175,97 @@ void ControlToolBar::Create(wxWindow * parent)
    UpdatePrefs();
 }
 
-// This is a convenience function that allows for button creation in
-// MakeButtons() with fewer arguments
-AButton *ControlToolBar::MakeButton(ControlToolBar *pBar,
-                                    teBmps eEnabledUp, teBmps eEnabledDown, teBmps eDisabled,
-                                    int id,
-                                    bool processdownevents,
-                                    const TranslatableString &label)
-{
-   AButton *r = ToolBar::MakeButton(pBar,
-      bmpRecoloredUpLarge, bmpRecoloredDownLarge, bmpRecoloredUpHiliteLarge, bmpRecoloredHiliteLarge,
-      eEnabledUp, eEnabledDown, eDisabled,
-      wxWindowID(id),
-      wxDefaultPosition, processdownevents,
-      theTheme.ImageSize( bmpRecoloredUpLarge ));
-   r->SetLabel(label);
-   enum { deflation =
-#ifdef __WXMAC__
-      6
-#else
-      12
-#endif
-   };
-   r->SetFocusRect( r->GetClientRect().Deflate( deflation, deflation ) );
-
-   return r;
-}
-
-// static
-void ControlToolBar::MakeAlternateImages(AButton &button, int idx,
-                                         teBmps eEnabledUp,
-                                         teBmps eEnabledDown,
-                                         teBmps eDisabled)
-{
-   ToolBar::MakeAlternateImages(button, idx,
-      bmpRecoloredUpLarge, bmpRecoloredDownLarge, bmpRecoloredUpHiliteLarge, bmpRecoloredHiliteLarge,
-      eEnabledUp, eEnabledDown, eDisabled,
-      theTheme.ImageSize( bmpRecoloredUpLarge ));
-}
-
 void ControlToolBar::Populate()
 {
    SetBackgroundColour( theTheme.Colour( clrMedium  ) );
    MakeButtonBackgroundsLarge();
 
-   mPause = MakeButton(this, bmpPause, bmpPause, bmpPauseDisabled,
-      ID_PAUSE_BUTTON,  true,  XO("Pause"));
+   mPause = MakeControlToolBarButton(
+      this,
+      ID_PAUSE_BUTTON,
+      XO("Pause"),
+      theTheme.Bitmap(bmpPause),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpPauseDisabled));
+   mPause->SetButtonToggles(true);
 
-   mPlay = MakeButton(this, bmpPlay, bmpPlay, bmpPlayDisabled,
-      ID_PLAY_BUTTON, true, XO("Play"));
-   MakeAlternateImages(*mPlay, 1, bmpLoop, bmpLoop, bmpLoopDisabled);
-   MakeAlternateImages(*mPlay, 2,
-      bmpCutPreview, bmpCutPreview, bmpCutPreviewDisabled);
-   MakeAlternateImages(*mPlay, 3,
-                       bmpScrub, bmpScrub, bmpScrubDisabled);
-   MakeAlternateImages(*mPlay, 4,
-                       bmpSeek, bmpSeek, bmpSeekDisabled);
+   mPlay = MakeControlToolBarButton(
+      this,
+      ID_PLAY_BUTTON,
+      XO("Play"),
+      theTheme.Bitmap(bmpPlay),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpPlayDisabled));
+   mPlay->SetButtonToggles(true);
    mPlay->FollowModifierKeys();
+   // 3.1.0 abandoned distinct images for Shift
+   mPlay->SetAlternateIcons(2,
+      theTheme.Bitmap(bmpCutPreview),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpCutPreviewDisabled));
+   mPlay->SetAlternateIcons(3,
+      theTheme.Bitmap(bmpScrub),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpScrubDisabled));
+   mPlay->SetAlternateIcons(4,
+      theTheme.Bitmap(bmpSeek),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpSeekDisabled));
 
-   mStop = MakeButton(this, bmpStop, bmpStop, bmpStopDisabled ,
-      ID_STOP_BUTTON, false, XO("Stop"));
 
-   mRewind = MakeButton(this, bmpRewind, bmpRewind, bmpRewindDisabled,
-      ID_REW_BUTTON, false, XO("Skip to Start"));
+   mStop = MakeControlToolBarButton(this,
+      ID_STOP_BUTTON,
+      XO("Stop"),
+      theTheme.Bitmap(bmpStop),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpStopDisabled));
 
-   mFF = MakeButton(this, bmpFFwd, bmpFFwd, bmpFFwdDisabled,
-      ID_FF_BUTTON, false, XO("Skip to End"));
+   mRewind = MakeControlToolBarButton(this,
+      ID_REW_BUTTON,
+      XO("Skip to Start"),
+      theTheme.Bitmap(bmpRewind),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpRewindDisabled));
 
-   mRecord = MakeButton(this, bmpRecord, bmpRecord, bmpRecordDisabled,
-      ID_RECORD_BUTTON, false, XO("Record"));
+   mFF = MakeControlToolBarButton(this,
+      ID_FF_BUTTON,
+      XO("Skip to End"),
+      theTheme.Bitmap(bmpFFwd),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpFFwdDisabled));
+
+   mRecord = MakeControlToolBarButton(this,
+      ID_RECORD_BUTTON,
+      XO("Record"),
+      theTheme.Bitmap(bmpRecord),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpRecordDisabled));
+   mRecord->FollowModifierKeys();
 
    bool bPreferNewTrack;
    gPrefs->Read("/GUI/PreferNewTrackRecord",&bPreferNewTrack, false);
    if( !bPreferNewTrack )
-      MakeAlternateImages(*mRecord, 1, bmpRecordBelow, bmpRecordBelow,
-         bmpRecordBelowDisabled);
+   {
+      mRecord->SetAlternateIcons(1,
+         theTheme.Bitmap(bmpRecordBelow),
+         wxNullBitmap,
+         theTheme.Bitmap(bmpRecordBelowDisabled));
+   }
    else
-      MakeAlternateImages(*mRecord, 1, bmpRecordBeside, bmpRecordBeside,
-         bmpRecordBesideDisabled);
+   {
+      mRecord->SetAlternateIcons(1,
+         theTheme.Bitmap(bmpRecordBeside),
+         wxNullBitmap,
+         theTheme.Bitmap(bmpRecordBesideDisabled));
+   }
 
-   mRecord->FollowModifierKeys();
+   mLoop = MakeControlToolBarButton(this,
+      ID_LOOP_BUTTON,
+      LoopToggleText.Stripped(),
+      theTheme.Bitmap(bmpLoop),
+      wxNullBitmap,
+      theTheme.Bitmap(bmpLoopDisabled));
+   mLoop->SetButtonToggles(true);// this makes it a toggle, like the pause button
 
 #if wxUSE_TOOLTIPS
    RegenerateTooltips();
@@ -250,7 +288,7 @@ void ControlToolBar::RegenerateTooltips()
       {
          case ID_PLAY_BUTTON:
             // Without shift
-            name = wxT("PlayStop");
+            name = wxT("DefaultPlayStop");
             break;
          case ID_RECORD_BUTTON:
             // Without shift
@@ -269,6 +307,9 @@ void ControlToolBar::RegenerateTooltips()
          case ID_REW_BUTTON:
             name = wxT("CursProjectStart");
             break;
+         case ID_LOOP_BUTTON:
+            name = wxT("TogglePlayRegion");
+            break;
       }
       std::vector<ComponentInterfaceSymbol> commands(
          1u, { name, Verbatim( pCtrl->GetLabel() ) } );
@@ -278,7 +319,7 @@ void ControlToolBar::RegenerateTooltips()
       {
          case ID_PLAY_BUTTON:
             // With shift
-            commands.push_back( { wxT("PlayLooped"), XO("Loop Play") } );
+            commands.push_back( { wxT("OncePlayStop"), XO("Play Once") } );
             break;
          case ID_RECORD_BUTTON:
             // With shift
@@ -319,12 +360,6 @@ void ControlToolBar::UpdatePrefs()
    bool updated = false;
    bool active;
 
-   gPrefs->Read( wxT("/GUI/ErgonomicTransportButtons"), &active, true );
-   if( mErgonomicTransportButtons != active )
-   {
-      mErgonomicTransportButtons = active;
-      updated = true;
-   }
    wxString strLocale = gPrefs->Read(wxT("/Locale/Language"), wxT(""));
    if (mStrLocale != strLocale)
    {
@@ -353,8 +388,6 @@ void ControlToolBar::UpdatePrefs()
 
 void ControlToolBar::ArrangeButtons()
 {
-   int flags = wxALIGN_CENTER | wxRIGHT;
-
    // (Re)allocate the button sizer
    if( mSizer )
    {
@@ -362,42 +395,23 @@ void ControlToolBar::ArrangeButtons()
       std::unique_ptr < wxSizer > {mSizer}; // DELETE it
    }
 
-   Add((mSizer = safenew wxBoxSizer(wxHORIZONTAL)), 1, wxEXPAND);
+   Add((mSizer = safenew wxBoxSizer(wxHORIZONTAL)), 1, wxEXPAND | wxALL, 5);
 
-   // Start with a little extra space
-   mSizer->Add( 5, 55 );
+   // Establish correct tab key sequence with mLoop last
+   mPause->MoveBeforeInTabOrder( mLoop );
+   mPlay->MoveBeforeInTabOrder( mLoop );
+   mStop->MoveBeforeInTabOrder( mLoop );
+   mRewind->MoveBeforeInTabOrder( mLoop );
+   mFF->MoveBeforeInTabOrder( mLoop );
+   mRecord->MoveBeforeInTabOrder( mLoop );
 
-   // Add the buttons in order based on ergonomic setting
-   if( mErgonomicTransportButtons )
-   {
-      mPause->MoveBeforeInTabOrder( mRecord );
-      mPlay->MoveBeforeInTabOrder( mRecord );
-      mStop->MoveBeforeInTabOrder( mRecord );
-      mRewind->MoveBeforeInTabOrder( mRecord );
-      mFF->MoveBeforeInTabOrder( mRecord );
-
-      mSizer->Add( mPause,  0, flags, 2 );
-      mSizer->Add( mPlay,   0, flags, 2 );
-      mSizer->Add( mStop,   0, flags, 2 );
-      mSizer->Add( mRewind, 0, flags, 2 );
-      mSizer->Add( mFF,     0, flags, 10 );
-      mSizer->Add( mRecord, 0, flags, 5 );
-   }
-   else
-   {
-      mRewind->MoveBeforeInTabOrder( mFF );
-      mPlay->MoveBeforeInTabOrder( mFF );
-      mRecord->MoveBeforeInTabOrder( mFF );
-      mPause->MoveBeforeInTabOrder( mFF );
-      mStop->MoveBeforeInTabOrder( mFF );
-
-      mSizer->Add( mRewind, 0, flags, 2 );
-      mSizer->Add( mPlay,   0, flags, 2 );
-      mSizer->Add( mRecord, 0, flags, 2 );
-      mSizer->Add( mPause,  0, flags, 2 );
-      mSizer->Add( mStop,   0, flags, 2 );
-      mSizer->Add( mFF,     0, flags, 5 );
-   }
+   mSizer->Add( mPause,  0, wxRIGHT, 4 );
+   mSizer->Add( mPlay,   0, wxRIGHT, 4 );
+   mSizer->Add( mStop,   0, wxRIGHT, 4 );
+   mSizer->Add( mRewind, 0, wxRIGHT, 4 );
+   mSizer->Add( mFF,     0, wxRIGHT, 8 );
+   mSizer->Add( mRecord, 0, wxRIGHT, 8 );
+   mSizer->Add( mLoop );
 
    // Layout the sizer
    mSizer->Layout();
@@ -416,6 +430,7 @@ void ControlToolBar::ReCreateButtons()
    bool pauseDown = false;
    bool recordDown = false;
    bool recordShift = false;
+   bool loopDown = false;
 
    // ToolBar::ReCreateButtons() will get rid of its sizer and
    // since we've attached our sizer to it, ours will get deleted too
@@ -427,6 +442,7 @@ void ControlToolBar::ReCreateButtons()
       pauseDown = mPause->IsDown();
       recordDown = mRecord->IsDown();
       recordShift = mRecord->WasShiftDown();
+      loopDown = mLoop->IsDown();
       Detach( mSizer );
 
       std::unique_ptr < wxSizer > {mSizer}; // DELETE it
@@ -454,6 +470,9 @@ void ControlToolBar::ReCreateButtons()
       mRecord->PushDown();
    }
 
+   if (loopDown)
+      mLoop->PushDown();
+
    EnableDisableButtons();
 
    RegenerateTooltips();
@@ -461,13 +480,7 @@ void ControlToolBar::ReCreateButtons()
 
 void ControlToolBar::Repaint( wxDC *dc )
 {
-#ifndef USE_AQUA_THEME
-   wxSize s = mSizer->GetSize();
-   wxPoint p = mSizer->GetPosition();
-
-   wxRect bevelRect( p.x, p.y, s.GetWidth() - 1, s.GetHeight() - 1 );
-   AColor::Bevel( *dc, true, bevelRect );
-#endif
+   // this was used to draw a bevel and can be removed.
 }
 
 void ControlToolBar::EnableDisableButtons()
@@ -483,7 +496,7 @@ void ControlToolBar::EnableDisableButtons()
    bool busy = gAudioIO->IsBusy();
 
    // Only interested in audio type tracks
-   bool tracks = p && TrackList::Get( *p ).Any<AudioTrack>(); // PRL:  PlayableTrack ?
+   bool tracks = p && TrackList::Get(*p).Any<AudioTrack>(); // PRL:  PlayableTrack ?
 
    mPlay->SetEnabled( canStop && tracks && !recording );
    mRecord->SetEnabled(
@@ -496,6 +509,8 @@ void ControlToolBar::EnableDisableButtons()
    mFF->SetEnabled(tracks && (paused || (!playing && !recording)));
 
    mPause->SetEnabled(canStop);
+
+   mLoop->SetEnabled( !recording );
 }
 
 void ControlToolBar::SetPlay(bool down, PlayAppearance appearance)
@@ -576,11 +591,12 @@ void ControlToolBar::OnStop(wxCommandEvent & WXUNUSED(evt))
 
 void ControlToolBar::PlayDefault()
 {
-   // Let control have precedence over shift
+   // Let control-down have precedence over shift state
    const bool cutPreview = mPlay->WasControlDown();
-   const bool looped = !cutPreview &&
-      mPlay->WasShiftDown();
-   ProjectAudioManager::Get( mProject ).PlayCurrentRegion(looped, cutPreview);
+   const bool newDefault = !cutPreview &&
+      !mPlay->WasShiftDown();
+   ProjectAudioManager::Get( mProject )
+      .PlayCurrentRegion(newDefault, cutPreview);
 }
 
 /*! @excsafety{Strong} -- For state of current project's tracks */
@@ -598,6 +614,16 @@ void ControlToolBar::OnRecord(wxCommandEvent &evt)
 void ControlToolBar::OnPause(wxCommandEvent & WXUNUSED(evt))
 {
    ProjectAudioManager::Get( mProject ).OnPause();
+}
+
+void ControlToolBar::OnLoop(wxCommandEvent & WXUNUSED(evt))
+{
+   // Toggle the state of the play region lock
+   auto &region = ViewInfo::Get(mProject).playRegion;
+   if (region.Active())
+      SelectUtilities::InactivatePlayRegion(mProject);
+   else
+      SelectUtilities::ActivatePlayRegion(mProject);
 }
 
 void ControlToolBar::OnIdle(wxIdleEvent & event)
@@ -636,11 +662,13 @@ void ControlToolBar::OnIdle(wxIdleEvent & event)
    }
    else {
       mPlay->PushDown();
+      // Choose among alternative appearances of the play button, although
+      // options 0 and 1 became non-distinct in 3.1.0
       mPlay->SetAlternateIdx(
          projectAudioManager.Cutting()
          ? 2
-         : projectAudioManager.Looping()
-            ? 1
+         // : projectAudioManager.Looping()
+            // ? 1
             : 0
       );
    }
@@ -655,6 +683,11 @@ void ControlToolBar::OnIdle(wxIdleEvent & event)
    else
       // push-downs of the stop button are only momentary and always pop up now
       mStop->PopUp();
+
+   if (ViewInfo::Get(mProject).playRegion.Active())
+      mLoop->PushDown();
+   else
+      mLoop->PopUp();
    
    UpdateStatusBar();
    EnableDisableButtons();
@@ -668,7 +701,7 @@ void ControlToolBar::OnRewind(wxCommandEvent & WXUNUSED(evt))
    WavacityProject *p = &mProject;
    {
       ProjectAudioManager::Get( *p ).StopIfPaused();
-      ProjectWindow::Get( *p ).Rewind(mRewind->WasShiftDown());
+      Viewport::Get(*p).ScrollToStart(mRewind->WasShiftDown());
    }
 }
 
@@ -681,7 +714,7 @@ void ControlToolBar::OnFF(wxCommandEvent & WXUNUSED(evt))
 
    {
       ProjectAudioManager::Get( *p ).StopIfPaused();
-      ProjectWindow::Get( *p ).SkipEnd(mFF->WasShiftDown());
+      Viewport::Get(*p).ScrollToEnd(mFF->WasShiftDown());
    }
 }
 
@@ -691,7 +724,7 @@ registeredStatusWidthFunction{
    []( const WavacityProject &, StatusBarField field )
       -> ProjectStatus::StatusWidthResult
    {
-      if ( field == stateStatusBarField ) {
+      if ( field == StateStatusBarField() ) {
          TranslatableStrings strings;
          for ( auto pString :
             { &sStatePlay, &sStateStop, &sStateRecord } )
@@ -734,7 +767,7 @@ TranslatableString ControlToolBar::StateForStatusBar()
 void ControlToolBar::UpdateStatusBar()
 {
    ProjectStatus::Get( mProject ).Set(
-      StateForStatusBar(), stateStatusBarField
+      StateForStatusBar(), StateStatusBarField()
    );
 }
 
@@ -774,11 +807,7 @@ void ControlToolBar::StartScrolling()
          // If you overdub, you may want to anticipate some context in existing tracks,
          // so center the head.  If not, put it rightmost to display as much wave as we can.
          bool duplex;
-#ifdef EXPERIMENTAL_DA
-         gPrefs->Read(wxT("/AudioIO/Duplex"), &duplex, false);
-#else
          gPrefs->Read(wxT("/AudioIO/Duplex"), &duplex, true);
-#endif
          if (duplex) {
             // See if there is really anything being overdubbed
             if (gAudioIO->GetNumPlaybackChannels() == 0)
@@ -803,7 +832,7 @@ void ControlToolBar::StopScrolling()
          (ProjectWindow::PlaybackScroller::Mode::Off);
 }
 
-static RegisteredToolbarFactory factory{ TransportBarID,
+static RegisteredToolbarFactory factory{
    []( WavacityProject &project ){
       return ToolBar::Holder{ safenew ControlToolBar{ project } }; }
 };
@@ -814,6 +843,6 @@ namespace {
 AttachedToolBarMenuItem sAttachment{
    /* i18n-hint: Clicking this menu item shows the toolbar
       with the big buttons on it (play record etc) */
-   TransportBarID, wxT("ShowTransportTB"), XXO("&Transport Toolbar")
+   ControlToolBar::ID(), wxT("ShowTransportTB"), XXO("&Transport Toolbar")
 };
 }

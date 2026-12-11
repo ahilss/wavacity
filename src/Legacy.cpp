@@ -26,22 +26,19 @@ On failure the old version is put back in place.
 *//*******************************************************************/
 
 
-#include "Wavacity.h"
+
 #include "Legacy.h"
 
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include <wx/defs.h>
 #include <wx/ffile.h>
 #include <wx/filefn.h>
-#include <wx/intl.h>
-#include <wx/string.h>
 #include <wx/textfile.h>
 
-#include "widgets/WavacityMessageBox.h"
-#include "xml/XMLWriter.h"
+#include "WavacityMessageBox.h"
+#include "XMLWriter.h"
 
 static bool ConvertLegacyTrack(wxTextFile *f, XMLFileWriter &xmlFile)
 // may throw
@@ -266,7 +263,7 @@ bool ConvertLegacyProjectFile(const wxFileName &filename)
       wxString label;
       wxString value;
 
-      if (f.GetFirstLine() != wxT("WavacityProject"))
+      if (f.GetFirstLine() != wxT("AudacityProject"))
          return false;
       if (f.GetNextLine() != wxT("Version"))
          return false;
@@ -275,10 +272,10 @@ bool ConvertLegacyProjectFile(const wxFileName &filename)
       if (f.GetNextLine() != wxT("projName"))
          return false;
 
-      xmlFile.StartTag(wxT("wavacityproject"));
+      xmlFile.StartTag(wxT("audacityproject"));
       xmlFile.WriteAttr(wxT("projname"), f.GetNextLine());
       xmlFile.WriteAttr(wxT("version"), wxT("1.1.0"));
-      xmlFile.WriteAttr(wxT("wavacityversion"),WAVACITY_VERSION_STRING);
+      xmlFile.WriteAttr(wxT("audacityversion"),WAVACITY_VERSION_STRING);
 
       label = f.GetNextLine();
       while (label != wxT("BeginTracks")) {
@@ -297,7 +294,7 @@ bool ConvertLegacyProjectFile(const wxFileName &filename)
       // Close original before Commit() tries to overwrite it.
       f.Close();
 
-      xmlFile.EndTag(wxT("wavacityproject"));
+      xmlFile.EndTag(wxT("audacityproject"));
       xmlFile.Commit();
 
       ::WavacityMessageBox(

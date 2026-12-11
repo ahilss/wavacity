@@ -9,13 +9,9 @@
 
 **********************************************************************/
 
-#include "../Experimental.h"
-
 class wxChoice;
 class wxTextCtrl;
 class ShuttleGui;
-
-#ifdef EXPERIMENTAL_MIDI_OUT
 
 #ifndef __WAVACITY_MIDI_IO_PREFS__
 #define __WAVACITY_MIDI_IO_PREFS__
@@ -31,12 +27,12 @@ class MidiIOPrefs final : public PrefsPanel
  public:
    MidiIOPrefs(wxWindow * parent, wxWindowID winid);
    virtual ~MidiIOPrefs();
-   ComponentInterfaceSymbol GetSymbol() override;
-   TranslatableString GetDescription() override;
+   ComponentInterfaceSymbol GetSymbol() const override;
+   TranslatableString GetDescription() const override;
 
    bool Commit() override;
    bool Validate() override;
-   wxString HelpPageName() override;
+   ManualPageID HelpPageName() override;
    void PopulateOrExchange(ShuttleGui & S) override;
 
  private:
@@ -65,7 +61,5 @@ class MidiIOPrefs final : public PrefsPanel
 
    DECLARE_EVENT_TABLE()
 };
-
-#endif
 
 #endif

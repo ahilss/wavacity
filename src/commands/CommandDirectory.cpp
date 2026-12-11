@@ -14,7 +14,7 @@ functions to look up a command by name.
 
 *//*******************************************************************/
 
-#include "../Wavacity.h"
+
 #include "CommandDirectory.h"
 
 std::unique_ptr<CommandDirectory> CommandDirectory::mInstance;

@@ -8,33 +8,38 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#include "../../../Wavacity.h"
-#include "LabelTrackView.h"
 
-#include "../../../Experimental.h"
+#include "LabelTrackView.h"
 
 #include "LabelTrackVRulerControls.h"
 #include "LabelGlyphHandle.h"
 #include "LabelTextHandle.h"
 
-#include "../../../LabelTrack.h"
+#include "LabelTrack.h"
 
-#include "../../../AColor.h"
-#include "../../../AllThemeResources.h"
+#include "AColor.h"
+#include "../../../widgets/BasicMenu.h"
+#include "AllThemeResources.h"
 #include "../../../HitTestResult.h"
-#include "../../../Project.h"
-#include "../../../ProjectHistory.h"
-#include "../../../ProjectSettings.h"
-#include "../../../ProjectWindow.h"
+#include "PendingTracks.h"
+#include "Project.h"
+#include "ProjectHistory.h"
+#include "ProjectNumericFormats.h"
+#include "ProjectRate.h"
+#include "../../../ProjectWindows.h"
 #include "../../../RefreshCode.h"
-#include "../../../Theme.h"
+#include "SyncLock.h"
+#include "Theme.h"
+#include "../../../TrackArt.h"
 #include "../../../TrackArtist.h"
-#include "../../../TrackPanelAx.h"
+#include "TrackFocus.h"
 #include "../../../TrackPanel.h"
 #include "../../../TrackPanelMouseEvent.h"
-#include "../../../UndoManager.h"
-#include "../../../ViewInfo.h"
-#include "../../../widgets/ErrorDialog.h"
+#include "UndoManager.h"
+#include "ViewInfo.h"
+#include "Viewport.h"
+#include "WavacityTextEntryDialog.h"
+#include "wxWidgetsWindowPlacement.h"
 
 #include <wx/clipbrd.h>
 #include <wx/dcclient.h>
@@ -92,8 +97,8 @@ void LabelTrackView::Index::SetModified(bool modified)
    mModified = modified;
 }
 
-LabelTrackView::LabelTrackView( const std::shared_ptr<Track> &pTrack )
-   : CommonTrackView{ pTrack }
+LabelTrackView::LabelTrackView(const std::shared_ptr<Channel> &pChannel)
+   : CommonChannelView{ pChannel }
 {
    ResetFont();
    CreateCustomGlyphs();
@@ -108,68 +113,63 @@ LabelTrackView::~LabelTrackView()
 {
 }
 
-void LabelTrackView::Reparent( const std::shared_ptr<Track> &parent )
+void LabelTrackView::Reparent(
+   const std::shared_ptr<Track> &parent, size_t iChannel)
 {
+   assert(iChannel == 0);
    auto oldParent = FindLabelTrack();
    auto newParent = track_cast<LabelTrack*>(parent.get());
-   if (oldParent.get() != newParent) {
-      UnbindFrom( oldParent.get() );
+   if (oldParent.get() != newParent)
       BindTo( newParent );
-   }
-   CommonTrackView::Reparent( parent );
+   CommonChannelView::Reparent(parent, iChannel);
 }
 
 void LabelTrackView::BindTo( LabelTrack *pParent )
 {
-   pParent->Bind(
-      EVT_LABELTRACK_ADDITION, &LabelTrackView::OnLabelAdded, this );
-   pParent->Bind(
-      EVT_LABELTRACK_DELETION, &LabelTrackView::OnLabelDeleted, this );
-   pParent->Bind(
-      EVT_LABELTRACK_PERMUTED, &LabelTrackView::OnLabelPermuted, this );
-   pParent->Bind(
-      EVT_LABELTRACK_SELECTION, &LabelTrackView::OnSelectionChange, this );
+   // Destroys any previous subscription to another track
+   mSubscription = pParent->Subscribe([this](const LabelTrackEvent &e){
+      switch (e.type) {
+      case LabelTrackEvent::Addition:
+         return OnLabelAdded(e);
+      case LabelTrackEvent::Deletion:
+         return OnLabelDeleted(e);
+      case LabelTrackEvent::Permutation:
+         return OnLabelPermuted(e);
+      case LabelTrackEvent::Selection:
+         return OnSelectionChange(e);
+      default:
+         return;
+      }
+   });
 }
 
-void LabelTrackView::UnbindFrom( LabelTrack *pParent )
+void LabelTrackView::CopyTo(Track &track, size_t iChannel) const
 {
-   pParent->Unbind(
-      EVT_LABELTRACK_ADDITION, &LabelTrackView::OnLabelAdded, this );
-   pParent->Unbind(
-      EVT_LABELTRACK_DELETION, &LabelTrackView::OnLabelDeleted, this );
-   pParent->Unbind(
-      EVT_LABELTRACK_PERMUTED, &LabelTrackView::OnLabelPermuted, this );
-   pParent->Unbind(
-      EVT_LABELTRACK_SELECTION, &LabelTrackView::OnSelectionChange, this );
-}
-
-void LabelTrackView::CopyTo( Track &track ) const
-{
-   TrackView::CopyTo( track );
-   auto &other = TrackView::Get( track );
-
-   if ( const auto pOther = dynamic_cast< const LabelTrackView* >( &other ) ) {
-      pOther->mSelIndex = mSelIndex;
+   assert(iChannel == 0);
+   ChannelView::CopyTo(track, iChannel);
+   auto &other = ChannelView::Get(*track.GetChannel(0));
+   if (const auto pOther = dynamic_cast<const LabelTrackView*>(&other)) {
+      pOther->mNavigationIndex = mNavigationIndex;
       pOther->mInitialCursorPos = mInitialCursorPos;
       pOther->mCurrentCursorPos = mCurrentCursorPos;
-      pOther->mDrawCursor = mDrawCursor;
+      pOther->mTextEditIndex = mTextEditIndex;
       pOther->mUndoLabel = mUndoLabel;
    }
 }
 
-LabelTrackView &LabelTrackView::Get( LabelTrack &track )
+LabelTrackView &LabelTrackView::Get(LabelTrack &track)
 {
-   return static_cast< LabelTrackView& >( TrackView::Get( track ) );
+   return static_cast<LabelTrackView&>(ChannelView::Get(track));
 }
 
-const LabelTrackView &LabelTrackView::Get( const LabelTrack &track )
+const LabelTrackView &LabelTrackView::Get(const LabelTrack &track)
 {
-   return static_cast< const LabelTrackView& >( TrackView::Get( track ) );
+   return static_cast<const LabelTrackView&>(ChannelView::Get(track));
 }
 
 std::shared_ptr<LabelTrack> LabelTrackView::FindLabelTrack()
 {
-   return std::static_pointer_cast<LabelTrack>( FindTrack() );
+   return FindChannel<LabelTrack>();
 }
 
 std::shared_ptr<const LabelTrack> LabelTrackView::FindLabelTrack() const
@@ -220,15 +220,24 @@ void LabelTrackView::ResetFlags()
 {
    mInitialCursorPos = 1;
    mCurrentCursorPos = 1;
-   mDrawCursor = false;
+   mTextEditIndex = -1;
+   mNavigationIndex = -1;
+}
+
+LabelTrackView::Flags LabelTrackView::SaveFlags() const
+{
+   return {
+      mInitialCursorPos, mCurrentCursorPos, mNavigationIndex,
+      mTextEditIndex, mUndoLabel
+   };
 }
 
 void LabelTrackView::RestoreFlags( const Flags& flags )
 {
    mInitialCursorPos = flags.mInitialCursorPos;
    mCurrentCursorPos = flags.mCurrentCursorPos;
-   mSelIndex = flags.mSelIndex;
-   mDrawCursor = flags.mDrawCursor;
+   mNavigationIndex = flags.mNavigationIndex;
+   mTextEditIndex = flags.mTextEditIndex;
 }
 
 wxFont LabelTrackView::GetFont(const wxString &faceName, int size)
@@ -238,15 +247,20 @@ wxFont LabelTrackView::GetFont(const wxString &faceName, int size)
       encoding = wxFONTENCODING_DEFAULT;
    else
       encoding = wxFONTENCODING_SYSTEM;
-   return wxFont(size, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                 wxFONTWEIGHT_NORMAL, false, faceName, encoding);
+
+   auto fontInfo = size == 0 ? wxFontInfo() : wxFontInfo(size);
+   fontInfo
+      .Encoding(encoding)
+      .FaceName(faceName);
+
+   return wxFont(fontInfo);
 }
 
 void LabelTrackView::ResetFont()
 {
    mFontHeight = -1;
    wxString facename = gPrefs->Read(wxT("/GUI/LabelFontFacename"), wxT(""));
-   int size = gPrefs->Read(wxT("/GUI/LabelFontSize"), DefaultFontSize);
+   int size = gPrefs->Read(wxT("/GUI/LabelFontSize"), static_cast<int>(DefaultFontSize));
    msFont = GetFont(facename, size);
 }
 
@@ -425,14 +439,11 @@ void LabelTrackView::ComputeLayout(const wxRect & r, const ZoomInfo &zoomInfo) c
    // allowed to be obscured by the text].
    const int xExtra= (3 * mIconWidth)/2;
 
-   bool bAvoidName = false;
    const int nRows = wxMin((r.height / yRowHeight) + 1, MAX_NUM_ROWS);
-   if( nRows > 2 )
-      bAvoidName = gPrefs->ReadBool(wxT("/GUI/ShowTrackNameInWaveform"), false);
    // Initially none of the rows have been used.
    // So set a value that is less than any valid value.
    {
-      // Bug 502: With dragging left of zeros, labels can be in 
+      // Bug 502: With dragging left of zeros, labels can be in
       // negative space.  So set least possible value as starting point.
       const int xStart = INT_MIN;
       for (auto &x : xUsed)
@@ -468,21 +479,6 @@ void LabelTrackView::ComputeLayout(const wxRect & r, const ZoomInfo &zoomInfo) c
       // IF we found such a row THEN record a valid position.
       if( iRow<nRows )
       {
-         // Logic to ameliorate case where first label is under the 
-         // (on track) track name.  For later labels it does not matter
-         // as we can scroll left or right and/or zoom.
-         // A possible alternative idea would be to (instead) increase the 
-         // translucency of the track name, when the mouse is inside it.
-         if( (i==0 ) && (iRow==0) && bAvoidName ){
-            // reserve some space in first row.
-            // reserve max of 200px or t1, or text box right edge.
-            const int x2 = zoomInfo.TimeToPosition(0.0, r.x) + 200;
-            xUsed[iRow]=x+labelStruct.width+xExtra;
-            if( xUsed[iRow] < x1 ) xUsed[iRow]=x1;
-            if( xUsed[iRow] < x2 ) xUsed[iRow]=x2;
-            iRow=1;
-         }
-
          // Possibly update the number of rows actually used.
          if( iRow >= nRowsUsed )
             nRowsUsed=iRow+1;
@@ -511,8 +507,8 @@ void LabelTrackView::DrawLines(
    auto &y = ls.y;
 
    // Bug 2388 - Point label and range label can appear identical
-   // If the start and end times are not actually the same, but they 
-   // would appear so when drawn as lines at current zoom, be sure to draw 
+   // If the start and end times are not actually the same, but they
+   // would appear so when drawn as lines at current zoom, be sure to draw
    // two lines - i.e. displace the second line slightly.
    if (ls.getT0() != ls.getT1()) {
       if (x == x1)
@@ -578,6 +574,11 @@ void LabelTrackView::DrawGlyphs(
       dc.DrawBitmap(GetGlyph(GlyphRight), x1-xHalfWidth,yStart, true);
 }
 
+int LabelTrackView::GetTextFrameHeight()
+{
+    return mTextHeight + TextFramePadding * 2;
+}
+
 /// Draw the text of the label and also draw
 /// a long thin rectangle for its full extent
 /// from x to x1 and a rectangular frame
@@ -586,6 +587,7 @@ void LabelTrackView::DrawGlyphs(
 ///   @param  r  the LabelTrack rectangle.
 void LabelTrackView::DrawText(wxDC & dc, const LabelStruct &ls, const wxRect & r)
 {
+   const int yFrameHeight = mTextHeight + TextFramePadding * 2;
    //If y is positive then it is the center line for the
    //text we are about to draw.
    //if it isn't, nothing to draw.
@@ -605,7 +607,9 @@ void LabelTrackView::DrawText(wxDC & dc, const LabelStruct &ls, const wxRect & r
       if( (xStart < (r.x+r.width)) && (xEnd > r.x) && (xWidth>0))
       {
          // Now draw the text itself.
-         dc.DrawText(ls.title, xText, y-mTextHeight/2);
+         auto pos = y - LabelBarHeight - yFrameHeight + TextFrameYOffset +
+            (yFrameHeight - mFontHeight) / 2 + dc.GetFontMetrics().ascent;
+         dc.DrawText(ls.title, xText, pos);
       }
    }
 
@@ -614,32 +618,6 @@ void LabelTrackView::DrawText(wxDC & dc, const LabelStruct &ls, const wxRect & r
 void LabelTrackView::DrawTextBox(
    wxDC & dc, const LabelStruct &ls, const wxRect & r)
 {
-   //If y is positive then it is the center line for the
-   //text we are about to draw.
-   const int yBarHeight=3;
-   const int yFrameHeight = mTextHeight+3;
-   const int xBarShorten  = mIconWidth+4;
-   auto &y = ls.y;
-   if( y == -1 )
-      return;
-
-   {
-      auto &x = ls.x;
-      auto &x1 = ls.x1;
-      const int xStart=wxMax(r.x,x+xBarShorten/2);
-      const int xEnd=wxMin(r.x+r.width,x1-xBarShorten/2);
-      const int xWidth = xEnd-xStart;
-
-      if( (xStart < (r.x+r.width)) && (xEnd > r.x) && (xWidth>0))
-      {
-
-         wxRect bar( xStart,y-yBarHeight/2+yFrameHeight/2,
-            xWidth,yBarHeight);
-         if( x1 > x+xBarShorten )
-            dc.DrawRectangle(bar);
-      }
-   }
-
    // In drawing the bar and the frame, we compute the clipping
    // to the viewport ourselves.  Under Win98 the GDI does its
    // calculations in 16 bit arithmetic, and so gets it completely
@@ -649,19 +627,42 @@ void LabelTrackView::DrawTextBox(
    // Draw bar for label extent...
    // We don't quite draw from x to x1 because we allow
    // half an icon width at each end.
-   {
-      auto &xText = ls.xText;
-      const int xStart=wxMax(r.x,xText-mIconWidth/2);
-      const int xEnd=wxMin(r.x+r.width,xText+ls.width+mIconWidth/2);
-      const int xWidth = xEnd-xStart;
+    const auto textFrameHeight = GetTextFrameHeight();
+    auto& xText = ls.xText;
+    const int xStart = wxMax(r.x, xText - mIconWidth / 2);
+    const int xEnd = wxMin(r.x + r.width, xText + ls.width + mIconWidth / 2);
+    const int xWidth = xEnd - xStart;
 
-      if( (xStart < (r.x+r.width)) && (xEnd > r.x) && (xWidth>0))
-      {
-          wxRect frame(
-            xStart,y-yFrameHeight/2,
-            xWidth,yFrameHeight );
-         dc.DrawRectangle(frame);
-      }
+    if ((xStart < (r.x + r.width)) && (xEnd > r.x) && (xWidth > 0))
+    {
+       wxRect frame(
+          xStart, ls.y - (textFrameHeight + LabelBarHeight) / 2 + TextFrameYOffset,
+          xWidth, textFrameHeight);
+       dc.DrawRectangle(frame);
+    }
+}
+
+void LabelTrackView::DrawBar(wxDC& dc, const LabelStruct& ls, const wxRect& r)
+{
+   //If y is positive then it is the center line for the
+   //text we are about to draw.
+   const int xBarShorten = mIconWidth + 4;
+   auto& y = ls.y;
+   if (y == -1)
+     return;
+
+   auto& x = ls.x;
+   auto& x1 = ls.x1;
+   const int xStart = wxMax(r.x, x + xBarShorten / 2);
+   const int xEnd = wxMin(r.x + r.width, x1 - xBarShorten / 2);
+   const int xWidth = xEnd - xStart;
+
+   if ((xStart < (r.x + r.width)) && (xEnd > r.x) && (xWidth > 0))
+   {
+      wxRect bar(xStart, y - (LabelBarHeight - GetTextFrameHeight()) / 2,
+         xWidth, LabelBarHeight);
+      if (x1 > x + xBarShorten)
+         dc.DrawRectangle(bar);
    }
 }
 
@@ -669,15 +670,16 @@ void LabelTrackView::DrawTextBox(
 void LabelTrackView::DrawHighlight( wxDC & dc, const LabelStruct &ls,
    int xPos1, int xPos2, int charHeight)
 {
-   wxPen curPen = dc.GetPen();
-   curPen.SetColour(wxString(wxT("BLUE")));
+   const int yFrameHeight = mTextHeight + TextFramePadding * 2;
+
+   dc.SetPen(*wxTRANSPARENT_PEN);
    wxBrush curBrush = dc.GetBrush();
    curBrush.SetColour(wxString(wxT("BLUE")));
-   auto &y = ls.y;
+   auto top = ls.y + TextFrameYOffset - (LabelBarHeight + yFrameHeight) / 2 + (yFrameHeight - charHeight) / 2;
    if (xPos1 < xPos2)
-      dc.DrawRectangle(xPos1-1, y-charHeight/2, xPos2-xPos1+1, charHeight);
+      dc.DrawRectangle(xPos1-1, top, xPos2-xPos1+1, charHeight);
    else
-      dc.DrawRectangle(xPos2-1, y-charHeight/2, xPos1-xPos2+1, charHeight);
+      dc.DrawRectangle(xPos2-1, top, xPos1-xPos2+1, charHeight);
 }
 
 namespace {
@@ -696,7 +698,7 @@ void getXPos( const LabelStruct &ls, wxDC & dc, int * xPos1, int cursorPos)
 
 bool LabelTrackView::CalcCursorX( WavacityProject &project, int * x) const
 {
-   if ( HasSelection( project ) ) {
+   if (IsValidIndex(mTextEditIndex, project)) {
       wxMemoryDC dc;
 
       if (msFont.Ok()) {
@@ -706,7 +708,7 @@ bool LabelTrackView::CalcCursorX( WavacityProject &project, int * x) const
       const auto pTrack = FindLabelTrack();
       const auto &mLabels = pTrack->GetLabels();
 
-      getXPos(mLabels[mSelIndex], dc, x, mCurrentCursorPos);
+      getXPos(mLabels[mTextEditIndex], dc, x, mCurrentCursorPos);
       *x += mIconWidth / 2;
       return true;
    }
@@ -728,7 +730,7 @@ void LabelTrackView::CalcHighlightXs(int *x1, int *x2) const
 
    const auto pTrack = FindLabelTrack();
    const auto &mLabels = pTrack->GetLabels();
-   const auto &labelStruct = mLabels[mSelIndex];
+   const auto &labelStruct = mLabels[mTextEditIndex];
 
    // find the left X pos of highlighted area
    getXPos(labelStruct, dc, x1, pos1);
@@ -760,12 +762,13 @@ namespace {
 /// Draw calls other functions to draw the LabelTrack.
 ///   @param  dc the device context
 ///   @param  r  the LabelTrack rectangle.
-void LabelTrackView::Draw
-( TrackPanelDrawingContext &context, const wxRect & r ) const
+void LabelTrackView::Draw(TrackPanelDrawingContext &context, const wxRect & r)
+const
 {
    auto &dc = context.dc;
    const auto artist = TrackArtist::Get( context );
    const auto &zoomInfo = *artist->pZoomInfo;
+   const auto &pendingTracks = *artist->pPendingTracks;
 
    auto pHit = findHit( artist->parent );
 
@@ -775,13 +778,15 @@ void LabelTrackView::Draw
    if (mFontHeight == -1)
       calculateFontHeight(dc);
 
-   const auto pTrack = std::static_pointer_cast< const LabelTrack >(
-      FindTrack()->SubstitutePendingChangedTrack());
-   const auto &mLabels = pTrack->GetLabels();
+   if (!FindChannel())
+      return;
+   const auto &track = static_cast<const LabelTrack&>(
+      pendingTracks.SubstitutePendingChangedChannel(*FindChannel()));
+   const auto &mLabels = track.GetLabels();
 
-   TrackArt::DrawBackgroundWithSelection( context, r, pTrack.get(),
+   TrackArt::DrawBackgroundWithSelection(context, r, track,
       AColor::labelSelectedBrush, AColor::labelUnselectedBrush,
-      ( pTrack->GetSelected() || pTrack->IsSyncLockSelected() ) );
+      SyncLock::IsSelectedOrSyncLockSelected(track));
 
    wxCoord textWidth, textHeight;
 
@@ -799,8 +804,9 @@ void LabelTrackView::Draw
    // guarding against the case where there are no
    // labels or all are empty strings, which for example
    // happens with a NEW label track.
-   dc.GetTextExtent(wxT("Demo Text x^y"), &textWidth, &textHeight);
-   mTextHeight = (int)textHeight;
+   mTextHeight = dc.GetFontMetrics().ascent + dc.GetFontMetrics().descent;
+   const int yFrameHeight = mTextHeight + TextFramePadding * 2;
+
    ComputeLayout( r, zoomInfo );
    dc.SetTextForeground(theTheme.Colour( clrLabelTrackText));
    dc.SetBackgroundMode(wxTRANSPARENT);
@@ -833,48 +839,55 @@ void LabelTrackView::Draw
 #ifdef EXPERIMENTAL_TRACK_PANEL_HIGHLIGHTING
       bool highlightTrack = false;
       auto target = dynamic_cast<LabelTextHandle*>(context.target.get());
-      highlightTrack = target && target->GetTrack().get() == this;
+      highlightTrack = target &&
+         target->FindTrack().get() == FindTrack().get();
 #endif
       int i = -1; for (const auto &labelStruct : mLabels) { ++i;
          bool highlight = false;
 #ifdef EXPERIMENTAL_TRACK_PANEL_HIGHLIGHTING
          highlight = highlightTrack && target->GetLabelNum() == i;
 #endif
-         bool selected = GetSelectedIndex( project ) == i;
 
-         if( selected )
-            dc.SetBrush( AColor::labelTextEditBrush );
-         else if ( highlight )
-            dc.SetBrush( AColor::uglyBrush );
-         DrawTextBox( dc, labelStruct, r );
+         dc.SetBrush(mNavigationIndex == i || (pHit && pHit->mMouseOverLabel == i)
+            ? AColor::labelTextEditBrush : AColor::labelTextNormalBrush);
+         DrawBar(dc, labelStruct, r);
 
-         if (highlight || selected)
+         bool selected = mTextEditIndex == i;
+
+         if (selected)
+            dc.SetBrush(AColor::labelTextEditBrush);
+         else if (highlight)
+            dc.SetBrush(AColor::uglyBrush);
+         else
             dc.SetBrush(AColor::labelTextNormalBrush);
+         DrawTextBox(dc, labelStruct, r);
+
+         dc.SetBrush(AColor::labelTextNormalBrush);
       }
    }
 
    // Draw highlights
-   if ( (mInitialCursorPos != mCurrentCursorPos) && HasSelection( project ) )
+   if ( (mInitialCursorPos != mCurrentCursorPos) && IsValidIndex(mTextEditIndex, project))
    {
       int xpos1, xpos2;
       CalcHighlightXs(&xpos1, &xpos2);
-      DrawHighlight(dc, mLabels[mSelIndex],
-         xpos1, xpos2, mFontHeight);
+      DrawHighlight(dc, mLabels[mTextEditIndex],
+         xpos1, xpos2, dc.GetFontMetrics().ascent + dc.GetFontMetrics().descent);
    }
 
    // Draw the text and the label boxes.
    { int i = -1; for (const auto &labelStruct : mLabels) { ++i;
-      if( GetSelectedIndex( project ) == i )
+      if(mTextEditIndex == i )
          dc.SetBrush(AColor::labelTextEditBrush);
       DrawText( dc, labelStruct, r );
-      if( GetSelectedIndex( project ) == i )
+      if(mTextEditIndex == i )
          dc.SetBrush(AColor::labelTextNormalBrush);
    }}
 
    // Draw the cursor, if there is one.
-   if( mDrawCursor && HasSelection( project ) )
+   if(mInitialCursorPos == mCurrentCursorPos && IsValidIndex(mTextEditIndex, project))
    {
-      const auto &labelStruct = mLabels[mSelIndex];
+      const auto &labelStruct = mLabels[mTextEditIndex];
       int xPos = labelStruct.xText;
 
       if( mCurrentCursorPos > 0)
@@ -888,9 +901,10 @@ void LabelTrackView::Draw
       wxPen currentPen = dc.GetPen();
       const int CursorWidth=2;
       currentPen.SetWidth(CursorWidth);
+      const auto top = labelStruct.y - (LabelBarHeight + yFrameHeight) / 2 + (yFrameHeight - mFontHeight) / 2 + TextFrameYOffset;
       AColor::Line(dc,
-                   xPos-1, labelStruct.y - mFontHeight/2 + 1,
-                   xPos-1, labelStruct.y + mFontHeight/2 - 1);
+                   xPos-1, top,
+                   xPos-1, top + mFontHeight);
       currentPen.SetWidth(1);
    }
 }
@@ -901,20 +915,12 @@ void LabelTrackView::Draw(
 {
    if ( iPass == TrackArtist::PassTracks )
       Draw( context, rect );
-   CommonTrackView::Draw( context, rect, iPass );
-}
-
-void LabelTrackView::SetSelectedIndex( int index )
-{
-   if ( index >= 0 && index < (int)FindLabelTrack()->GetLabels().size() )
-      mSelIndex = index;
-   else
-      mSelIndex = -1;
+   CommonChannelView::Draw(context, rect, iPass);
 }
 
 /// uses GetTextExtent to find the character position
 /// corresponding to the x pixel position.
-int LabelTrackView::FindCursorPosition(wxCoord xPos)
+int LabelTrackView::FindCursorPosition(int labelIndex, wxCoord xPos)
 {
    int result = -1;
    wxMemoryDC dc;
@@ -931,7 +937,7 @@ int LabelTrackView::FindCursorPosition(wxCoord xPos)
 
    const auto pTrack = FindLabelTrack();
    const auto &mLabels = pTrack->GetLabels();
-   const auto &labelStruct = mLabels[mSelIndex];
+   const auto &labelStruct = mLabels[labelIndex];
    const auto &title = labelStruct.title;
    const int length = title.length();
    while (!finished && (charIndex < length + 1))
@@ -972,13 +978,33 @@ void LabelTrackView::SetCurrentCursorPosition(int pos)
 {
    mCurrentCursorPos = pos;
 }
-
-void LabelTrackView::SetTextHighlight(
-   int initialPosition, int currentPosition )
+void LabelTrackView::SetTextSelection(int labelIndex, int start, int end)
 {
-   mInitialCursorPos = initialPosition;
-   mCurrentCursorPos = currentPosition;
-   mDrawCursor = true;
+    mTextEditIndex = labelIndex;
+    mInitialCursorPos = start;
+    mCurrentCursorPos = end;
+}
+int LabelTrackView::GetTextEditIndex(WavacityProject& project) const
+{
+    if (IsValidIndex(mTextEditIndex, project))
+        return mTextEditIndex;
+    return -1;
+}
+void LabelTrackView::ResetTextSelection()
+{
+    mTextEditIndex = -1;
+    mCurrentCursorPos = 1;
+    mInitialCursorPos = 1;
+}
+void LabelTrackView::SetNavigationIndex(int index)
+{
+    mNavigationIndex = index;
+}
+int LabelTrackView::GetNavigationIndex(WavacityProject& project) const
+{
+    if (IsValidIndex(mNavigationIndex, project))
+        return mNavigationIndex;
+    return -1;
 }
 
 void LabelTrackView::calculateFontHeight(wxDC & dc)
@@ -999,13 +1025,20 @@ void LabelTrackView::calculateFontHeight(wxDC & dc)
    mFontHeight += CursorExtraHeight - (charLeading+charDescent);
 }
 
+bool LabelTrackView::IsValidIndex(const Index& index, WavacityProject& project) const
+{
+    if (index == -1)
+       return false;
+    // may make delayed update of mutable mSelIndex after track selection change
+    auto track = FindLabelTrack();
+    if (track->GetSelected() || (TrackFocus::Get(project).Get() == track.get()))
+       return index >= 0 && index < static_cast<int>(track->GetLabels().size());
+    return false;
+}
+
 bool LabelTrackView::IsTextSelected( WavacityProject &project ) const
 {
-   if ( !HasSelection( project ) )
-      return false;
-   if (mCurrentCursorPos == mInitialCursorPos)
-      return false;
-   return true;
+   return mCurrentCursorPos != mInitialCursorPos && IsValidIndex(mTextEditIndex, project);
 }
 
 /// Cut the selected text in the text box
@@ -1019,10 +1052,10 @@ bool LabelTrackView::CutSelectedText( WavacityProject &project )
    const auto &mLabels = pTrack->GetLabels();
 
    wxString left, right;
-   auto labelStruct = mLabels[mSelIndex];
+   auto labelStruct = mLabels[mTextEditIndex];
    auto &text = labelStruct.title;
 
-   if (!mSelIndex.IsModified()) {
+   if (!mTextEditIndex.IsModified()) {
       mUndoLabel = text;
    }
 
@@ -1045,7 +1078,7 @@ bool LabelTrackView::CutSelectedText( WavacityProject &project )
    // set title to the combination of the two remainders
    text = left + right;
 
-   pTrack->SetLabel( mSelIndex, labelStruct );
+   pTrack->SetLabel( mTextEditIndex, labelStruct );
 
    // copy data onto clipboard
    if (wxTheClipboard->Open()) {
@@ -1057,7 +1090,7 @@ bool LabelTrackView::CutSelectedText( WavacityProject &project )
    // set cursor positions
    mInitialCursorPos = mCurrentCursorPos = left.length();
 
-   mSelIndex.SetModified(true);
+   mTextEditIndex.SetModified(true);
    return true;
 }
 
@@ -1065,13 +1098,13 @@ bool LabelTrackView::CutSelectedText( WavacityProject &project )
 ///  @return true if text is selected in text box, false otherwise
 bool LabelTrackView::CopySelectedText( WavacityProject &project )
 {
-   if ( !HasSelection( project ) )
+   if (!IsTextSelected(project))
       return false;
 
    const auto pTrack = FindLabelTrack();
    const auto &mLabels = pTrack->GetLabels();
 
-   const auto &labelStruct = mLabels[mSelIndex];
+   const auto &labelStruct = mLabels[mTextEditIndex];
 
    int init = mInitialCursorPos;
    int cur = mCurrentCursorPos;
@@ -1102,8 +1135,8 @@ bool LabelTrackView::PasteSelectedText(
 {
    const auto pTrack = FindLabelTrack();
 
-   if ( !HasSelection( project ) )
-      AddLabel(SelectedRegion(sel0, sel1));
+   if (!IsValidIndex(mTextEditIndex, project))
+      SetTextSelection(AddLabel(SelectedRegion(sel0, sel1)));
 
    wxString text, left, right;
 
@@ -1116,7 +1149,7 @@ bool LabelTrackView::PasteSelectedText(
          text = data.GetText();
       }
 
-      if (!mSelIndex.IsModified()) {
+      if (!mTextEditIndex.IsModified()) {
          mUndoLabel = text;
       }
 
@@ -1129,7 +1162,7 @@ bool LabelTrackView::PasteSelectedText(
    }
 
    const auto &mLabels = pTrack->GetLabels();
-   auto labelStruct = mLabels[mSelIndex];
+   auto labelStruct = mLabels[mTextEditIndex];
    auto &title = labelStruct.title;
    int cur = mCurrentCursorPos, init = mInitialCursorPos;
    if (init > cur)
@@ -1140,32 +1173,35 @@ bool LabelTrackView::PasteSelectedText(
 
    title = left + text + right;
 
-   pTrack->SetLabel( mSelIndex, labelStruct );
+   pTrack->SetLabel(mTextEditIndex, labelStruct );
 
    mInitialCursorPos =  mCurrentCursorPos = left.length() + text.length();
 
-   mSelIndex.SetModified(true);
+   mTextEditIndex.SetModified(true);
    return true;
+}
+
+bool LabelTrackView::SelectAllText(WavacityProject& project)
+{
+    if (!IsValidIndex(mTextEditIndex, project))
+        return false;
+
+    const auto pTrack = FindLabelTrack();
+
+    const auto& mLabels = pTrack->GetLabels();
+    auto labelStruct = mLabels[mTextEditIndex];
+    auto& title = labelStruct.title;
+
+    mInitialCursorPos = 0;
+    mCurrentCursorPos = title.Length();
+
+    return true;
 }
 
 /// @return true if the text data is available in the clipboard, false otherwise
 bool LabelTrackView::IsTextClipSupported()
 {
    return wxTheClipboard->IsSupported(wxDF_UNICODETEXT);
-}
-
-
-int LabelTrackView::GetSelectedIndex( WavacityProject &project ) const
-{
-   // may make delayed update of mutable mSelIndex after track selection change
-   auto track = FindLabelTrack();
-   if ( track->GetSelected() ||
-      TrackFocus::Get( project ).Get() == track.get()
-   )
-      return mSelIndex = std::max( -1,
-         std::min<int>( track->GetLabels().size() - 1, mSelIndex ) );
-   else
-      return mSelIndex = -1;
 }
 
 /// TODO: Investigate what happens with large
@@ -1182,11 +1218,23 @@ void LabelTrackView::OverGlyph(
    //If not over a label, reset it
    hit.mMouseOverLabelLeft  = -1;
    hit.mMouseOverLabelRight = -1;
+   hit.mMouseOverLabel = -1;
    hit.mEdge = 0;
 
    const auto pTrack = &track;
    const auto &mLabels = pTrack->GetLabels();
    { int i = -1; for (const auto &labelStruct : mLabels) { ++i;
+      // give text box better priority for selecting
+      // reset selection state
+      if (OverTextBox(&labelStruct, x, y))
+      {
+         result = 0;
+         hit.mMouseOverLabel = -1;
+         hit.mMouseOverLabelLeft = -1;
+         hit.mMouseOverLabelRight = -1;
+         break;
+      }
+
       //over left or right selection bound
       //Check right bound first, since it is drawn after left bound,
       //so give it precedence for matching/highlighting.
@@ -1217,13 +1265,12 @@ void LabelTrackView::OverGlyph(
             result |= 4;
          result |= 1;
       }
-
-      // give text box better priority for selecting
-      if(OverTextBox(&labelStruct, x, y))
+      else if (x >= labelStruct.x && x <= labelStruct.x1 &&
+         abs(y - (labelStruct.y + mTextHeight / 2)) < d1)
       {
-         result = 0;
+         hit.mMouseOverLabel = i;
+         result = 3;
       }
-
    }}
    hit.mEdge = result;
 }
@@ -1292,21 +1339,28 @@ static bool IsGoodLabelEditKey(const wxKeyEvent & evt)
 bool LabelTrackView::DoCaptureKey(
    WavacityProject &project, wxKeyEvent & event )
 {
-   // Check for modifiers and only allow shift
    int mods = event.GetModifiers();
+   auto code = event.GetKeyCode();
+   const auto pTrack = FindLabelTrack();
+   const auto& mLabels = pTrack->GetLabels();
+
+   // Allow hardcoded Ctrl+F2 for renaming the selected label,
+   // if we have any labels
+   if (code == WXK_F2 && mods == wxMOD_CONTROL && !mLabels.empty()) {
+      return true;
+   }
+
+   // Check for modifiers and only allow shift
    if (mods != wxMOD_NONE && mods != wxMOD_SHIFT) {
       return false;
    }
 
    // Always capture the navigation keys, if we have any labels
-   auto code = event.GetKeyCode();
-   const auto pTrack = FindLabelTrack();
-   const auto &mLabels = pTrack->GetLabels();
    if ((code == WXK_TAB || code == WXK_NUMPAD_TAB) &&
        !mLabels.empty())
       return true;
 
-   if ( HasSelection( project ) ) {
+   if (IsValidIndex(mTextEditIndex, project)) {
       if (IsGoodLabelEditKey(event)) {
          return true;
       }
@@ -1365,10 +1419,10 @@ unsigned LabelTrackView::KeyDown(
    double bkpSel0 = viewInfo.selectedRegion.t0(),
       bkpSel1 = viewInfo.selectedRegion.t1();
 
-   if (!mSelIndex.IsModified() && HasSelection( *project )) {
+   if (IsValidIndex(mTextEditIndex, *project) && !mTextEditIndex.IsModified()) {
       const auto pTrack = FindLabelTrack();
       const auto &mLabels = pTrack->GetLabels();
-      auto labelStruct = mLabels[mSelIndex];
+      auto labelStruct = mLabels[mTextEditIndex];
       auto &title = labelStruct.title;
       mUndoLabel = title;
    }
@@ -1378,19 +1432,19 @@ unsigned LabelTrackView::KeyDown(
    if (DoKeyDown( *project, viewInfo.selectedRegion, event )) {
       ProjectHistory::Get( *project ).PushState(XO("Modified Label"),
          XO("Label Edit"),
-         mSelIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
+         mTextEditIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
 
-      mSelIndex.SetModified(true);
+      mTextEditIndex.SetModified(true);
    }
 
-   if (!mSelIndex.IsModified()) {
+   if (!mTextEditIndex.IsModified()) {
       mUndoLabel.clear();
    }
 
    // Make sure caret is in view
    int x;
    if (CalcCursorX( *project, &x ))
-      ProjectWindow::Get( *project ).ScrollIntoView(x);
+      Viewport::Get(*project).ScrollIntoView(x);
 
    // If selection modified, refresh
    // Otherwise, refresh track display if the keystroke was handled
@@ -1411,10 +1465,10 @@ unsigned LabelTrackView::Char(
    // Pass keystroke to labeltrack's handler and add to history if any
    // updates were done
 
-   if (!mSelIndex.IsModified() && HasSelection( *project )) {
+   if (IsValidIndex(mTextEditIndex, *project) && !mTextEditIndex.IsModified()) {
       const auto pTrack = FindLabelTrack();
       const auto &mLabels = pTrack->GetLabels();
-      auto labelStruct = mLabels[mSelIndex];
+      auto labelStruct = mLabels[mTextEditIndex];
       auto &title = labelStruct.title;
       mUndoLabel = title;
    }
@@ -1422,12 +1476,12 @@ unsigned LabelTrackView::Char(
    if (DoChar( *project, viewInfo.selectedRegion, event )) {
       ProjectHistory::Get( *project ).PushState(XO("Modified Label"),
          XO("Label Edit"),
-         mSelIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
+          mTextEditIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
 
-      mSelIndex.SetModified(true);
+      mTextEditIndex.SetModified(true);
    }
 
-   if (!mSelIndex.IsModified()) {
+   if (!mTextEditIndex.IsModified()) {
       mUndoLabel.clear();
    }
 
@@ -1454,7 +1508,10 @@ bool LabelTrackView::DoKeyDown(
    const int mods = event.GetModifiers();
 
    // Check for modifiers and only allow shift
-   if (mods != wxMOD_NONE && mods != wxMOD_SHIFT) {
+   // except in the case of Ctrl + F2, so hardcoded Ctrl+F2 can
+   // be used for renaming a label
+   if ((keyCode != WXK_F2 && mods != wxMOD_NONE && mods != wxMOD_SHIFT)
+      || (keyCode == WXK_F2 && mods != wxMOD_CONTROL)) {
       event.Skip();
       return updated;
    }
@@ -1462,8 +1519,9 @@ bool LabelTrackView::DoKeyDown(
    // All editing keys are only active if we're currently editing a label
    const auto pTrack = FindLabelTrack();
    const auto &mLabels = pTrack->GetLabels();
-   if ( HasSelection( project ) ) {
-      auto labelStruct = mLabels[mSelIndex];
+   if (IsValidIndex(mTextEditIndex, project)) {
+      // Do label text changes
+      auto labelStruct = mLabels[mTextEditIndex];
       auto &title = labelStruct.title;
       wxUniChar wchar;
       bool more=true;
@@ -1488,7 +1546,7 @@ bool LabelTrackView::DoKeyDown(
                      title.erase(mCurrentCursorPos-1, 1);
                      mCurrentCursorPos--;
                      if( ((int)wchar > 0xDFFF) || ((int)wchar <0xDC00)){
-                        pTrack->SetLabel(mSelIndex, labelStruct);
+                        pTrack->SetLabel(mTextEditIndex, labelStruct);
                         more = false;
                      }
                   }
@@ -1497,7 +1555,8 @@ bool LabelTrackView::DoKeyDown(
             else
             {
                // ELSE no text in text box, so DELETE whole label.
-               pTrack->DeleteLabel( mSelIndex );
+               pTrack->DeleteLabel(mTextEditIndex);
+               ResetTextSelection();
             }
             mInitialCursorPos = mCurrentCursorPos;
             updated = true;
@@ -1522,7 +1581,7 @@ bool LabelTrackView::DoKeyDown(
                      wchar = title.at( mCurrentCursorPos );
                      title.erase(mCurrentCursorPos, 1);
                      if( ((int)wchar > 0xDBFF) || ((int)wchar <0xD800)){
-                        pTrack->SetLabel(mSelIndex, labelStruct);
+                        pTrack->SetLabel(mTextEditIndex, labelStruct);
                         more = false;
                      }
                   }
@@ -1531,7 +1590,8 @@ bool LabelTrackView::DoKeyDown(
             else
             {
                // DELETE whole label if no text in text box
-               pTrack->DeleteLabel( mSelIndex );
+               pTrack->DeleteLabel(mTextEditIndex);
+               ResetTextSelection();
             }
             mInitialCursorPos = mCurrentCursorPos;
             updated = true;
@@ -1561,75 +1621,67 @@ bool LabelTrackView::DoKeyDown(
       case WXK_LEFT:
       case WXK_NUMPAD_LEFT:
          // Moving cursor left
-         while ((mCurrentCursorPos > 0) && more) {
-            wchar = title.at( mCurrentCursorPos-1 );
-            more = !( ((int)wchar > 0xDFFF) || ((int)wchar <0xDC00));
+         if (mods != wxMOD_SHIFT && mCurrentCursorPos != mInitialCursorPos)
+            //put cursor to the left edge of selection
+            mInitialCursorPos = mCurrentCursorPos =
+               std::min(mInitialCursorPos, mCurrentCursorPos);
+         else
+         {
+            while ((mCurrentCursorPos > 0) && more) {
+               wchar = title.at(mCurrentCursorPos - 1);
+               more = !(((int)wchar > 0xDFFF) || ((int)wchar < 0xDC00));
 
-            mCurrentCursorPos--;
-            if (mods == wxMOD_SHIFT)
-               ;
-            else
-               mInitialCursorPos = mCurrentCursorPos =
-                  std::min(mInitialCursorPos, mCurrentCursorPos);
+               --mCurrentCursorPos;
+            }
+            if (mods != wxMOD_SHIFT)
+               mInitialCursorPos = mCurrentCursorPos;
          }
+
          break;
 
       case WXK_RIGHT:
       case WXK_NUMPAD_RIGHT:
          // Moving cursor right
-         while ((mCurrentCursorPos < (int)title.length())&& more) {
-            wchar = title.at( mCurrentCursorPos );
-            more = !( ((int)wchar > 0xDBFF) || ((int)wchar <0xD800));
+         if(mods != wxMOD_SHIFT && mCurrentCursorPos != mInitialCursorPos)
+            //put cursor to the right edge of selection
+            mInitialCursorPos = mCurrentCursorPos =
+               std::max(mInitialCursorPos, mCurrentCursorPos);
+         else
+         {
+            while ((mCurrentCursorPos < (int)title.length()) && more) {
+               wchar = title.at(mCurrentCursorPos);
+               more = !(((int)wchar > 0xDBFF) || ((int)wchar < 0xD800));
 
-            mCurrentCursorPos++;
-            if (mods == wxMOD_SHIFT)
-               ;
-            else
-               mInitialCursorPos = mCurrentCursorPos =
-                  std::max(mInitialCursorPos, mCurrentCursorPos);
+               ++mCurrentCursorPos;
+            }
+            if (mods != wxMOD_SHIFT)
+               mInitialCursorPos = mCurrentCursorPos;
          }
          break;
 
       case WXK_ESCAPE:
-         if (mSelIndex.IsModified()) {
+         if (mTextEditIndex.IsModified()) {
             title = mUndoLabel;
-            pTrack->SetLabel(mSelIndex, labelStruct);
+            pTrack->SetLabel(mTextEditIndex, labelStruct);
 
             ProjectHistory::Get( project ).PushState(XO("Modified Label"),
                XO("Label Edit"),
-               mSelIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
+               mTextEditIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
          }
 
       case WXK_RETURN:
       case WXK_NUMPAD_ENTER:
+      case WXK_TAB:
          if (mRestoreFocus >= 0) {
-            auto track = *TrackList::Get( project ).Any()
+            auto track = *TrackList::Get(project).Any()
                .begin().advance(mRestoreFocus);
             if (track)
                TrackFocus::Get( project ).Set(track);
             mRestoreFocus = -2;
          }
-         mSelIndex = -1;
+         SetNavigationIndex(mTextEditIndex);
+         ResetTextSelection();
          break;
-
-      case WXK_TAB:
-      case WXK_NUMPAD_TAB:
-         if (event.ShiftDown()) {
-               --mSelIndex;
-         } else {
-               ++mSelIndex;
-         }
-
-         mSelIndex = (mSelIndex + (int)mLabels.size()) % (int)mLabels.size();    // wrap round if necessary
-         {
-            const auto &newLabel = mLabels[mSelIndex];
-            mCurrentCursorPos = newLabel.title.length();
-            mInitialCursorPos = mCurrentCursorPos;
-            //Set the selection region to be equal to the selection bounds of the tabbed-to label.
-            newSel = newLabel.selectedRegion;
-         }
-         break;
-
       case '\x10':   // OSX
       case WXK_MENU:
       case WXK_WINDOWS_MENU:
@@ -1645,43 +1697,84 @@ bool LabelTrackView::DoKeyDown(
    }
    else
    {
+      // Do navigation
       switch (keyCode) {
 
+      case WXK_ESCAPE:
+          mNavigationIndex = -1;
+          break;
       case WXK_TAB:
       case WXK_NUMPAD_TAB:
          if (!mLabels.empty()) {
             int len = (int) mLabels.size();
-            if (event.ShiftDown()) {
-               mSelIndex = len - 1;
-               if (newSel.t0() > mLabels[0].getT0()) {
-                  while (mSelIndex >= 0 &&
-                         mLabels[mSelIndex].getT0() > newSel.t0()) {
-                     --mSelIndex;
-                  }
-               }
-            } else {
-               mSelIndex = 0;
-               if (newSel.t0() < mLabels[len - 1].getT0()) {
-                  while (mSelIndex < len &&
-                         mLabels[mSelIndex].getT0() < newSel.t0()) {
-                     ++mSelIndex;
-                  }
-               }
+            // The case where the start of selection is the same as the
+            // start of a label is handled separately so that if some labels
+            // have the same start time, all labels are navigated.
+            if (IsValidIndex(mNavigationIndex, project)
+               && mLabels[mNavigationIndex].getT0() == newSel.t0())
+            {
+                if (event.ShiftDown()) {
+                    --mNavigationIndex;
+                }
+                else {
+                    ++mNavigationIndex;
+                }
+                mNavigationIndex = (mNavigationIndex + (int)mLabels.size()) % (int)mLabels.size();    // wrap round if necessary
+            }
+            else
+            {
+                if (event.ShiftDown()) {
+                    //search for the first label starting from the end (and before selection)
+                    mNavigationIndex = len - 1;
+                    if (newSel.t0() > mLabels[0].getT0()) {
+                        while (mNavigationIndex >= 0 &&
+                            mLabels[mNavigationIndex].getT0() > newSel.t0()) {
+                            --mNavigationIndex;
+                        }
+                    }
+                }
+                else {
+                    //search for the first label starting from the beginning (and after selection)
+                    mNavigationIndex = 0;
+                    if (newSel.t0() < mLabels[len - 1].getT0()) {
+                        while (mNavigationIndex < len &&
+                            mLabels[mNavigationIndex].getT0() < newSel.t0()) {
+                            ++mNavigationIndex;
+                        }
+                    }
+                }
             }
 
-            if (mSelIndex >= 0 && mSelIndex < len) {
-               const auto &labelStruct = mLabels[mSelIndex];
+            if (mNavigationIndex >= 0 && mNavigationIndex < len) {
+               const auto &labelStruct = mLabels[mNavigationIndex];
                mCurrentCursorPos = labelStruct.title.length();
                mInitialCursorPos = mCurrentCursorPos;
                //Set the selection region to be equal to the selection bounds of the tabbed-to label.
                newSel = labelStruct.selectedRegion;
+               Viewport::Get(project).ScrollIntoView(labelStruct.selectedRegion.t0());
+               // message for screen reader
+               /* i18n-hint:
+                  String is replaced by the name of a label,
+                  first number gives the position of that label in a sequence
+                  of labels,
+                  and the last number is the total number of labels in the sequence.
+               */
+               auto message = XO("%s %d of %d")
+                  .Format(labelStruct.title, mNavigationIndex + 1, pTrack->GetNumLabels());
+               TrackFocus::Get(project).MessageForScreenReader(message);
             }
             else {
-               mSelIndex = -1;
+               mNavigationIndex = -1;
             }
          }
          break;
-
+      case WXK_F2:     // Must be Ctrl + F2 to have reached here
+         // Hardcoded Ctrl+F2 activates editing of the label
+         // pointed to by mNavigationIndex (if valid)
+         if (IsValidIndex(mNavigationIndex, project)) {
+             SetTextSelection(mNavigationIndex);
+         }
+         break;
       default:
          if (!IsGoodLabelFirstKey(event)) {
             event.Skip();
@@ -1689,9 +1782,6 @@ bool LabelTrackView::DoKeyDown(
          break;
       }
    }
-
-   // Make sure the caret is visible
-   mDrawCursor = true;
 
    return updated;
 }
@@ -1702,18 +1792,25 @@ bool LabelTrackView::DoChar(
    WavacityProject &project, NotifyingSelectedRegion &WXUNUSED(newSel),
    wxKeyEvent & event)
 {
-   // Check for modifiers and only allow shift.
+   // Check for modifiers and only allow text-producing modifier combinations
    //
    // We still need to check this or we will eat the top level menu accelerators
    // on Windows if our capture or key down handlers skipped the event.
    const int mods = event.GetModifiers();
-   if (mods != wxMOD_NONE && mods != wxMOD_SHIFT) {
+   if ((mods & ~(wxMOD_SHIFT | wxMOD_ALTGR))
+      // Since wxMOD_ALTGR = wxMOD_ALT | wxMOD_CONTROL, we need to check
+      // if it is AltGr, Alt or Ctrl
+#ifndef __WXMAC__
+      // The Alt is used as text-producing modifier only on macOs
+      || ((mods & wxMOD_ALTGR) == wxMOD_ALT)
+#endif
+      || ((mods & wxMOD_ALTGR) == wxMOD_CONTROL)) {
       event.Skip();
       return false;
    }
 
    // Only track true changes to the label
-   bool updated = false;
+   //bool updated = false;
 
    // Cache the character
    wxChar charCode = event.GetUnicodeKey();
@@ -1723,10 +1820,10 @@ bool LabelTrackView::DoChar(
       event.Skip();
       return false;
    }
-   
+
    // If we've reached this point and aren't currently editing, add NEW label
    const auto pTrack = FindLabelTrack();
-   if ( !HasSelection( project ) ) {
+   if (!IsValidIndex(mTextEditIndex, project)) {
       // Don't create a NEW label for a space
       if (wxIsspace(charCode)) {
          event.Skip();
@@ -1756,6 +1853,9 @@ bool LabelTrackView::DoChar(
       }
    }
 
+   if (!IsValidIndex(mTextEditIndex, project))
+      return false;
+
    //
    // Now we are definitely in a label; append the incoming character
    //
@@ -1765,7 +1865,7 @@ bool LabelTrackView::DoChar(
       RemoveSelectedText();
 
    const auto& mLabels = pTrack->GetLabels();
-   auto labelStruct = mLabels[mSelIndex];
+   auto labelStruct = mLabels[mTextEditIndex];
    auto& title = labelStruct.title;
 
    if (mCurrentCursorPos < (int)title.length()) {
@@ -1782,16 +1882,12 @@ bool LabelTrackView::DoChar(
       //append charCode
       title += charCode;
 
-   pTrack->SetLabel( mSelIndex, labelStruct );
+   pTrack->SetLabel(mTextEditIndex, labelStruct );
 
    //moving cursor position forward
    mInitialCursorPos = ++mCurrentCursorPos;
-   updated = true;
 
-   // Make sure the caret is visible
-   mDrawCursor = true;
-
-   return updated;
+   return true;
 }
 
 enum
@@ -1809,7 +1905,7 @@ void LabelTrackView::ShowContextMenu( WavacityProject &project )
 
    // Bug 2044.  parent can be nullptr after a context switch.
    if( !parent )
-      parent = &GetProjectFrame( project );
+      parent = &GetProjectFrame(project);
 
    if( parent )
    {
@@ -1831,13 +1927,12 @@ void LabelTrackView::ShowContextMenu( WavacityProject &project )
       menu.Enable(OnDeleteSelectedLabelID, true);
       menu.Enable(OnEditSelectedLabelID, true);
 
-      if( !HasSelection( project ) ) {
-         wxASSERT( false );
+      if(!IsValidIndex(mTextEditIndex, project)) {
          return;
       }
 
       const auto pTrack = FindLabelTrack();
-      const LabelStruct *ls = pTrack->GetLabel(mSelIndex);
+      const LabelStruct *ls = pTrack->GetLabel(mTextEditIndex);
 
       wxClientDC dc(parent);
 
@@ -1856,7 +1951,12 @@ void LabelTrackView::ShowContextMenu( WavacityProject &project )
       // So, workaround it by editing the label AFTER the popup menu is
       // closed. It's really ugly, but it works.  :-(
       mEditIndex = -1;
-      //parent->PopupMenu(&menu, x, ls->y + (mIconHeight / 2) - 1);
+#ifndef __WXWASM__
+      BasicMenu::Handle{ &menu }.Popup(
+         wxWidgetsWindowPlacement{ parent },
+         { x, ls->y + (mIconHeight / 2) - 1 }
+      );
+#endif
       if (mEditIndex >= 0)
       {
          DoEditLabels( project, FindLabelTrack().get(), mEditIndex );
@@ -1877,7 +1977,7 @@ void LabelTrackView::OnContextMenu(
       {
          ProjectHistory::Get( project ).PushState(XO("Modified Label"),
                       XO("Label Edit"),
-                      mSelIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
+                      mTextEditIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
       }
       break;
 
@@ -1893,17 +1993,16 @@ void LabelTrackView::OnContextMenu(
       {
          ProjectHistory::Get( project ).PushState(XO("Modified Label"),
                       XO("Label Edit"),
-                      mSelIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
+                      mTextEditIndex.IsModified() ? UndoPush::CONSOLIDATE : UndoPush::NONE);
       }
       break;
 
    /// DELETE selected label
    case OnDeleteSelectedLabelID: {
-      int ndx = GetLabelIndex(selectedRegion.t0(), selectedRegion.t1());
-      if (ndx != -1)
+      if (IsValidIndex(mTextEditIndex, project))
       {
          const auto pTrack = FindLabelTrack();
-         pTrack->DeleteLabel(ndx);
+         pTrack->DeleteLabel(mTextEditIndex);
          ProjectHistory::Get( project ).PushState(XO("Deleted Label"),
                       XO("Label Edit"),
                       UndoPush::CONSOLIDATE);
@@ -1913,7 +2012,8 @@ void LabelTrackView::OnContextMenu(
 
    case OnEditSelectedLabelID: {
       // Bug #2571: See above
-      mEditIndex = GetLabelIndex(selectedRegion.t0(), selectedRegion.t1());
+      if (IsValidIndex(mTextEditIndex, project))
+         mEditIndex = mTextEditIndex;
    }
       break;
    }
@@ -1930,7 +2030,7 @@ void LabelTrackView::RemoveSelectedText()
 
    const auto pTrack = FindLabelTrack();
    const auto &mLabels = pTrack->GetLabels();
-   auto labelStruct = mLabels[mSelIndex];
+   auto labelStruct = mLabels[mTextEditIndex];
    auto &title = labelStruct.title;
 
    if (init > 0)
@@ -1940,16 +2040,16 @@ void LabelTrackView::RemoveSelectedText()
       right = title.Mid(cur);
 
    title = left + right;
-   pTrack->SetLabel( mSelIndex, labelStruct );
+   pTrack->SetLabel( mTextEditIndex, labelStruct );
    mInitialCursorPos = mCurrentCursorPos = left.length();
 }
-
-bool LabelTrackView::HasSelection( WavacityProject &project ) const
+/*
+bool LabelTrackView::HasSelectedLabel( WavacityProject &project ) const
 {
-   const auto selIndex = GetSelectedIndex( project );
+   const auto selIndex = GetSelectionIndex( project );
    return (selIndex >= 0 &&
       selIndex < (int)FindLabelTrack()->GetLabels().size());
-}
+}*/
 
 int LabelTrackView::GetLabelIndex(double t, double t1)
 {
@@ -1975,7 +2075,8 @@ int LabelTrackView::GetLabelIndex(double t, double t1)
 
 // restoreFocus of -1 is the default, and sets the focus to this label.
 // restoreFocus of -2 or other value leaves the focus unchanged.
-// restoreFocus >= 0 will later cause focus to move to that track.
+// restoreFocus >= 0 will later cause focus to move to that track (counting
+// tracks, not channels)
 int LabelTrackView::AddLabel(const SelectedRegion &selectedRegion,
                          const wxString &title, int restoreFocus)
 {
@@ -1985,10 +2086,9 @@ int LabelTrackView::AddLabel(const SelectedRegion &selectedRegion,
    return pos;
 }
 
-void LabelTrackView::OnLabelAdded( LabelTrackEvent &e )
+void LabelTrackView::OnLabelAdded(const LabelTrackEvent &e)
 {
-   e.Skip();
-   if ( e.mpTrack.lock() != FindTrack() )
+   if (e.mpTrack.lock() != FindLabelTrack())
       return;
 
    const auto &title = e.mTitle;
@@ -2001,71 +2101,60 @@ void LabelTrackView::OnLabelAdded( LabelTrackEvent &e )
    // -1 means we don't need to restore it to anywhere.
    // 0 or above is the track to restore to after editing the label is complete.
    if( mRestoreFocus >= -1 )
-      mSelIndex = pos;
+       mTextEditIndex = pos;
 
    if( mRestoreFocus < 0 )
       mRestoreFocus = -2;
-
-   // Make sure the caret is visible
-   //
-   // LLL: The cursor will not be drawn when the first label
-   //      is added since mDrawCursor will be false.  Presumably,
-   //      if the user adds a label, then a cursor should be drawn
-   //      to indicate that typing is expected.
-   //
-   //      If the label is added during actions like import, then the
-   //      mDrawCursor flag will be reset once the action is complete.
-   mDrawCursor = true;
 }
 
-void LabelTrackView::OnLabelDeleted( LabelTrackEvent &e )
+void LabelTrackView::OnLabelDeleted(const LabelTrackEvent &e)
 {
-   e.Skip();
-   if ( e.mpTrack.lock() != FindTrack() )
+   if (e.mpTrack.lock() != FindLabelTrack())
       return;
 
    auto index = e.mFormerPosition;
 
    // IF we've deleted the selected label
    // THEN set no label selected.
-   if( mSelIndex== index )
-   {
-      mSelIndex = -1;
-      mCurrentCursorPos = 1;
-   }
+   if (mTextEditIndex == index)
+      ResetTextSelection();
+
    // IF we removed a label before the selected label
    // THEN the NEW selected label number is one less.
-   else if( index < mSelIndex )
-   {
-      --mSelIndex;
-   }
+   else if( index < mTextEditIndex)
+      --mTextEditIndex;//NB: Keep cursor selection region
 }
 
-void LabelTrackView::OnLabelPermuted( LabelTrackEvent &e )
+void LabelTrackView::OnLabelPermuted(const LabelTrackEvent &e)
 {
-   e.Skip();
-   if ( e.mpTrack.lock() != FindTrack() )
+   if (e.mpTrack.lock() != FindLabelTrack())
       return;
 
    auto former = e.mFormerPosition;
    auto present = e.mPresentPosition;
 
-   if ( mSelIndex == former )
-      mSelIndex = present;
-   else if ( former < mSelIndex && mSelIndex <= present )
-      -- mSelIndex;
-   else if ( former > mSelIndex && mSelIndex >= present )
-      ++ mSelIndex;
+   auto fix = [&](Index& index) {
+       if (index == former)
+           index = present;
+       else if (former < index && index <= present)
+           --index;
+       else if (former > index && index >= present)
+           ++index;
+   };
+   fix(mNavigationIndex);
+   fix(mTextEditIndex);
 }
 
-void LabelTrackView::OnSelectionChange( LabelTrackEvent &e )
+void LabelTrackView::OnSelectionChange(const LabelTrackEvent &e)
 {
-   e.Skip();
-   if ( e.mpTrack.lock() != FindTrack() )
+   if (e.mpTrack.lock() != FindLabelTrack())
       return;
 
-   if ( !FindTrack()->GetSelected() )
-      mSelIndex = -1;
+   if (!FindLabelTrack()->GetSelected())
+   {
+       SetNavigationIndex(-1);
+       ResetTextSelection();
+   }
 }
 
 wxBitmap & LabelTrackView::GetGlyph( int i)
@@ -2181,17 +2270,16 @@ void LabelTrackView::CreateCustomGlyphs()
 void LabelTrackView::DoEditLabels
 (WavacityProject &project, LabelTrack *lt, int index)
 {
-   const auto &settings = ProjectSettings::Get( project );
-   auto format = settings.GetSelectionFormat(),
-      freqFormat = settings.GetFrequencySelectionFormatName();
+   const auto &formats = ProjectNumericFormats::Get( project );
+   auto format = formats.GetSelectionFormat(),
+      freqFormat = formats.GetFrequencySelectionFormatName();
    auto &tracks = TrackList::Get( project );
-   auto rate = ProjectSettings::Get( project ).GetRate();
    auto &viewInfo = ViewInfo::Get( project );
-   auto &window = ProjectWindow::Get( project );
+   auto &window = GetProjectFrame(project);
 
    LabelDialog *dlg = safenew LabelDialog(&window, project, &tracks,
                    lt, index,
-                   viewInfo, rate,
+                   viewInfo,
                    format, freqFormat);
 #ifdef __WXGTK__
    dlg->Raise();
@@ -2218,12 +2306,12 @@ int LabelTrackView::DialogForLabelName(
       trackPanel.FindTrackRect( trackFocus.Get() ).GetBottomLeft();
    // The start of the text in the text box will be roughly in line with the label's position
    // if it's a point label, or the start of its region if it's a region label.
-   position.x += viewInfo.GetLabelWidth()
+   position.x += viewInfo.GetLeftOffset()
       + std::max(0, static_cast<int>(viewInfo.TimeToPosition(region.t0())))
-      -40;
+      - 39;
    position.y += 2;  // just below the bottom of the track
    position = trackPanel.ClientToScreen(position);
-   auto &window = GetProjectFrame( project );
+   auto &window = GetProjectFrame(project);
    WavacityTextEntryDialog dialog{ &window,
       XO("Name:"),
       XO("New label"),
@@ -2254,18 +2342,24 @@ int LabelTrackView::DialogForLabelName(
    return status;
 }
 
-using DoGetLabelTrackView = DoGetView::Override< LabelTrack >;
-template<> template<> auto DoGetLabelTrackView::Implementation() -> Function {
-   return [](LabelTrack &track) {
-      return std::make_shared<LabelTrackView>( track.SharedPointer() );
+using DoGetLabelTrackView = DoGetView::Override<LabelTrack>;
+DEFINE_ATTACHED_VIRTUAL_OVERRIDE(DoGetLabelTrackView) {
+   return [](LabelTrack &track, size_t) {
+      return std::make_shared<LabelTrackView>(
+         track.SharedPointer<LabelTrack>());
    };
 }
-static DoGetLabelTrackView registerDoGetLabelTrackView;
 
-std::shared_ptr<TrackVRulerControls> LabelTrackView::DoGetVRulerControls()
+std::shared_ptr<ChannelVRulerControls> LabelTrackView::DoGetVRulerControls()
 {
    return
       std::make_shared<LabelTrackVRulerControls>( shared_from_this() );
+}
+
+using GetLabelTrackSyncLockPolicy =
+   GetSyncLockPolicy::Override< const LabelTrack >;
+DEFINE_ATTACHED_VIRTUAL_OVERRIDE(GetLabelTrackSyncLockPolicy) {
+   return [](auto &) { return SyncLockPolicy::EndSeparator; };
 }
 
 void RegisterLabelTrackView() {

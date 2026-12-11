@@ -1,0 +1,6 @@
+NAME=soundtouch
+VERSION=1.7.1
+URL=https://gitlab.com/soundtouch/soundtouch/-/archive/soundtouch-1.7.1/soundtouch-soundtouch-1.7.1.tar.gz
+ARCHIVE_ROOT=soundtouch-soundtouch-1.7.1
+LICENSE=LGPL
+SHA1=d412075c4700d15a66c1348dc6f6f9a0eff81279

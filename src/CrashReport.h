@@ -12,17 +12,18 @@
 #ifndef __WAVACITY_CRASH_REPORT__
 #define __WAVACITY_CRASH_REPORT__
 
-#include "Wavacity.h"
-#include "Experimental.h"
+#undef HAS_CRASH_REPORT
 
-#if defined(EXPERIMENTAL_CRASH_REPORT)
+#include <wx/setup.h> // for wxUSE* macros
+#if wxUSE_DEBUGREPORT && !defined(__WXWASM__)
+   #define HAS_CRASH_REPORT
+   #include <wx/debugrpt.h>
 
-#include <wx/debugrpt.h>
-
-namespace CrashReport
-{
-   void Generate(wxDebugReport::Context ctx);
-}
+   namespace CrashReport
+   {
+      WAVACITY_DLL_API
+      void Generate(wxDebugReport::Context ctx);
+   }
 
 #endif
 

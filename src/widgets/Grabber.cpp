@@ -20,19 +20,17 @@ around to NEW positions.
 
 *//**********************************************************************/
 
-#include "../Wavacity.h"
+
 #include "Grabber.h"
 
 #include <wx/defs.h>
 #include <wx/dcclient.h>
-#include <wx/event.h>
-#include <wx/intl.h>
 #include <wx/window.h>
 
-#include "../AColor.h"
-#include "../AllThemeResources.h"
-#include "../Internat.h"
-#include "../Theme.h"
+#include "AColor.h"
+#include "AllThemeResources.h"
+#include "Internat.h"
+#include "Theme.h"
 
 ////////////////////////////////////////////////////////////
 /// Methods for Grabber
@@ -53,12 +51,13 @@ END_EVENT_TABLE()
 //
 // Constructor
 //
-Grabber::Grabber(wxWindow * parent, wxWindowID id)
+Grabber::Grabber(wxWindow * parent, Identifier id)
 : wxWindow(parent,
-           id,
+           wxID_ANY,
            wxDefaultPosition,
            wxSize(grabberWidth, 27),
            wxFULL_REPAINT_ON_RESIZE)
+, mIdentifier{ id }
 {
    mOver = false;
    mPressed = false;
@@ -88,7 +87,7 @@ void Grabber::SendEvent(wxEventType type, const wxPoint & pos, bool escaping)
    wxWindow *parent = GetParent();
 
    // Initialize event and convert mouse coordinates to screen space
-   GrabberEvent e(type, GetId(), parent->ClientToScreen(pos), escaping);
+   GrabberEvent e(type, mIdentifier, parent->ClientToScreen(pos), escaping);
 
    // Set the object of our desire
    e.SetEventObject(parent);
@@ -131,25 +130,17 @@ void Grabber::DrawGrabber( wxDC & dc )
    if( mAsSpacer )
       r.width -= 1;
 
-#ifndef __WXMAC__
-
-   // Add a box
-   r.width -= 1;
-   r.height -= 1;
-   AColor::Bevel(dc, !mPressed, r);
-   r.width += 1;
-   r.height += 1;
-
-#endif
-
    // No bumps in a spacer grabber.
    if( mAsSpacer )
       return;
    // Calculate the bump rectangle
-   r.Deflate(3, 3);
+   r.Deflate(2, 2);
    if ((r.GetHeight() % 4) < 2) {
       r.Offset(0, 1);
    }
+
+   // 2-bar toolbars and larger get padding
+   int padding = r.GetHeight() > 32 ? 22 : 6;
 
    // Cache
    left = r.GetLeft();
@@ -157,28 +148,17 @@ void Grabber::DrawGrabber( wxDC & dc )
    top = r.GetTop();
    bottom = r.GetBottom();
 
-   // Draw the raised bumps
-   if (mPressed) {
-      AColor::Dark(&dc, false);
-   }
-   else {
-      AColor::Light(&dc, false);
-   }
-
-   for (y = top; y < bottom; y += 4) {
-      AColor::Line(dc, left, y, right, y);
-   }
-
-   // Draw the pushed bumps
+   // Draw the bumps
    if (mPressed) {
       AColor::Light(&dc, false);
    }
    else {
-      AColor::Dark(&dc, false);
+      dc.SetPen(wxPen(theTheme.Colour(clrGrabber), 1, wxPENSTYLE_SOLID));
    }
 
-   for (y = top + 1; y <= bottom; y += 4) {
-      AColor::Line(dc, left, y, right, y);
+   for (y = top + padding; y < bottom - padding; y += 5) {
+      dc.DrawRectangle(left, y, 2, 2);
+      dc.DrawRectangle(right, y, 2, 2);
    }
 }
 

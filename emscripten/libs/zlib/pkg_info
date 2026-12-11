@@ -1,0 +1,5 @@
+NAME=zlib
+VERSION=1.2.11
+URL=https://zlib.net/fossils/zlib-1.2.11.tar.gz
+LICENSE=CUSTOM:README
+SHA1=e6d119755acdf9104d7ba236b1242696940ed6dd

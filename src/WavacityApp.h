@@ -14,19 +14,17 @@
 #ifndef __WAVACITY_APP__
 #define __WAVACITY_APP__
 
-#include "Wavacity.h"
-#include "wavacity/Types.h"
 
-#include "Experimental.h"
+#include "Identifier.h"
+#include "Observer.h"
+#include "Theme.h"
+#include "AppEvents.h"
 
 #include <wx/app.h> // to inherit
+#include <wx/splash.h> // member variable
 #include <wx/timer.h> // member variable
 
-#if defined(EXPERIMENTAL_CRASH_REPORT)
-#include <wx/debugrpt.h> // for wxDebugReport::Context
-#endif
-
-#include "MemoryX.h"
+#include <memory>
 
 class wxSingleInstanceChecker;
 class wxSocketEvent;
@@ -38,15 +36,28 @@ class CommandHandler;
 class AppCommandEvent;
 class WavacityProject;
 
-class WavacityApp final : public wxApp {
+class WavacityApp final
+   : public wxApp
+   , private AppEvents::ProviderBase
+{
  public:
    WavacityApp();
    ~WavacityApp();
-   bool OnInit(void) override;
+   
+   bool Initialize(int& argc, wxChar** argv) override;
+#ifdef __WXMAC__
+   bool OSXIsGUIApplication() override;
+#endif
+   
+   void CleanUp() override;
+   bool OnInit() override;
    bool InitPart2();
+   int OnRun() override;
    int OnExit(void) override;
    void OnFatalException() override;
    bool OnExceptionInMainLoop() override;
+
+   void OnIdle( wxIdleEvent & );
 
    // These are currently only used on Mac OS, where it's
    // possible to have a menu bar but no windows open.  It doesn't
@@ -83,31 +94,41 @@ class WavacityApp final : public wxApp {
     void MacOpenFile(const wxString &fileName)  override;
     void MacPrintFile(const wxString &fileName)  override;
     void MacNewFile()  override;
+   #ifdef HAS_CUSTOM_URL_HANDLING
+    void MacOpenURL(const wxString &url) override;
+   #endif
    #endif
 
    #if defined(__WXMSW__) && !defined(__WXUNIVERSAL__) && !defined(__CYGWIN__)
     void AssociateFileTypes();
    #endif
 
-#ifdef __WXMAC__
+   static void OnThemeChange(struct ThemeChangeMessage);
 
+#ifdef __WXMAC__
    void MacActivateApp();
    void MacFinishLaunching();
-
 #endif
 
 
  private:
+   void OnInit0();
+   Observer::Subscription mThemeChangeSubscription;
+
    std::unique_ptr<CommandHandler> mCmdHandler;
 
    std::unique_ptr<wxSingleInstanceChecker> mChecker;
 
    wxTimer mTimer;
+   wxTimer mSplashTimer;
+   std::unique_ptr<wxSplashScreen> mSplashScreen;
 
    void InitCommandHandler();
 
    bool InitTempDir();
    bool CreateSingleInstanceChecker(const wxString &dir);
+   void ShowSplashScreen();
+   void HideSplashScreen(bool fadeOut=true);
 
    std::unique_ptr<wxCmdLineParser> ParseCommandLine();
 
@@ -139,21 +160,30 @@ void RegisterPluginMenu();
 void RegisterSelectMenu();
 void RegisterToolbarMenu();
 void RegisterTrackMenu();
+void RegisterTimeTrackMenu();
+void RegisterTimelineMenu();
+void RegisterWaveTrackMenu();
+#ifdef USE_MIDI
+void RegisterNoteTrackMenu();
+#endif
 void RegisterTransportMenu();
 void RegisterViewMenu();
 void RegisterHistoryMenuItem();
-void RegisterLyricsMenuItem();
+void RegisterMetadataMenuItem();
+void RegisterTimerRecordMenuItem();
 void RegisterMixerBoardMenuItem();
 void RegisterMenus();
 
 void RegisterLabelTrackControls();
+void RegisterAudioSetupToolBar();
 void RegisterDeviceToolBar();
+void RegisterCutCopyPasteToolBar();
 void RegisterEditToolBar();
 void RegisterMeterToolBar();
-void RegisterMixerToolBar();
-void RegisterScrubbingToolBar();
 void RegisterSelectionToolBar();
 void RegisterSpectralSelectionToolBar();
+void RegisterSnappingToolBar();
+void RegisterTimeSignatureToolBar();
 void RegisterTimeToolBar();
 void RegisterToolsToolBar();
 void RegisterTransportToolBar();
@@ -166,6 +196,8 @@ void RegisterFLACImportPlugin();
 void RegisterLOFImportPlugin();
 void RegisterMP3ImportPlugin();
 void RegisterOGGImportPlugin();
+void RegisterOpusImportPlugin();
+void RegisterWavPackImportPlugin();
 void RegisterPCMImportPlugin();
 void RegisterImportPlugins();
 
@@ -173,6 +205,8 @@ void RegisterFFmpegExportPlugin();
 void RegisterFLACExportPlugin();
 void RegisterMP3ExportPlugin();
 void RegisterOGGExportPlugin();
+void RegisterOpusExportPlugin();
+void RegisterWavPackExportPlugin();
 void RegisterPCMExportPlugin();
 void RegisterExportPlugins();
 
@@ -235,7 +269,7 @@ void RegisterTrackView();
 void RegisterViews();
 
 void RegisterDevicePrefs();
-void RegisterMousePrefs();
+void RegisterKeyboardPrefs();
 void RegisterRecorderPrefs();
 void RegisterWarningPrefs();
 void RegisterExtImportPrefs();

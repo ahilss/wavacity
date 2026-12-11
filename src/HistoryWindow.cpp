@@ -16,17 +16,13 @@ undo memory so as to free up space.
 
 *//*******************************************************************/
 
-#include "Wavacity.h"
+
 #include "HistoryWindow.h"
 
-#include <wx/app.h>
 #include <wx/defs.h>
 #include <wx/button.h>
-#include <wx/dialog.h>
-#include <wx/event.h>
 #include <wx/frame.h>
 #include <wx/imaglist.h>
-#include <wx/intl.h>
 #include <wx/listctrl.h>
 #include <wx/settings.h>
 #include <wx/spinctrl.h>
@@ -36,15 +32,83 @@ undo memory so as to free up space.
 #include "AudioIO.h"
 #include "Clipboard.h"
 #include "CommonCommandFlags.h"
+#include "Diags.h"
 #include "../images/Arrow.xpm"
 #include "../images/Empty9x16.xpm"
 #include "UndoManager.h"
+#include "UndoTracks.h"
 #include "Project.h"
 #include "ProjectFileIO.h"
 #include "ProjectHistory.h"
+#include "ProjectWindows.h"
 #include "ShuttleGui.h"
-#include "widgets/WavacityMessageBox.h"
-#include "widgets/HelpSystem.h"
+#include "WavacityMessageBox.h"
+#include "HelpSystem.h"
+
+#include <unordered_set>
+#include "SampleBlock.h"
+#include "WaveTrack.h"
+#include "WaveTrackUtilities.h"
+
+namespace {
+using namespace WaveTrackUtilities;
+struct SpaceUsageCalculator {
+   using Type = unsigned long long;
+   using SpaceArray = std::vector<Type> ;
+
+   Type CalculateUsage(const TrackList &tracks, SampleBlockIDSet &seen)
+   {
+      Type result = 0;
+      //TIMER_START( "CalculateSpaceUsage", space_calc );
+      InspectBlocks(
+         tracks,
+         BlockSpaceUsageAccumulator( result ),
+         &seen
+      );
+      return result;
+   }
+
+   SpaceArray space;
+   Type clipboardSpaceUsage;
+
+   void Calculate( UndoManager &manager )
+   {
+      SampleBlockIDSet seen;
+
+      // After copies and pastes, a block file may be used in more than
+      // one place in one undo history state, and it may be used in more than
+      // one undo history state.  It might even be used in two states, but not
+      // in another state that is between them -- as when you have state A,
+      // then make a cut to get state B, but then paste it back into state C.
+
+      // So be sure to count each block file once only, in the last undo item that
+      // contains it.
+
+      // Why the last and not the first? Because the user of the History dialog
+      // may DELETE undo states, oldest first.  To reclaim disk space you must
+      // DELETE all states containing the block file.  So the block file's
+      // contribution to space usage should be counted only in that latest
+      // state.
+
+      manager.VisitStates(
+         [this, &seen](const UndoStackElem &elem) {
+            // Scan all tracks at current level
+            if (auto pTracks = UndoTracks::Find(elem))
+               space.push_back(CalculateUsage(*pTracks, seen));
+         },
+         true // newest state first
+      );
+
+      // Count the usage of the clipboard separately, using another set.  Do not
+      // multiple-count any block occurring multiple times within the clipboard.
+      seen.clear();
+      clipboardSpaceUsage = CalculateUsage(
+         Clipboard::Get().GetTracks(), seen);
+
+      //TIMER_STOP( space_calc );
+   }
+};
+}
 
 enum {
    ID_AVAIL = 1000,
@@ -86,21 +150,14 @@ HistoryDialog::HistoryDialog(WavacityProject *parent, UndoManager *manager):
    ShuttleGui S(this, eIsCreating);
    Populate(S);
 
-   wxTheApp->Bind(EVT_AUDIOIO_PLAYBACK,
-                     &HistoryDialog::OnAudioIO,
-                     this);
+   mAudioIOSubscription = AudioIO::Get()->Subscribe(*this, &HistoryDialog::OnAudioIO);
 
-   wxTheApp->Bind(EVT_AUDIOIO_CAPTURE,
-                     &HistoryDialog::OnAudioIO,
-                     this);
+   mClipboardSubscription = Clipboard::Get()
+      .Subscribe(*this, &HistoryDialog::UpdateDisplayForClipboard);
 
-   Clipboard::Get().Bind(
-      EVT_CLIPBOARD_CHANGE, &HistoryDialog::UpdateDisplay, this);
-   parent->Bind(EVT_UNDO_PUSHED, &HistoryDialog::UpdateDisplay, this);
-   parent->Bind(EVT_UNDO_MODIFIED, &HistoryDialog::UpdateDisplay, this);
-   parent->Bind(EVT_UNDO_OR_REDO, &HistoryDialog::UpdateDisplay, this);
-   parent->Bind(EVT_UNDO_RESET, &HistoryDialog::UpdateDisplay, this);
-   parent->Bind(EVT_UNDO_PURGE, &HistoryDialog::UpdateDisplay, this);
+   if (parent)
+      mUndoSubscription = UndoManager::Get(*parent)
+         .Subscribe(*this, &HistoryDialog::UpdateDisplay);
 }
 
 void HistoryDialog::Populate(ShuttleGui & S)
@@ -130,7 +187,8 @@ void HistoryDialog::Populate(ShuttleGui & S)
          S.StartMultiColumn(3, wxCENTRE);
          {
             S.AddPrompt(XXO("&Total space used"));
-            mTotal = S.Id(ID_TOTAL).Style(wxTE_READONLY).AddTextBox({}, wxT(""), 10);
+            mTotal = S.Id(ID_TOTAL).Style(wxTE_READONLY)
+               .Name(XXO("&Total space used")).AddTextBox({}, wxT(""), 10);
             S.AddVariableText( {} )->Hide();
 
 #if defined(ALLOW_DISCARD)
@@ -153,7 +211,8 @@ void HistoryDialog::Populate(ShuttleGui & S)
             mDiscard = S.Id(ID_DISCARD).AddButton(XXO("&Discard"));
 #endif
             S.AddPrompt(XXO("Clip&board space used"));
-            mClipboard = S.Style(wxTE_READONLY).AddTextBox({}, wxT(""), 10);
+            mClipboard = S.Style(wxTE_READONLY)
+               .Name(XXO("Clip&board space used")).AddTextBox({}, wxT(""), 10);
 
 #if defined(ALLOW_DISCARD)
             S.Id(ID_DISCARD_CLIPBOARD).AddButton(XXO("D&iscard"));
@@ -179,14 +238,11 @@ void HistoryDialog::Populate(ShuttleGui & S)
    mList->SetTextColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
 }
 
-void HistoryDialog::OnAudioIO(wxCommandEvent& evt)
+void HistoryDialog::OnAudioIO(AudioIOEvent evt)
 {
-   evt.Skip();
-
-   if (evt.GetInt() != 0)
-      mAudioIOBusy = true;
-   else
-      mAudioIOBusy = false;
+   if (evt.type == AudioIOEvent::MONITOR || evt.type == AudioIOEvent::PAUSE)
+      return;
+   mAudioIOBusy = evt.on;
 
 #if defined(ALLOW_DISCARD)
    mDiscard->Enable(!mAudioIOBusy);
@@ -194,9 +250,28 @@ void HistoryDialog::OnAudioIO(wxCommandEvent& evt)
 #endif
 }
 
-void HistoryDialog::UpdateDisplay(wxEvent& e)
+void HistoryDialog::UpdateDisplayForClipboard(ClipboardChangeMessage)
 {
-   e.Skip();
+   DoUpdateDisplay();
+}
+
+void HistoryDialog::UpdateDisplay(UndoRedoMessage message)
+{
+   switch (message.type) {
+   case UndoRedoMessage::Pushed:
+   case UndoRedoMessage::Modified:
+   case UndoRedoMessage::UndoOrRedo:
+   case UndoRedoMessage::Reset:
+   case UndoRedoMessage::Purge:
+      break;
+   default:
+      return;
+   }
+   DoUpdateDisplay();
+}
+
+void HistoryDialog::DoUpdateDisplay()
+{
    if(IsShown())
       DoUpdate();
 }
@@ -210,25 +285,34 @@ bool HistoryDialog::Show( bool show )
 
 void HistoryDialog::DoUpdate()
 {
-   int i;
+   int i = 0;
 
-   mManager->CalculateSpaceUsage();
+   SpaceUsageCalculator calculator;
+   calculator.Calculate( *mManager );
+
+   // point to size for oldest state
+   auto iter = calculator.space.rbegin();
 
    mList->DeleteAllItems();
 
    wxLongLong_t total = 0;
    mSelected = mManager->GetCurrentState();
-   for (i = 0; i < (int)mManager->GetNumStates(); i++) {
-      TranslatableString desc, size;
-
-      total += mManager->GetLongDescription(i, &desc, &size);
-      mList->InsertItem(i, desc.Translation(), i == mSelected ? 1 : 0);
-      mList->SetItem(i, 1, size.Translation());
-   }
+   mManager->VisitStates(
+      [&]( const UndoStackElem &elem ){
+         const auto space = *iter++;
+         total += space;
+         const auto size = Internat::FormatSize(space);
+         const auto &desc = elem.description;
+         mList->InsertItem(i, desc.Translation(), i == mSelected ? 1 : 0);
+         mList->SetItem(i, 1, size.Translation());
+         ++i;
+      },
+      false // oldest state first
+   );
 
    mTotal->SetValue(Internat::FormatSize(total).Translation());
 
-   auto clipboardUsage = mManager->GetClipboardSpaceUsage();
+   auto clipboardUsage = calculator.clipboardSpaceUsage;
    mClipboard->SetValue(Internat::FormatSize(clipboardUsage).Translation());
 #if defined(ALLOW_DISCARD)
    FindWindowById(ID_DISCARD_CLIPBOARD)->Enable(clipboardUsage > 0);
@@ -313,7 +397,7 @@ void HistoryDialog::OnCompact(wxCommandEvent & WXUNUSED(event))
 
 void HistoryDialog::OnGetURL(wxCommandEvent & WXUNUSED(event))
 {
-   HelpSystem::ShowHelp(this, wxT("Undo,_Redo_and_History"));
+   HelpSystem::ShowHelp(this, L"Undo,_Redo_and_History");
 }
 
 void HistoryDialog::OnItemSelected(wxListEvent &event)
@@ -406,13 +490,13 @@ void HistoryDialog::UpdatePrefs()
 }
 
 // Remaining code hooks this add-on into the application
-#include "commands/CommandContext.h"
-#include "commands/CommandManager.h"
+#include "CommandContext.h"
+#include "MenuRegistry.h"
 
 namespace {
 
 // History window attached to each project is built on demand by:
-WavacityProject::AttachedWindows::RegisteredFactory sHistoryWindowKey{
+AttachedWindows::RegisteredFactory sHistoryWindowKey{
    []( WavacityProject &parent ) -> wxWeakRef< wxWindow > {
       auto &undoManager = UndoManager::Get( parent );
       return safenew HistoryDialog( &parent, &undoManager );
@@ -420,28 +504,19 @@ WavacityProject::AttachedWindows::RegisteredFactory sHistoryWindowKey{
 };
 
 // Define our extra menu item that invokes that factory
-struct Handler : CommandHandlerObject {
-   void OnHistory(const CommandContext &context)
-   {
-      auto &project = context.project;
+void OnHistory(const CommandContext &context)
+{
+   auto &project = context.project;
 
-      auto historyWindow = &project.AttachedWindows::Get( sHistoryWindowKey );
-      historyWindow->Show();
-      historyWindow->Raise();
-   }
-};
-
-CommandHandlerObject &findCommandHandler(WavacityProject &) {
-   // Handler is not stateful.  Doesn't need a factory registered with
-   // WavacityProject.
-   static Handler instance;
-   return instance;
+   auto historyWindow = &GetAttachedWindows(project).Get(sHistoryWindowKey);
+   historyWindow->Show();
+   historyWindow->Raise();
 }
 
 // Register that menu item
 
-using namespace MenuTable;
-AttachedItem sAttachment{ wxT("View/Windows"),
+using namespace MenuRegistry;
+AttachedItem sAttachment{
    // History window should be available either for UndoAvailableFlag
    // or RedoAvailableFlag,
    // but we can't make the AddItem flags and mask have both,
@@ -478,11 +553,11 @@ AttachedItem sAttachment{ wxT("View/Windows"),
    // FOR REDESIGN,
    // clearly there are some limitations with the flags/mask bitmaps.
 
-   ( FinderScope{ findCommandHandler },
    /* i18n-hint: Clicking this menu item shows the various editing steps
       that have been taken.*/
-      Command( wxT("UndoHistory"), XXO("&History..."), &Handler::OnHistory,
-         AudioIONotBusyFlag() ) )
+   Command( wxT("UndoHistory"), XXO("&History"), OnHistory,
+      AudioIONotBusyFlag() ),
+   wxT("View/Windows")
 };
 
 }

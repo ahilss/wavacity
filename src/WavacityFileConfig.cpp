@@ -8,17 +8,18 @@ Paul Licameli split from Prefs.cpp
 
 **********************************************************************/
 
-#include "Wavacity.h"
+
 #include "WavacityFileConfig.h"
 
-#include "widgets/HelpSystem.h"
-#include "widgets/wxPanelWrapper.h"
+#include "HelpSystem.h"
+#include "wxPanelWrapper.h"
 #include "ShuttleGui.h"
 #include "../images/Help.xpm"
 
 #include <wx/app.h>
 #include <wx/bmpbuttn.h>
 #include <wx/sizer.h>
+#include <wx/wfstream.h>
 
 WavacityFileConfig::WavacityFileConfig(
    const wxString& appName,
@@ -28,10 +29,61 @@ WavacityFileConfig::WavacityFileConfig(
    long style,
    const wxMBConv& conv
 )
-: FileConfig{ appName, vendorName, localFilename, globalFilename, style, conv }
-{}
+: wxFileConfig{ appName, vendorName, localFilename, globalFilename, style, conv }
+, mLocalFilename(localFilename)
+{
+  // https://github.com/audacity/audacity/issues/6448 :
+  // We do not write environment variable names in the config files, and
+  // wxWidgets' implementation of environment variable expansion thinks a dollar
+  // sign at the beginning of a directory name is an environment variable - see
+  // https://github.com/wxWidgets/wxWidgets/issues/19214
+  SetExpandEnvVars(false);
+}
 
-WavacityFileConfig::~WavacityFileConfig() = default;
+void WavacityFileConfig::Init()
+{
+   // Prevent wxFileConfig from attempting a Flush() during object deletion. This happens
+   // because we don't use the wxFileConfig::Flush() method and so the wxFileConfig dirty
+   // flag never gets reset. During deletion, the dirty flag is checked and a Flush()
+   // performed. This can (and probably will) create bogus temporary files.
+   DisableAutoSave();
+
+   while (true)
+   {
+      bool canRead = false;
+      bool canWrite = false;
+      int fd;
+
+      fd = wxOpen(mLocalFilename, O_RDONLY, S_IREAD);
+      if (fd != -1 || errno == ENOENT)
+      {
+         canRead = true;
+         if (fd != -1)
+         {
+            wxClose(fd);
+         }
+      }
+
+      fd = wxOpen(mLocalFilename, O_WRONLY | O_CREAT, S_IWRITE);
+      if (fd != -1)
+      {
+         canWrite = true;
+         wxClose(fd);
+      }
+
+      if (canRead && canWrite)
+      {
+         break;
+      }
+
+      Warn();
+   }
+}
+
+WavacityFileConfig::~WavacityFileConfig()
+{
+   wxASSERT(mDirty == false);
+}
 
 std::unique_ptr<WavacityFileConfig> WavacityFileConfig::Create(
    const wxString& appName,
@@ -50,7 +102,51 @@ std::unique_ptr<WavacityFileConfig> WavacityFileConfig::Create(
    return result;
 }
 
-void WavacityFileConfig::Warn()
+bool WavacityFileConfig::Flush(bool bCurrentOnly)
+{
+   if (!mDirty)
+   {
+      return true;
+   }
+
+   while (true)
+   {
+      FilePath backup = mLocalFilename + ".bkp";
+
+      if (!wxFileExists(backup) || (wxRemove(backup) == 0))
+      {
+         if (!wxFileExists(mLocalFilename) || (wxRename(mLocalFilename, backup) == 0))
+         {
+            wxFileOutputStream stream(mLocalFilename);
+            if (stream.IsOk())
+            {
+               if (Save(stream))
+               {
+                  stream.Sync();
+                  if (stream.IsOk() && stream.Close())
+                  {
+                     if (!wxFileExists(backup) || (wxRemove(backup) == 0))
+                     {
+                        mDirty = false;
+                        return true;
+                     }
+                  }
+               }
+            }
+
+            if (wxFileExists(backup))
+            {
+               wxRemove(mLocalFilename);
+               wxRename(backup, mLocalFilename);
+            }
+         }
+      }
+
+      Warn();
+   }
+}
+
+void WavacityFileConfig::Warn() const
 {
    wxDialogWrapper dlg(nullptr, wxID_ANY, XO("Wavacity Configuration Error"));
 
@@ -70,11 +166,11 @@ void WavacityFileConfig::Warn()
                "\t%s\n\n"
                "This could be caused by many reasons, but the most likely are that "
                "the disk is full or you do not have write permissions to the file. "
-               "More information can be obtained by clicking the help button below.\n\n"
+               "\n\n"
                "You can attempt to correct the issue and then click \"Retry\" to continue.\n\n"
                "If you choose to \"Quit Wavacity\", your project may be left in an unsaved "
                "state which will be recovered the next time you open it.")
-            .Format(GetFilePath()),
+            .Format(mLocalFilename),
             false,
             500);
       }
@@ -120,7 +216,7 @@ void WavacityFileConfig::Warn()
          OpenInDefaultBrowser("https://" +
                               HelpSystem::HelpHostname +
                               HelpSystem::HelpServerHomeDir +
-                              "Error:_Wavacity_settings_file_unwritable");
+                              "Error:_Audacity_settings_file_unwritable");
       break;
 
       case wxID_CANCEL:
@@ -130,3 +226,85 @@ void WavacityFileConfig::Warn()
 
    dlg.Unbind(wxEVT_BUTTON, onButton);
 }
+
+bool WavacityFileConfig::RenameEntry(const wxString& oldName, const wxString& newName)
+{
+   auto res = wxFileConfig::RenameEntry(oldName, newName);
+   if (res)
+   {
+      mDirty = true;
+   }
+   return res;
+}
+
+bool WavacityFileConfig::RenameGroup(const wxString& oldName, const wxString& newName)
+{
+   auto res = wxFileConfig::RenameGroup(oldName, newName);
+   if (res)
+   {
+      mDirty = true;
+   }
+   return res;
+}
+
+bool WavacityFileConfig::DeleteEntry(const wxString& key, bool bDeleteGroupIfEmpty)
+{
+   auto res = wxFileConfig::DeleteEntry(key, bDeleteGroupIfEmpty);
+   if (res)
+   {
+      mDirty = true;
+   }
+   return res;
+}
+
+bool WavacityFileConfig::DeleteGroup(const wxString& key)
+{
+   auto res = wxFileConfig::DeleteGroup(key);
+   if (res)
+   {
+      mDirty = true;
+   }
+   return res;
+}
+
+bool WavacityFileConfig::DeleteAll()
+{
+   auto res = wxFileConfig::DeleteAll();
+   if (res)
+   {
+      mDirty = true;
+   }
+   return res;
+}
+
+bool WavacityFileConfig::DoWriteString(const wxString& key, const wxString& szValue)
+{
+   bool res = wxFileConfig::DoWriteString(key, szValue);
+   if (res)
+   {
+      mDirty = true;
+   }
+   return res;
+}
+
+bool WavacityFileConfig::DoWriteLong(const wxString& key, long lValue)
+{
+   bool res = wxFileConfig::DoWriteLong(key, lValue);
+   if (res)
+   {
+      mDirty = true;
+   }
+   return res;
+}
+
+#if wxUSE_BASE64
+bool WavacityFileConfig::DoWriteBinary(const wxString& key, const wxMemoryBuffer& buf)
+{
+   bool res = wxFileConfig::DoWriteBinary(key, buf);
+   if (res)
+   {
+      mDirty = true;
+   }
+   return res;
+}
+#endif // wxUSE_BASE64

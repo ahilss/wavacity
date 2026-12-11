@@ -11,19 +11,17 @@ Paul Licameli split from TrackPanel.cpp
 #ifndef __WAVACITY_SCRUBBING__
 #define __WAVACITY_SCRUBBING__
 
-#include "../../Wavacity.h"
-#include "../../Experimental.h"
-
+#include <thread>
 #include <vector>
+#include <wx/event.h>
 #include <wx/longlong.h>
 
-#include "../../AudioIOBase.h" // for ScrubbingOptions
-#include "../../ClientData.h" // to inherit
-#include "../../Prefs.h" // to inherit
+#include "../../ScrubState.h" // for ScrubbingOptions
+#include "ClientData.h" // to inherit
+#include "Prefs.h" // to inherit
 #include "../../widgets/Overlay.h" // to inherit
-#include "../../commands/CommandContext.h"
-#include "../../commands/CommandManager.h" // for MenuTable
-#include "../../../include/wavacity/Types.h"
+#include "CommandContext.h"
+#include "Identifier.h"
 
 class WavacityProject;
 class TranslatableString;
@@ -38,31 +36,30 @@ class TranslatableString;
 #endif
 
 // Scrub state object
-class Scrubber final
+class WAVACITY_DLL_API Scrubber final
    : public wxEvtHandler
    , public ClientData::Base
    , private PrefsListener
    , public std::enable_shared_from_this< Scrubber >
 {
-public:   
+public:
    static Scrubber &Get( WavacityProject &project );
    static const Scrubber &Get( const WavacityProject &project );
 
    explicit
    Scrubber(WavacityProject *project);
-   Scrubber( const Scrubber & ) PROHIBITED;
-   Scrubber &operator=( const Scrubber & ) PROHIBITED;
+   Scrubber( const Scrubber & ) = delete;
+   Scrubber &operator=( const Scrubber & ) = delete;
    ~Scrubber();
 
    static bool ShouldScrubPinned();
-   
+
    // Assume xx is relative to the left edge of TrackPanel!
    void MarkScrubStart(wxCoord xx, bool smoothScrolling, bool seek);
 
    // Returns true iff the event should be considered consumed by this:
    // Assume xx is relative to the left edge of TrackPanel!
    bool MaybeStartScrubbing(wxCoord xx);
-   bool StartSpeedPlay(double speed, double time0, double time1);
    bool StartKeyboardScrubbing(double time0, bool backwards);
    double GetKeyboardScrubbingSpeed();
 
@@ -151,10 +148,14 @@ public:
 private:
    void UpdatePrefs() override;
 
+   //! @pre `!mThread.joinable()` (when defined(USE_SCRUB_THREAD))
    void StartPolling();
    void StopPolling();
    void DoScrub(bool seek);
    void OnActivateOrDeactivateApp(wxActivateEvent & event);
+
+   void ScrubPollerThread();
+   void JoinThread();
 
 private:
    int mScrubToken;
@@ -173,9 +174,7 @@ private:
 
    bool mCancelled {};
 
-#ifdef EXPERIMENTAL_SCRUBBING_SCROLL_WHEEL
    int mLogMaxScrubSpeed;
-#endif
 
    WavacityProject *mProject;
 
@@ -184,8 +183,8 @@ private:
 #ifdef USE_SCRUB_THREAD
    // Course corrections in playback are done in a helper thread, unhindered by
    // the complications of the main event dispatch loop
-   class ScrubPollerThread;
-   ScrubPollerThread *mpThread {};
+   std::thread mThread;
+   std::atomic<bool> mFinishThread{ false };
 #endif
 
    // Other periodic update of the UI must be done in the main thread,

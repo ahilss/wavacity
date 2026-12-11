@@ -1,0 +1,145 @@
+export EXTRA_CONFIGURE_ARGS="
+  --with-cxx=14 \
+  --enable-universal \
+  --disable-shared \
+  --disable-compat28 \
+  --enable-exceptions \
+  --disable-dialupman \
+  --enable-sound \
+  --without-libtiff \
+  --with-libjpeg=builtin \
+  --with-libpng=builtin \
+  --without-libxpm \
+  --without-libmspack \
+  --without-gtkprint \
+  --without-opengl \
+  --with-regex \
+  --without-expat \
+  --disable-tarstream \
+  --disable-zipstream \
+  --disable-protocols \
+  --disable-ftp \
+  --enable-http \
+  --disable-fileproto \
+  --disable-sockets \
+  --disable-ipv6 \
+  --disable-epollloop \
+  --disable-mshtmlhelp \
+  --disable-htmlhelp \
+  --disable-ribbon \
+  --disable-ole \
+  --disable-aui \
+  --disable-stc \
+  --disable-mediactrl \
+  --disable-webkit \
+  --disable-propgrid \
+  --disable-richtext \
+  --enable-postscript \
+  --enable-printarch \
+  --disable-animatectrl \
+  --disable-bannerwindow \
+  --disable-bmpcombobox \
+  --enable-calendar \
+  --disable-checklst \
+  --disable-choicebook \
+  --disable-colourpicker \
+  --disable-commandlinkbutton \
+  --enable-datepick \
+  --disable-filepicker \
+  --disable-fontpicker \
+  --enable-grid \
+  --enable-hyperlink \
+  --disable-infobar \
+  --disable-listbook \
+  --disable-notifmsg \
+  --disable-odcombobox \
+  --disable-prefseditor \
+  --enable-radiobox \
+  --disable-rearrangectrl \
+  --disable-richmsgdlg \
+  --disable-richtext \
+  --disable-sash \
+  --disable-searchctrl \
+  --disable-taskbaricon \
+  --disable-tipwindow \
+  --disable-toolbook \
+  --enable-treebook \
+  --disable-treelist \
+  --disable-webkit \
+  --disable-webview \
+  --disable-pcx \
+  --disable-tga \
+  --disable-iff \
+  --disable-pnm \
+  --disable-finddlg \
+  --enable-numberdlg \
+  --enable-splash \
+  --enable-textdlg \
+  --disable-tipdlg \
+  --disable-wizarddlg \
+  --enable-bmpbutton \
+  --enable-button \
+  --enable-checkbox \
+  --enable-choice \
+  --enable-collpane \
+  --enable-combobox \
+  --enable-dataviewctrl \
+  --disable-dirpicker \
+  --disable-editablebox \
+  --enable-filectrl \
+  --enable-gauge \
+  --enable-headerctrl \
+  --enable-listbox \
+  --enable-listctrl \
+  --enable-radiobtn \
+  --enable-scrollbar \
+  --enable-slider \
+  --enable-spinbtn \
+  --enable-spinctrl \
+  --enable-statbox \
+  --enable-statline \
+  --enable-stattext \
+  --enable-statbmp \
+  --enable-textctrl \
+  --enable-togglebtn \
+  --enable-treectrl \
+  --enable-notebook \
+  --enable-comboctrl \
+  --disable-richtooltip \
+  --enable-splitter \
+  --enable-miniframe \
+  --enable-tooltips \
+  --disable-busyinfo \
+  --disable-choicedlg \
+  --disable-coldlg \
+  --enable-filedlg \
+  --disable-fontdlg \
+  --enable-msgdlg \
+  --enable-progressdlg \
+  --disable-aboutdlg \
+  --enable-clipboard \
+  --disable-loggui \
+  --disable-logwin \
+  --disable-logdialog \
+  --disable-mdi \
+  --disable-mdidoc \
+  --disable-docview \
+  --disable-help \
+  --disable-htmlhelp \
+  --enable-toolbar \
+  --disable-detect_sm \
+  --disable-xlocale \
+  --enable-option-checking"
+
+PatchStep() {
+  git -C "$SRC_DIR" submodule update --init --recursive --checkout
+  DefaultPatchStep
+}
+
+ConfigureStep() {
+  DefaultConfigureStep
+}
+
+BuildStep() {
+  DefaultBuildStep
+}

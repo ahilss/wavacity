@@ -15,29 +15,25 @@
 
 *//*******************************************************************/
 
-#include "../Wavacity.h"
+
 #include "DirectoriesPrefs.h"
 
 #include <math.h>
 
 #include <wx/defs.h>
-#include <wx/intl.h>
 #include <wx/log.h>
 #include <wx/stattext.h>
 #include <wx/textctrl.h>
-#include <wx/button.h>
 #include <wx/dirdlg.h>
-#include <wx/event.h>
 #include <wx/filefn.h>
 #include <wx/filename.h>
-#include <wx/utils.h>
 
-#include "../Prefs.h"
-#include "../ShuttleGui.h"
-#include "../TempDirectory.h"
-#include "../widgets/WavacityMessageBox.h"
-#include "../widgets/ReadOnlyText.h"
-#include "../widgets/wxTextCtrlWrapper.h"
+#include "Prefs.h"
+#include "ShuttleGui.h"
+#include "TempDirectory.h"
+#include "WavacityMessageBox.h"
+#include "ReadOnlyText.h"
+#include "FileNames.h"
 
 using namespace FileNames;
 using namespace TempDirectory;
@@ -153,17 +149,17 @@ DirectoriesPrefs::~DirectoriesPrefs()
 {
 }
 
-ComponentInterfaceSymbol DirectoriesPrefs::GetSymbol()
+ComponentInterfaceSymbol DirectoriesPrefs::GetSymbol() const
 {
    return DIRECTORIES_PREFS_PLUGIN_SYMBOL;
 }
 
-TranslatableString DirectoriesPrefs::GetDescription()
+TranslatableString DirectoriesPrefs::GetDescription() const
 {
    return XO("Preferences for Directories");
 }
 
-wxString DirectoriesPrefs::HelpPageName()
+ManualPageID DirectoriesPrefs::HelpPageName()
 {
    return "Directories_Preferences";
 }
@@ -295,6 +291,12 @@ void DirectoriesPrefs::OnTempBrowse(wxCommandEvent &evt)
          return;
       }
 
+      //Checks if the temporary directory has write permissions(via Browse Button)
+      if (!FileNames::WritableLocationCheck(dlog.GetPath(), XO("Cannot set the preference.")))
+      {
+         return;
+      }
+
       // Append an "wavacity_temp" directory to this path if necessary (the
       // default, the existing pref (as stored in the control), and any path
       // ending in a directory with the same name as what we'd add should be OK
@@ -371,7 +373,44 @@ void DirectoriesPrefs::OnBrowse(wxCommandEvent &evt)
       }
    }
 
+   //Checks if the location for Open,Save.Import,Export and Macro Output has write permissions(Browse Buttons)
+   if (!FileNames::WritableLocationCheck(dlog.GetPath(), XO("Cannot set the preference.")))
+   {
+      return;
+   }
+
    tc->SetValue(dlog.GetPath());
+}
+
+// Offers the user a dialog with an option to create a directory if it does not exist.
+// message is the explanation given to the user to show for which case is the directory creation is prompted.
+bool CreateDirectory(const wxString pathString, const TranslatableString & message) {
+   const wxFileName path { pathString };
+   int ans = WavacityMessageBox(
+      message +
+      XO("\nDirectory %s does not exist. Create it?")
+         .Format( pathString ),
+      XO("Warning"),
+      wxYES_NO | wxCENTRE | wxICON_EXCLAMATION);
+
+   if (ans != wxYES) {
+      return false;
+   }
+
+   if (!path.Mkdir(0755, wxPATH_MKDIR_FULL)) {
+      /* wxWidgets throws up a decent looking dialog */
+      using namespace BasicUI;
+        ShowMessageBox(
+            XO("Directory creation failed.") + 
+            XO("\n%s").Format(message),
+            MessageBoxOptions{}
+                .Caption(XO("Error"))
+                .IconStyle(Icon::Error)
+                .ButtonStyle(Button::Ok)
+        );
+      return false;
+   }
+   return true;
 }
 
 bool DirectoriesPrefs::Validate()
@@ -390,23 +429,16 @@ bool DirectoriesPrefs::Validate()
    }
 
    if (!Temp.DirExists()) {
-      int ans = WavacityMessageBox(
-         XO("Directory %s does not exist. Create it?")
-            .Format( path ),
-         XO("New Temporary Directory"),
-         wxYES_NO | wxCENTRE | wxICON_EXCLAMATION);
-
-      if (ans != wxYES) {
+      if(CreateDirectory(path, XO("'Temporary Directory' cannot be set.")) == false)
          return false;
-      }
-
-      if (!Temp.Mkdir(0755, wxPATH_MKDIR_FULL)) {
-         /* wxWidgets throws up a decent looking dialog */
-         return false;
-      }
    }
    else {
       /* If the directory already exists, make sure it is writable */
+      if (!FileNames::WritableLocationCheck(mTempText->GetValue(), 
+                                          XO("'Temporary files' directory cannot be set.")))
+      {
+         return false;
+      }
       wxLogNull logNo;
       Temp.AppendDir(wxT("canicreate"));
       path =  Temp.GetPath();
@@ -431,6 +463,43 @@ bool DirectoriesPrefs::Validate()
          XO("Temp Directory Update"),
          wxOK | wxCENTRE | wxICON_INFORMATION);
    }
+
+   const wxString openPathString = mOpenText->GetValue();
+   const wxString savePathString = mSaveText->GetValue();
+   const wxString importPathString = mImportText->GetValue();
+   const wxString exportPathString = mExportText->GetValue();
+   const wxString macroPathString = mMacrosText->GetValue();
+   //error messages if the directories could not be set.
+   const std::initializer_list<TranslatableString> messagesPreference{
+      XO("'Open' directory cannot be set.") ,
+      XO("'Save' directory cannot be set.") ,
+      XO("'Import' directory cannot be set.") ,
+      XO("'Export' directory cannot be set.") ,
+      XO("'Macro Output' directory cannot be set.") ,
+   };
+
+   //flag for checking if at least one directory write protected 
+   //will not be 0 if any of the paths are not writable
+   int flag = 0;
+   //id for indexing error messages to the initializer_list.
+   int id = 0;
+   //Checks if the location for Open,Save,Import,Export and Macro Output has write permissions(When OK is clicked)
+   for (auto &string : { openPathString, savePathString, importPathString, exportPathString, macroPathString} ) {
+      const wxFileName currentPath { string };
+      const auto & message = *(messagesPreference.begin() + id);
+      if(!string.empty()){
+         if (currentPath.DirExists()){
+            if(!FileNames::WritableLocationCheck(string, message))
+               flag++;
+         }
+         else {
+            return CreateDirectory(string, message);
+         }
+      }
+      id++;
+   }
+   if (flag != 0)
+      return false;
 
    return true;
 }

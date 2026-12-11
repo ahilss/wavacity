@@ -1,53 +1,52 @@
-#include "../Wavacity.h" // for USE_* macros
-#include "../Experimental.h"
-
 #include "../CommonCommandFlags.h"
-#include "../FileNames.h"
-#include "../LabelTrack.h"
-#include "../NoteTrack.h"
-#include "../Prefs.h"
-#include "../Printing.h"
-#include "../Project.h"
-#include "../ProjectFileIO.h"
+#include "FileNames.h"
+#include "LabelTrack.h"
+#include "MenuCreator.h"
+#include "PluginManager.h"
+#include "Prefs.h"
+#include "Project.h"
 #include "../ProjectFileManager.h"
-#include "../ProjectHistory.h"
+#include "ProjectHistory.h"
 #include "../ProjectManager.h"
-#include "../ProjectWindow.h"
+#include "../ProjectWindows.h"
+#include "Registry.h"
+#include "SelectFile.h"
+#include "../TagsEditor.h"
 #include "../SelectUtilities.h"
-#include "../TrackPanel.h"
-#include "../UndoManager.h"
-#include "../ViewInfo.h"
-#include "../WaveTrack.h"
-#include "../commands/CommandContext.h"
-#include "../commands/CommandManager.h"
-#include "../export/ExportMP3.h"
-#include "../export/ExportMultiple.h"
-#include "../import/Import.h"
-#include "../import/ImportMIDI.h"
+#include "UndoManager.h"
+#include "ViewInfo.h"
+#include "Viewport.h"
+#include "WaveTrack.h"
+#include "CommandContext.h"
+#include "RealtimeEffectList.h"
+#include "RealtimeEffectState.h"
+#include "Import.h"
 #include "../import/ImportRaw.h"
-#include "../widgets/WavacityMessageBox.h"
-#include "../widgets/ErrorDialog.h"
+#include "WavacityMessageBox.h"
+#include "ErrorDialog.h"
 #include "../widgets/FileHistory.h"
-#include "../widgets/wxPanelWrapper.h"
+#include "../widgets/MissingPluginsErrorDialog.h"
+#include "wxPanelWrapper.h"
 
-#ifdef USE_MIDI
-#include "../import/ImportMIDI.h"
-#endif // USE_MIDI
+#include "ExportProgressUI.h"
+#include "ExportUtils.h"
 
+#include <wx/app.h>
 #include <wx/menu.h>
+#include <wx/frame.h>
+
+#include "ExportPluginRegistry.h"
+#include "ProjectRate.h"
+#include "export/ExportAudioDialog.h"
 
 // private helper classes and functions
 namespace {
 
-void DoExport(WavacityProject &project, const FileExtension &format)
+void DoExport(
+   WavacityProject& project, const FileExtension& format, AudiocomTrace trace)
 {
    auto &tracks = TrackList::Get( project );
-   auto &projectFileIO = ProjectFileIO::Get( project );
-   
-   Exporter e{ project };
 
-   double t0 = 0.0;
-   double t1 = tracks.GetEndTime();
    wxString projectName = project.GetProjectName();
 
    // Prompt for file name and/or extension?
@@ -55,16 +54,59 @@ void DoExport(WavacityProject &project, const FileExtension &format)
                              projectName.empty() ||
                              format.empty();
 
-   bool success = false;
    if (bPromptingRequired) {
-      // Do export with prompting.
-      e.SetDefaultFormat(format);
-      success = e.Process(false, t0, t1);
+      if(ExportUtils::FindExportWaveTracks(tracks, false).empty())
+      {
+         ShowExportErrorDialog(
+            XO("All audio is muted."), //":576"
+            XO("Warning"),
+            false);
+         return;
+      }
+#ifdef __WXWASM__
+      if (format.empty()) {
+         ExportUtils::PerformInteractiveExport(project, format, trace, false);
+      }
+      else {
+         const auto [plugin, index] = ExportPluginRegistry::Get().FindFormat(format);
+
+         if (plugin) {
+            auto editor = plugin->CreateOptionsEditor(index, nullptr);
+            ExportProcessor::Parameters parameters;
+
+            if (editor) {
+               editor->Load(*gPrefs);
+               parameters = ExportUtils::ParametersFromEditor(*editor);
+            }
+            const auto info = plugin->GetFormatInfo(index);
+            const auto name = projectName.empty() ? wxString("Audio") : projectName;
+            wxFileName file("/tmp", wxFileName(name).GetFullName(),
+               info.extensions.front());
+            auto builder = ExportTaskBuilder{};
+            builder.SetFileName(file).SetPlugin(plugin, index)
+               .SetParameters(std::move(parameters))
+               .SetSampleRate(ProjectRate::Get(project).GetRate())
+               .SetNumChannels(tracks.Any().max(&Track::NChannels))
+               .SetRange(0.0, tracks.GetEndTime());
+            ExportProgressUI::ExceptionWrappedCall([&] {
+               ExportProgressUI::Show(builder.Build(project), file);
+            });
+         }
+      }
+#else
+
+      ExportUtils::PerformInteractiveExport(project, format, trace, false);
+#endif
    }
    else {
       // We either use a configured output path,
       // or we use the default documents folder - just as for exports.
       FilePath pathName = FileNames::FindDefaultPath(FileNames::Operation::MacrosOut);
+
+      if (!FileNames::WritableLocationCheck(pathName, XO("Cannot proceed to export.")))
+      {
+          return;
+      }
 /*
       // If we've gotten to this point, we are in batch mode, have a file format,
       // and the project has either been saved or a file has been imported. So, we
@@ -78,7 +120,7 @@ void DoExport(WavacityProject &project, const FileExtension &format)
 
       // Append the "macro-output" directory to the path
       const wxString macroDir( "macro-output" );
-      if (fileName.GetDirs().back() != macroDir) {
+      if (fileName.GetDirs().empty() || fileName.GetDirs().back() != macroDir) {
          fileName.AppendDir(macroDir);
       }
 
@@ -95,22 +137,34 @@ void DoExport(WavacityProject &project, const FileExtension &format)
       }
       fileName.Mkdir(0777, wxPATH_MKDIR_FULL); // make sure it exists
 
-      int nChannels = (tracks.Any() - &Track::IsLeader ).empty() ? 1 : 2;
+      int nChannels = tracks.Any().max(&Track::NChannels);
+      auto [plugin, formatIndex] = ExportPluginRegistry::Get().FindFormat(format);
+      if(plugin != nullptr)
+      {
+         auto editor = plugin->CreateOptionsEditor(formatIndex, nullptr);
+         editor->Load(*gPrefs);
 
-      // We're in batch mode, the file does not exist already.
-      // We really can proceed without prompting.
-      success = e.Process(
-         nChannels,  // numChannels,
-         format,     // type, 
-         fullPath,   // full path,
-         false,      // selectedOnly, 
-         t0,         // t0
-         t1          // t1
-      );
-   }
+         auto builder = ExportTaskBuilder {}
+            .SetParameters(ExportUtils::ParametersFromEditor(*editor))
+            .SetSampleRate(ProjectRate::Get(project).GetRate())
+            .SetPlugin(plugin)
+            .SetFileName(fullPath)
+            .SetNumChannels(nChannels)
+            .SetRange(0.0, tracks.GetEndTime(), false);
 
-   if (success && !project.mBatchMode) {
-      FileHistory::Global().Append(e.GetAutoExportFileName().GetFullPath());
+         bool success = false;
+         ExportProgressUI::ExceptionWrappedCall([&]
+         {
+            // We're in batch mode, the file does not exist already.
+            // We really can proceed without prompting.
+            const auto result = ExportProgressUI::Show(builder.Build(project));
+            success = result == ExportResult::Success || result == ExportResult::Stopped;
+         });
+
+         if (success && !project.mBatchMode) {
+            FileHistory::Global().Append(fullPath);
+         }
+      }
    }
 }
 
@@ -123,7 +177,7 @@ void DoImport(const CommandContext &context, bool isRaw)
       extraType,
       [isRaw, &project](const wxArrayString& files) {
          auto &trackFactory = WaveTrackFactory::Get( project );
-         auto &window = ProjectWindow::Get( project );
+         auto &window = GetProjectFrame(project);
 
          auto selectedFiles = files;
          if (selectedFiles.size() == 0) {
@@ -134,17 +188,18 @@ void DoImport(const CommandContext &context, bool isRaw)
          // PRL:  This affects FFmpegImportPlugin::Open which resets the preference
          // to false.  Should it also be set to true on other paths that reach
          // WavacityProject::Import ?
-         gPrefs->Write(wxT("/NewImportingSession"), true);
+         NewImportingSession.Write(false);
 
          selectedFiles.Sort(FileNames::CompareNoCase);
 
          auto cleanup = finally( [&] {
 
             Importer::SetLastOpenType({});
-            window.ZoomAfterImport(nullptr);
-            window.HandleResize(); // Adjust scrollers for NEW track sizes.
+            Viewport::Get(project).ZoomFitHorizontallyAndShowTrack(nullptr);
+            Viewport::Get(project).HandleResize(); // Adjust scrollers for NEW track sizes.
          } );
 
+         wxArrayString filesToImport;
          for (size_t ff = 0; ff < selectedFiles.size(); ff++) {
             wxString fileName = selectedFiles[ff];
 
@@ -160,20 +215,15 @@ void DoImport(const CommandContext &context, bool isRaw)
                      .AddImportedTracks(fileName, std::move(newTracks));
                }
             }
-            else {
-               ProjectFileManager::Get( project ).Import(fileName);
-            }
+            else
+               filesToImport.Add(fileName);
          }
+         if (!isRaw)
+            ProjectFileManager::Get(project).Import(filesToImport);
       });
 }
 
-}
-
 // Menu handler functions
-
-namespace FileActions {
-
-struct Handler : CommandHandlerObject {
 
 void OnNew(const CommandContext & )
 {
@@ -184,12 +234,41 @@ void OnOpen(const CommandContext &context )
 {
    auto &project = context.project;
    ProjectManager::OpenFiles(&project);
+
+   int unavailablePlugins = 0;
+
+   auto &trackList = TrackList::Get(project);
+   for (auto track : trackList.Any<WaveTrack>())
+   {
+      auto& effects = RealtimeEffectList::Get(*track);
+      effects.Visit([&unavailablePlugins](auto& state, bool)
+         {
+            const auto& ID = state.GetID();
+            const PluginDescriptor* plug = PluginManager::Get().GetPlugin(ID);
+
+            if (plug)
+            {
+               if (!PluginManager::IsPluginAvailable(*plug))
+                  unavailablePlugins++;
+            }
+            else
+            {
+               unavailablePlugins++;
+            }
+         });
+   }
+
+   if (unavailablePlugins > 0)
+   {
+      MissingPluginsErrorDialog dlg(nullptr);
+      dlg.ShowModal();
+   }
 }
 
 // JKC: This is like OnClose, except it empties the project in place,
 // rather than creating a new empty project (with new toolbars etc).
 // It does not test for unsaved changes.
-// It is not in the menus by default.  Its main purpose is/was for 
+// It is not in the menus by default. Its main purpose is/was for
 // developers checking functionality of ResetProjectToEmpty().
 void OnProjectReset(const CommandContext &context)
 {
@@ -201,7 +280,7 @@ void OnClose(const CommandContext &context )
 {
 #ifndef __WXWASM__
    auto &project = context.project;
-   auto &window = ProjectWindow::Get( project );
+   auto &window = GetProjectFrame(project);
    ProjectFileManager::Get( project ).SetMenuClose(true);
    window.Close();
 #else
@@ -238,68 +317,48 @@ void OnSaveCopy(const CommandContext &context )
 void OnExportMp3(const CommandContext &context)
 {
    auto &project = context.project;
-   DoExport(project, "MP3");
+   DoExport(
+      project, "MP3",
+      AudiocomTrace::ShareAudioExportExtraMenu);
 }
 
 void OnExportWav(const CommandContext &context)
 {
    auto &project = context.project;
-   DoExport(project, "WAV");
+   DoExport(
+      project, "WAV",
+      AudiocomTrace::ShareAudioExportExtraMenu);
 }
+
+#if defined(__WXWASM__) && defined(USE_WAVPACK)
+void OnExportWavPack(const CommandContext &context)
+{
+   DoExport(context.project, "WavPack", AudiocomTrace::ShareAudioExportExtraMenu);
+}
+#endif
 
 void OnExportOgg(const CommandContext &context)
 {
    auto &project = context.project;
-   DoExport(project, "OGG");
+   DoExport(
+      project, "OGG",
+      AudiocomTrace::ShareAudioExportExtraMenu);
 }
 
 void OnExportAudio(const CommandContext &context)
 {
    auto &project = context.project;
-   DoExport(project, "");
+   DoExport(
+      project, "",
+      AudiocomTrace::ShareAudioExportMenu);
 }
 
-void OnExportSelection(const CommandContext &context)
+void WriteLabels(WavacityProject& project, const wxString& fName)
 {
-   auto &project = context.project;
-   auto &selectedRegion = ViewInfo::Get( project ).selectedRegion;
-   Exporter e{ project };
-
-   e.SetFileDialogTitle( XO("Export Selected Audio") );
-   e.Process(true, selectedRegion.t0(),
-      selectedRegion.t1());
-}
-
-void OnExportLabels(const CommandContext &context)
-{
-   auto &project = context.project;
-   auto &tracks = TrackList::Get( project );
-   auto &window = GetProjectFrame( project );
-
-   /* i18n-hint: filename containing exported text from label tracks */
-   wxString fName = _("labels.txt");
-   auto trackRange = tracks.Any<const LabelTrack>();
-   auto numLabelTracks = trackRange.size();
-
-   if (numLabelTracks == 0) {
-      WavacityMessageBox( XO("There are no label tracks to export.") );
-      return;
-   }
-   else
-      fName = (*trackRange.rbegin())->GetName();
-#ifndef __WXWASM__
-   fName = FileNames::SelectFile(FileNames::Operation::Export,
-      XO("Export Labels As:"),
-      wxEmptyString,
-      fName,
-      wxT("txt"),
-      { FileNames::TextFiles },
-      wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxRESIZE_BORDER,
-      &window);
-#endif
-
    if (fName.empty())
       return;
+
+   LabelFormat format = LabelTrack::FormatForFileName(fName);
 
    // Move existing files out of the way.  Otherwise wxTextFile will
    // append to (rather than replace) the current file.
@@ -326,112 +385,79 @@ void OnExportLabels(const CommandContext &context)
       return;
    }
 
-   for (auto lt : trackRange)
-      lt->Export(f);
+   auto& tracks = TrackList::Get(project);
+
+   if (format == LabelFormat::PODCAST_CHAPTERS_JSON)
+      LabelTrack::ExportPodcastChapters(f, tracks);
+   else {
+      for (auto lt : tracks.Any<const LabelTrack>())
+         lt->Export(f, format);
+   }
 
    f.Write();
    f.Close();
 
-   Exporter::ExportFile(fName);
+#ifdef __WXWASM__
+   FileNames::DownloadExport(fName);
+#endif
 }
 
-void OnExportMultiple(const CommandContext &context)
-{
-   auto &project = context.project;
-   ExportMultipleDialog *em = safenew ExportMultipleDialog(&project);
-
-   em->ShowModal([em](int retCode) {
-      delete em;
-   });
-}
-
-#ifdef USE_MIDI
-void OnExportMIDI(const CommandContext &context)
+void ExportLabels(const CommandContext &context, const wxString &extension)
 {
    auto &project = context.project;
    auto &tracks = TrackList::Get( project );
-   auto &window = GetProjectFrame( project );
+   auto &window = GetProjectFrame(project);
 
-   // Make sure that there is
-   // exactly one NoteTrack selected.
-   const auto range = tracks.Selected< const NoteTrack >();
-   const auto numNoteTracksSelected = range.size();
+   /* i18n-hint: filename containing exported text from label tracks */
+   wxString fName = _("labels.txt");
+   auto trackRange = tracks.Any<const LabelTrack>();
+   auto numLabelTracks = trackRange.size();
 
-   if(numNoteTracksSelected > 1) {
-      WavacityMessageBox(
-         XO("Please select only one Note Track at a time.") );
+   if (numLabelTracks == 0) {
+      WavacityMessageBox( XO("There are no label tracks to export.") );
       return;
    }
-   else if(numNoteTracksSelected < 1) {
-      WavacityMessageBox(
-         XO("Please select a Note Track.") );
-      return;
-   }
-
-   wxASSERT(numNoteTracksSelected);
-   if (!numNoteTracksSelected)
-      return;
-
-   const auto nt = *range.begin();
-
-   while(true) {
-
-      wxString fName;
-
-      fName = FileNames::SelectFile(FileNames::Operation::Export,
-         XO("Export MIDI As:"),
-         wxEmptyString,
-         fName,
-         wxT("mid"),
-         {
-            { XO("MIDI file"),    { wxT("mid") }, true },
-            { XO("Allegro file"), { wxT("gro") }, true },
-         },
-         wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxRESIZE_BORDER,
-         &window);
-
-      if (fName.empty())
-         return;
-
-      if(!fName.Contains(wxT("."))) {
-         fName = fName + wxT(".mid");
-      }
-
-      // Move existing files out of the way.  Otherwise wxTextFile will
-      // append to (rather than replace) the current file.
-
-      if (wxFileExists(fName)) {
-#ifdef __WXGTK__
-         wxString safetyFileName = fName + wxT("~");
+   else
+      fName = (*trackRange.rbegin())->GetName();
+#ifdef __WXWASM__
+   wxFileName download(wxFileName::GetTempDir(), wxFileName(fName).GetName(),
+      extension);
+   WriteLabels(project, download.GetFullPath());
 #else
-         wxString safetyFileName = fName + wxT(".bak");
+   fName = SelectFile(FileNames::Operation::Export,
+      XO("Export Labels As:"),
+      wxEmptyString,
+      fName,
+      extension,
+      { FileNames::TextFiles, LabelTrack::SubripFiles, LabelTrack::WebVTTFiles,
+        LabelTrack::PodcastChaptersFiles },
+      wxFD_SAVE | wxFD_OVERWRITE_PROMPT | wxRESIZE_BORDER,
+      &window);
+   WriteLabels(project, fName);
 #endif
-
-         if (wxFileExists(safetyFileName))
-            wxRemoveFile(safetyFileName);
-
-         wxRename(fName, safetyFileName);
-      }
-
-      if(fName.EndsWith(wxT(".mid")) || fName.EndsWith(wxT(".midi"))) {
-         nt->ExportMIDI(fName);
-      } else if(fName.EndsWith(wxT(".gro"))) {
-         nt->ExportAllegro(fName);
-      } else {
-         auto msg = XO(
-"You have selected a filename with an unrecognized file extension.\nDo you want to continue?");
-         auto title = XO("Export MIDI");
-         int id = WavacityMessageBox( msg, title, wxYES_NO );
-         if (id == wxNO) {
-            continue;
-         } else if (id == wxYES) {
-            nt->ExportMIDI(fName);
-         }
-      }
-      break;
-   }
 }
-#endif // USE_MIDI
+
+void OnExportLabels(const CommandContext &context)
+{
+   ExportLabels(context, wxT("txt"));
+}
+
+#ifdef __WXWASM__
+void OnExportSubRip(const CommandContext &context)
+{
+   ExportLabels(context, wxT("srt"));
+}
+
+void OnExportWebVTT(const CommandContext &context)
+{
+   ExportLabels(context, wxT("vtt"));
+}
+
+void OnExportPodcastChapters(const CommandContext &context)
+{
+   ExportLabels(context, wxT("json"));
+}
+#endif
 
 void OnImport(const CommandContext &context)
 {
@@ -441,22 +467,21 @@ void OnImport(const CommandContext &context)
 void OnImportLabels(const CommandContext &context)
 {
    auto &project = context.project;
-   auto &window = ProjectWindow::Get( project );
+   auto &window = GetProjectFrame(project);
 
-   FileNames::SelectFile(FileNames::Operation::Open,
+   SelectFile(FileNames::Operation::Open,
          XO("Select a text file containing labels"),
          wxEmptyString,     // Path
          wxT(""),       // Name
-         wxT("txt"),   // Extension
-         { FileNames::TextFiles, FileNames::AllFiles },
+         wxT(""),       // Extension
+         { LabelTrack::AllSupportedFiles, FileNames::TextFiles, LabelTrack::SubripFiles, FileNames::AllFiles },
          wxRESIZE_BORDER,        // Flags
          &window,    // Parent
          [&project](const FilePath &fileName) {
-     auto &trackFactory = WaveTrackFactory::Get( project );
      auto &tracks = TrackList::Get( project );
-     auto &window = ProjectWindow::Get( project );
 
      if (!fileName.empty()) {
+        LabelFormat format = LabelTrack::FormatForFileName(fileName);
         wxTextFile f;
 
         f.Open(fileName);
@@ -471,7 +496,7 @@ void OnImportLabels(const CommandContext &context)
         wxFileName::SplitPath(fileName, NULL, NULL, &sTrackName, NULL);
         newTrack->SetName(sTrackName);
 
-        newTrack->Import(f);
+        newTrack->Import(f, format);
 
         SelectUtilities::SelectNone( project );
         newTrack->SetSelected(true);
@@ -481,112 +506,64 @@ void OnImportLabels(const CommandContext &context)
            XO("Imported labels from '%s'").Format( fileName ),
               XO("Import Labels"));
 
-        window.ZoomAfterImport(nullptr);
+        Viewport::Get(project).ZoomFitHorizontallyAndShowTrack(nullptr);
      }
    });
 }
-
-#ifdef USE_MIDI
-void OnImportMIDI(const CommandContext &context)
-{
-   auto &project = context.project;
-   auto &window = GetProjectFrame( project );
-
-   wxString fileName = FileNames::SelectFile(FileNames::Operation::Open,
-      XO("Select a MIDI file"),
-      wxEmptyString,     // Path
-      wxT(""),       // Name
-      wxT(""),       // Extension
-      {
-         { XO("MIDI and Allegro files"),
-           { wxT("mid"), wxT("midi"), wxT("gro"), }, true },
-         { XO("MIDI files"),
-           { wxT("mid"), wxT("midi"), }, true },
-         { XO("Allegro files"),
-           { wxT("gro"), }, true },
-         FileNames::AllFiles
-      },
-      wxRESIZE_BORDER,        // Flags
-      &window);    // Parent
-
-   if (!fileName.empty())
-      DoImportMIDI(project, fileName);
-}
-#endif
 
 void OnImportRaw(const CommandContext &context)
 {
    DoImport(context, true);
 }
 
-void OnPageSetup(const CommandContext &context)
-{
-   auto &project = context.project;
-   auto &window = GetProjectFrame( project );
-   HandlePageSetup(&window);
-}
-
-void OnPrint(const CommandContext &context)
-{
-   auto &project = context.project;
-   auto name = project.GetProjectName();
-   auto &tracks = TrackList::Get( project );
-   auto &window = GetProjectFrame( project );
-   HandlePrint(&window, name, &tracks, TrackPanel::Get( project ));
-}
-
 void OnExit(const CommandContext &WXUNUSED(context) )
 {
    // Simulate the application Exit menu item
    wxCommandEvent evt{ wxEVT_MENU, wxID_EXIT };
-   wxTheApp->AddPendingEvent( evt );
+   wxTheApp->ProcessEvent( evt );
 }
 
 void OnExportFLAC(const CommandContext &context)
 {
-   DoExport(context.project, "FLAC");
+   DoExport(
+      context.project, "FLAC",
+      AudiocomTrace::ShareAudioExportExtraMenu);
 }
 
-}; // struct Handler
+void OnExportSelectedAudio(const CommandContext &context)
+{
+   if(!ExportUtils::HasSelectedAudio(context.project))
+      return;
 
-} // namespace
-
-static CommandHandlerObject &findCommandHandler(WavacityProject &) {
-   // Handler is not stateful.  Doesn't need a factory registered with
-   // WavacityProject.
-   static FileActions::Handler instance;
-   return instance;
-};
+   ExportUtils::PerformInteractiveExport(
+      context.project, "",
+      AudiocomTrace::ignore, // Local save, no need.
+      true);
+}
 
 // Menu definitions
 
-#define FN(X) (& FileActions::Handler :: X)
+using namespace MenuRegistry;
 
-namespace {
-using namespace MenuTable;
-
-BaseItemSharedPtr FileMenu()
+auto FileMenu()
 {
-   using Options = CommandManager::Options;
-
-   static BaseItemSharedPtr menu{
-   ( FinderScope{ findCommandHandler },
+   static auto menu = std::shared_ptr{
    Menu( wxT("File"), XXO("&File"),
       Section( "Basic",
          /*i18n-hint: "New" is an action (verb) to create a NEW project*/
-         /*Command( wxT("New"), XXO("&New"), FN(OnNew),
+         /*Command( wxT("New"), XXO("&New"), OnNew,
             AudioIONotBusyFlag(), wxT("Ctrl+N") ),*/
 
          /*i18n-hint: (verb)*/
-         Command( wxT("Open"), XXO("&Open..."), FN(OnOpen),
-            AudioIONotBusyFlag(), wxT("Ctrl+O") ), /*
+         Command( wxT("Open"), XXO("&Open..."), OnOpen,
+            AudioIONotBusyFlag(), wxT("Ctrl+O") ) /*,
 
    #ifdef EXPERIMENTAL_RESET
          // Empty the current project and forget its name and path.  DANGEROUS
          // It's just for developers.
          // Do not translate this menu item (no XXO).
          // It MUST not be shown to regular users.
-         Command( wxT("Reset"), XXO("&Dangerous Reset..."), FN(OnProjectReset),
+         Command( wxT("Reset"), XXO("&Dangerous Reset..."), OnProjectReset,
             AudioIONotBusyFlag() ),
    #endif
 
@@ -598,7 +575,7 @@ BaseItemSharedPtr FileMenu()
             XXO("Recent &Files")
    #endif
             ,
-            Special( wxT("PopulateRecentFilesStep"),
+            MenuCreator::Special( wxT("PopulateRecentFilesStep"),
             [](WavacityProject &, wxMenu &theMenu){
                // Recent Files and Recent Projects menus
                auto &history = FileHistory::Global();
@@ -618,139 +595,110 @@ BaseItemSharedPtr FileMenu()
                      recentFilesMenu->GetParent()->SetHelpString( 0, "" );
                } );
             } )
-         ),
-
-   /////////////////////////////////////////////////////////////////////////////
-*/
-         Command( wxT("Close"), XXO("&Close"), FN(OnClose),
-            AudioIONotBusyFlag(), wxT("Ctrl+W") )
+         )*/
       ),
 #ifndef __WXWASM__
       Section( "Save",
          Menu( wxT("Save"), XXO("&Save Project"),
-            Command( wxT("Save"), XXO("&Save Project"), FN(OnSave),
+            Command( wxT("Save"), XXO("&Save Project"), OnSave,
                AudioIONotBusyFlag(), wxT("Ctrl+S") ),
-            Command( wxT("SaveAs"), XXO("Save Project &As..."), FN(OnSaveAs),
+            Command( wxT("SaveAs"), XXO("Save Project &As..."), OnSaveAs,
                AudioIONotBusyFlag() ),
-            Command( wxT("SaveCopy"), XXO("&Backup Project..."), FN(OnSaveCopy),
+            Command( wxT("SaveCopy"), XXO("&Backup Project..."), OnSaveCopy,
                AudioIONotBusyFlag() )
          )//,
 
          // Bug 2600: Compact has interactions with undo/history that are bound
-         // to confuse some users.  We don't see a way to recover useful amounts 
+         // to confuse some users. We don't see a way to recover useful amounts
          // of space and not confuse users using undo.
          // As additional space used by aup3 is 50% or so, perfectly valid
          // approach to this P1 bug is to not provide the 'Compact' menu item.
-         //Command( wxT("Compact"), XXO("Co&mpact Project"), FN(OnCompact),
+         //Command( wxT("Compact"), XXO("Co&mpact Project"), OnCompact,
          //   AudioIONotBusyFlag(), wxT("Shift+A") )
       ),
 #endif
 
       Section( "Import-Export",
-         Menu( wxT("Export"), XXO("&Export"),
-            // Enable Export audio commands only when there are audio tracks.
-            Command( wxT("ExportMp3"), XXO("Export as MP&3"), FN(OnExportMp3),
-               AudioIONotBusyFlag() | WaveTracksExistFlag() ),
+         Command( wxT("Export"), XXO("&Export Audio..."), OnExportAudio,
+            AudioIONotBusyFlag() | WaveTracksExistFlag(), wxT("Ctrl+Shift+E") ),
 
-            Command( wxT("ExportWav"), XXO("Export as &WAV"), FN(OnExportWav),
-               AudioIONotBusyFlag() | WaveTracksExistFlag() ),
-
-            Command( wxT("ExportOgg"), XXO("Export as &OGG"), FN(OnExportOgg),
-               AudioIONotBusyFlag() | WaveTracksExistFlag() ),
-
-            Command( wxT("Export"), XXO("&Export Audio..."), FN(OnExportAudio),
-               AudioIONotBusyFlag() | WaveTracksExistFlag(), wxT("Ctrl+Shift+E") ),
-
-            // Enable Export Selection commands only when there's a selection.
-            Command( wxT("ExportSel"), XXO("Expo&rt Selected Audio..."),
-               FN(OnExportSelection),
-               AudioIONotBusyFlag() | TimeSelectedFlag() | WaveTracksSelectedFlag() ),
-
-            Command( wxT("ExportLabels"), XXO("Export &Labels..."),
-               FN(OnExportLabels),
-               AudioIONotBusyFlag() | LabelTracksExistFlag() )
-#ifndef __WXWASM__
-            ,
-            // Enable Export audio commands only when there are audio tracks.
-            Command( wxT("ExportMultiple"), XXO("Export &Multiple..."),
-               FN(OnExportMultiple),
-               AudioIONotBusyFlag() | WaveTracksExistFlag(), wxT("Ctrl+Shift+L") )
+         Menu( wxT("ExportOther"), XXO("Expo&rt Other"),
+#ifdef __WXWASM__
+            Command( wxT("ExportPodcastChapters"),
+               XXO("Export Labels as Podcast Chapters (.json)"),
+               OnExportPodcastChapters,
+               AudioIONotBusyFlag() | LabelTracksExistFlag() ),
+            Command( wxT("ExportSubRip"), XXO("Export Labels as SubRip (.srt)"),
+               OnExportSubRip, AudioIONotBusyFlag() | LabelTracksExistFlag() ),
+            Command( wxT("ExportWebVTT"), XXO("Export Labels as WebVTT (.vtt)"),
+               OnExportWebVTT, AudioIONotBusyFlag() | LabelTracksExistFlag() ),
 #endif
-   #if defined(USE_MIDI)
-            ,
-            Command( wxT("ExportMIDI"), XXO("Export MI&DI..."), FN(OnExportMIDI),
-               AudioIONotBusyFlag() | NoteTracksExistFlag() )
-   #endif
+            Command( wxT("ExportLabels"), XXO("Export &Labels..."),
+               OnExportLabels,
+               AudioIONotBusyFlag() | LabelTracksExistFlag() )
          ),
 
          Menu( wxT("Import"), XXO("&Import"),
-            Command( wxT("ImportAudio"), XXO("&Audio..."), FN(OnImport),
+            Command( wxT("ImportAudio"), XXO("&Audio..."), OnImport,
                AudioIONotBusyFlag(), wxT("Ctrl+Shift+I") ),
-            Command( wxT("ImportLabels"), XXO("&Labels..."), FN(OnImportLabels),
+            Command( wxT("ImportLabels"), XXO("&Labels..."), OnImportLabels,
                AudioIONotBusyFlag() ),
-      #ifdef USE_MIDI
-            Command( wxT("ImportMIDI"), XXO("&MIDI..."), FN(OnImportMIDI),
-               AudioIONotBusyFlag() ),
-      #endif // USE_MIDI
-            Command( wxT("ImportRaw"), XXO("&Raw Data..."), FN(OnImportRaw),
+            Command( wxT("ImportRaw"), XXO("&Raw Data..."), OnImportRaw,
                AudioIONotBusyFlag() )
          )
-      )/*,
-      Section( "Print",
-         Command( wxT("PageSetup"), XXO("Pa&ge Setup..."), FN(OnPageSetup),
-            AudioIONotBusyFlag() | TracksExistFlag() ),
-         Command( wxT("Print"), XXO("&Print..."), FN(OnPrint),
-            AudioIONotBusyFlag() | TracksExistFlag() )
       ),
 
+      Section( "Close", Command( wxT("Close"), XXO("&Close Project"), OnClose,
+            AudioIONotBusyFlag(), wxT("Ctrl+W") )
+      )
+#ifndef __WXWASM__
+      ,
       Section( "Exit",
          // On the Mac, the Exit item doesn't actually go here...wxMac will
          // pull it out
          // and put it in the Wavacity menu for us based on its ID.
-         Command( wxT("Exit"), XXO("E&xit"), FN(OnExit),
+         /* i18n-hint: (verb) It's item on a menu. */
+         Command( wxT("Exit"), XXO("&Quit Wavacity"), OnExit,
             AlwaysEnabledFlag, wxT("Ctrl+Q") )
       )
-*/
-   ) ) };
+#endif
+   ) };
    return menu;
 }
 
-AttachedItem sAttachment1{
-   wxT(""),
-   Shared( FileMenu() )
-};
+AttachedItem sAttachment1{ Indirect(FileMenu()) };
 
-BaseItemSharedPtr HiddenFileMenu()
+auto ExtraExportMenu()
 {
-   static BaseItemSharedPtr menu
-   {
-      (
-         FinderScope{ findCommandHandler },
-         ConditionalItems( wxT("HiddenFileItems"),
-            []()
-            {
-               // Ensures that these items never appear in a menu, but
-               // are still available to scripting
-               return false;
-            },
-            Menu( wxT("HiddenFileMenu"), XXO("Hidden File Menu"),
-               Command( wxT("ExportFLAC"), XXO("Export as FLAC"),
-                  FN(OnExportFLAC),
-                  AudioIONotBusyFlag() )
-            )
-         )
-      )
-   };
+   static auto menu = std::shared_ptr{
+      Menu( wxT("QuickExport"), XXO("&Export"),
+            // Enable Export audio commands only when there are audio tracks.
+            Command( wxT("ExportMp3"), XXO("Export as MP&3"), OnExportMp3,
+               AudioIONotBusyFlag() | WaveTracksExistFlag() ),
+            Command( wxT("ExportWav"), XXO("Export as &WAV"), OnExportWav,
+               AudioIONotBusyFlag() | WaveTracksExistFlag() ),
+#if defined(__WXWASM__) && defined(USE_WAVPACK)
+            Command( wxT("ExportWavPack"), XXO("Export as WavPack"),
+               OnExportWavPack, AudioIONotBusyFlag() | WaveTracksExistFlag() ),
+#endif
+            Command( wxT("ExportOgg"), XXO("Export as &OGG"), OnExportOgg,
+               AudioIONotBusyFlag() | WaveTracksExistFlag() ),
+            Command( wxT("ExportFLAC"), XXO("Export as FLAC"), OnExportFLAC,
+               AudioIONotBusyFlag() | WaveTracksExistFlag() ),
+            Command( wxT("ExportSel"), XXO("Expo&rt Selected Audio..."), OnExportSelectedAudio,
+               AudioIONotBusyFlag() | WaveTracksSelectedFlag() | TimeSelectedFlag() )
+        )};
    return menu;
 }
 
-AttachedItem sAttachment2{
-   wxT(""),
-   Shared( HiddenFileMenu() )
+AttachedItem sAttachment3{
+#ifdef __WXWASM__
+   Indirect(ExtraExportMenu()), wxT("File/Import-Export")
+#else
+   Section("Import-Export", Indirect(ExtraExportMenu())), wxT("Optional/Extra/Part1")
+#endif
 };
 
 }
 
 void RegisterFileMenu() {}
-
-#undef FN

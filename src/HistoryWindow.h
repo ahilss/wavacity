@@ -11,14 +11,16 @@
 #ifndef __WAVACITY_HISTORY_WINDOW__
 #define __WAVACITY_HISTORY_WINDOW__
 
+#include "Observer.h"
 #include "Prefs.h"
-#include "widgets/wxPanelWrapper.h" // to inherit
+#include "wxPanelWrapper.h" // to inherit
 
 class wxButton;
 class wxListCtrl;
 class wxListEvent;
 class wxSpinCtrl;
 class wxTextCtrl;
+struct AudioIOEvent;
 class WavacityProject;
 class ShuttleGui;
 class UndoManager;
@@ -30,14 +32,16 @@ class HistoryDialog final : public wxDialogWrapper,
  public:
    HistoryDialog(WavacityProject * parent, UndoManager *manager);
 
-   void UpdateDisplay(wxEvent &e);
+   void UpdateDisplayForClipboard(struct ClipboardChangeMessage);
+   void UpdateDisplay(struct UndoRedoMessage);
+   void DoUpdateDisplay();
    
    bool Show( bool show = true ) override;
 
  private:
    void Populate(ShuttleGui & S);
 
-   void OnAudioIO(wxCommandEvent & evt);
+   void OnAudioIO(AudioIOEvent);
    void DoUpdate();
    void UpdateLevels();
 
@@ -53,6 +57,11 @@ class HistoryDialog final : public wxDialogWrapper,
 
    // PrefsListener implementation
    void UpdatePrefs() override;
+
+   Observer::Subscription mAudioIOSubscription
+      , mUndoSubscription
+      , mClipboardSubscription
+   ;
 
    WavacityProject   *mProject;
    UndoManager       *mManager;

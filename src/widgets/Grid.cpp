@@ -12,8 +12,6 @@
 \brief Supplies an accessible grid based on wxGrid.
 
 *//*******************************************************************/
-
-#include "../Wavacity.h"
 #include "Grid.h"
 
 #include <wx/setup.h> // for wxUSE_* macros
@@ -23,11 +21,13 @@
 #include <wx/clipbrd.h>
 #include <wx/dc.h>
 #include <wx/grid.h>
-#include <wx/intl.h>
 #include <wx/settings.h>
 #include <wx/toplevel.h>
 
-#include "../SelectedRegion.h"
+#include "IteratorX.h"
+#include "NumericConverterFormats.h"
+
+#include "SelectedRegion.h"
 
 #if wxUSE_ACCESSIBILITY
 #include "WindowAccessible.h"
@@ -41,7 +41,7 @@ class GridAx final : public WindowAccessible
 
  public:
 
-   GridAx(Grid *grid);
+   GridAx(const FormatterContext& project, Grid *grid);
 
    void SetCurrentCell(int row, int col);
    void TableUpdated();
@@ -112,6 +112,7 @@ class GridAx final : public WindowAccessible
    // Selects the object or child.
    wxAccStatus Select(int childId, wxAccSelectionFlags selectFlags) override;
 #endif
+   FormatterContext mContext;
 
    Grid *mGrid;
    int mLastId;
@@ -119,12 +120,13 @@ class GridAx final : public WindowAccessible
 };
 #endif
 
-NumericEditor::NumericEditor
-   (NumericConverter::Type type, const NumericFormatSymbol &format, double rate)
+NumericEditor::NumericEditor(
+   const FormatterContext& context, NumericConverterType type,
+   const NumericFormatID& format)
+    : mContext { context }
 {
-   mType = type;
+   mType = std::move(type);
    mFormat = format;
-   mRate = rate;
    mOld = 0.0;
 }
 
@@ -135,15 +137,14 @@ NumericEditor::~NumericEditor()
 void NumericEditor::Create(wxWindow *parent, wxWindowID id, wxEvtHandler *handler)
 {
    wxASSERT(parent); // to justify safenew
-   auto control = safenew NumericTextCtrl(
+   auto control = safenew NumericTextCtrl(mContext,
       parent, wxID_ANY,
       mType,
       mFormat,
       mOld,
-      mRate,
       NumericTextCtrl::Options{}
          .AutoPos(true)
-         .InvalidValue(mType == NumericTextCtrl::FREQUENCY,
+         .InvalidValue(mType == NumericConverterType_FREQUENCY(),
                        SelectedRegion::UndefinedFrequency)
    );
    m_control = control;
@@ -214,7 +215,7 @@ bool NumericEditor::IsAcceptedKey(wxKeyEvent &event)
 // Clone is required by wxwidgets; implemented via copy constructor
 wxGridCellEditor *NumericEditor::Clone() const
 {
-   return safenew NumericEditor{ mType, mFormat, mRate };
+   return safenew NumericEditor{ mContext, mType, mFormat };
 }
 
 wxString NumericEditor::GetValue() const
@@ -222,24 +223,14 @@ wxString NumericEditor::GetValue() const
    return wxString::Format(wxT("%g"), GetNumericTextControl()->GetValue());
 }
 
-NumericFormatSymbol NumericEditor::GetFormat() const
+NumericFormatID NumericEditor::GetFormat() const
 {
    return mFormat;
 }
 
-double NumericEditor::GetRate() const
-{
-   return mRate;
-}
-
-void NumericEditor::SetFormat(const NumericFormatSymbol &format)
+void NumericEditor::SetFormat(const NumericFormatID &format)
 {
    mFormat = format;
-}
-
-void NumericEditor::SetRate(double rate)
-{
-   mRate = rate;
 }
 
 NumericRenderer::~NumericRenderer()
@@ -266,11 +257,10 @@ void NumericRenderer::Draw(wxGrid &grid,
 
       table->GetValue(row, col).ToDouble(&value);
 
-      NumericTextCtrl tt(&grid, wxID_ANY,
+      NumericTextCtrl tt(mContext, &grid, wxID_ANY,
                       mType,
                       ne->GetFormat(),
                       value,
-                      ne->GetRate(),
                       NumericTextCtrl::Options{}.AutoPos(true),
                       wxPoint(10000, 10000));  // create offscreen
       tstr = tt.GetString();
@@ -322,11 +312,10 @@ wxSize NumericRenderer::GetBestSize(wxGrid &grid,
    if (ne) {
       double value;
       table->GetValue(row, col).ToDouble(&value);
-      NumericTextCtrl tt(&grid, wxID_ANY,
+      NumericTextCtrl tt(mContext, &grid, wxID_ANY,
                       mType,
                       ne->GetFormat(),
                       value,
-                      ne->GetRate(),
                       NumericTextCtrl::Options{}.AutoPos(true),
                       wxPoint(10000, 10000));  // create offscreen
       sz = tt.GetSize();
@@ -340,7 +329,7 @@ wxSize NumericRenderer::GetBestSize(wxGrid &grid,
 // Clone is required by wxwidgets; implemented via copy constructor
 wxGridCellRenderer *NumericRenderer::Clone() const
 {
-   return safenew NumericRenderer{ mType };
+   return safenew NumericRenderer{ mContext, mType };
 }
 
 ChoiceEditor::ChoiceEditor(size_t count, const wxString choices[])
@@ -471,31 +460,33 @@ BEGIN_EVENT_TABLE(Grid, wxGrid)
    EVT_GRID_EDITOR_SHOWN(Grid::OnEditorShown)
 END_EVENT_TABLE()
 
-Grid::Grid(wxWindow *parent,
+Grid::Grid(
+           const FormatterContext& context,
+           wxWindow* parent,
            wxWindowID id,
            const wxPoint& pos,
            const wxSize& size,
            long style,
            const wxString& name)
-: wxGrid(parent, id, pos, size, style | wxWANTS_CHARS, name)
+: wxGrid(parent, id, pos, size, style | wxWANTS_CHARS, name), mContext(context)
 {
 #if wxUSE_ACCESSIBILITY
-   GetGridWindow()->SetAccessible(mAx = safenew GridAx(this));
+   GetGridWindow()->SetAccessible(mAx = safenew GridAx(mContext, this));
 #endif
 
    // RegisterDataType takes ownership of renderer and editor
 
    RegisterDataType(GRID_VALUE_TIME,
-                    safenew NumericRenderer{ NumericConverter::TIME },
+                    safenew NumericRenderer{ mContext, NumericConverterType_TIME() },
                     safenew NumericEditor
-                      { NumericTextCtrl::TIME,
-                        NumericConverter::SecondsFormat(), 44100.0 });
+                      { mContext, NumericConverterType_TIME(),
+                        NumericConverterFormats::SecondsFormat().Internal() });
 
    RegisterDataType(GRID_VALUE_FREQUENCY,
-                    safenew NumericRenderer{ NumericConverter::FREQUENCY },
+                    safenew NumericRenderer{ mContext, NumericConverterType_FREQUENCY() },
                     safenew NumericEditor
-                    { NumericTextCtrl::FREQUENCY,
-                      NumericConverter::HertzFormat(), 44100.0 });
+                    { mContext, NumericConverterType_FREQUENCY(),
+                      NumericConverterFormats::HertzFormat().Internal() });
 
    RegisterDataType(GRID_VALUE_CHOICE,
                     safenew wxGridCellStringRenderer,
@@ -572,7 +563,7 @@ void Grid::OnKeyDown(wxKeyEvent &event)
          {
             wxTextDataObject *data = safenew wxTextDataObject(GetCellValue(crow, ccol));
             wxClipboard::Get()->SetData(data);
-            SetCellValue(crow, ccol, {});
+            SetCellValue(crow, ccol, "" );
             return;
          }
          break;
@@ -723,6 +714,7 @@ void Grid::OnKeyDown(wxKeyEvent &event)
             if (def && def->IsEnabled()) {
                wxCommandEvent cevent(wxEVT_COMMAND_BUTTON_CLICKED,
                                      def->GetId());
+               cevent.SetEventObject( def );
                GetParent()->GetEventHandler()->ProcessEvent(cevent);
             }
          }
@@ -807,8 +799,9 @@ bool Grid::DeleteCols(int pos, int numCols, bool updateLabels)
    return res;
 }
 
-GridAx::GridAx(Grid *grid)
-: WindowAccessible(grid->GetGridWindow())
+GridAx::GridAx(const FormatterContext& context, Grid* grid)
+    : WindowAccessible(grid->GetGridWindow())
+    , mContext(context)
 {
    mGrid = grid;
    mLastId = -1;
@@ -965,13 +958,12 @@ wxAccStatus GridAx::GetName(int childId, wxString *name)
       NumericEditor *c =
          static_cast<NumericEditor *>(mGrid->GetCellEditor(row, col));
 
-      if (c && dt && df && ( c == dt || c == df)) {        
+      if (c && dt && df && ( c == dt || c == df)) {
          double value;
          v.ToDouble(&value);
-         NumericConverter converter(c == dt ? NumericConverter::TIME : NumericConverter::FREQUENCY,
+         NumericConverter converter(mContext, c == dt ? NumericConverterType_TIME() : NumericConverterType_FREQUENCY(),
                         c->GetFormat(),
-                        value,
-                        c->GetRate() );
+                        value);
 
          v = converter.GetString();
       }
@@ -1045,7 +1037,7 @@ wxAccStatus GridAx::GetState(int childId, long *state)
 
       if (mGrid->IsReadOnly(row, col)) {
          // It would be more logical to also include the state
-         // wxACC_STATE_SYSTEM_FOCUSABLE, but this causes Window-Eyes to 
+         // wxACC_STATE_SYSTEM_FOCUSABLE, but this causes Window-Eyes to
          // no longer read the cell as disabled
          flag = wxACC_STATE_SYSTEM_UNAVAILABLE | wxACC_STATE_SYSTEM_FOCUSED;
       }

@@ -18,7 +18,9 @@
 
 #include <wx/textctrl.h> // to inherit
 #include <wx/timer.h> // member variable
-#include "export/Export.h"
+#include "Export.h"
+#include "wxPanelWrapper.h"
+#include "BasicUI.h"
 
 class wxCheckBox;
 class wxChoice;
@@ -55,6 +57,8 @@ class WavacityProject;
 class TimerRecordDialog final : public wxDialogWrapper
 {
 public:
+   using ProgressResult = BasicUI::ProgressResult;
+
    TimerRecordDialog(
       wxWindow* parent, WavacityProject &project, bool bAlreadySaved);
    ~TimerRecordDialog();
@@ -83,6 +87,7 @@ private:
 
    void UpdateDuration(); // Update m_TimeSpan_Duration and ctrl based on m_DateTime_Start and m_DateTime_End.
    void UpdateEnd(); // Update m_DateTime_End and ctrls based on m_DateTime_Start and m_TimeSpan_Duration.
+   void UpdateStart(); // Update m_DateTime_Start and ctrls based on m_DateTime_Start and call UpdateEnd.
    ProgressResult WaitForStart();
 
    // Timer Recording Automation Control Events
@@ -139,9 +144,10 @@ private:
    wxFileName m_fnAutoSaveFile;
    bool m_bAutoExportEnabled;
    wxFileName m_fnAutoExportFile;
-   int m_iAutoExportFormat;
-   int m_iAutoExportSubFormat;
-   int m_iAutoExportFilterIndex;
+   wxString m_sAutoExportFormat;
+   int m_iAutoExportSampleRate{0};
+   int m_iAutoExportChannels{0};
+   ExportProcessor::Parameters m_AutoExportParameters;
    bool m_bProjectAlreadySaved;
 
    DECLARE_EVENT_TABLE()

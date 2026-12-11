@@ -47,7 +47,7 @@ unsigned TrackPanelCell::HandleWheelRotation
 }
 
 unsigned TrackPanelCell::DoContextMenu
-   (const wxRect &, wxWindow*, wxPoint *, WavacityProject*)
+   (const wxRect &, wxWindow*, const wxPoint *, WavacityProject*)
 {
    return RefreshCode::RefreshNone;
 }
@@ -77,5 +77,10 @@ unsigned TrackPanelCell::Char(
    wxKeyEvent &event, ViewInfo &, wxWindow *, WavacityProject *)
 {
    event.Skip();
+   return RefreshCode::RefreshNone;
+}
+
+unsigned TrackPanelCell::LoseFocus(WavacityProject *)
+{
    return RefreshCode::RefreshNone;
 }

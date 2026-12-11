@@ -24,10 +24,8 @@ in which buttons can be placed.
 
 *//**********************************************************************/
 
-#include "../Wavacity.h" // for USE_* macros
-#include "ToolBar.h"
 
-#include "../Experimental.h"
+#include "ToolBar.h"
 
 // For compilers that support precompilation, includes "wx/wx.h".
 #include <wx/wxprec.h>
@@ -38,8 +36,6 @@ in which buttons can be placed.
 #include <wx/dcclient.h>
 #include <wx/defs.h>
 #include <wx/gdicmn.h>
-#include <wx/image.h>
-#include <wx/intl.h>
 #include <wx/settings.h>
 #include <wx/sizer.h>
 #include <wx/sysopt.h>
@@ -48,14 +44,14 @@ in which buttons can be placed.
 
 #include "ToolDock.h"
 
-#include "../AllThemeResources.h"
-#include "../AColor.h"
-#include "../ImageManipulation.h"
-#include "../Project.h"
-#include "../commands/CommandManager.h"
+#include "AllThemeResources.h"
+#include "AColor.h"
+#include "ImageManipulation.h"
+#include "Project.h"
+#include "CommandManager.h"
 #include "../widgets/AButton.h"
 #include "../widgets/Grabber.h"
-#include "../Prefs.h"
+#include "Prefs.h"
 
 ////////////////////////////////////////////////////////////
 /// ToolBarResizer
@@ -330,15 +326,13 @@ END_EVENT_TABLE()
 // Constructor
 //
 ToolBar::ToolBar( WavacityProject &project,
-                  int type,
                   const TranslatableString &label,
-                  const wxString &section,
+                  const Identifier &section,
                   bool resizable )
 : wxPanelWrapper()
 , mProject{ project }
 {
    // Save parameters
-   mType = type;
    mLabel = label;
    mSection = section;
    mResizable = resizable;
@@ -351,7 +345,6 @@ ToolBar::ToolBar( WavacityProject &project,
 
    mGrabber = NULL;
    mResizer = NULL;
-   SetId(mType);
 }
 
 //
@@ -359,6 +352,29 @@ ToolBar::ToolBar( WavacityProject &project,
 //
 ToolBar::~ToolBar()
 {
+}
+
+bool ToolBar::AcceptsFocusFromKeyboard() const
+{
+   for(auto& child : GetChildren())
+      if(child->AcceptsFocusFromKeyboard())
+         return true;
+   return false;
+}
+
+bool ToolBar::ShownByDefault() const
+{
+   return true;
+}
+
+bool ToolBar::HideAfterReset() const
+{
+   return false;
+}
+
+ToolBar::DockID ToolBar::DefaultDockID() const
+{
+   return TopDockID;
 }
 
 //
@@ -381,17 +397,9 @@ TranslatableString ToolBar::GetLabel()
 //
 // Returns the toolbar preferences section
 //
-wxString ToolBar::GetSection()
+Identifier ToolBar::GetSection()
 {
    return mSection;
-}
-
-//
-// Returns the toolbar type
-//
-int ToolBar::GetType()
-{
-   return mType;
 }
 
 //
@@ -440,6 +448,11 @@ void ToolBar::SetVisible( bool bVisible )
    mVisible = bVisible;
 }
 
+std::pair<Identifier, Identifier> ToolBar::PreferredNeighbors() const noexcept
+{
+   return { mPreferredLeftNeighbor, mPreferredTopNeighbor };
+}
+
 //
 // Show or hide the toolbar
 //
@@ -463,7 +476,9 @@ bool ToolBar::Expose( bool show )
       if( !IsPositioned() && show ){
          SetPositioned();
          pParent->CentreOnParent();
-         pParent->Move( pParent->GetPosition() + wxSize( mType*10, mType*10 ));
+         // Cascade the undocked bars
+         pParent->Move( pParent->GetPosition() +
+            wxSize{ mIndex * 10, mIndex * 10 });
       }
       pParent->Show( show );
    }
@@ -481,7 +496,7 @@ void ToolBar::Create( wxWindow *parent )
 
    // Create the window and label it
    wxPanelWrapper::Create( mParent,
-                    mType,
+                    wxID_ANY,
                     wxDefaultPosition,
                     wxDefaultSize,
                     wxNO_BORDER | wxTAB_TRAVERSAL,
@@ -541,7 +556,7 @@ void ToolBar::ReCreateButtons()
       auto ms = std::make_unique<wxBoxSizer>(wxHORIZONTAL);
 
       // Create the grabber and add it to the main sizer
-      mGrabber = safenew Grabber(this, mType);
+      mGrabber = safenew Grabber(this, GetSection());
       ms->Add(mGrabber, 0, wxEXPAND | wxALIGN_LEFT | wxALIGN_TOP | wxRIGHT, 1);
 
       // Use a box sizer for laying out controls
@@ -632,6 +647,12 @@ void ToolBar::UpdatePrefs()
 ToolDock *ToolBar::GetDock()
 {
    return dynamic_cast<ToolDock*>(GetParent());
+}
+
+void ToolBar::SetPreferredNeighbors(Identifier left, Identifier top)
+{
+   mPreferredLeftNeighbor = left;
+   mPreferredTopNeighbor = top;
 }
 
 //
@@ -764,9 +785,15 @@ void ToolBar::Detach( wxSizer *sizer )
    mHSizer->Detach( sizer );
 }
 
-void ToolBar::MakeMacRecoloredImage(teBmps eBmpOut, teBmps eBmpIn )
+void ToolBar::MakeMacRecoloredImage( teBmps eBmpOut, teBmps eBmpIn )
 {
    theTheme.ReplaceImage( eBmpOut, &theTheme.Image( eBmpIn ));
+}
+
+void ToolBar::MakeMacRecoloredImageSize(teBmps eBmpOut, teBmps eBmpIn, const wxSize& size)
+{
+   MakeMacRecoloredImage( eBmpOut, eBmpIn );
+   theTheme.Image( eBmpOut ).Rescale( size.GetWidth(), size.GetHeight() );
 }
 
 void ToolBar::MakeRecoloredImage( teBmps eBmpOut, teBmps eBmpIn )
@@ -775,56 +802,26 @@ void ToolBar::MakeRecoloredImage( teBmps eBmpOut, teBmps eBmpIn )
    MakeMacRecoloredImage( eBmpOut, eBmpIn );
 }
 
+void ToolBar::MakeRecoloredImageSize(teBmps eBmpOut, teBmps eBmpIn, const wxSize& size)
+{
+   MakeRecoloredImage( eBmpOut, eBmpIn );
+   theTheme.Image( eBmpOut ).Rescale( size.GetWidth(), size.GetHeight() );
+}
+
 void ToolBar:: MakeButtonBackgroundsLarge()
 {
-
-   bool bUseAqua = false;
-
-#ifdef EXPERIMENTAL_THEME_PREFS
-   gPrefs->Read( wxT("/GUI/ShowMac"), &bUseAqua, false);
-#endif
-
-#ifdef USE_AQUA_THEME
-   bUseAqua = !bUseAqua;
-#endif
-
-   if( bUseAqua ){
-      MakeMacRecoloredImage( bmpRecoloredUpLarge,       bmpMacUpButton );
-      MakeMacRecoloredImage( bmpRecoloredDownLarge,     bmpMacDownButton );
-      MakeMacRecoloredImage( bmpRecoloredUpHiliteLarge, bmpMacHiliteUpButton );
-      MakeMacRecoloredImage( bmpRecoloredHiliteLarge,   bmpMacHiliteButton );
-   } else {
       MakeRecoloredImage( bmpRecoloredUpLarge,       bmpUpButtonLarge );
       MakeRecoloredImage( bmpRecoloredDownLarge,     bmpDownButtonLarge );
       MakeRecoloredImage( bmpRecoloredUpHiliteLarge, bmpHiliteUpButtonLarge );
       MakeRecoloredImage( bmpRecoloredHiliteLarge,   bmpHiliteButtonLarge );
-   }
 }
 
 void ToolBar::MakeButtonBackgroundsSmall()
 {
-
-   bool bUseAqua = false;
-
-#ifdef EXPERIMENTAL_THEME_PREFS
-   gPrefs->Read( wxT("/GUI/ShowMac"), &bUseAqua, false);
-#endif
-
-#ifdef USE_AQUA_THEME
-   bUseAqua = !bUseAqua;
-#endif
-
-   if( bUseAqua ){
-      MakeMacRecoloredImage( bmpRecoloredUpSmall,       bmpMacUpButtonSmall );
-      MakeMacRecoloredImage( bmpRecoloredDownSmall,     bmpMacDownButtonSmall );
-      MakeMacRecoloredImage( bmpRecoloredUpHiliteSmall, bmpMacHiliteUpButtonSmall );
-      MakeMacRecoloredImage( bmpRecoloredHiliteSmall,   bmpMacHiliteButtonSmall );
-   } else {
       MakeRecoloredImage(    bmpRecoloredUpSmall,       bmpUpButtonSmall );
       MakeRecoloredImage(    bmpRecoloredDownSmall,     bmpDownButtonSmall );
       MakeRecoloredImage(    bmpRecoloredUpHiliteSmall, bmpHiliteUpButtonSmall );
       MakeRecoloredImage(    bmpRecoloredHiliteSmall,   bmpHiliteButtonSmall );
-   }
 }
 
 /// Makes a button and its four different state bitmaps
@@ -852,23 +849,53 @@ AButton * ToolBar::MakeButton(wxWindow *parent,
                               bool processdownevents,
                               wxSize size)
 {
-   // wxMax to cater for case of image being bigger than the button.
-   int xoff = wxMax( 0, (size.GetWidth() - theTheme.Image(eStandardUp).GetWidth())/2);
-   int yoff = wxMax( 0, (size.GetHeight() - theTheme.Image(eStandardUp).GetHeight())/2);
-
-   typedef std::unique_ptr<wxImage> wxImagePtr;
-   wxImagePtr up2        (OverlayImage(eUp,     eStandardUp, xoff, yoff));
-   wxImagePtr hilite2    (OverlayImage(eHilite, eStandardUp, xoff, yoff));
-   wxImagePtr down2      (OverlayImage(eDown,   eStandardDown, xoff + 1, yoff + 1));
-   wxImagePtr downHi2    (OverlayImage(eDownHi, eStandardDown, xoff + 1, yoff + 1));
-   wxImagePtr disable2   (OverlayImage(eUp,     eDisabled, xoff, yoff));
-
    wxASSERT(parent); // to justify safenew
-   AButton * button =
-      safenew AButton(parent, id, placement, size, *up2, *hilite2, *down2, *downHi2,
-            *disable2, processdownevents);
+   auto button = safenew AButton(
+      parent, id, placement, size, processdownevents);
+   MakeAlternateImages(*button, 0, eUp, eDown, eHilite, eDownHi,
+      eStandardUp, eStandardDown, eDisabled, size);
+   const auto imageSize = theTheme.ImageSize(eUp);
+   button->SetMinSize(imageSize);
+   button->SetMaxSize(imageSize);
 
    return button;
+}
+
+// This is a convenience function that allows for button creation in
+// MakeButtons() with fewer arguments
+/// @param parent            Parent window for the button.
+/// @param eEnabledUp        Background for when button is Up.
+/// @param eEnabledDown      Background for when button is Down.
+/// @param eDisabled         Foreground when disabled.
+/// @param id                Windows Id.
+/// @param processdownevents true iff button handles down events.
+/// @param label             Button label
+AButton * ToolBar::MakeButton(ToolBar *parent,
+                              teBmps eEnabledUp,
+                              teBmps eEnabledDown,
+                              teBmps eDisabled,
+                              int id,
+                              bool processdownevents,
+                              const TranslatableString &label)
+{
+   AButton *r = ToolBar::MakeButton(parent,
+      bmpRecoloredUpLarge, bmpRecoloredDownLarge, bmpRecoloredUpHiliteLarge, bmpRecoloredHiliteLarge,
+      eEnabledUp, eEnabledDown, eDisabled,
+      wxWindowID( id ),
+      wxDefaultPosition, processdownevents,
+      theTheme.ImageSize( bmpRecoloredUpLarge ));
+   r->SetLabel(XO(""));
+   enum {
+      deflation =
+#ifdef __WXMAC__
+      6
+#else
+      12
+#endif
+   };
+   r->SetFocusRect( r->GetClientRect().Deflate( deflation, deflation ) );
+
+   return r;
 }
 
 //static
@@ -882,18 +909,33 @@ void ToolBar::MakeAlternateImages(AButton &button, int idx,
                                   teBmps eDisabled,
                                   wxSize size)
 {
-   // wxMax to cater for case of image being bigger than the button.
-   int xoff = wxMax( 0, (size.GetWidth() - theTheme.Image(eStandardUp).GetWidth())/2);
-   int yoff = wxMax( 0, (size.GetHeight() - theTheme.Image(eStandardUp).GetHeight())/2);
+#ifdef __WXWASM__
+   const auto &upIcon = theTheme.Bitmap(eStandardUp);
 
-   typedef std::unique_ptr<wxImage> wxImagePtr;
-   wxImagePtr up        (OverlayImage(eUp,     eStandardUp, xoff, yoff));
-   wxImagePtr hilite    (OverlayImage(eHilite, eStandardUp, xoff, yoff));
-   wxImagePtr down      (OverlayImage(eDown,   eStandardDown, xoff + 1, yoff + 1));
-   wxImagePtr downHi    (OverlayImage(eDownHi, eStandardDown, xoff + 1, yoff + 1));
-   wxImagePtr disable   (OverlayImage(eUp,     eDisabled, xoff, yoff));
+   if (upIcon.GetScaleFactor() > 1) {
+      button.SetAlternateImages(idx,
+         theTheme.Image(eUp), theTheme.Image(eHilite), theTheme.Image(eDown),
+         theTheme.Image(eDownHi), theTheme.Image(eUp));
+      button.SetAlternateIcons(idx, upIcon, theTheme.Bitmap(eStandardDown),
+         theTheme.Bitmap(eDisabled));
+   }
+   else
+#endif
+   {
+      // wxMax to cater for case of image being bigger than the button.
+      const auto iconSize = theTheme.ImageSize(eStandardUp);
+      const int xoff = std::max(0, (size.x - iconSize.x) / 2);
+      const int yoff = std::max(0, (size.y - iconSize.y) / 2);
 
-   button.SetAlternateImages(idx, *up, *hilite, *down, *downHi, *disable);
+      typedef std::unique_ptr<wxImage> wxImagePtr;
+      wxImagePtr up        (OverlayImage(eUp,     eStandardUp, xoff, yoff));
+      wxImagePtr hilite    (OverlayImage(eHilite, eStandardUp, xoff, yoff));
+      auto down = OverlayImage(eDown, eStandardDown, xoff + 1, yoff + 1);
+      auto downHi = OverlayImage(eDownHi, eStandardDown, xoff + 1, yoff + 1);
+      wxImagePtr disable   (OverlayImage(eUp,     eDisabled, xoff, yoff));
+
+      button.SetAlternateImages(idx, *up, *hilite, *down, *downHi, *disable);
+   }
 }
 
 void ToolBar::SetButtonToolTip
@@ -963,17 +1005,15 @@ namespace {
 
 RegisteredToolbarFactory::Functions &GetFunctions()
 {
-   static RegisteredToolbarFactory::Functions factories( ToolBarCount );
+   static RegisteredToolbarFactory::Functions factories;
    return factories;
 }
 
 }
 
-RegisteredToolbarFactory::RegisteredToolbarFactory(
-   int id, const Function &function)
+RegisteredToolbarFactory::RegisteredToolbarFactory(const Function &function)
 {
-   wxASSERT( id >= 0 && id < ToolBarCount );
-   GetFunctions()[ id ] = function;
+   GetFunctions().emplace_back(function);
 }
 
 auto RegisteredToolbarFactory::GetFactories() -> const Functions&

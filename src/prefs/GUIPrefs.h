@@ -18,44 +18,22 @@
 #include "PrefsPanel.h"
 
 class ChoiceSetting;
+class BoolSetting;
 class ShuttleGui;
 
 #define GUI_PREFS_PLUGIN_SYMBOL ComponentInterfaceSymbol{ XO("GUI") }
 
-class GUIPrefs final : public PrefsPanel
+class WAVACITY_DLL_API GUIPrefs final : public PrefsPanel
 {
  public:
    GUIPrefs(wxWindow * parent, wxWindowID winid);
    ~GUIPrefs();
-   ComponentInterfaceSymbol GetSymbol() override;
-   TranslatableString GetDescription() override;
+   ComponentInterfaceSymbol GetSymbol() const override;
+   TranslatableString GetDescription() const override;
 
    bool Commit() override;
-   wxString HelpPageName() override;
+   ManualPageID HelpPageName() override;
    void PopulateOrExchange(ShuttleGui & S) override;
-
-   static void GetRangeChoices(
-      TranslatableStrings *pChoices,
-      wxArrayStringEx *pCodes,
-      int *pDefaultRangeIndex = nullptr
-   );
-
-   // If no input language given, defaults first to choice in preferences, then
-   // to system language.
-   // Returns the language actually used which is not lang if lang cannot be found.
-   static wxString InitLang( wxString lang = {} );
-
-   // If no input language given, defaults to system language.
-   // Returns the language actually used which is not lang if lang cannot be found.
-   static wxString SetLang( const wxString & lang );
-
-   // Returns the last language code that was set
-   static wxString GetLang();
-   // Returns the last language code that was set
-   // Unlike GetLang, gives en rather than en_GB or en_US for result.
-   static wxString GetLangShort();
-
-   static wxString GetLocaleName();
 
  private:
    void Populate();
@@ -68,10 +46,7 @@ class GUIPrefs final : public PrefsPanel
    int mDefaultRangeIndex;
 };
 
-int ShowClippingPrefsID();
-
-extern ChoiceSetting
-     GUIManualLocation
-;
+WAVACITY_DLL_API BoolSetting& ShowRMSPref();
+WAVACITY_DLL_API BoolSetting& ShowClippingPref();
 
 #endif

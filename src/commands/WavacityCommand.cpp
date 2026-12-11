@@ -14,62 +14,41 @@
 *//****************************************************************//**
 
 \class WavacityCommandDialog
-\brief Default dialog used for commands.  Is populated using 
+\brief Default dialog used for commands.  Is populated using
 ShuttleGui.
 
 *//*******************************************************************/
 
-#include "../Wavacity.h"
+
 #include "WavacityCommand.h"
+#include "MemoryX.h"
 
 #include "CommandContext.h"
 
 #include <algorithm>
 
 #include <wx/defs.h>
-#include <wx/sizer.h>
-#include <wx/stockitem.h>
-#include <wx/string.h>
-#include <wx/tglbtn.h>
-#include <wx/timer.h>
-#include <wx/utils.h>
+#include <wx/frame.h>
 #include <wx/log.h>
+#include <wx/stockitem.h>
+#include <wx/tglbtn.h>
 
-#include "wavacity/ConfigInterface.h"
+#include "ConfigInterface.h"
 
-#include "../Shuttle.h"
-#include "../ShuttleGui.h"
-#include "../widgets/ProgressDialog.h"
-#include "../widgets/HelpSystem.h"
-#include "../widgets/WavacityMessageBox.h"
+#include "WavacityMessageBox.h"
+#include "HelpSystem.h"
+#include "ProgressDialog.h"
+#include "ProjectWindows.h"
+#include "ShuttleAutomation.h"
+#include "ShuttleGui.h"
 
 #include <unordered_map>
-
-namespace {
-
-WavacityCommand::VetoDialogHook &GetVetoDialogHook()
-{
-   static WavacityCommand::VetoDialogHook sHook = nullptr;
-   return sHook;
-}
-
-}
-
-auto WavacityCommand::SetVetoDialogHook( VetoDialogHook hook )
-   -> VetoDialogHook
-{
-   auto &theHook = GetVetoDialogHook();
-   auto result = theHook;
-   theHook = hook;
-   return result;
-}
 
 WavacityCommand::WavacityCommand()
 {
    mProgress = NULL;
    mUIParent = NULL;
    mUIDialog = NULL;
-   mUIDebug = false;
    mIsBatch = false;
    mNeedsInit = true;
 }
@@ -81,9 +60,9 @@ WavacityCommand::~WavacityCommand()
 }
 
 
-PluginPath WavacityCommand::GetPath(){        return BUILTIN_GENERIC_COMMAND_PREFIX + GetSymbol().Internal(); }
-VendorSymbol WavacityCommand::GetVendor(){      return XO("Wavacity");}
-wxString WavacityCommand::GetVersion(){     return WAVACITY_VERSION_STRING;}
+PluginPath WavacityCommand::GetPath() const {        return BUILTIN_GENERIC_COMMAND_PREFIX + GetSymbol().Internal(); }
+VendorSymbol WavacityCommand::GetVendor() const {      return XO("Wavacity");}
+wxString WavacityCommand::GetVersion()  const {     return WAVACITY_VERSION_STRING;}
 
 
 bool WavacityCommand::Init(){
@@ -91,7 +70,7 @@ bool WavacityCommand::Init(){
       return true;
    mNeedsInit = false;
    ShuttleDefaults DefaultSettingShuttle;
-   return DefineParams( DefaultSettingShuttle );
+   return VisitSettings( DefaultSettingShuttle );
 }
 
 bool WavacityCommand::ShowInterface(wxWindow *parent, bool WXUNUSED(forceModal), std::function<void (bool)> callback)
@@ -105,7 +84,7 @@ bool WavacityCommand::ShowInterface(wxWindow *parent, bool WXUNUSED(forceModal),
 
    // mUIDialog is null
    auto cleanup = valueRestorer( mUIDialog );
-   
+
    mUIDialog = CreateUI(parent, this);
    if (!mUIDialog)
       return false;
@@ -113,11 +92,6 @@ bool WavacityCommand::ShowInterface(wxWindow *parent, bool WXUNUSED(forceModal),
    mUIDialog->Layout();
    mUIDialog->Fit();
    mUIDialog->SetMinSize(mUIDialog->GetSize());
-
-   // The Screenshot command might be popping this dialog up, just to capture it.
-   auto hook = GetVetoDialogHook();
-   if( hook && hook( mUIDialog ) )
-      return false;
 
    mUIDialog->ShowModal([callback](int retCode) {
       if (callback) {
@@ -140,7 +114,7 @@ wxDialog *WavacityCommand::CreateUI(wxWindow *parent, WavacityCommand * WXUNUSED
    return NULL;
 }
 
-bool WavacityCommand::GetAutomationParameters(wxString & parms)
+bool WavacityCommand::SaveSettingsAsString(wxString & parms)
 {
    CommandParameters eap;
 
@@ -151,14 +125,14 @@ bool WavacityCommand::GetAutomationParameters(wxString & parms)
 
    ShuttleGetAutomation S;
    S.mpEap = &eap;
-   bool bResult = DefineParams( S );
+   bool bResult = VisitSettings( S );
    wxASSERT_MSG( bResult, "You did not define DefineParameters() for this command" );
    static_cast<void>(bResult); // fix unused variable warning in release mode
 
    return eap.GetParameters(parms);
 }
 
-bool WavacityCommand::SetAutomationParameters(const wxString & parms)
+bool WavacityCommand::LoadSettingsFromString(const wxString & parms)
 {
    wxString preset = parms;
 
@@ -166,7 +140,7 @@ bool WavacityCommand::SetAutomationParameters(const wxString & parms)
    ShuttleSetAutomation S;
 
    S.SetForWriting( &eap );
-   bool bResult = DefineParams( S );
+   bool bResult = VisitSettings( S );
    wxASSERT_MSG( bResult, "You did not define DefineParameters() for this command" );
    static_cast<void>(bResult); // fix unused variable warning in release mode
    if (!S.bOK)
@@ -183,9 +157,8 @@ bool WavacityCommand::SetAutomationParameters(const wxString & parms)
    return TransferDataToWindow();
 }
 
-bool WavacityCommand::DoWavacityCommand(wxWindow *parent,
-                      const CommandContext & context,
-                      bool shouldPrompt /* = true */)
+bool WavacityCommand::DoWavacityCommand(
+   const CommandContext& context, bool shouldPrompt /* = true */)
 {
    // Note: Init may read parameters from preferences
    if (!Init())
@@ -193,10 +166,10 @@ bool WavacityCommand::DoWavacityCommand(wxWindow *parent,
       return false;
    }
 
-   // Prompting will be bypassed when applying a command that has already 
+   // Prompting will be bypassed when applying a command that has already
    // been configured, e.g. repeating the last effect on a different selection.
    // Prompting may call WavacityCommand::Preview
-   if (shouldPrompt && /*IsInteractive() && */!PromptUser(parent))
+   if (shouldPrompt && /*IsInteractive() && */!PromptUser(context.project))
    {
       return false;
    }
@@ -223,9 +196,9 @@ bool WavacityCommand::DoWavacityCommand(wxWindow *parent,
 }
 
 // This is used from Macros.
-bool WavacityCommand::PromptUser(wxWindow *parent, std::function<void (bool)> callback)
+bool WavacityCommand::PromptUser(WavacityProject& project, std::function<void (bool)> callback)
 {
-   return ShowInterface(parent, IsBatchProcessing(), callback);
+   return ShowInterface(&GetProjectFrame(project), IsBatchProcessing(), callback);
 }
 
 bool WavacityCommand::TransferDataToWindow()
@@ -240,6 +213,16 @@ bool WavacityCommand::TransferDataFromWindow()
    if (mUIParent && (!mUIParent->Validate() || !mUIParent->TransferDataFromWindow()))
       return false;
    return true;
+}
+
+bool WavacityCommand::VisitSettings( SettingsVisitor & )
+{
+   return false;
+}
+
+bool WavacityCommand::VisitSettings( ConstSettingsVisitor & )
+{
+   return false;
 }
 
 int WavacityCommand::MessageBox(

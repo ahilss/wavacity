@@ -8,17 +8,18 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#include "../../Wavacity.h"
+
 #include "EditCursorOverlay.h"
 
-#include "TrackView.h"
-#include "../../AColor.h"
+#include "ChannelView.h"
+#include "AColor.h"
 #include "../../AdornedRulerPanel.h"
-#include "../../Project.h"
-#include "../../Track.h" //
-#include "../../TrackPanelAx.h"
+#include "Project.h"
+#include "../../ProjectWindows.h"
+#include "Track.h" //
+#include "TrackFocus.h"
 #include "../../TrackPanel.h"
-#include "../../ViewInfo.h"
+#include "ViewInfo.h"
 
 #include <wx/dc.h>
 
@@ -93,7 +94,7 @@ void EditCursorOverlay::Draw(OverlayPanel &panel, wxDC &dc)
    const auto &viewInfo = ViewInfo::Get( *mProject );
 
    const bool
-   onScreen = between_incexc(viewInfo.h,
+   onScreen = between_incexc(viewInfo.hpos,
                              mCursorTime,
                              viewInfo.GetScreenEndTime());
 
@@ -101,18 +102,21 @@ void EditCursorOverlay::Draw(OverlayPanel &panel, wxDC &dc)
       return;
 
    auto &trackPanel = TrackPanel::Get( *mProject );
-   if (auto tp = dynamic_cast<TrackPanel*>(&panel)) {
+   //NOTE: point selection cursor drawing over tracks moved to TrackPanel.cpp(see also TrackArt::DrawCursor)
+   /*if (auto tp = dynamic_cast<TrackPanel*>(&panel)) {
       wxASSERT(mIsMaster);
       AColor::CursorColor(&dc);
 
       // Draw cursor in all selected tracks
       tp->VisitCells( [&]( const wxRect &rect, TrackPanelCell &cell ) {
-         const auto pTrackView = dynamic_cast<TrackView*>(&cell);
-         if (!pTrackView)
+         const auto pChannelView = dynamic_cast<ChannelView*>(&cell);
+         if (!pChannelView)
             return;
-         const auto pTrack = pTrackView->FindTrack();
-         if (pTrack->GetSelected() ||
-             TrackFocus::Get( *mProject ).IsFocused( pTrack.get() ))
+         const auto pChannel = pChannelView->FindChannel();
+         const auto pTrack =
+            dynamic_cast<Track *>(&pChannel->GetChannelGroup());
+         if (pChannel && (pTrack->GetSelected() ||
+             TrackFocus::Get( *mProject ).IsFocused(pTrack)))
          {
             // AColor::Line includes both endpoints so use GetBottom()
             AColor::Line(dc, mLastCursorX, rect.GetTop(), mLastCursorX, rect.GetBottom());
@@ -129,5 +133,12 @@ void EditCursorOverlay::Draw(OverlayPanel &panel, wxDC &dc)
       AColor::Line(dc, mLastCursorX, rect.GetTop(), mLastCursorX, rect.GetBottom());
    }
    else
-      wxASSERT(false);
+      wxASSERT(false);*/
+   if (auto ruler = dynamic_cast<AdornedRulerPanel*>(&panel)) {
+       wxASSERT(!mIsMaster);
+       dc.SetPen(*wxBLACK_PEN);
+       // AColor::Line includes both endpoints so use GetBottom()
+       auto rect = ruler->GetInnerRect();
+       AColor::Line(dc, mLastCursorX, rect.GetTop(), mLastCursorX, rect.GetBottom());
+   }
 }

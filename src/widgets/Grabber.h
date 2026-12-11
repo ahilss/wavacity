@@ -29,7 +29,7 @@ flicker-free use.
 #ifndef __WAVACITY_WIDGETS_GRABBER__
 #define __WAVACITY_WIDGETS_GRABBER__
 
-#include "../Wavacity.h"
+#include "Identifier.h"
 
 #include <wx/defs.h>
 #include <wx/statbmp.h> // to inherit
@@ -49,10 +49,11 @@ class GrabberEvent final : public wxCommandEvent
  public:
 
    GrabberEvent(wxEventType type = wxEVT_NULL,
-                wxWindowID winid = 0,
+                Identifier barId = {},
                 const wxPoint& pt = wxDefaultPosition,
                 bool escaping = false)
-   : wxCommandEvent(type, winid)
+   : wxCommandEvent(type)
+   , mBarId{ barId }
    {
       mPos = pt;
       mEscaping = escaping;
@@ -73,6 +74,8 @@ class GrabberEvent final : public wxCommandEvent
 
    bool IsEscaping() const { return mEscaping; }
 
+   Identifier BarId() const { return mBarId; }
+
    // Clone is required by wxwidgets; implemented via copy constructor
    wxEvent *Clone() const override
    {
@@ -81,6 +84,7 @@ class GrabberEvent final : public wxCommandEvent
 
  protected:
 
+   const Identifier mBarId;
    wxPoint mPos;
    bool mEscaping {};
 };
@@ -99,12 +103,12 @@ typedef void (wxEvtHandler::*GrabberEventFunction)(GrabberEvent &);
 
 #define grabberWidth 10
 
-class Grabber final : public wxWindow
+class WAVACITY_DLL_API Grabber final : public wxWindow
 {
 
  public:
 
-   Grabber(wxWindow *parent, wxWindowID id);
+   Grabber(wxWindow *parent, Identifier id);
    virtual ~Grabber();
 
    // We don't need or want to accept focus since there's really
@@ -136,6 +140,7 @@ class Grabber final : public wxWindow
    void DrawGrabber(wxDC & dc);
    void SendEvent(wxEventType type, const wxPoint & pos, bool escaping);
 
+   const Identifier mIdentifier;
    bool mOver;
    bool mPressed;
    bool mAsSpacer;
@@ -147,7 +152,7 @@ class Grabber final : public wxWindow
 
 // Piggy back in same source file as Grabber.
 // Wavacity Flicker-free StaticBitmap.
-class AStaticBitmap : public wxStaticBitmap {
+class WAVACITY_DLL_API AStaticBitmap : public wxStaticBitmap {
   public:
     AStaticBitmap(wxWindow *parent,
                    wxWindowID id,

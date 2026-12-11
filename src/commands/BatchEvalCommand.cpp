@@ -13,18 +13,18 @@
 
 *//*******************************************************************/
 
-#include "../Wavacity.h"
+
 #include "BatchEvalCommand.h"
 
 #include "CommandContext.h"
 #include "CommandDirectory.h"
-#include "../Project.h"
+#include "Project.h"
 
 static CommandDirectory::RegisterType sRegisterType{
    std::make_unique<BatchEvalCommandType>()
 };
 
-ComponentInterfaceSymbol BatchEvalCommandType::BuildName()
+ComponentInterfaceSymbol BatchEvalCommandType::BuildName() const
 {
    return { wxT("BatchCommand"), XO("Batch Command") };
 }
@@ -39,10 +39,10 @@ void BatchEvalCommandType::BuildSignature(CommandSignature &signature)
    signature.AddParameter(wxT("MacroName"), wxT(""), std::move(macroValidator));
 }
 
-OldStyleCommandPointer BatchEvalCommandType::Create( WavacityProject *project,
+OldStyleCommandPointer BatchEvalCommandType::Create( WavacityProject &project,
    std::unique_ptr<CommandOutputTargets> && WXUNUSED(target))
 {
-   return std::make_shared<BatchEvalCommand>(*project, *this);
+   return std::make_shared<BatchEvalCommand>(project, *this);
 }
 
 bool BatchEvalCommand::Apply(const CommandContext & context)

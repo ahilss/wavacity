@@ -14,23 +14,18 @@
 
 #include <functional>
 #include <vector>
-#include "../widgets/wxPanelWrapper.h" // to inherit
+#include "wxPanelWrapper.h" // to inherit
 #include "PrefsPanel.h"
 
 class WavacityProject;
 class wxTreebook;
 class wxTreeEvent;
+class SettingTransaction;
 class ShuttleGui;
-
-#ifdef __GNUC__
-#define CONST
-#else
-#define CONST const
-#endif
 
 class WavacityProject;
 
-class PrefsDialog /* not final */ : public wxDialogWrapper
+class WAVACITY_DLL_API PrefsDialog /* not final */ : public wxDialogWrapper
 {
  public:
    PrefsDialog(wxWindow * parent,
@@ -74,14 +69,19 @@ private:
    PrefsPanel::Factories &mFactories;
    const TranslatableString mTitlePrefix;
 
+   std::unique_ptr< SettingTransaction > mTransaction;
+
    DECLARE_EVENT_TABLE()
 };
 
 // This adds code appropriate only to the original use of PrefsDialog for
 // global settings -- not its reuses elsewhere as in View Settings
-class GlobalPrefsDialog final : public PrefsDialog
+class WAVACITY_DLL_API GlobalPrefsDialog final : public PrefsDialog
 {
 public:
+   /*!
+    @param pProject may be null
+    */
    GlobalPrefsDialog(
       wxWindow * parent, WavacityProject *pProject,
       PrefsPanel::Factories &factories =
@@ -92,6 +92,6 @@ public:
 };
 
 class WavacityProject;
-void DoReloadPreferences( WavacityProject &project );
+void WAVACITY_DLL_API DoReloadPreferences( WavacityProject &project );
 
 #endif

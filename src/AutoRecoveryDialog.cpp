@@ -16,8 +16,8 @@ Paul Licameli split from AutoRecovery.cpp
 #include "ProjectFileManager.h"
 #include "ShuttleGui.h"
 #include "TempDirectory.h"
-#include "widgets/WavacityMessageBox.h"
-#include "widgets/wxPanelWrapper.h"
+#include "WavacityMessageBox.h"
+#include "wxPanelWrapper.h"
 
 #include <wx/dir.h>
 #include <wx/evtloop.h>
@@ -36,7 +36,7 @@ enum {
 class AutoRecoveryDialog final : public wxDialogWrapper
 {
 public:
-   AutoRecoveryDialog(WavacityProject *proj);
+   explicit AutoRecoveryDialog(WavacityProject *proj);
 
    bool HasRecoverables() const;
    FilePaths GetRecoverables();
@@ -417,29 +417,27 @@ void AutoRecoveryDialog::OnListKeyDown(wxKeyEvent &evt)
 ////////////////////////////////////////////////////////////////////////////
 
 static bool RecoverAllProjects(const FilePaths &files,
-                               WavacityProject **pproj)
+                               WavacityProject *&pproj)
 {
    // Open a project window for each auto save file
    wxString filename;
+   bool result = true;
 
    for (auto &file: files)
    {
       WavacityProject *proj = nullptr;
-      if (*pproj)
-      {
-         // Reuse existing project window
-         proj = *pproj;
-         *pproj = NULL;
-      }
+      // Reuse any existing project window, which will be the empty project
+      // created at application startup
+      std::swap(proj, pproj);
 
       // Open project.
-      if (ProjectManager::OpenProject(proj, file, false) == nullptr)
+      if (ProjectManager::OpenProject(proj, file, false, true) == nullptr)
       {
-         return false;
+         result = false;
       }
    }
 
-   return true;
+   return result;
 }
 
 static void DiscardAllProjects(const FilePaths &files)
@@ -449,7 +447,7 @@ static void DiscardAllProjects(const FilePaths &files)
       ProjectFileManager::DiscardAutosave(file);
 }
 
-bool ShowAutoRecoveryDialogIfNeeded(WavacityProject **pproj, bool *didRecoverAnything)
+bool ShowAutoRecoveryDialogIfNeeded(WavacityProject *&pproj, bool *didRecoverAnything)
 {
    if (didRecoverAnything)
    {
@@ -470,9 +468,11 @@ bool ShowAutoRecoveryDialogIfNeeded(WavacityProject **pproj, bool *didRecoverAny
    //    http://trac.wxwidgets.org/ticket/16440
    //
    // This must be done before "dlg" is declared.
-   wxEventLoopBase::GetActive()->YieldFor(wxEVT_CATEGORY_UI);
+#ifndef __WXWASM__
+   wxEventLoopBase::GetActive()->YieldFor(wxEVT_CATEGORY_UI | wxEVT_CATEGORY_USER_INPUT);
+#endif
 
-   AutoRecoveryDialog dialog(*pproj);
+   AutoRecoveryDialog dialog(pproj);
 
    if (dialog.HasRecoverables())
    {

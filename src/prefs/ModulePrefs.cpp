@@ -10,22 +10,23 @@
 
 \class ModulePrefs
 \brief A PrefsPanel to enable/disable certain modules.  'Modules' are 
-dynamically linked libraries that modify Wavacity.  They are plug-ins 
-with names like mnod-script-pipe that add NEW features.
+dynamically linked libraries that modify Wavacity.  They are plug-ins
+with names like mod-script-pipe that add NEW features.
 
 *//*******************************************************************/
 
-#include "../Wavacity.h"
+
 #include "ModulePrefs.h"
 
-#include "Experimental.h"
+
 
 #include <wx/defs.h>
 #include <wx/filename.h>
 
-#include "../ShuttleGui.h"
+#include "ShuttleGui.h"
 
-#include "../Prefs.h"
+#include "Prefs.h"
+#include "ModuleSettings.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -40,32 +41,29 @@ ModulePrefs::~ModulePrefs()
 {
 }
 
-ComponentInterfaceSymbol ModulePrefs::GetSymbol()
+ComponentInterfaceSymbol ModulePrefs::GetSymbol() const
 {
    return MODULE_PREFS_PLUGIN_SYMBOL;
 }
 
-TranslatableString ModulePrefs::GetDescription()
+TranslatableString ModulePrefs::GetDescription() const
 {
    return XO("Preferences for Module");
 }
 
-wxString ModulePrefs::HelpPageName()
+ManualPageID ModulePrefs::HelpPageName()
 {
    return "Modules_Preferences";
 }
 
 void ModulePrefs::GetAllModuleStatuses(){
-   wxString str;
-   long dummy;
-
    // Modules could for example be:
    //    mod-script-pipe
    //    mod-nyq-bench
    //    mod-menu-munger
    //    mod-theming
 
-   // TODO: On an Wavacity upgrade we should (?) actually untick modules.
+   // TODO: On a Wavacity upgrade we should (?) actually untick modules.
    // The old modules might be still around, and we do not want to use them.
    mModules.clear();
    mStatuses.clear();
@@ -74,26 +72,24 @@ void ModulePrefs::GetAllModuleStatuses(){
 
    // Iterate through all Modules listed in prefs.
    // Get their names and values.
-   gPrefs->SetPath( wxT("Module/") );
-   bool bCont = gPrefs->GetFirstEntry(str, dummy);
-   while ( bCont ) {
+   auto moduleGroup = gPrefs->BeginGroup("Module");
+   for(const auto& key : gPrefs->GetChildKeys())
+   {
       int iStatus;
-      gPrefs->Read( str, &iStatus, kModuleDisabled );
+      gPrefs->Read( key, &iStatus, static_cast<decltype(iStatus)>(kModuleDisabled) );
       wxString fname;
-      gPrefs->Read( wxString( wxT("/ModulePath/") ) + str, &fname, wxEmptyString );
+      gPrefs->Read(wxT("/ModulePath/") + key, &fname, {} );
       if( !fname.empty() && wxFileExists( fname ) ){
          if( iStatus > kModuleNew ){
             iStatus = kModuleNew;
-            gPrefs->Write( str, iStatus );
+            gPrefs->Write( key, iStatus );
          }
          //wxLogDebug( wxT("Entry: %s Value: %i"), str, iStatus );
-         mModules.push_back( str );
+         mModules.push_back( key );
          mStatuses.push_back( iStatus );
          mPaths.push_back( fname );
       }
-      bCont = gPrefs->GetNextEntry(str, dummy);
    }
-   gPrefs->SetPath( wxT("") );
 }
 
 void ModulePrefs::Populate()
@@ -116,18 +112,9 @@ void ModulePrefs::PopulateOrExchange(ShuttleGui & S)
    S.StartStatic( {} );
    {
       S.AddFixedText(XO(
-"These are experimental modules. Enable them only if you've read the Wavacity Manual\nand know what you are doing.") );
+"Modules are optional components of Wavacity that enable some functionality, such as importing and exporting. \nIt is generally not necessary to change these settings.") );
       S.AddFixedText(XO(
-/* i18n-hint preserve the leading spaces */
-"  'Ask' means Wavacity will ask if you want to load the module each time it starts.") );
-      S.AddFixedText(XO(
-/* i18n-hint preserve the leading spaces */
-"  'Failed' means Wavacity thinks the module is broken and won't run it.") );
-      S.AddFixedText(XO(
-/* i18n-hint preserve the leading spaces */
-"  'New' means no choice has been made yet.") );
-      S.AddFixedText(XO(
-"Changes to these settings only take effect when Wavacity starts up."));
+"Changes to these settings only take effect when restarting Wavacity.\n") );
       {
         S.StartMultiColumn( 2 );
         int i;
@@ -137,16 +124,16 @@ void ModulePrefs::PopulateOrExchange(ShuttleGui & S)
               {
                  XO("Disabled" ) ,
                  XO("Enabled" ) ,
-                 XO("Ask" ) ,
+                 XO("Always ask" ) ,
                  XO("Failed" ) ,
-                 XO("New" ) ,
+                 XO("No choice made" ) ,
               }
            );
         S.EndMultiColumn();
       }
       if( mModules.size() < 1 )
       {
-        S.AddFixedText( XO("No modules were found") );
+        S.AddFixedText( XO("Error: No modules were found. This may indicate a faulty installation.") );
       }
    }
    S.EndStatic();
@@ -159,73 +146,10 @@ bool ModulePrefs::Commit()
    PopulateOrExchange(S);
    int i;
    for(i=0;i<(int)mPaths.size();i++)
-      SetModuleStatus( mPaths[i], mStatuses[i] );
+      ModuleSettings::SetModuleStatus( mPaths[i], mStatuses[i] );
    return true;
 }
 
-
-// static function that tells us about a module.
-int ModulePrefs::GetModuleStatus(const FilePath &fname)
-{
-   // Default status is NEW module, and we will ask once.
-   int iStatus = kModuleNew;
-
-   wxFileName FileName( fname );
-   wxString ShortName = FileName.GetName().Lower();
-
-   wxString PathPref = wxString( wxT("/ModulePath/") ) + ShortName;
-   wxString StatusPref = wxString( wxT("/Module/") ) + ShortName;
-   wxString DateTimePref = wxString( wxT("/ModuleDateTime/") ) + ShortName;
-
-   wxString ModulePath = gPrefs->Read( PathPref, wxEmptyString );
-   if( ModulePath.IsSameAs( fname ) )
-   {
-      gPrefs->Read( StatusPref, &iStatus, kModuleNew );
-
-      wxDateTime DateTime = FileName.GetModificationTime();
-      wxDateTime OldDateTime;
-      OldDateTime.ParseISOCombined( gPrefs->Read( DateTimePref, wxEmptyString ) );
-
-      // Some platforms return milliseconds, some do not...level the playing field
-      DateTime.SetMillisecond( 0 );
-      OldDateTime.SetMillisecond( 0 );
-
-      // fix up a bad status or reset for newer module
-      if( iStatus > kModuleNew || !OldDateTime.IsEqualTo( DateTime ) )
-      {
-         iStatus=kModuleNew;
-      }
-   }
-   else
-   {
-      // Remove previously saved since it's no longer valid
-      gPrefs->DeleteEntry( PathPref );
-      gPrefs->DeleteEntry( StatusPref );
-      gPrefs->DeleteEntry( DateTimePref );
-   }
-
-   return iStatus;
-}
-
-void ModulePrefs::SetModuleStatus(const FilePath &fname, int iStatus)
-{
-   wxFileName FileName( fname );
-   wxDateTime DateTime = FileName.GetModificationTime();
-   wxString ShortName = FileName.GetName().Lower();
-
-   wxString PrefName = wxString( wxT("/Module/") ) + ShortName;
-   gPrefs->Write( PrefName, iStatus );
-
-   PrefName = wxString( wxT("/ModulePath/") ) + ShortName;
-   gPrefs->Write( PrefName, fname );
-
-   PrefName = wxString( wxT("/ModuleDateTime/") ) + ShortName;
-   gPrefs->Write( PrefName, DateTime.FormatISOCombined() );
-
-   gPrefs->Flush();
-}
-
-#ifdef EXPERIMENTAL_MODULE_PREFS
 namespace{
 PrefsPanel::Registration sAttachment{ "Module",
    [](wxWindow *parent, wxWindowID winid, WavacityProject *)
@@ -239,4 +163,3 @@ PrefsPanel::Registration sAttachment{ "Module",
    { "", { Registry::OrderingHint::After, "Mouse" } }
 };
 }
-#endif

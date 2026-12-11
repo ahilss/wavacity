@@ -11,10 +11,12 @@
 #ifndef __WAVACITY_KEYBOARD_CAPTURE__
 #define __WAVACITY_KEYBOARD_CAPTURE__
 
-#include "Wavacity.h"
+
 
 #include <functional>
 #include <wx/event.h>
+
+#include "GlobalVariable.h"
 
 ////////////////////////////////////////////////////////////
 /// Custom events
@@ -31,30 +33,34 @@ DECLARE_EXPORTED_EVENT_TYPE(WAVACITY_DLL_API, EVT_CAPTURE_KEY, -1);
 
 namespace KeyboardCapture
 {
-   bool IsHandler(const wxWindow *handler);
-   wxWindow *GetHandler();
-   void Capture(wxWindow *handler);
-   void Release(wxWindow *handler);
+   WAVACITY_DLL_API bool IsHandler(const wxWindow *handler);
+   WAVACITY_DLL_API wxWindow *GetHandler();
+   WAVACITY_DLL_API void Capture(wxWindow *handler);
+   WAVACITY_DLL_API void Release(wxWindow *handler);
 
-   using FilterFunction = std::function< bool( wxKeyEvent& ) >;
-
-   /// \brief Install a pre-filter, returning the previously installed one
-   /// Pre-filter is called before passing the event to the captured window; if it
-   /// returns false, then skip the event entirely
-   FilterFunction SetPreFilter( const FilterFunction &function );
+   //! Pre-filter is called before passing the event to the captured window
+   /*! If it returns false, then skip the event entirely */
+   struct WAVACITY_DLL_API PreFilter : GlobalHook<PreFilter,
+      bool( wxKeyEvent& )
+   >{};
    
-   /// \brief Install a post-filter, returning the previously installed one
-   /// Post-filter is called if the captured window skips either the
-   /// EVT_CAPTURE_KEY or the following wxKEY_DOWN event (but not if
-   /// it skips only the wxEVT_CHAR or wxEVT_KEY_UP event); it is passed a
-   /// wxKEY_DOWN or a wxKEY_UP event; if it returns false, then the event is
-   /// skipped
-   FilterFunction SetPostFilter( const FilterFunction &function );
+   //! Post-filter is conditionally called after passing the event to the window
+   /*!
+       Post-filter is called if the captured window skips either the
+       EVT_CAPTURE_KEY or the following wxKEY_DOWN event (but not if
+       it skips only the wxEVT_CHAR or wxEVT_KEY_UP event); it is passed a
+       wxKEY_DOWN or a wxKEY_UP event; if it returns false, then the event is
+       skipped
+    */
+   struct WAVACITY_DLL_API PostFilter : GlobalHook<PostFilter,
+      bool( wxKeyEvent& )
+   >{};
 
    /// \brief a function useful to implement a focus event handler
    /// The window releases the keyboard if the event is for killing focus,
    /// otherwise the window captures the keyboard; then refresh the window
    /// and skip the event
+   WAVACITY_DLL_API
    void OnFocus( wxWindow &window, wxFocusEvent &event );
 }
 

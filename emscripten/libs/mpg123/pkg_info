@@ -1,0 +1,5 @@
+NAME=mpg123
+VERSION=1.33.6
+URL=https://www.mpg123.de/download/mpg123-1.33.6.tar.bz2
+LICENSE=LGPL:COPYING
+SHA1=94aea4e3698a020ef081b2fea778c55e79903a19

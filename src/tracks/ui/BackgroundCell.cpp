@@ -8,24 +8,24 @@ Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
 
-#include "../../Wavacity.h"
+
 #include "BackgroundCell.h"
 
-#include "../../AColor.h"
+#include "AColor.h"
 #include "../../HitTestResult.h"
-#include "../../Project.h"
+#include "Project.h"
 #include "../../RefreshCode.h"
-#include "../../SelectionState.h"
-#include "../../Track.h"
+#include "SelectionState.h"
+#include "Track.h"
 #include "../../TrackArtist.h"
 #include "../../TrackPanel.h"
+#include "../../TrackPanelConstants.h"
 #include "../../TrackPanelDrawingContext.h"
 #include "../../TrackPanelMouseEvent.h"
 #include "../../UIHandle.h"
-#include "../../ViewInfo.h"
+#include "ViewInfo.h"
 
 #include <wx/cursor.h>
-#include <wx/event.h>
 
 // Define this, just so the click to deselect can dispatch here
 // This handle class, unlike most, doesn't associate with any particular cell.
@@ -37,6 +37,9 @@ class BackgroundHandle : public UIHandle
 public:
    BackgroundHandle() {}
 
+   BackgroundHandle(BackgroundHandle&&) = default;
+   BackgroundHandle& operator=(BackgroundHandle&&) = default;
+
    static HitTestPreview HitPreview()
    {
       static wxCursor arrowCursor{ wxCURSOR_ARROW };
@@ -45,6 +48,9 @@ public:
 
    virtual ~BackgroundHandle()
    {}
+
+   std::shared_ptr<const Track> FindTrack() const override
+   { return nullptr; }
 
    Result Click
       (const TrackPanelMouseEvent &evt, WavacityProject *pProject) override
@@ -110,12 +116,8 @@ std::vector<UIHandlePtr> BackgroundCell::HitTest
 (const TrackPanelMouseState &,
  const WavacityProject *)
 {
-   std::vector<UIHandlePtr> results;
-   auto result = mHandle.lock();
-   if (!result)
-      result = std::make_shared<BackgroundHandle>();
-   results.push_back(result);
-   return results;
+   auto result = AssignUIHandlePtr(mHandle, std::make_shared<BackgroundHandle>());
+   return { result };
 }
 
 std::shared_ptr<Track> BackgroundCell::DoFindTrack()
@@ -150,4 +152,22 @@ wxRect BackgroundCell::DrawingArea(
       };
    else
       return rect;
+}
+
+auto BackgroundCell::GetMenuItems(
+   const wxRect &, const wxPoint *, WavacityProject * )
+      -> std::vector<MenuItem>
+{
+   // These commands exist in toolbar menus too, but maybe with other labels
+   // TODO: devise a system of registration so that BackgroundCell has no
+   // special knowledge about track sub-types
+   return {
+      { L"NewMonoTrack", XO("Add Mono Track")},
+      { L"NewStereoTrack", XO("Add Stereo Track") },
+      { L"NewLabelTrack", XO("Add Label Track"),  },
+      {},
+      { L"Export", XO("Export Audio..."),  },
+      {},
+      { L"SelectAll", XO("Select All") },
+   };
 }

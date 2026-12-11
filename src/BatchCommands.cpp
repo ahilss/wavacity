@@ -10,47 +10,52 @@
 ********************************************************************//*!
 
 \class MacroCommands
-\brief Maintains the list of commands for batch/macro 
+\brief Maintains the list of commands for batch/macro
 processing.  See also MacrosWindow and ApplyMacroDialog.
 
 *//*******************************************************************/
-
 #define wxLOG_COMPONENT "MacroCommands"
 
-#include "Wavacity.h" // for USE_* macros
 #include "BatchCommands.h"
+#include "DoEffect.h"
+#include "EffectAndCommandPluginManager.h"
 
-#include <wx/defs.h>
 #include <wx/datetime.h>
+#include <wx/defs.h>
 #include <wx/dir.h>
+#include <wx/frame.h>
+#include <wx/log.h>
 #include <wx/textfile.h>
 #include <wx/time.h>
 
-#include "Project.h"
-#include "ProjectAudioManager.h"
-#include "ProjectHistory.h"
-#include "ProjectSettings.h"
-#include "ProjectWindow.h"
-#include "commands/CommandManager.h"
-#include "effects/EffectManager.h"
-#include "effects/EffectUI.h"
+#include "Effect.h"
+#include "EffectManager.h"
 #include "FileNames.h"
-#include "Menus.h"
 #include "PluginManager.h"
 #include "Prefs.h"
+#include "Project.h"
+#include "ProjectHistory.h"
+#include "ProjectSettings.h"
+#include "ProjectWindows.h"
+#include "SelectFile.h"
 #include "SelectUtilities.h"
-#include "Shuttle.h"
+#include "SettingsVisitor.h"
 #include "Track.h"
+#include "UndoManager.h"
+#include "effects/EffectPresetDialog.h"
+#include "effects/EffectUI.h"
+#include "effects/EffectUIServices.h"
 
 #include "AllThemeResources.h"
 
-#include "widgets/WavacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
-#include "commands/CommandContext.h"
+#include "CommandContext.h"
+#include "commands/CommandDispatch.h"
+#include "CommandManager.h"
 
 MacroCommands::MacroCommands( WavacityProject &project )
 : mProject{ project }
-, mExporter{ project }
 {
    ResetMacro();
 
@@ -128,7 +133,7 @@ wxString MacroCommands::ReadMacro(const wxString & macro, wxWindow *parent)
 
    // But, ask the user for the real name if we're importing
    if (parent) {
-      FilePath fn = FileNames::SelectFile(FileNames::Operation::_None,
+      FilePath fn = SelectFile(FileNames::Operation::_None,
          XO("Import Macro"),
          wxEmptyString,
          name.GetName(),
@@ -207,7 +212,7 @@ wxString MacroCommands::WriteMacro(const wxString & macro, wxWindow *parent)
 
    // But, ask the user for the real name if we're exporting
    if (parent) {
-      FilePath fn = FileNames::SelectFile(FileNames::Operation::_None,
+      FilePath fn = SelectFile(FileNames::Operation::_None,
          XO("Export Macro"),
          wxEmptyString,
          name.GetName(),
@@ -305,19 +310,17 @@ MacroCommandsCatalog::MacroCommandsCatalog( const WavacityProject *project )
    Entries commands;
 
    PluginManager & pm = PluginManager::Get();
-   EffectManager & em = EffectManager::Get();
+   EffectManager& em = EffectManager::Get();
    {
-      const PluginDescriptor *plug = pm.GetFirstPlugin(PluginTypeEffect|PluginTypeWavacityCommand);
-      while (plug)
-      {
-         auto command = em.GetCommandIdentifier(plug->GetID());
+      for (auto &plug
+           : pm.PluginsOfType(PluginTypeEffect|PluginTypeWavacityCommand)) {
+         auto command = pm.GetCommandIdentifier(plug.GetID());
          if (!command.empty())
             commands.push_back( {
-               { command, plug->GetSymbol().Msgid() },
-               plug->GetPluginType() == PluginTypeEffect ?
+               { command, plug.GetSymbol().Msgid() },
+               plug.GetPluginType() == PluginTypeEffect ?
                   XO("Effect") : XO("Menu Command (With Parameters)")
             } );
-         plug = pm.GetNextPlugin(PluginTypeEffect|PluginTypeWavacityCommand);
       }
    }
 
@@ -342,7 +345,7 @@ MacroCommandsCatalog::MacroCommandsCatalog( const WavacityProject *project )
          else {
             // We'll disambiguate if the squashed name is short and shorter than the internal name.
             // Otherwise not.
-            // This means we won't have repetitive items like "Cut (Cut)" 
+            // This means we won't have repetitive items like "Cut (Cut)"
             // But we will show important disambiguation like "All (SelectAll)" and "By Date (SortByDate)"
             // Disambiguation is no longer essential as the details box will show it.
             // PRL:  I think this reasoning applies only when locale is English.
@@ -431,53 +434,81 @@ auto MacroCommandsCatalog::ByCommandId( const CommandID &commandId ) const
          { return entry.name.Internal() == commandId; });
 }
 
+// linear search
+auto MacroCommandsCatalog::ByTranslation(const wxString &translation) const
+   -> Entries::const_iterator
+{
+   return std::find_if(begin(), end(),
+      [&](const Entry& entry)
+      { return entry.name.Translation() == translation; });
+}
+
 wxString MacroCommands::GetCurrentParamsFor(const CommandID & command)
 {
-   const PluginID & ID =
-      EffectManager::Get().GetEffectByIdentifier(command);
+   const PluginID& ID = PluginManager::Get().GetByCommandIdentifier(command);
    if (ID.empty())
    {
       return wxEmptyString;   // effect not found.
    }
 
-   return EffectManager::Get().GetEffectParameters(ID);
+   return EffectAndCommandPluginManager::Get().GetEffectParameters(ID);
 }
 
 wxString MacroCommands::PromptForParamsFor(
-   const CommandID & command, const wxString & params, wxWindow &parent)
+   const CommandID& command, const wxString& params, WavacityProject& project)
 {
-   const PluginID & ID =
-      EffectManager::Get().GetEffectByIdentifier(command);
+   const PluginID& ID = PluginManager::Get().GetByCommandIdentifier(command);
    if (ID.empty())
-   {
       return wxEmptyString;   // effect not found
-   }
 
    wxString res = params;
-
-   auto cleanup = EffectManager::Get().SetBatchProcessing(ID);
-
-   if (EffectManager::Get().SetEffectParameters(ID, params))
+   auto cleanup = EffectAndCommandPluginManager::Get().SetBatchProcessing(ID);
+   if (EffectAndCommandPluginManager::Get().SetEffectParameters(ID, params))
    {
-      if (EffectManager::Get().PromptUser(ID, EffectUI::DialogFactory, parent))
-      {
-         res = EffectManager::Get().GetEffectParameters(ID);
-      }
+      auto dialogInvoker =
+         [&](
+            Effect& effect, EffectSettings& settings,
+            std::shared_ptr<EffectInstance>& pInstance) -> bool {
+         const auto pServices = dynamic_cast<EffectUIServices*>(&effect);
+         return pServices && pServices->ShowHostInterface(effect,
+            GetProjectFrame(project), EffectUI::DialogFactory,
+            pInstance,
+            *std::make_shared<SimpleEffectSettingsAccess>(settings),
+            effect.IsBatchProcessing() ) != 0;
+      };
+      if (EffectAndCommandPluginManager::Get().PromptUser(
+             ID, project, std::move(dialogInvoker)))
+         res = EffectAndCommandPluginManager::Get().GetEffectParameters(ID);
    }
-
    return res;
 }
 
 wxString MacroCommands::PromptForPresetFor(const CommandID & command, const wxString & params, wxWindow *parent)
 {
-   const PluginID & ID =
-      EffectManager::Get().GetEffectByIdentifier(command);
+   const PluginID& ID = PluginManager::Get().GetByCommandIdentifier(command);
    if (ID.empty())
    {
       return wxEmptyString;   // effect not found.
    }
 
-   wxString preset = EffectManager::Get().GetPreset(ID, params, parent);
+   EffectManager::EffectPresetDialog dialog =
+      [parent](
+         EffectPlugin& effect,
+         const wxString& preset) -> std::optional<wxString> {
+      EffectPresetsDialog dlg(parent, &effect);
+      dlg.Layout();
+      dlg.Fit();
+      dlg.SetSize(dlg.GetMinSize());
+      dlg.CenterOnParent();
+      dlg.SetSelected(preset);
+
+      if (dlg.ShowModal())
+         return std::make_optional(dlg.GetSelected());
+      else
+         return {};
+   };
+   wxString preset =
+      EffectManager::Get().GetPreset(ID, params, std::move(dialog));
 
    // Preset will be empty if the user cancelled the dialog, so return the original
    // parameter value.
@@ -487,49 +518,6 @@ wxString MacroCommands::PromptForPresetFor(const CommandID & command, const wxSt
    }
 
    return preset;
-}
-
-/// DoWavacityCommand() takes a PluginID and executes the associated command.
-///
-/// At the moment flags are used only to indicate whether to prompt for
-/// parameters
-bool MacroCommands::DoWavacityCommand(
-   const PluginID & ID, const CommandContext & context, unsigned flags )
-{
-   auto &project = context.project;
-   auto &window = ProjectWindow::Get( project );
-   const PluginDescriptor *plug = PluginManager::Get().GetPlugin(ID);
-   if (!plug)
-      return false;
-
-   if (flags & EffectManager::kConfigured)
-   {
-      ProjectAudioManager::Get( project ).Stop();
-//    SelectAllIfNone();
-   }
-
-   EffectManager & em = EffectManager::Get();
-   bool success = em.DoWavacityCommand(ID, 
-      context,
-      &window,
-      (flags & EffectManager::kConfigured) == 0);
-
-   if (!success)
-      return false;
-
-/*
-   if (em.GetSkipStateFlag())
-      flags = flags | OnEffectFlags::kSkipState;
-
-   if (!(flags & OnEffectFlags::kSkipState))
-   {
-      wxString shortDesc = em.GetCommandName(ID);
-      wxString longDesc = em.GetCommandDescription(ID);
-      PushState(longDesc, shortDesc);
-   }
-*/
-   window.RedrawProject();
-   return true;
 }
 
 bool MacroCommands::ApplyEffectCommand(
@@ -565,72 +553,35 @@ bool MacroCommands::ApplyEffectCommand(
 
    bool res = false;
 
-   auto cleanup = EffectManager::Get().SetBatchProcessing(ID);
+   auto cleanup = EffectAndCommandPluginManager::Get().SetBatchProcessing(ID);
 
    // transfer the parameters to the effect...
-   if (EffectManager::Get().SetEffectParameters(ID, params))
+   if (EffectAndCommandPluginManager::Get().SetEffectParameters(ID, params))
    {
       if( plug->GetPluginType() == PluginTypeWavacityCommand )
          // and apply the effect...
-         res = DoWavacityCommand(ID,
+         res = CommandDispatch::DoWavacityCommand(ID,
             Context,
             EffectManager::kConfigured |
             EffectManager::kSkipState |
             EffectManager::kDontRepeatLast);
       else
          // and apply the effect...
-         res = EffectUI::DoEffect(ID,
-            Context,
-            EffectManager::kConfigured |
-            EffectManager::kSkipState |
-            EffectManager::kDontRepeatLast);
+         res = EffectUI::DoEffect(
+            ID, Context.project,
+            EffectManager::kConfigured | EffectManager::kSkipState |
+               EffectManager::kDontRepeatLast);
    }
 
    return res;
 }
 
-bool MacroCommands::HandleTextualCommand( CommandManager &commandManager,
-   const CommandID & Str,
-   const CommandContext & context, CommandFlag flags, bool alwaysEnabled)
-{
-   switch ( commandManager.HandleTextualCommand(
-      Str, context, flags, alwaysEnabled) ) {
-   case CommandManager::CommandSuccess:
-      return true;
-   case CommandManager::CommandFailure:
-      return false;
-   case CommandManager::CommandNotFound:
-   default:
-      break;
-   }
-
-   // Not one of the singleton commands.
-   // We could/should try all the list-style commands.
-   // instead we only try the effects.
-   PluginManager & pm = PluginManager::Get();
-   EffectManager & em = EffectManager::Get();
-   const PluginDescriptor *plug = pm.GetFirstPlugin(PluginTypeEffect);
-   while (plug)
-   {
-      if (em.GetCommandIdentifier(plug->GetID()) == Str)
-      {
-         return EffectUI::DoEffect(
-            plug->GetID(), context,
-            EffectManager::kConfigured);
-      }
-      plug = pm.GetNextPlugin(PluginTypeEffect);
-   }
-
-   return false;
-}
-
 bool MacroCommands::ApplyCommand( const TranslatableString &friendlyCommand,
    const CommandID & command, const wxString & params,
-   CommandContext const * pContext)
+   CommandContext const *const pContext)
 {
    // Test for an effect.
-   const PluginID & ID =
-      EffectManager::Get().GetEffectByIdentifier( command );
+   const PluginID& ID = PluginManager::Get().GetByCommandIdentifier(command);
    if (!ID.empty())
    {
       if( pContext )
@@ -641,11 +592,10 @@ bool MacroCommands::ApplyCommand( const TranslatableString &friendlyCommand,
          ID, friendlyCommand, command, params, context);
    }
 
-   WavacityProject *project = &mProject;
-   auto &manager = CommandManager::Get( *project );
-   if( pContext ){
-      if( HandleTextualCommand(
-         manager, command, *pContext, AlwaysEnabledFlag, true ) )
+   if (pContext) {
+      assert(&pContext->project == &GetProject());
+      if( CommandDispatch::HandleTextualCommand(
+         command, *pContext, AlwaysEnabledFlag, true ) )
          return true;
       pContext->Status( wxString::Format(
          _("Your batch command of %s was not recognized."), friendlyCommand.Translation() ));
@@ -654,8 +604,8 @@ bool MacroCommands::ApplyCommand( const TranslatableString &friendlyCommand,
    else
    {
       const CommandContext context(  mProject );
-      if( HandleTextualCommand(
-         manager, command, context, AlwaysEnabledFlag, true ) )
+      if( CommandDispatch::HandleTextualCommand(
+         command, context, AlwaysEnabledFlag, true ) )
          return true;
    }
 
@@ -671,16 +621,15 @@ bool MacroCommands::ApplyCommandInBatchMode(
    const CommandID & command, const wxString &params,
    CommandContext const * pContext)
 {
+   assert(!pContext || &pContext->project == &GetProject());
    WavacityProject *project = &mProject;
    auto &settings = ProjectSettings::Get( *project );
    // Recalc flags and enable items that may have become enabled.
-   MenuManager::Get(*project).UpdateMenus(false);
+   CommandManager::Get(*project).UpdateMenus(false);
    // enter batch mode...
-   bool prevShowMode = settings.GetShowId3Dialog();
    project->mBatchMode++;
    auto cleanup = finally( [&] {
       // exit batch mode...
-      settings.SetShowId3Dialog(prevShowMode);
       project->mBatchMode--;
    } );
 
@@ -728,6 +677,9 @@ bool MacroCommands::ApplyMacro(
 
       // Save the project state before making any changes.  It will be rolled
       // back if an error occurs.
+      // It also causes any calls to ModifyState (such as by simple
+      // view-changing commands) to append changes to this state, not to the
+      // previous state in history.  See Bug 2076
       if (proj) {
          ProjectHistory::Get(*proj).PushState(longDesc, shortDesc);
       }
@@ -736,8 +688,17 @@ bool MacroCommands::ApplyMacro(
    // Upon exit of the top level apply, roll back the state if an error occurs.
    auto cleanup2 = finally([&, macroReentryCount = MacroReentryCount] {
       if (macroReentryCount == 1 && !res && proj) {
-         // Macro failed or was cancelled; revert to the previous state
-         ProjectHistory::Get(*proj).RollbackState();
+         // Be sure that exceptions do not escape this destructor
+         GuardedCall([&]{
+            // Macro failed or was cancelled; revert to the previous state
+            auto &history = ProjectHistory::Get(*proj);
+            history.RollbackState();
+            // The added undo state is now vacuous.  Remove it (Bug 2759)
+            auto &undoManager = UndoManager::Get(*proj);
+            undoManager.Undo(
+               [&]( const UndoStackElem &elem ){
+                  history.PopState( elem.state ); } );
+         });
       }
    });
 
@@ -847,7 +808,7 @@ bool MacroCommands::ReportAndSkip(
    const TranslatableString & friendlyCommand, const wxString & params)
 {
    int bDebug;
-   gPrefs->Read(wxT("/Batch/Debug"), &bDebug, false);
+   gPrefs->Read(wxT("/Batch/Debug"), &bDebug, 0);
    if( bDebug == 0 )
       return false;
 

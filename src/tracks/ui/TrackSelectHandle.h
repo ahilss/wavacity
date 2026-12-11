@@ -31,6 +31,8 @@ public:
 
    virtual ~TrackSelectHandle();
 
+   std::shared_ptr<const Track> FindTrack() const override;
+
    Result Click
       (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 

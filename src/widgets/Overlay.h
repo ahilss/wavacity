@@ -9,7 +9,7 @@
 #ifndef __WAVACITY_OVERLAY__
 #define __WAVACITY_OVERLAY__
 
-#include "../Wavacity.h"
+
 
 #include <utility>
 
@@ -90,12 +90,12 @@ AdornedRulerPanel.
 
 */
 
-class Overlay
+class WAVACITY_DLL_API Overlay
 {
 public:
    Overlay() = default;
-   Overlay( const Overlay & ) PROHIBITED;
-   Overlay &operator=( const Overlay & ) PROHIBITED;
+   Overlay( const Overlay & ) = delete;
+   Overlay &operator=( const Overlay & ) = delete;
    virtual ~Overlay() = 0;
 
    ///\brief This number determines an ordering of overlays, so that those

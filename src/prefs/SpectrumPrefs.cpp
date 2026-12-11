@@ -14,44 +14,41 @@
 
 *//*******************************************************************/
 
-#include "../Wavacity.h"
-#include "SpectrumPrefs.h"
 
-#include "../Experimental.h"
+#include "SpectrumPrefs.h"
 
 #include <wx/choice.h>
 #include <wx/defs.h>
-#include <wx/intl.h>
 #include <wx/checkbox.h>
 #include <wx/textctrl.h>
 
-#include "../FFT.h"
-#include "../Project.h"
-#include "../ShuttleGui.h"
+#include "FFT.h"
+#include "Project.h"
+#include "ShuttleGui.h"
 
 #include "../TrackPanel.h"
-#include "../WaveTrack.h"
-#include "../tracks/playabletrack/wavetrack/ui/WaveTrackView.h"
+#include "WaveTrack.h"
+#include "../tracks/playabletrack/wavetrack/ui/WaveChannelView.h"
 
 #include <algorithm>
 
-#include "../widgets/WavacityMessageBox.h"
+#include "WavacityMessageBox.h"
 
 SpectrumPrefs::SpectrumPrefs(wxWindow * parent, wxWindowID winid,
-   WavacityProject *pProject, WaveTrack *wt)
-:  PrefsPanel(parent, winid, wt ? XO("Spectrogram Settings") : XO("Spectrograms"))
+   WavacityProject *pProject, WaveChannel *wc)
+:  PrefsPanel(parent, winid, wc ? XO("Spectrogram Settings") : XO("Spectrograms"))
 , mProject{ pProject }
-, mWt(wt)
+, mWc(wc)
 , mPopulating(false)
 {
-   if (mWt) {
-      SpectrogramSettings &settings = wt->GetSpectrogramSettings();
+   if (mWc) {
+      auto &settings = SpectrogramSettings::Get(*wc);
       mOrigDefaulted = mDefaulted = (&SpectrogramSettings::defaults() == &settings);
       mTempSettings = mOrigSettings = settings;
-      wt->GetSpectrumBounds(&mOrigMin, &mOrigMax);
+      SpectrogramBounds::Get(*wc).GetBounds(*wc, mOrigMin, mOrigMax);
       mTempSettings.maxFreq = mOrigMax;
       mTempSettings.minFreq = mOrigMin;
-      mOrigPlacements = WaveTrackView::Get( *mWt ).SavePlacements();
+      mOrigPlacements = WaveChannelView::Get(*mWc).SavePlacements();
    }
    else  {
       mTempSettings = mOrigSettings = SpectrogramSettings::defaults();
@@ -69,31 +66,30 @@ SpectrumPrefs::~SpectrumPrefs()
       Rollback();
 }
 
-ComponentInterfaceSymbol SpectrumPrefs::GetSymbol()
+ComponentInterfaceSymbol SpectrumPrefs::GetSymbol() const
 {
    return SPECTRUM_PREFS_PLUGIN_SYMBOL;
 }
 
-TranslatableString SpectrumPrefs::GetDescription()
+TranslatableString SpectrumPrefs::GetDescription() const
 {
    return XO("Preferences for Spectrum");
 }
 
-wxString SpectrumPrefs::HelpPageName()
+ManualPageID SpectrumPrefs::HelpPageName()
 {
    // Currently (May2017) Spectrum Settings is the only preferences
    // we ever display in a dialog on its own without others.
    // We do so when it is configuring spectrums for a track.
    // Because this happens, we want to visit a different help page.
    // So we change the page name in the case of a page on its own.
-   return mWt
+   return mWc
       ? "Spectrogram_Settings"
       : "Spectrograms_Preferences";
 }
 
 enum {
    ID_WINDOW_SIZE = 10001,
-#ifdef EXPERIMENTAL_ZERO_PADDED_SPECTROGRAMS
    ID_WINDOW_TYPE,
    ID_PADDING_SIZE,
    ID_SCALE,
@@ -103,9 +99,8 @@ enum {
    ID_GAIN,
    ID_RANGE,
    ID_FREQUENCY_GAIN,
-   ID_GRAYSCALE,
+   ID_COLOR_SCHEME,
    ID_SPECTRAL_SELECTION,
-#endif
    ID_DEFAULTS,
 };
 
@@ -126,7 +121,6 @@ void SpectrumPrefs::Populate(size_t windowSize)
 
 void SpectrumPrefs::PopulatePaddingChoices(size_t windowSize)
 {
-#ifdef EXPERIMENTAL_ZERO_PADDED_SPECTROGRAMS
    mZeroPaddingChoice = 1;
 
    // The choice of window size restricts the choice of padding.
@@ -161,7 +155,6 @@ void SpectrumPrefs::PopulatePaddingChoices(size_t windowSize)
 
    if (pPaddingSizeControl)
       pPaddingSizeControl->SetSelection(mZeroPaddingChoice);
-#endif
 }
 
 void SpectrumPrefs::PopulateOrExchange(ShuttleGui & S)
@@ -175,7 +168,7 @@ void SpectrumPrefs::PopulateOrExchange(ShuttleGui & S)
 
 
    mDefaultsCheckbox = 0;
-   if (mWt) {
+   if (mWc) {
       /* i18n-hint: use is a verb */
       mDefaultsCheckbox = S.Id(ID_DEFAULTS).TieCheckBox(XXO("&Use Preferences"), mDefaulted);
    }
@@ -225,11 +218,13 @@ void SpectrumPrefs::PopulateOrExchange(ShuttleGui & S)
                S.Id(ID_FREQUENCY_GAIN).TieNumericTextBox(XXO("High &boost (dB/dec):"),
                mTempSettings.frequencyGain,
                8);
+
+            // i18n-hint Scheme refers to a color scheme for spectrogram colors
+            S.Id(ID_COLOR_SCHEME).TieChoice(XC("Sche&me:", "spectrum prefs"),
+               (int&)mTempSettings.colorScheme,
+               Msgids( SpectrogramSettings::GetColorSchemeNames() ) );
          }
          S.EndMultiColumn();
-
-         S.Id(ID_GRAYSCALE).TieCheckBox(XXO("Gra&yscale"),
-            mTempSettings.isGrayscale);
       }
       S.EndStatic();
    }
@@ -254,7 +249,7 @@ void SpectrumPrefs::PopulateOrExchange(ShuttleGui & S)
                XO("128"),
                XO("256"),
                XO("512"),
-               XO("1024 - default"),
+               XO("1024"),
                XO("2048"),
                XO("4096"),
                XO("8192"),
@@ -263,16 +258,14 @@ void SpectrumPrefs::PopulateOrExchange(ShuttleGui & S)
             }
          );
 
-         S.Id(ID_WINDOW_TYPE).TieChoice(XXO("Window &type:"),
+         mWindowTypeChoiceCtrl = S.Id(ID_WINDOW_TYPE).TieChoice(XXO("Window &type:"),
             mTempSettings.windowType,
             mTypeChoices);
 
-#ifdef EXPERIMENTAL_ZERO_PADDED_SPECTROGRAMS
          mZeroPaddingChoiceCtrl =
             S.Id(ID_PADDING_SIZE).TieChoice(XXO("&Zero padding factor:"),
             mTempSettings.zeroPaddingFactor,
             mZeroPaddingChoices);
-#endif
       }
       S.EndMultiColumn();
    }
@@ -401,33 +394,26 @@ bool SpectrumPrefs::Validate()
 
 void SpectrumPrefs::Rollback()
 {
-   if (mWt) {
-      auto channels = TrackList::Channels(mWt);
-
-      for (auto channel : channels) {
-         if (mOrigDefaulted) {
-            channel->SetSpectrogramSettings({});
-            channel->SetSpectrumBounds(-1, -1);
-         }
-         else {
-            auto &settings =
-               channel->GetIndependentSpectrogramSettings();
-            channel->SetSpectrumBounds(mOrigMin, mOrigMax);
-            settings = mOrigSettings;
-         }
+   if (mWc) {
+      if (mOrigDefaulted) {
+         SpectrogramSettings::Reset(*mWc);
+         SpectrogramBounds::Get(*mWc).SetBounds(-1, -1);
+      }
+      else {
+         auto &settings = SpectrogramSettings::Own(*mWc);
+         SpectrogramBounds::Get(*mWc).SetBounds(mOrigMin, mOrigMax);
+         settings = mOrigSettings;
       }
    }
 
-   if (!mWt || mOrigDefaulted) {
+   if (!mWc || mOrigDefaulted) {
       SpectrogramSettings *const pSettings = &SpectrogramSettings::defaults();
       *pSettings = mOrigSettings;
    }
 
    const bool isOpenPage = this->IsShown();
-   if (mWt && isOpenPage) {
-      auto channels = TrackList::Channels(mWt);
-      for (auto channel : channels)
-         WaveTrackView::Get( *channel ).RestorePlacements( mOrigPlacements );
+   if (mWc && isOpenPage) {
+      WaveChannelView::Get(*mWc).RestorePlacements(mOrigPlacements);
    }
 
    if (isOpenPage) {
@@ -452,23 +438,21 @@ void SpectrumPrefs::Preview()
 
    mTempSettings.ConvertToActualWindowSizes();
 
-   if (mWt) {
-      for (auto channel : TrackList::Channels(mWt)) {
-         if (mDefaulted) {
-            channel->SetSpectrogramSettings({});
-            // ... and so that the vertical scale also defaults:
-            channel->SetSpectrumBounds(-1, -1);
-         }
-         else {
-            SpectrogramSettings &settings =
-               channel->GetIndependentSpectrogramSettings();
-            channel->SetSpectrumBounds(mTempSettings.minFreq, mTempSettings.maxFreq);
-            settings = mTempSettings;
-         }
+   if (mWc) {
+      if (mDefaulted) {
+         SpectrogramSettings::Reset(*mWc);
+         // ... and so that the vertical scale also defaults:
+         SpectrogramBounds::Get(*mWc).SetBounds(-1, -1);
+      }
+      else {
+         SpectrogramSettings &settings = SpectrogramSettings::Own(*mWc);
+         SpectrogramBounds::Get(*mWc)
+            .SetBounds(mTempSettings.minFreq, mTempSettings.maxFreq);
+         settings = mTempSettings;
       }
    }
 
-   if (!mWt || mDefaulted) {
+   if (!mWc || mDefaulted) {
       SpectrogramSettings *const pSettings = &SpectrogramSettings::defaults();
       *pSettings = mTempSettings;
    }
@@ -479,9 +463,9 @@ void SpectrumPrefs::Preview()
    // Commenting it out as it seems not to be needed.
    /*
    if (mWt && isOpenPage) {
-      for (auto channel : TrackList::Channels(mWt))
-         WaveTrackView::Get( *channel )
-            .SetDisplay( WaveTrackViewConstants::Spectrum );
+      for (auto &&channel : mWt->Channels())
+         WaveChannelView::Get(*channel)
+            .SetDisplay(WaveChannelViewConstants::Spectrum);
    }
    */
 
@@ -502,7 +486,7 @@ bool SpectrumPrefs::Commit()
    mCommitted = true;
    SpectrogramSettings::Globals::Get().SavePrefs(); // always
    SpectrogramSettings *const pSettings = &SpectrogramSettings::defaults();
-   if (!mWt || mDefaulted) {
+   if (!mWc || mDefaulted) {
       pSettings->SavePrefs();
    }
    pSettings->LoadPrefs(); // always; in case Globals changed
@@ -556,6 +540,35 @@ void SpectrumPrefs::OnDefaults(wxCommandEvent &)
 void SpectrumPrefs::OnAlgorithm(wxCommandEvent &evt)
 {
    EnableDisableSTFTOnlyControls();
+ 
+   // Adjust choices according to wavelet or not
+   wxChoice *const pAlgorithmControl =
+      static_cast<wxChoice*>(wxWindow::FindWindowById(ID_ALGORITHM, this));
+
+   assert(pAlgorithmControl);
+   if (pAlgorithmControl->GetSelection() == SpectrogramSettings::algWavelet)
+   {
+      wxChoice *const pPaddingSizeControl =
+         static_cast<wxChoice*>(wxWindow::FindWindowById(ID_PADDING_SIZE, this));
+      wxChoice *const pWindowControl =
+         static_cast<wxChoice*>(wxWindow::FindWindowById(ID_WINDOW_TYPE, this));
+      wxChoice *const pWindowSizeControl =
+         static_cast<wxChoice*>(wxWindow::FindWindowById(ID_WINDOW_SIZE, this));
+      assert(pPaddingSizeControl);
+      assert(pWindowControl);
+      assert(pWindowSizeControl);
+      pPaddingSizeControl->SetSelection(0); // Assumption is here that no zeropadding is the first choice. This assumption is logically built into code
+      pWindowControl->SetSelection(eWinFuncHann);
+
+      // Assure that we will use a default maximum window size which is valid
+      // We use size with index 11, we assure  11 which is
+      static const int LogWaveletWindowSize = 14; // Prefere default of 16384 window length (1<<14)
+      static_assert(LogWaveletWindowSize >= SpectrogramSettings::LogMinWindowSize);
+      static_assert(LogWaveletWindowSize <= SpectrogramSettings::LogMaxWindowSize);
+
+      // Find the selection index for window length 16384 now that we know it is a valid choice
+      if (!mPopulating) pWindowSizeControl->SetSelection(LogWaveletWindowSize - SpectrogramSettings::LogMinWindowSize);
+   }
    OnControl(evt);
 }
 
@@ -564,12 +577,12 @@ void SpectrumPrefs::EnableDisableSTFTOnlyControls()
    // Enable or disable other controls that are applicable only to STFT.
    const bool STFT =
       (mAlgorithmChoice->GetSelection() != SpectrogramSettings::algPitchEAC);
+   const bool WAVELET = (mAlgorithmChoice->GetSelection() == SpectrogramSettings::algWavelet);
    mGain->Enable(STFT);
    mRange->Enable(STFT);
    mFrequencyGain->Enable(STFT);
-#ifdef EXPERIMENTAL_ZERO_PADDED_SPECTROGRAMS
-   mZeroPaddingChoiceCtrl->Enable(STFT);
-#endif
+   mZeroPaddingChoiceCtrl->Enable(STFT && ! WAVELET);
+   mWindowTypeChoiceCtrl->Enable(!WAVELET);
 }
 
 BEGIN_EVENT_TABLE(SpectrumPrefs, PrefsPanel)
@@ -586,24 +599,23 @@ BEGIN_EVENT_TABLE(SpectrumPrefs, PrefsPanel)
    EVT_TEXT(ID_GAIN, SpectrumPrefs::OnControl)
    EVT_TEXT(ID_RANGE, SpectrumPrefs::OnControl)
    EVT_TEXT(ID_FREQUENCY_GAIN, SpectrumPrefs::OnControl)
-   EVT_CHECKBOX(ID_GRAYSCALE, SpectrumPrefs::OnControl)
+   EVT_CHOICE(ID_COLOR_SCHEME, SpectrumPrefs::OnControl)
    EVT_CHECKBOX(ID_SPECTRAL_SELECTION, SpectrumPrefs::OnControl)
 
 END_EVENT_TABLE()
 
-PrefsPanel::Factory
-SpectrumPrefsFactory( WaveTrack *wt )
+PrefsPanel::Factory SpectrumPrefsFactory(WaveChannel *wc)
 {
    return [=](wxWindow *parent, wxWindowID winid, WavacityProject *pProject)
    {
       wxASSERT(parent); // to justify safenew
-      return safenew SpectrumPrefs(parent, winid, pProject, wt);
+      return safenew SpectrumPrefs(parent, winid, pProject, wc);
    };
 }
 
 namespace{
 PrefsPanel::Registration sAttachment{ "Spectrum",
-   SpectrumPrefsFactory( nullptr ),
+   SpectrumPrefsFactory(nullptr),
    false,
    // Place it at a lower tree level
    { "Tracks" }

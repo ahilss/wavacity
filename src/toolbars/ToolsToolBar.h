@@ -16,6 +16,7 @@
 
 #include <wx/defs.h>
 
+#include "Observer.h"
 #include "ToolBar.h"
 
 class wxCommandEvent;
@@ -26,6 +27,7 @@ class wxWindow;
 
 class AButton;
 class WavacityProject;
+struct ProjectSettingsEvent;
 
 // Code duplication warning: these apparently need to be in the
 // same order as the enum in ToolsToolBar.cpp
@@ -35,6 +37,7 @@ const int FirstToolID = 11200;
 class ToolsToolBar final : public ToolBar {
 
  public:
+   static Identifier ID();
 
    ToolsToolBar( WavacityProject &project );
    virtual ~ToolsToolBar();
@@ -45,13 +48,8 @@ class ToolsToolBar final : public ToolBar {
    void UpdatePrefs() override;
 
    void OnTool(wxCommandEvent & evt);
-
-   void SetCurrentTool(int tool);
-
-   //These interrogate the state of the buttons or controls.
-   int GetCurrentTool() const;
-   bool IsDown(int tool) const;
-   int GetDownTool();
+   void OnToolChanged(ProjectSettingsEvent);
+   void DoToolChanged();
 
    void Populate() override;
    void Repaint(wxDC * WXUNUSED(dc)) override {};
@@ -62,10 +60,10 @@ class ToolsToolBar final : public ToolBar {
    void Create(wxWindow * parent) override;
    void RegenerateTooltips() override;
    wxImage *MakeToolImage(wxImage *tool, wxImage *mask, int style);
-   static AButton *MakeTool(
-      ToolsToolBar *pBar, teBmps eTool, int id, const TranslatableString &label);
 
-   enum { numTools = 6 };
+   enum { numTools = 4 };
+
+   Observer::Subscription mSubscription;
    AButton *mTool[numTools];
    wxGridSizer *mToolSizer;
    int mCurrentTool;

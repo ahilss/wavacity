@@ -17,9 +17,8 @@
 
 **********************************************************************/
 
-#include "Wavacity.h"
 
-#include <stdio.h>
+
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -27,39 +26,29 @@
 #include <initializer_list>
 #endif
 
-
+#include <rapidjson/document.h>
+#include <rapidjson/writer.h>
 
 #include <wx/wx.h>
 #include <wx/bitmap.h>
 #include <wx/filefn.h>
-#include <wx/image.h>
 #include <wx/ffile.h>
 #include <wx/filename.h>
 #include <wx/textfile.h>
 #include <wx/thread.h>
 #include <wx/tooltip.h>
 
-#include "wavacity/Types.h"
+#include "Identifier.h"
 
 #include "AColor.h"
-#include "AudioIO.h"
 #include "Diags.h"
 #include "Envelope.h"
 #include "FFT.h"
-#include "FileFormats.h"
 #include "ImageManipulation.h"
-#include "LabelTrack.h"
 #include "Mix.h"
-#include "NoteTrack.h"
 #include "Prefs.h"
-#include "Project.h"
-#include "Sequence.h"
-#include "TimeTrack.h"
 #include "UndoManager.h"
-#include "WaveTrack.h"
 #include "widgets/ASlider.h"
-#include "widgets/ProgressDialog.h"
-#include "widgets/Ruler.h"
 
 // PRL:  These lines allow you to remove Project.h above.
 // They must be included before the definition of macro NEW below.

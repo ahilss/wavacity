@@ -21,10 +21,10 @@
       
 **********************************************************************/
 
-#include "../../Wavacity.h"
+
 #include "VSTControlOSX.h"
 
-#include "../../MemoryX.h"
+#include <memory>
 
 @interface VSTView : NSView
 {
@@ -72,16 +72,21 @@ VSTControl::~VSTControl()
 
 void VSTControl::Close()
 {
+   auto &resource =
 #if !defined(_LP64)
-   if (mWindowRef)
-   {
-      mLink->callDispatcher(effEditClose, 0, 0, mWindowRef, 0.0);
-      mWindowRef = 0;
-   }
+       mWindowRef
+#else
+       mVSTView
 #endif
+   ;
+   if (resource)
+   {
+      mLink->callDispatcher(effEditClose, 0, 0, resource, 0.0);
+      resource = nullptr;
+   }
 }
 
-bool VSTControl::Create(wxWindow *parent, VSTEffectLink *link)
+bool VSTControl::Create(wxWindow *parent, VSTLink *link)
 {
    DontCreatePeer();
    
@@ -129,11 +134,6 @@ bool VSTControl::Create(wxWindow *parent, VSTEffectLink *link)
 
 void VSTControl::CreateCocoa()
 {
-   if ((mLink->callDispatcher(effCanDo, 0, 0, (void *) "hasCockosViewAsConfig", 0.0) & 0xffff0000) != 0xbeef0000)
-   {
-      return;
-   }
-
    VstRect *rect;
 
    // Some effects like to have us get their rect before opening them.

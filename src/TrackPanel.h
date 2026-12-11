@@ -11,9 +11,7 @@
 #ifndef __WAVACITY_TRACK_PANEL__
 #define __WAVACITY_TRACK_PANEL__
 
-#include "Wavacity.h" // for USE_* macros
-#include "Experimental.h"
-
+#include <chrono>
 #include <vector>
 
 #include <wx/setup.h> // for wxUSE_* macros
@@ -25,12 +23,19 @@
 #include "SelectedRegion.h"
 
 #include "CellularPanel.h"
+#include "Observer.h"
 
 #include "commands/CommandManagerWindowClasses.h"
 
 
 class wxRect;
 
+struct AudioIOEvent;
+
+// All cells of the TrackPanel are subclasses of this
+class CommonTrackPanelCell;
+
+class Channel;
 class SpectrumAnalyst;
 class Track;
 class TrackList;
@@ -38,22 +43,16 @@ struct TrackListEvent;
 class TrackPanel;
 class TrackArtist;
 class Ruler;
-class SnapManager;
 class AdornedRulerPanel;
 class LWSlider;
 
 class TrackPanelAx;
 
-// Declared elsewhere, to reduce compilation dependencies
-class TrackPanelListener;
-
 struct TrackPanelDrawingContext;
 
 enum class UndoPush : unsigned char;
 
-enum {
-   kTimerInterval = 50, // milliseconds
-};
+static constexpr auto  kTimerInterval = std::chrono::milliseconds{50};
 
 const int DragThreshold = 3;// Anything over 3 pixels is a drag, else a click.
 
@@ -80,15 +79,14 @@ class WAVACITY_DLL_API TrackPanel final
 
    void UpdatePrefs() override;
 
-   void OnAudioIO(wxCommandEvent & evt);
+   void OnAudioIO(AudioIOEvent);
 
    void OnPaint(wxPaintEvent & event);
    void OnMouseEvent(wxMouseEvent & event);
    void OnKeyDown(wxKeyEvent & event);
 
-   void OnTrackListResizing(TrackListEvent & event);
-   void OnTrackListDeletion(wxEvent & event);
-   void OnEnsureVisible(TrackListEvent & event);
+   void OnTrackListResizing(const TrackListEvent &event);
+   void OnTrackListDeletion();
    void UpdateViewIfNoTracks(); // Call this to update mViewInfo, etc, after track(s) removal, before Refresh().
 
    double GetMostRecentXPos();
@@ -96,10 +94,10 @@ class WAVACITY_DLL_API TrackPanel final
    void OnSize( wxSizeEvent & );
    void OnIdle(wxIdleEvent & event);
    void OnTimer(wxTimerEvent& event);
-   void OnProjectSettingsChange(wxCommandEvent &event);
-   void OnTrackFocusChange( wxCommandEvent &event );
+   void OnSyncLockChange(struct SyncLockChangeMessage);
+   void OnTrackFocusChange(struct TrackFocusChangeMessage);
 
-   void OnUndoReset( wxCommandEvent &event );
+   void OnUndoReset(struct UndoRedoMessage);
 
    void Refresh
       (bool eraseBackground = true, const wxRect *rect = (const wxRect *) NULL)
@@ -113,14 +111,12 @@ class WAVACITY_DLL_API TrackPanel final
 
    void OnTrackMenu(Track *t = NULL);
 
-   void VerticalScroll( float fracPosition);
-
-   TrackPanelCell *GetFocusedCell() override;
+   std::shared_ptr<TrackPanelCell> GetFocusedCell() override;
    void SetFocusedCell() override;
 
    void UpdateVRulers();
    void UpdateVRuler(Track *t);
-   void UpdateTrackVRuler(Track *t);
+   void UpdateTrackVRuler(Track &t);
    void UpdateVRulerSize();
 
  protected:
@@ -135,9 +131,26 @@ protected:
 public:
    void MakeParentRedrawScrollbars();
 
-   // Rectangle includes track control panel, and the vertical ruler, and
-   // the proper track area of all channels, and the separators between them.
+   /*!
+    @return includes track control panel, and the vertical ruler, and
+    the proper track area of all channels, and the separators between them.
+    If target is nullptr, returns empty rectangle.
+   */
    wxRect FindTrackRect( const Track * target );
+
+   /*!
+    @return includes what's in `FindTrackRect(target)` and the focus ring
+    area around it.
+    If target is nullptr, returns empty rectangle.
+   */
+   wxRect FindFocusedTrackRect( const Track * target );
+
+   /*!
+    @return extents of the vertical rulers of one channel, top to bottom.
+    (There may be multiple sub-views, each with a ruler.)
+    If target is nullptr, returns an empty vector.
+    */
+   std::vector<wxRect> FindRulerRects(const Channel &target);
 
 protected:
    // Get the root object defining a recursive subdivision of the panel's
@@ -150,7 +163,6 @@ public:
    const TrackList * GetTracks() const { return mTracks.get(); }
    TrackList * GetTracks() { return mTracks.get(); }
    ViewInfo * GetViewInfo(){ return mViewInfo;}
-   TrackPanelListener * GetListener(){ return mListener;}
    AdornedRulerPanel * GetRuler(){ return mRuler;}
 
 protected:
@@ -160,13 +172,21 @@ public:
    // Set the object that performs catch-all event handling when the pointer
    // is not in any track or ruler or control panel.
    void SetBackgroundCell
-      (const std::shared_ptr< TrackPanelCell > &pCell);
-   std::shared_ptr< TrackPanelCell > GetBackgroundCell();
+      (const std::shared_ptr< CommonTrackPanelCell > &pCell);
+   std::shared_ptr< CommonTrackPanelCell > GetBackgroundCell();
 
 public:
 
 protected:
-   TrackPanelListener *mListener;
+   Observer::Subscription mTrackListSubscription
+      , mAudioIOSubscription
+      , mUndoSubscription
+      , mFocusChangeSubscription
+      , mRealtimeEffectManagerSubscription
+      , mSyncLockSubscription
+      , mProjectRulerInvalidatedSubscription
+      , mSelectionSubscription
+   ;
 
    std::shared_ptr<TrackList> mTracks;
 
@@ -194,6 +214,9 @@ protected:
 
    bool mRefreshBacking;
 
+   bool mIsPanning;
+   int mLastPanX;
+
 
 protected:
 
@@ -201,7 +224,7 @@ protected:
 
  protected:
 
-   std::shared_ptr<TrackPanelCell> mpBackground;
+   std::shared_ptr<CommonTrackPanelCell> mpBackground;
 
    DECLARE_EVENT_TABLE()
 
@@ -210,16 +233,6 @@ protected:
        unsigned refreshResult) override;
 
    void UpdateStatusMessage( const TranslatableString &status ) override;
-};
-
-// A predicate class
-struct IsVisibleTrack
-{
-   IsVisibleTrack(WavacityProject *project);
-
-   bool operator () (const Track *pTrack) const;
-
-   wxRect mPanelRect;
 };
 
 #endif

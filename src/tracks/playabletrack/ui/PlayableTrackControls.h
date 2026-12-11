@@ -16,15 +16,20 @@
 class wxRect;
 class Track;
 
-class PlayableTrackControls /* not final */ : public CommonTrackControls
+class WAVACITY_DLL_API PlayableTrackControls /* not final */
+   : public CommonTrackControls
 {
 public:
    // To help subclasses define GetTCPLines
-   static const TCPLines& StaticTCPLines();
+   static const TCPLines& StaticNoteTCPLines();
+   static const TCPLines& StaticWaveTCPLines();
 
    static void GetMuteSoloRect(
-      const wxRect & rect, wxRect & dest, bool solo, bool bHasSoloButton,
+      const wxRect & rect, wxRect & dest, bool solo,
       const Track *pTrack);
+
+   static void GetEffectsButtonRect(
+      const wxRect & rect, wxRect & dest, const Track *pTrack);
 
    using CommonTrackControls::CommonTrackControls;
 };

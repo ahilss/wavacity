@@ -2,7 +2,7 @@
 
    Audacity: A Digital Audio Editor
    Audacity(R) is copyright (c) 1999-2008 Audacity Team.
-   License: GPL v2.  See License.txt.
+   License: GPL v2 or later.  See License.txt.
 
    Dependencies.cpp
 
@@ -23,13 +23,13 @@
 
 \class AliasedFile
 \brief An audio file that is referenced (pointed into) directly from
-an Wavacity .aup file rather than Wavacity having its own copies of the
+a Wavacity .aup file rather than Wavacity having its own copies of the
 data.
 
 *//*****************************************************************//**
 
 \class DependencyDialog
-\brief DependencyDialog shows dependencies of an WavacityProject on 
+\brief DependencyDialog shows dependencies of a WavacityProject on
 AliasedFile s.
 
 *//********************************************************************/
@@ -37,9 +37,7 @@ AliasedFile s.
 #include "Wavacity.h"
 #include "Dependencies.h"
 
-#include <wx/button.h>
 #include <wx/defs.h>
-#include <wx/dialog.h>
 #include <wx/filename.h>
 #include <wx/listctrl.h>
 #include <wx/menu.h>
@@ -87,7 +85,7 @@ static void GetAllSeqBlocks(WavacityProject *project,
    }
 }
 
-// Given an Wavacity project and a hash mapping aliased block
+// Given a Wavacity project and a hash mapping aliased block
 // files to un-aliased block files, walk through all of the
 // tracks and replace each aliased block file with its replacement.
 // Note that this code respects reference-counting and thus the

@@ -9,7 +9,7 @@
 #ifndef __WAVACITY_WIDGETS_KEYVIEW__
 #define __WAVACITY_WIDGETS_KEYVIEW__
 
-#include "../Wavacity.h"
+
 #include "wavacity/Types.h"
 
 #include <vector>
@@ -17,7 +17,7 @@
 #include <wx/defs.h>
 #include <wx/vlbox.h> // to inherit wxVListBox
 
-#include "../commands/Keyboard.h"
+#include "Keyboard.h"
 
 // Class holding all information about a node.  Rather than a real tree
 // we store these in an array and simulate a tree.

@@ -31,9 +31,9 @@ class WavacityProject;
 class BatchEvalCommandType final : public OldStyleCommandType
 {
 public:
-   ComponentInterfaceSymbol BuildName() override;
+   ComponentInterfaceSymbol BuildName() const override;
    void BuildSignature(CommandSignature &signature) override;
-   OldStyleCommandPointer Create( WavacityProject *project,
+   OldStyleCommandPointer Create( WavacityProject &project,
       std::unique_ptr<CommandOutputTargets> &&target) override;
 };
 

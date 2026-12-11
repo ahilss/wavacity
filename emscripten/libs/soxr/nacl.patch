@@ -1,0 +1,607 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ee48f6c..3fc8f1c 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -146,7 +146,8 @@ check_function_exists (lrint HAVE_LRINT)
+ check_include_files (fenv.h HAVE_FENV_H)
+ check_include_files (stdbool.h HAVE_STDBOOL_H)
+ check_include_files (stdint.h HAVE_STDINT_H)
+-test_big_endian (HAVE_BIGENDIAN)
++#test_big_endian (HAVE_BIGENDIAN)
++set (HAVE_BIGENDIAN 0)
+ 
+ 
+ 
+diff --git a/src/control_block.h b/src/control_block.h
+new file mode 100644
+index 0000000..3cd7d5d
+--- /dev/null
++++ b/src/control_block.h
+@@ -0,0 +1,19 @@
++#if !defined soxr_control_block_included
++#define soxr_control_block_included
++
++struct control_block_t {
++  void * (* input)(void *, void *, size_t);
++  void (* process)(void *, size_t);
++  void const * (* output)(void *, void *, size_t *);
++  void (* flush)(void *);
++  void (* close)(void *);
++  double (* delay)(void *);
++  void (* sizes)(size_t *, size_t *);
++  char const * (* create)(void *, void *, double, void *, void *, double);
++  void (* set_io_ratio)(void *, double, size_t);
++  char const * (* id)(void);
++};
++
++typedef struct control_block_t control_block_t;
++
++#endif
+diff --git a/src/cr-core.c b/src/cr-core.c
+index 159a5d9..75c2f50 100644
+--- a/src/cr-core.c
++++ b/src/cr-core.c
+@@ -8,6 +8,7 @@
+ #include <string.h>
+ #include <stdlib.h>
+ 
++#include "control_block.h"
+ #include "filter.h"
+ 
+ #if defined SOXR_LIB
+@@ -39,7 +40,7 @@
+     #endif
+   #endif
+ 
+-  extern fn_t RDFT_CB[];
++  extern rdft_cb_table RDFT_CB;
+ #else
+   #define RDFT_CB 0
+ #endif
+@@ -278,7 +279,7 @@ static cr_core_t const cr_core = {
+   half_firs, array_length(half_firs),
+   0, 0,
+   cubic_stage_fn,
+-  poly_firs, RDFT_CB
++  poly_firs, &RDFT_CB
+ };
+ 
+ 
+@@ -298,17 +299,25 @@ static char const * rate_create(void * channel, void * shared, double io_ratio,
+ 
+ static char const * id(void) {return CORE_STR;}
+ 
+-fn_t RATE_CB[] = {
+-  (fn_t)_soxr_input,
+-  (fn_t)_soxr_process,
+-  (fn_t)_soxr_output,
+-  (fn_t)_soxr_flush,
+-  (fn_t)_soxr_close,
+-  (fn_t)_soxr_delay,
+-  (fn_t)_soxr_sizes,
+-  (fn_t)rate_create,
+-  (fn_t)0,
+-  (fn_t)id,
++static void * control_block_input(void * a, void * b, size_t c) {return _soxr_input(a, b, c); }
++static void control_block_process(void * a, size_t b) {_soxr_process(a, b);}
++static void const * control_block_output(void * a, void * b, size_t * c) {return _soxr_output(a, b, c);}
++static void control_block_flush(void *a) {_soxr_flush(a);}
++static void control_block_close(void *a) {_soxr_close(a);}
++static double control_block_delay(void *a) {return _soxr_delay(a);}
++static char const * control_block_create(void * a, void * b, double c, void * d, void * e, double f) {return rate_create(a, b, c, d, e, f);}
++
++control_block_t RATE_CB = {
++  control_block_input,
++  control_block_process,
++  control_block_output,
++  control_block_flush,
++  control_block_close,
++  control_block_delay,
++  _soxr_sizes,
++  control_block_create,
++  0,
++  id,
+ };
+ 
+ #endif
+diff --git a/src/cr.c b/src/cr.c
+index 4122db3..4658c52 100644
+--- a/src/cr.c
++++ b/src/cr.c
+@@ -7,6 +7,7 @@
+ #include <assert.h>
+ #include <string.h>
+ #include <stdlib.h>
++#include <stdio.h>
+ 
+ #include "filter.h"
+ 
+@@ -74,7 +75,8 @@ static void dft_stage_fn(stage_t * p, fifo_t * output_fifo)
+   int const overlap = f->num_taps - 1;
+ 
+   if (p->at.integer + p->L * num_in >= f->dft_length) {
+-    fn_t const * const RDFT_CB = p->rdft_cb;
++
++    rdft_cb_table const * const RDFT_CB = p->rdft_cb;
+     size_t const sizeof_real = sizeof(char) << LOG2_SIZEOF_REAL(p->core_flags);
+     div_t divd = div(f->dft_length - overlap - p->at.integer + p->L - 1, p->L);
+     real const * input = fifo_read_ptr(&p->fifo);
+@@ -120,12 +122,15 @@ static void dft_stage_fn(stage_t * p, fifo_t * output_fifo)
+           dft_out[i + 1] = 0;
+         #undef dft_out
+       }
+-      if (p->step.integer > 0)
++
++      if (p->step.integer > 0) {
+         rdft_reorder_back(f->dft_length, f->dft_backward_setup, dft_out, p->dft_scratch);
++      }
+     } else {
+       if (p->L == 1)
+         memcpy(dft_out, input, (size_t)f->dft_length * sizeof_real);
+       else {
++
+         memset(dft_out, 0, (size_t)f->dft_length * sizeof_real);
+         if (IS_FLOAT32)
+           for (j = 0, i = p->at.integer; i < f->dft_length; ++j, i += p->L)
+@@ -168,7 +173,7 @@ static void dft_stage_fn(stage_t * p, fifo_t * output_fifo)
+         memcpy(output, dft_out, (size_t)(f->dft_length >> m) * sizeof_real);
+       fifo_trim_by(output_fifo, (((1 << m) - 1) * f->dft_length + overlap) >>m);
+     }
+-    (void)RDFT_CB;
++    (rdft_cb_table const *)RDFT_CB;
+   }
+   p->input_size = (f->dft_length - p->at.integer + p->L - 1) / p->L;
+ }
+@@ -185,7 +190,7 @@ static void dft_stage_init(
+     unsigned instance, double Fp, double Fs, double Fn, double att,
+     double phase_response, stage_t * p, int L, int M, double * multiplier,
+     unsigned min_dft_size, unsigned large_dft_size, core_flags_t core_flags,
+-    fn_t const * RDFT_CB)
++    rdft_cb_table const * rdft_table)
+ {
+   dft_filter_t * f = &p->shared->dft_filter[instance];
+   int num_taps = 0, dft_length = f->dft_length, i, offset;
+@@ -201,9 +206,9 @@ static void dft_stage_init(
+     else f->post_peak = num_taps / 2;
+ 
+     dft_length = set_dft_length(num_taps, (int)min_dft_size, (int)large_dft_size);
+-    f->coefs = rdft_calloc((size_t)dft_length, sizeof_real);
++    f->coefs = rdft_table->calloc((size_t)dft_length, sizeof_real);
+     offset = dft_length - num_taps + 1;
+-    m = (1. / dft_length) * rdft_multiplier() * L * *multiplier;
++    m = (1. / dft_length) * rdft_table->multiplier() * L * *multiplier;
+     if (IS_FLOAT32) for (i = 0; i < num_taps; ++i)
+         ((float *)f->coefs)[(i + offset) & (dft_length - 1)] =(float)(h[i] * m);
+     else if (WITH_FLOAT64) for (i = 0; i < num_taps; ++i)
+@@ -211,22 +216,21 @@ static void dft_stage_init(
+     free(h);
+   }
+ 
+-  if (rdft_flags() & RDFT_IS_SIMD)
+-    p->dft_out = rdft_malloc(sizeof_real * (size_t)dft_length);
+-  if (rdft_flags() & RDFT_NEEDS_SCRATCH)
+-    p->dft_scratch = rdft_malloc(2 * sizeof_real * (size_t)dft_length);
+-
++  if (rdft_table->flags() & RDFT_IS_SIMD)
++    p->dft_out = rdft_table->malloc(sizeof_real * (size_t)dft_length);
++  if (rdft_table->flags() & RDFT_NEEDS_SCRATCH)
++    p->dft_scratch = rdft_table->malloc(2 * sizeof_real * (size_t)dft_length);
+   if (!f->dft_length) {
+-    void * coef_setup = rdft_forward_setup(dft_length);
++    void * coef_setup = rdft_table->forward_setup(dft_length);
+     int Lp = lsx_is_power_of_2(L)? L : 1;
+     int Mp = f_domain_m? M : 1;
+-    f->dft_forward_setup = rdft_forward_setup(dft_length / Lp);
+-    f->dft_backward_setup = rdft_backward_setup(dft_length / Mp);
++    f->dft_forward_setup = rdft_table->forward_setup(dft_length / Lp);
++    f->dft_backward_setup = rdft_table->backward_setup(dft_length / Mp);
+     if (Mp == 1)
+-      rdft_forward(dft_length, coef_setup, f->coefs, p->dft_scratch);
++      rdft_table->forward(dft_length, coef_setup, f->coefs, p->dft_scratch);
+     else
+-      rdft_oforward(dft_length, coef_setup, f->coefs, p->dft_scratch);
+-    rdft_delete_setup(coef_setup);
++      rdft_table->oforward(dft_length, coef_setup, f->coefs, p->dft_scratch);
++    rdft_table->delete_setup(coef_setup);
+     f->num_taps = num_taps;
+     f->dft_length = dft_length;
+     lsx_debug("fir_len=%i dft_length=%i Fp=%g Fs=%g Fn=%g att=%g %i/%i",
+@@ -235,7 +239,7 @@ static void dft_stage_init(
+   *multiplier = 1;
+   p->out_in_ratio = (double)L / M;
+   p->core_flags = core_flags;
+-  p->rdft_cb = RDFT_CB;
++  p->rdft_cb = rdft_table;
+   p->fn = dft_stage_fn;
+   p->preload = f->post_peak / L;
+   p->at.integer = f->post_peak % L;
+@@ -549,7 +553,7 @@ STATIC void _soxr_flush(rate_t * p)
+ STATIC void _soxr_close(rate_t * p)
+ {
+   if (p->stages) {
+-    fn_t const * const RDFT_CB = p->core->rdft_cb;
++    rdft_cb_table const * const RDFT_CB = p->core->rdft_cb;
+     rate_shared_t * shared = p->stages[0].shared;
+     int i;
+ 
+@@ -570,7 +574,7 @@ STATIC void _soxr_close(rate_t * p)
+       memset(shared, 0, sizeof(*shared));
+     }
+     free(p->stages);
+-    (void)RDFT_CB;
++    (rdft_cb_table const *)RDFT_CB;
+   }
+ }
+ 
+diff --git a/src/cr.h b/src/cr.h
+index d6e8637..b21a97c 100644
+--- a/src/cr.h
++++ b/src/cr.h
+@@ -104,7 +104,7 @@ typedef struct stage {
+   bool       is_input;
+ 
+   /* For a stage with variable (run-time generated) filter coefs: */
+-  fn_t const * rdft_cb;
++  rdft_cb_table const * rdft_cb;
+   rate_shared_t * shared;
+   unsigned   dft_filter_num; /* Which, if any, of the 2 DFT filters to use */
+   real       * dft_scratch;
+@@ -140,7 +140,7 @@ typedef struct {
+   size_t doub_firs_len;
+   stage_fn_t cubic_stage_fn;
+   poly_fir_t const * poly_firs;
+-  fn_t * rdft_cb;
++  rdft_cb_table * rdft_cb;
+ } cr_core_t;
+ 
+ typedef struct rate rate_t;
+diff --git a/src/fft4g32.c b/src/fft4g32.c
+index 7a31ba4..cb4ada9 100644
+--- a/src/fft4g32.c
++++ b/src/fft4g32.c
+@@ -9,28 +9,40 @@
+ 
+ #if WITH_CR32
+ #include "rdft_t.h"
+-static void * null(void) {return 0;}
+-static void forward (int length, void * setup, double * H) {lsx_safe_rdft_f(length,  1, H); (void)setup;}
+-static void backward(int length, void * setup, double * H) {lsx_safe_rdft_f(length, -1, H); (void)setup;}
++static void * null(int u1) {(void)u1; return 0;}
++static void forward (int length, void * setup, void * H, void * scratch) {lsx_safe_rdft_f(length,  1, H); (void)setup; (void)scratch;}
++static void backward(int length, void * setup, void * H, void * scratch) {lsx_safe_rdft_f(length, -1, H); (void)setup; (void)scratch;}
+ static int multiplier(void) {return 2;}
+-static void nothing(void) {}
++static void nothing(void *u1) {(void)u1;}
++static void nothing2(int u1, void *u2, void *u3, void *u4) {(void)u1; (void)u2; (void)u3; (void)u4;}
++
++static void convolve(int length, void *setup, void *data, const void *filter)
++{
++  _soxr_ordered_convolve_f(length, setup, data, filter);
++}
++
++static void convolve_portion(int length, void *data, const void *filter)
++{
++  _soxr_ordered_partial_convolve_f(length, data, filter);
++}
+ static int flags(void) {return 0;}
+ 
+-fn_t _soxr_rdft32_cb[] = {
+-  (fn_t)null,
+-  (fn_t)null,
+-  (fn_t)nothing,
+-  (fn_t)forward,
+-  (fn_t)forward,
+-  (fn_t)backward,
+-  (fn_t)backward,
+-  (fn_t)_soxr_ordered_convolve_f,
+-  (fn_t)_soxr_ordered_partial_convolve_f,
+-  (fn_t)multiplier,
+-  (fn_t)nothing,
+-  (fn_t)malloc,
+-  (fn_t)calloc,
+-  (fn_t)free,
+-  (fn_t)flags,
++rdft_cb_table _soxr_rdft32_cb = {
++  null,
++  null,
++  nothing,
++  forward,
++  forward,
++  backward,
++  backward,
++  convolve,
++  convolve_portion,
++  multiplier,
++  nothing2,
++  malloc,
++  calloc,
++  free,
++  flags,
+ };
++
+ #endif
+diff --git a/src/fft4g64.c b/src/fft4g64.c
+index 0018516..8256968 100644
+--- a/src/fft4g64.c
++++ b/src/fft4g64.c
+@@ -4,32 +4,35 @@
+ #include <stdlib.h>
+ #include "filter.h"
+ #include "fft4g.c"
++#include "rdft_t.h"
+ #include "soxr-config.h"
+ 
+ #if WITH_CR64
+-static void * null(void) {return 0;}
+-static void nothing(void) {}
+-static void forward (int length, void * setup, double * H) {lsx_safe_rdft(length,  1, H); (void)setup;}
+-static void backward(int length, void * setup, double * H) {lsx_safe_rdft(length, -1, H); (void)setup;}
++static void * null(int u1) {(void)u1; return 0;}
++static void nothing(void * u1) {(void)u1;}
++static void forward (int length, void * setup, void * H, void * scratch) {lsx_safe_rdft(length,  1, H); (void)setup; (void) scratch;}
++static void backward(int length, void * setup, void * H, void * scratch) {lsx_safe_rdft(length, -1, H); (void)setup; (void) scratch;}
++static void convolve(int n, void * u1, void * a, const void * b) {_soxr_ordered_convolve(n, u1, a, b);}
++static void convolve_portion(int n, void * a, const void * b) {_soxr_ordered_partial_convolve(n, a, b);}
++static void reorder_back(int n, void * u1, void * u2, void * u3) {(void)n; (void)u1; (void)u2; (void)u3;}
+ static int multiplier(void) {return 2;}
+ static int flags(void) {return 0;}
+ 
+-typedef void (* fn_t)(void);
+-fn_t _soxr_rdft64_cb[] = {
+-  (fn_t)null,
+-  (fn_t)null,
+-  (fn_t)nothing,
+-  (fn_t)forward,
+-  (fn_t)forward,
+-  (fn_t)backward,
+-  (fn_t)backward,
+-  (fn_t)_soxr_ordered_convolve,
+-  (fn_t)_soxr_ordered_partial_convolve,
+-  (fn_t)multiplier,
+-  (fn_t)nothing,
+-  (fn_t)malloc,
+-  (fn_t)calloc,
+-  (fn_t)free,
+-  (fn_t)flags,
+-};
++rdft_cb_table _soxr_rdft64_cb[] = {{
++  null,
++  null,
++  nothing,
++  forward,
++  forward,
++  backward,
++  backward,
++  convolve,
++  convolve_portion,
++  multiplier,
++  reorder_back,
++  malloc,
++  calloc,
++  free,
++  flags,
++}};
+ #endif
+diff --git a/src/pffft32.c b/src/pffft32.c
+index f480809..c4c8e0a 100644
+--- a/src/pffft32.c
++++ b/src/pffft32.c
+@@ -20,20 +20,20 @@ static void convolve(int length, void * setup, float * H, float const * with) {
+ static int multiplier(void) {return 1;}
+ static int flags(void) {return RDFT_NEEDS_SCRATCH;}
+ 
+-fn_t _soxr_rdft32_cb[] = {
+-  (fn_t)setup,
+-  (fn_t)setup,
+-  (fn_t)delete_setup,
+-  (fn_t)forward,
+-  (fn_t)oforward,
+-  (fn_t)backward,
+-  (fn_t)obackward,
+-  (fn_t)convolve,
+-  (fn_t)_soxr_ordered_partial_convolve_f,
+-  (fn_t)multiplier,
+-  (fn_t)pffft_reorder_back,
+-  (fn_t)malloc,
+-  (fn_t)calloc,
+-  (fn_t)free,
+-  (fn_t)flags,
++rdft_cb_table _soxr_rdft32_cb = {
++  setup,
++  setup,
++  delete_setup,
++  forward,
++  oforward,
++  backward,
++  obackward,
++  convolve,
++  _soxr_ordered_partial_convolve_f,
++  multiplier,
++  pffft_reorder_back,
++  malloc,
++  calloc,
++  free,
++  flags,
+ };
+diff --git a/src/rdft_t.h b/src/rdft_t.h
+index 293d9c3..14511b2 100644
+--- a/src/rdft_t.h
++++ b/src/rdft_t.h
+@@ -3,22 +3,43 @@
+ 
+ typedef void (* fn_t)(void);
+ 
+-#define rdft_forward_setup    (*(void * (*)(int))RDFT_CB[0])
+-#define rdft_backward_setup   (*(void * (*)(int))RDFT_CB[1])
+-#define rdft_delete_setup     (*(void (*)(void *))RDFT_CB[2])
+-#define rdft_forward          (*(void (*)(int, void *, void *, void *))RDFT_CB[3])
+-#define rdft_oforward         (*(void (*)(int, void *, void *, void *))RDFT_CB[4])
+-#define rdft_backward         (*(void (*)(int, void *, void *, void *))RDFT_CB[5])
+-#define rdft_obackward        (*(void (*)(int, void *, void *, void *))RDFT_CB[6])
+-#define rdft_convolve         (*(void (*)(int, void *, void *, void const *))RDFT_CB[7])
+-#define rdft_convolve_portion (*(void (*)(int, void *, void const *))RDFT_CB[8])
+-#define rdft_multiplier       (*(int (*)(void))RDFT_CB[9])
+-#define rdft_reorder_back     (*(void (*)(int, void *, void *, void *))RDFT_CB[10])
+-#define rdft_malloc           (*(void * (*)(size_t))RDFT_CB[11])
+-#define rdft_calloc           (*(void * (*)(size_t, size_t))RDFT_CB[12])
+-#define rdft_free             (*(void (*)(void *))RDFT_CB[13])
+-#define rdft_flags            (*(int (*)(void))RDFT_CB[14])
++struct rdft_cb_table {
++  void * (* forward_setup)(int);
++  void * (* backward_setup)(int);
++  void (* delete_setup)(void *);
++  void (* forward)(int, void *, void *, void *);
++  void (* oforward)(int, void *, void *, void *);
++  void (* backward)(int, void *, void *, void *);
++  void (* obackward)(int, void *, void *, void *);
++  void (* convolve)(int, void *, void *, void const *);
++  void (* convolve_portion)(int, void *, void const *);
++  int (* multiplier)(void);
++  void (* reorder_back)(int, void *, void *, void *);
++  void * (* malloc)(size_t);
++  void * (* calloc)(size_t, size_t);
++  void (* free)(void *);
++  int (* flags)(void);
++};
++
++typedef struct rdft_cb_table rdft_cb_table;
++
++#define rdft_forward_setup    RDFT_CB->forward_setup
++#define rdft_backward_setup   RDFT_CB->backward_setup
++#define rdft_delete_setup     RDFT_CB->delete_setup
++#define rdft_forward          RDFT_CB->forward
++#define rdft_oforward         RDFT_CB->oforward
++#define rdft_backward         RDFT_CB->backward
++#define rdft_obackward        RDFT_CB->obackward
++#define rdft_convolve         RDFT_CB->convolve
++#define rdft_convolve_portion RDFT_CB->convolve_portion
++#define rdft_multiplier       RDFT_CB->multiplier
++#define rdft_reorder_back     RDFT_CB->reorder_back
++#define rdft_malloc           RDFT_CB->malloc
++#define rdft_calloc           RDFT_CB->calloc
++#define rdft_free             RDFT_CB->free
++#define rdft_flags            RDFT_CB->flags
+ 
+ /* Flag templates: */
+ #define RDFT_IS_SIMD       1
+ #define RDFT_NEEDS_SCRATCH 2
++
+diff --git a/src/soxr.c b/src/soxr.c
+index c2861ac..ddf361a 100644
+--- a/src/soxr.c
++++ b/src/soxr.c
+@@ -7,6 +7,7 @@
+ #include <time.h>
+ 
+ #include "soxr.h"
++#include "control_block.h"
+ #include "data-io.h"
+ #include "internal.h"
+ 
+@@ -45,19 +46,17 @@ char const * soxr_version(void)
+ 
+ 
+ typedef void sample_t; /* float or double */
+-typedef void (* fn_t)(void);
+-typedef fn_t control_block_t[10];
+-
+-#define resampler_input        (*(sample_t * (*)(void *, sample_t * samples, size_t   n))p->control_block[0])
+-#define resampler_process      (*(void (*)(void *, size_t))p->control_block[1])
+-#define resampler_output       (*(sample_t const * (*)(void *, sample_t * samples, size_t * n))p->control_block[2])
+-#define resampler_flush        (*(void (*)(void *))p->control_block[3])
+-#define resampler_close        (*(void (*)(void *))p->control_block[4])
+-#define resampler_delay        (*(double (*)(void *))p->control_block[5])
+-#define resampler_sizes        (*(void (*)(size_t * shared, size_t * channel))p->control_block[6])
+-#define resampler_create       (*(char const * (*)(void * channel, void * shared, double io_ratio, soxr_quality_spec_t * q_spec, soxr_runtime_spec_t * r_spec, double scale))p->control_block[7])
+-#define resampler_set_io_ratio (*(void (*)(void *, double io_ratio, size_t len))p->control_block[8])
+-#define resampler_id           (*(char const * (*)(void))p->control_block[9])
++
++#define resampler_input        p->control_block.input
++#define resampler_process      p->control_block.process
++#define resampler_output       p->control_block.output
++#define resampler_flush        p->control_block.flush
++#define resampler_close        p->control_block.close
++#define resampler_delay        p->control_block.delay
++#define resampler_sizes        p->control_block.sizes
++#define resampler_create       p->control_block.create
++#define resampler_set_io_ratio p->control_block.set_io_ratio
++#define resampler_id           p->control_block.id
+ 
+ typedef void * resampler_t; /* For one channel. */
+ typedef void * resampler_shared_t; /* Between channels. */
+@@ -465,7 +464,7 @@ soxr_t soxr_create(
+           &_soxr_rate64_cb;
+     }
+ #endif
+-    memcpy(&p->control_block, control_block, sizeof(p->control_block));
++    p->control_block = *control_block;
+ 
+     if (p->num_channels && io_ratio!=0)
+       error = soxr_set_io_ratio(p, io_ratio, 0);
+@@ -579,7 +578,7 @@ soxr_error_t soxr_set_io_ratio(soxr_t p, double io_ratio, size_t slew_len)
+     p->io_ratio = io_ratio;
+     return initialise(p);
+   }
+-  if (p->control_block[8]) {
++  if (resampler_set_io_ratio) {
+     for (i = 0; !error && i < p->num_channels; ++i)
+       resampler_set_io_ratio(p->resamplers[i], io_ratio, slew_len);
+     return error;
+@@ -610,7 +609,7 @@ soxr_error_t soxr_clear(soxr_t p) /* TODO: this, properly. */
+     p->io_spec = tmp.io_spec;
+     p->num_channels = tmp.num_channels;
+     p->input_fn_state = tmp.input_fn_state;
+-    memcpy(p->control_block, tmp.control_block, sizeof(p->control_block));
++    p->control_block = tmp.control_block;
+     p->deinterleave = tmp.deinterleave;
+     p->interleave = tmp.interleave;
+     return (p->q_spec.flags & RESET_ON_CLEAR)?
+diff --git a/src/vr32.c b/src/vr32.c
+index 8b1a259..36edbd7 100644
+--- a/src/vr32.c
++++ b/src/vr32.c
+@@ -7,6 +7,7 @@
+ #include "math-wrap.h"
+ #include <string.h>
+ #include <stdlib.h>
++#include "control_block.h"
+ #include "internal.h"
+ #define FIFO_SIZE_T int
+ #define FIFO_MIN 0x8000
+@@ -636,16 +637,24 @@ static char const * vr_id(void)
+   return "vr32";
+ }
+ 
+-typedef void (* fn_t)(void);
+-fn_t _soxr_vr32_cb[] = {
+-  (fn_t)vr_input,
+-  (fn_t)vr_process,
+-  (fn_t)vr_output,
+-  (fn_t)vr_flush,
+-  (fn_t)vr_close,
+-  (fn_t)vr_delay,
+-  (fn_t)vr_sizes,
+-  (fn_t)vr_create,
+-  (fn_t)vr_set_io_ratio,
+-  (fn_t)vr_id,
++static void * control_block_input(void * a, void * b, size_t c) {return vr_input(a, b, c); }
++static void control_block_process(void * a, size_t b) {vr_process((rate_t*)a, (int)b);}
++static void const * control_block_output(void * a, void * b, size_t * c) {return vr_output(a, b, c);}
++static void control_block_flush(void *a) {vr_flush(a);}
++static void control_block_close(void *a) {vr_close(a);}
++static double control_block_delay(void *a) {return vr_delay(a);}
++static char const * control_block_create(void * a, void * b, double c, void * d, void * e, double f) {return vr_create(a, b, c, d, e, f);}
++static void control_block_set_io_ratio(void * a, double b, size_t c) {vr_set_io_ratio(a, b, c);}
++
++control_block_t _soxr_vr32_cb = {
++  control_block_input,
++  control_block_process,
++  control_block_output,
++  control_block_flush,
++  control_block_close,
++  control_block_delay,
++  vr_sizes,
++  control_block_create,
++  control_block_set_io_ratio,
++  vr_id,
+ };

@@ -24,7 +24,7 @@
 // wxImage copies cheaply with reference counting
 using ImageArray = std::vector<wxImage>;
 
-class ImageRoll
+class WAVACITY_DLL_API ImageRoll
 {
  public:
    enum RollType {
@@ -38,6 +38,9 @@ class ImageRoll
    ImageRoll();
    ImageRoll(const wxImage &src);
    ImageRoll(RollType type, const wxImage &src, wxColour magicColor);
+   ImageRoll(const ImageRoll&);
+   ImageRoll &operator =(const ImageRoll&);
+   ~ImageRoll();
 
    bool Ok() const;
 
@@ -64,34 +67,6 @@ class ImageRoll
    std::vector<wxBitmap>  mPieces;
    wxSize       mMinSize;
    wxSize       mMaxSize;
-};
-
-// A very simple class that just display an ImageRoll that doesn't
-// do anything
-class ImageRollPanel final : public wxPanelWrapper
-{
- public:
-   DECLARE_DYNAMIC_CLASS(ImageRollPanel)
-
-   ImageRollPanel(wxWindow *parent,
-                  wxWindowID id,
-                  //ImageRoll &imgRoll,
-                  const wxPoint& pos = wxDefaultPosition,
-                  const wxSize& size = wxDefaultSize,
-                  long style = wxTAB_TRAVERSAL);
-
-   void SetLogicalFunction(int /*wxRasterOperationMode*/ func);
-
-   void OnPaint(wxPaintEvent &evt);
-   void OnSize(wxSizeEvent &evt);
-
- protected:
-   //ImageRoll mImageRoll;
-
-   int /*wxRasterOperationMode*/ mLogicalFunction;
-
-   DECLARE_EVENT_TABLE()
-
 };
 
 #endif // __WAVACITY_IMAGE_ROLL__

@@ -25,9 +25,13 @@ struct WAVACITY_DLL_API NonKeystrokeInterceptingWindow
  \brief Top-level windows that do redirect keystrokes to the associated
  project's CommandManager inherit this class.
 */
-struct TopLevelKeystrokeHandlingWindow
+struct WAVACITY_DLL_API TopLevelKeystrokeHandlingWindow
 {
    virtual ~TopLevelKeystrokeHandlingWindow();
+
+   //!By default returns true, meaning that keystrokes
+   //!should be handled by associated CommandManager.
+   virtual bool HandleCommandKeystrokes();
 };
 
 #endif

@@ -13,9 +13,11 @@
 #ifndef __WAVACITY_TOOLDOCK__
 #define __WAVACITY_TOOLDOCK__
 
+#include <map>
 #include <vector>
 #include <wx/defs.h>
 
+#include "IteratorX.h"
 #include "ToolBar.h"
 
 class wxCommandEvent;
@@ -38,8 +40,8 @@ class GrabberEvent;
 enum
 {
    NoDockID = 0,
-   TopDockID,
-   BotDockID,
+   TopDockID = ToolBar::TopDockID,
+   BotDockID = ToolBar::BotDockID,
    DockCount = 2
 };
 
@@ -228,6 +230,7 @@ public:
    Iterator end() const { return Iterator {}; }
 
    Position Find(const ToolBar *bar) const;
+   ToolBar* FindToolBar(Identifier id) const;
 
    bool Contains(const ToolBar *bar) const
    {
@@ -296,7 +299,7 @@ public:
 
    void LoadConfig();
    void LayoutToolBars();
-   void Expose( int type, bool show );
+   void Expose( Identifier type, bool show );
    int GetOrder( ToolBar *bar );
    void Dock( ToolBar *bar, bool deflate,
               ToolBarConfiguration::Position ndx
@@ -339,7 +342,7 @@ public:
    // Configuration as modified by the constraint of the main window width
    ToolBarConfiguration mWrappedConfiguration;
 
-   ToolBar *mBars[ ToolBarCount ];
+   std::map<Identifier, ToolBar*> mBars;
 
  public:
 

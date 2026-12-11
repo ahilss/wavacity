@@ -11,7 +11,7 @@ Paul Licameli
 #ifndef __WAVACITY_TRACK_PANEL_DRAWABLE__
 #define __WAVACITY_TRACK_PANEL_DRAWABLE__
 
-#include "Wavacity.h"
+
 
 #include <wx/gdicmn.h> // for wxRect
 

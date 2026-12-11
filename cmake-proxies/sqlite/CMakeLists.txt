@@ -1,9 +1,13 @@
 
-add_library( ${TARGET} STATIC )
+if( WASM )
+   add_library( ${TARGET} STATIC )
+else()
+   add_library( ${TARGET} SHARED )
+endif()
 
 def_vars()
 
-list( APPEND SOURCES
+set( SOURCES
    PRIVATE
 
       # sqlite
@@ -12,23 +16,14 @@ list( APPEND SOURCES
       ${TARGET_ROOT}/sqlite3.h
 )
 
-list( APPEND INCLUDES
+set( INCLUDES
    PUBLIC
       ${TARGET_ROOT}
 )
 
-list( APPEND DEFINES
+set( DEFINES
+
    PRIVATE
-      #
-      # We need the dbpage table for space calculations.
-      #
-      SQLITE_ENABLE_DBPAGE_VTAB=1
-
-      # Can't be set after a WAL mode database is initialized, so change
-      # the default here to ensure all project files get the same page 
-      # size.
-      SQLITE_DEFAULT_PAGE_SIZE=65536
-
       #
       # Recommended in SQLite docs
       #
@@ -49,9 +44,42 @@ list( APPEND DEFINES
       $<$<BOOL:${HAVE_LOCALTIME_S}>:HAVE_LOCALTIME_S>
 )
 
+if( CMAKE_SYSTEM_NAME MATCHES "Windows" )
+   set(DEFINES ${DEFINES}
+      INTERFACE
+         "SQLITE_API=__declspec(dllimport)"
+      PRIVATE
+         "SQLITE_API=__declspec(dllexport)"
+   )
+else()
+   set(DEFINES ${DEFINES}
+      INTERFACE
+         "SQLITE_API=__attribute__((visibility(\"default\")))"
+   )
+endif()
+
 organize_source( "${TARGET_ROOT}" "" "${SOURCES}" )
 target_sources( ${TARGET} PRIVATE ${SOURCES} )
 target_compile_definitions( ${TARGET} PRIVATE ${DEFINES} )
 target_include_directories( ${TARGET} PRIVATE ${INCLUDES} )
 
-install( TARGETS ${TARGET} DESTINATION ${_LIBDIR} )
+set_target_properties(${TARGET} PROPERTIES POSITION_INDEPENDENT_CODE On)
+
+if( WASM )
+   install( TARGETS ${TARGET} DESTINATION ${_LIBDIR} )
+else()
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+   set( DIRECTORY_PROPERTY RUNTIME_OUTPUT_DIRECTORY )
+else ()
+   set( DIRECTORY_PROPERTY LIBRARY_OUTPUT_DIRECTORY )
+endif ()
+
+set_target_property_all( ${TARGET} ${DIRECTORY_PROPERTY} "${_DESTDIR}/${_PKGLIB}" )
+
+if( NOT CMAKE_SYSTEM_NAME MATCHES "Windows|Darwin" )
+   set_target_property_all(${TARGET} INSTALL_RPATH "$ORIGIN")
+   set_target_property_all(${TARGET} BUILD_RPATH "$ORIGIN")
+   install(TARGETS ${TARGET} DESTINATION ${_PKGLIB} )
+endif()
+
+endif()

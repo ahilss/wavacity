@@ -1,0 +1,4 @@
+NAME=portaudio
+VERSION=19.7.0-2
+URL=https://github.com/ahilss/portaudio-wasm.git@c89aa6d9d81c0c64f5af74c9ca31d4671187dc1f
+LICENSE=LICENSE.txt

@@ -13,12 +13,11 @@
 
 **********************************************************************/
 
-#include "../Wavacity.h"
+
 #include "RawAudioGuess.h"
 
-#include "../WavacityException.h"
+#include "WavacityException.h"
 
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -210,6 +209,7 @@ static void Extract(bool bits16,
 
    if( dataSizeIn < 1 )
       throw SimpleMessageBoxException{
+         ExceptionType::BadUserAction,
          XO("Bad data size. Could not import audio"),
          XO("Warning"), 
          "Error:_Importing_raw_audio"

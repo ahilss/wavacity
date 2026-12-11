@@ -6,7 +6,7 @@
 
   Created by Michael Chinen (mchinen) on 8/12/08
   Audacity(R) is copyright (c) 1999-2008 Audacity Team.
-  License: GPL v2.  See License.txt.
+  License: GPL v2 or later.  See License.txt.
 
 ******************************************************************//**
 
@@ -20,10 +20,9 @@ but it will probably work fine if you use it on a high level.
 
 *//*******************************************************************/
 
-#include "Wavacity.h"
+
 #include "Profiler.h"
 
-#include <stdio.h>
 #include <string.h>
 #include <wx/crt.h>
 

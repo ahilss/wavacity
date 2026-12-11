@@ -11,14 +11,21 @@ Paul Licameli split from Menus.cpp
 #ifndef __WAVACITY_COMMON_COMMAND_FLAGS__
 #define __WAVACITY_COMMON_COMMAND_FLAGS__
 
-#include "Wavacity.h"
 
-#include "commands/CommandFlag.h"
 
+#include "CommandFlag.h"
+
+WAVACITY_DLL_API
 bool EditableTracksSelectedPred( const WavacityProject &project );
+
+WAVACITY_DLL_API
 bool AudioIOBusyPred( const WavacityProject &project );
+
+WAVACITY_DLL_API
 bool TimeSelectedPred( const WavacityProject &project );
-extern const CommandFlagOptions &cutCopyOptions();
+
+WAVACITY_DLL_API
+const CommandFlagOptions &cutCopyOptions();
 
 extern WAVACITY_DLL_API const ReservedCommandFlag
    &AudioIONotBusyFlag(),
@@ -37,22 +44,15 @@ extern WAVACITY_DLL_API const ReservedCommandFlag
 
 extern WAVACITY_DLL_API const ReservedCommandFlag
    &LabelTracksExistFlag(),
-   &UnsavedChangesFlag(),
    &UndoAvailableFlag(),
    &RedoAvailableFlag(),
    &ZoomInAvailableFlag(),
    &ZoomOutAvailableFlag(),
-   &PlayRegionLockedFlag(),  //msmeyer
-   &PlayRegionNotLockedFlag(),  //msmeyer
    &WaveTracksExistFlag(),
-   &NoteTracksExistFlag(),  //gsw
-   &NoteTracksSelectedFlag(),  //gsw
    &IsNotSyncLockedFlag(),  //awd
    &IsSyncLockedFlag(),  //awd
    &NotMinimizedFlag(), // prl
    &PausedFlag(), // jkc
-   &PlayableTracksExistFlag(),
-   &AudioTracksSelectedFlag(),
    &NoAutoSelect() // jkc
 ;
 

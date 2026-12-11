@@ -1,0 +1,7 @@
+NAME=ffmpeg
+VERSION=2.6.1
+URL=http://ffmpeg.org/releases/ffmpeg-2.6.1.tar.bz2
+LICENSE=GPL,LGPL
+CONFLICTS=(libav)
+DEPENDS=(libvorbis)
+SHA1=dfcd13e7c3e65a59cbe4cab85718ae84da824c5b

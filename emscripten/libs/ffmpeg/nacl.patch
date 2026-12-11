@@ -1,0 +1,88 @@
+diff --git a/configure b/configure
+index e4c1c24..316e32a 100755
+--- a/configure
++++ b/configure
+@@ -4761,7 +4761,13 @@ if ! disabled network; then
+ fi
+ 
+ check_builtin atomic_cas_ptr atomic.h "void **ptr; void *oldval, *newval; atomic_cas_ptr(ptr, oldval, newval)"
+-check_builtin atomic_compare_exchange "" "int *ptr, *oldval; int newval; __atomic_compare_exchange_n(ptr, oldval, newval, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST)"
++# Check for both __atomic_compare_exchange_n and __atomic_add_fetch since
++# HAVE_ATOMIC_COMPARE_EXCHANGE should only be defined if both are present.
++# Currently PNaCl supports __atomic_compare_exchange_n but not
++# __atomic_add_fetch so testing for __atomic_compare_exchange_n was not
++# enough.
++# https://code.google.com/p/nativeclient/issues/detail?id=3941
++check_builtin atomic_compare_exchange "" "int *ptr, *oldval; int newval; __atomic_compare_exchange_n(ptr, oldval, newval, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); __atomic_add_fetch(ptr, 1, __ATOMIC_SEQ_CST)"
+ check_builtin machine_rw_barrier mbarrier.h "__machine_rw_barrier()"
+ check_builtin MemoryBarrier windows.h "MemoryBarrier()"
+ check_builtin sarestart signal.h "SA_RESTART"
+@@ -4885,7 +4891,7 @@ disabled  zlib || check_lib   zlib.h      zlibVersion -lz   || disable  zlib
+ disabled bzlib || check_lib2 bzlib.h BZ2_bzlibVersion -lbz2 || disable bzlib
+ disabled  lzma || check_lib2  lzma.h lzma_version_number -llzma || disable lzma
+ 
+-check_lib math.h sin -lm && LIBM="-lm"
++#check_lib math.h sin -lm && LIBM="-lm"
+ disabled crystalhd || check_lib libcrystalhd/libcrystalhd_if.h DtsCrystalHDVersion -lcrystalhd || disable crystalhd
+ 
+ atan2f_args=2
+diff --git a/ffmpeg.c b/ffmpeg.c
+index 6604ff0..b00c96c 100644
+--- a/ffmpeg.c
++++ b/ffmpeg.c
+@@ -3937,7 +3937,7 @@ static int transcode(void)
+ 
+ static int64_t getutime(void)
+ {
+-#if HAVE_GETRUSAGE
++#if HAVE_GETRUSAGE && !defined(__native_client__)
+     struct rusage rusage;
+ 
+     getrusage(RUSAGE_SELF, &rusage);
+@@ -3955,7 +3955,7 @@ static int64_t getutime(void)
+ 
+ static int64_t getmaxrss(void)
+ {
+-#if HAVE_GETRUSAGE && HAVE_STRUCT_RUSAGE_RU_MAXRSS
++#if HAVE_GETRUSAGE && HAVE_STRUCT_RUSAGE_RU_MAXRSS && !defined(__native_client__)
+     struct rusage rusage;
+     getrusage(RUSAGE_SELF, &rusage);
+     return (int64_t)rusage.ru_maxrss * 1024;
+diff --git a/libavutil/cpu.c b/libavutil/cpu.c
+index 53c1227..096a1ea 100644
+--- a/libavutil/cpu.c
++++ b/libavutil/cpu.c
+@@ -24,6 +24,8 @@
+ #include "opt.h"
+ #include "common.h"
+ 
++#define HAVE_SCHED_GETAFFINITY 0
++
+ #if HAVE_SCHED_GETAFFINITY
+ #ifndef _GNU_SOURCE
+ # define _GNU_SOURCE
+diff --git a/libavutil/timer.h b/libavutil/timer.h
+index 13a3c8c..bb658ab 100644
+--- a/libavutil/timer.h
++++ b/libavutil/timer.h
+@@ -46,13 +46,13 @@
+ #   include "x86/timer.h"
+ #endif
+ 
+-#if !defined(AV_READ_TIME)
+-#   if HAVE_GETHRTIME
+-#       define AV_READ_TIME gethrtime
+-#   elif HAVE_MACH_ABSOLUTE_TIME
+-#       define AV_READ_TIME mach_absolute_time
+-#   endif
+-#endif
++//#if !defined(AV_READ_TIME)
++//#   if HAVE_GETHRTIME
++//#       define AV_READ_TIME gethrtime
++//#   elif HAVE_MACH_ABSOLUTE_TIME
++//#       define AV_READ_TIME mach_absolute_time
++//#   endif
++//#endif
+ 
+ #ifndef FF_TIMER_UNITS
+ #   define FF_TIMER_UNITS "UNITS"

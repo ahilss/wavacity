@@ -8,7 +8,7 @@ def_vars()
 
 # This isn't really a target...
 
-list( APPEND PIXMAPS
+set( PIXMAPS
    ${_SRCDIR}/gnome-mime-application-x-wavacity-project.xpm
    ${_SRCDIR}/icons/16x16/wavacity16.xpm
    ${_SRCDIR}/icons/32x32/wavacity32.xpm

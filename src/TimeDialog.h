@@ -13,26 +13,26 @@
 
 #include <wx/defs.h>
 
-#include "wavacity/ComponentInterface.h" // member variable
+#include "ComponentInterface.h" // member variable
 
-#include "widgets/wxPanelWrapper.h" // to inherit
+#include "wxPanelWrapper.h" // to inherit
 
 class NumericTextCtrl;
 class ShuttleGui;
+class WavacityProject;
 
-class TimeDialog final : public wxDialogWrapper
+class WAVACITY_DLL_API TimeDialog final : public wxDialogWrapper
 {
  public:
 
    TimeDialog(wxWindow *parent,
               const TranslatableString &title,
-              const NumericFormatSymbol &format,
-              double rate,
+              const NumericFormatID &format,
+              const WavacityProject &project,
               double time,
               const TranslatableString &prompt = XO("Duration"));
 
-   void SetFormatString(const NumericFormatSymbol &formatString);
-   void SetSampleRate(double sampleRate);
+   void SetFormatString(const NumericFormatID &formatString);
    void SetTimeValue(double newTime);
    const double GetTimeValue();
 
@@ -47,8 +47,8 @@ class TimeDialog final : public wxDialogWrapper
  private:
 
    TranslatableString mPrompt;
-   NumericFormatSymbol mFormat;
-   double mRate;
+   NumericFormatID mFormat;
+   const WavacityProject &mProject;
    double mTime;
 
    NumericTextCtrl *mTimeCtrl;

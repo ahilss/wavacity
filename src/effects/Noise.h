@@ -13,54 +13,25 @@
 #ifndef __WAVACITY_EFFECT_NOISE__
 #define __WAVACITY_EFFECT_NOISE__
 
-#include "Effect.h"
+#include "NoiseBase.h"
+#include "StatefulEffectUIServices.h"
+#include <wx/weakref.h>
 
 class NumericTextCtrl;
 class ShuttleGui;
 
-class EffectNoise final : public Effect
+class EffectNoise : public NoiseBase, public StatefulEffectUIServices
 {
 public:
-   static const ComponentInterfaceSymbol Symbol;
-
-   EffectNoise();
-   virtual ~EffectNoise();
-
-   // ComponentInterface implementation
-
-   ComponentInterfaceSymbol GetSymbol() override;
-   TranslatableString GetDescription() override;
-   wxString ManualPage() override;
-
-   // EffectDefinitionInterface implementation
-
-   EffectType GetType() override;
-
-   // EffectClientInterface implementation
-
-   unsigned GetAudioOutCount() override;
-   size_t ProcessBlock(float **inBlock, float **outBlock, size_t blockLen) override;
-   bool DefineParams( ShuttleParams & S ) override;
-   bool GetAutomationParameters(CommandParameters & parms) override;
-   bool SetAutomationParameters(CommandParameters & parms) override;
-
-   // Effect implementation
-
-   bool Startup() override;
-   void PopulateOrExchange(ShuttleGui & S) override;
-   bool TransferDataToWindow() override;
-   bool TransferDataFromWindow() override;
+   std::unique_ptr<EffectEditor> PopulateOrExchange(
+      ShuttleGui& S, EffectInstance& instance, EffectSettingsAccess& access,
+      const EffectOutputs* pOutputs) override;
+   bool TransferDataToWindow(const EffectSettings& settings) override;
+   bool TransferDataFromWindow(EffectSettings& settings) override;
 
 private:
-   // EffectNoise implementation
-
-private:
-   int mType;
-   double mAmp;
-
-   float y, z, buf0, buf1, buf2, buf3, buf4, buf5, buf6;
-
-   NumericTextCtrl *mNoiseDurationT;
+   NumericTextCtrl* mNoiseDurationT;
+   wxWeakRef<wxWindow> mUIParent {};
 };
 
 #endif

@@ -13,6 +13,9 @@
 
 #include <vector>
 #include "ToolBar.h"
+#include "Observer.h"
+
+enum class DeviceChangeMessage : char;
 
 class wxSize;
 class wxPoint;
@@ -25,8 +28,12 @@ class DeviceToolBar final : public ToolBar {
 
  public:
 
+   static Identifier ID();
+
    DeviceToolBar( WavacityProject &project );
    virtual ~DeviceToolBar();
+
+   bool ShownByDefault() const override;
 
    static DeviceToolBar &Get( WavacityProject &project );
    static const DeviceToolBar &Get( const WavacityProject &project );
@@ -56,7 +63,7 @@ class DeviceToolBar final : public ToolBar {
    void ShowChannelsDialog();
 
  private:
-   void OnRescannedDevices( wxCommandEvent& );
+   void OnRescannedDevices(DeviceChangeMessage);
 
    int  ChangeHost();
    void ChangeDevice(bool isInput);
@@ -74,11 +81,15 @@ class DeviceToolBar final : public ToolBar {
    wxChoice *mInputChannels;
    wxChoice *mHost;
 
+   Observer::Subscription mSubscription;
+
  public:
 
    DECLARE_CLASS(DeviceToolBar)
    DECLARE_EVENT_TABLE()
 };
+
+int DeviceToolbarPrefsID();
 
 #endif
 

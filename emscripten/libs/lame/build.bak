@@ -1,0 +1,2 @@
+MAKE_TARGETS=libmp3lame
+INSTALL_TARGETS=libmp3lame

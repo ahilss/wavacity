@@ -14,11 +14,12 @@
 
 #include <wx/defs.h>
 
-#include "export/Export.h"
-#include "commands/CommandFlag.h"
-#include "wavacity/ComponentInterface.h" // for ComponentInterfaceSymbol
+#include "Export.h"
+#include "ComponentInterface.h" // for ComponentInterfaceSymbol
+#include "PluginProvider.h" // for PluginID
 
 class wxArrayString;
+class wxWindow;
 class Effect;
 class CommandContext;
 class CommandManager;
@@ -40,6 +41,9 @@ public:
    Entries::const_iterator ByFriendlyName( const TranslatableString &friendlyName ) const;
    // linear search
    Entries::const_iterator ByCommandId( const CommandID &commandId ) const;
+   // linear search
+   Entries::const_iterator ByTranslation(const wxString &translation) const;
+
 
    // Lookup by position as sorted by friendly name
    const Entry &operator[] ( size_t index ) const { return mCommands[index]; }
@@ -55,23 +59,24 @@ private:
 // Stores information for one macro
 class MacroCommands final {
  public:
-   static bool DoWavacityCommand(
-      const PluginID & ID, const CommandContext & context, unsigned flags );
-
    // constructors and destructors
    MacroCommands( WavacityProject &project );
+   WavacityProject &GetProject() { return mProject; }
  public:
    bool ApplyMacro( const MacroCommandsCatalog &catalog,
       const wxString & filename = {});
-   static bool HandleTextualCommand( CommandManager &commandManager,
-      const CommandID & Str,
-      const CommandContext & context, CommandFlag flags, bool alwaysEnabled);
+   /*!
+    @pre `!pContext || &pContext->project == &GetProject()`
+    */
    bool ApplyCommand( const TranslatableString &friendlyCommand,
       const CommandID & command, const wxString & params,
-      CommandContext const * pContext=NULL );
+      CommandContext const * pContext = nullptr);
+   /*!
+    @pre `!pContext || &pContext->project == &GetProject()`
+    */
    bool ApplyCommandInBatchMode( const TranslatableString &friendlyCommand,
       const CommandID & command, const wxString &params,
-      CommandContext const * pContext = NULL);
+      CommandContext const * pContext = nullptr);
    bool ApplyEffectCommand(
       const PluginID & ID, const TranslatableString &friendlyCommand,
       const CommandID & command,
@@ -86,7 +91,8 @@ class MacroCommands final {
 
    static wxString GetCurrentParamsFor(const CommandID & command);
    static wxString PromptForParamsFor(
-      const CommandID & command, const wxString & params, wxWindow &parent);
+      const CommandID& command, const wxString& params,
+      WavacityProject& project);
    static wxString PromptForPresetFor(const CommandID & command, const wxString & params, wxWindow *parent);
 
    // These commands do depend on the command list.
@@ -122,7 +128,6 @@ private:
    bool mAbort;
    wxString mMessage;
 
-   Exporter mExporter;
    wxString mFileName;
 };
 

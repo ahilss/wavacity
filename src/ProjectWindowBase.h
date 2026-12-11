@@ -12,6 +12,7 @@ Paul Licameli split from ProjectWindow.h
 #define __WAVACITY_PROJECT_WINDOW_BASE__
 
 #include <wx/frame.h> // to inherit
+#include <memory>
 
 class WavacityProject;
 
@@ -26,14 +27,16 @@ public:
 
    ~ProjectWindowBase() override;
 
-   WavacityProject &GetProject() { return mProject; }
-   const WavacityProject &GetProject() const { return mProject; }
+   std::shared_ptr<WavacityProject> FindProject()
+      { return mwProject.lock(); }
+   std::shared_ptr<const WavacityProject> FindProject() const
+      { return mwProject.lock(); }
 
 protected:
-   WavacityProject &mProject;
+   std::weak_ptr<WavacityProject> mwProject;
 };
 
-WavacityProject *FindProjectFromWindow( wxWindow *pWindow );
+WAVACITY_DLL_API WavacityProject *FindProjectFromWindow( wxWindow *pWindow );
 const WavacityProject *FindProjectFromWindow( const wxWindow *pWindow );
 
 #endif

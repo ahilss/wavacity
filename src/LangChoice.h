@@ -16,6 +16,7 @@
 #define __WAVACITY_LANG_CHOICE__
 
 class wxString;
+class wxWindow;
 
 wxString ChooseLanguage(wxWindow *parent);
 

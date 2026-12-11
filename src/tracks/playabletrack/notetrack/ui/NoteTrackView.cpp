@@ -7,33 +7,33 @@ NoteTrackView.cpp
 Paul Licameli split from TrackPanel.cpp
 
 **********************************************************************/
-
-#include "../../../../Wavacity.h" // for USE_* macros
 #include "NoteTrackView.h"
+#include "NoteTrackDisplayData.h"
 
 #ifdef USE_MIDI
-#include "../lib-src/header-substitutes/allegro.h"
-
-#include "../../../../Experimental.h"
+#include "WrapAllegro.h"
 
 #include "NoteTrackVRulerControls.h"
-#include "../../../../NoteTrack.h"
+#include "NoteTrack.h"
 
-#include "../../../../AColor.h"
-#include "../../../../AllThemeResources.h"
+#include "AColor.h"
+#include "AllThemeResources.h"
 #include "../../../../HitTestResult.h"
-#include "../../../../Theme.h"
+#include "PendingTracks.h"
+#include "Theme.h"
+#include "../../../../TrackArt.h"
 #include "../../../../TrackArtist.h"
 #include "../../../../TrackPanelDrawingContext.h"
 #include "../../../../TrackPanelMouseEvent.h"
-#include "../../../../ViewInfo.h"
+#include "ViewInfo.h"
 #include "../../../ui/SelectHandle.h"
 #include "StretchHandle.h"
+#include "NoteTrackAffordanceControls.h"
 
 #include <wx/dc.h>
 
-NoteTrackView::NoteTrackView( const std::shared_ptr<Track> &pTrack )
-   : CommonTrackView{ pTrack }
+NoteTrackView::NoteTrackView(const std::shared_ptr<Channel> &pChannel)
+   : CommonChannelView{ pChannel }
 {
 }
 
@@ -41,9 +41,9 @@ NoteTrackView::~NoteTrackView()
 {
 }
 
-std::vector<UIHandlePtr> NoteTrackView::DetailedHitTest
-(const TrackPanelMouseState &WXUNUSED(state),
- const WavacityProject *WXUNUSED(pProject), int, bool )
+std::vector<UIHandlePtr> NoteTrackView::DetailedHitTest(
+   const TrackPanelMouseState &state, const WavacityProject *pProject,
+   int, bool )
 {
    // Eligible for stretch?
    UIHandlePtr result;
@@ -51,7 +51,7 @@ std::vector<UIHandlePtr> NoteTrackView::DetailedHitTest
 #ifdef USE_MIDI
 #ifdef EXPERIMENTAL_MIDI_STRETCHING
    result = StretchHandle::HitTest(
-      mStretchHandle, state, pProject, Pointer<NoteTrack>(this) );
+      mStretchHandle, state, pProject, FindChannel<NoteTrack>());
    if (result)
       results.push_back(result);
 #endif
@@ -60,15 +60,15 @@ std::vector<UIHandlePtr> NoteTrackView::DetailedHitTest
    return results;
 }
 
-using DoGetNoteTrackView = DoGetView::Override< NoteTrack >;
-template<> template<> auto DoGetNoteTrackView::Implementation() -> Function {
-   return [](NoteTrack &track) {
-      return std::make_shared<NoteTrackView>( track.SharedPointer() );
+using DoGetNoteTrackView = DoGetView::Override<NoteTrack>;
+DEFINE_ATTACHED_VIRTUAL_OVERRIDE(DoGetNoteTrackView) {
+   return [](NoteTrack &track, size_t) {
+      return std::make_shared<NoteTrackView>(
+         track.SharedPointer<NoteTrack>());
    };
 }
-static DoGetNoteTrackView registerDoGetNoteTrackView;
 
-std::shared_ptr<TrackVRulerControls> NoteTrackView::DoGetVRulerControls()
+std::shared_ptr<ChannelVRulerControls> NoteTrackView::DoGetVRulerControls()
 {
    return
       std::make_shared<NoteTrackVRulerControls>( shared_from_this() );
@@ -76,6 +76,15 @@ std::shared_ptr<TrackVRulerControls> NoteTrackView::DoGetVRulerControls()
 
 #define TIME_TO_X(t) (zoomInfo.TimeToPosition((t), rect.x))
 #define X_TO_TIME(xx) (zoomInfo.PositionToTime((xx), rect.x))
+
+std::shared_ptr<CommonTrackCell> NoteTrackView::GetAffordanceControls()
+{
+   if (mpAffordanceCellControl == nullptr)
+   {
+      mpAffordanceCellControl = std::make_shared<NoteTrackAffordanceControls>(DoFindTrack());
+   }
+   return mpAffordanceCellControl;
+}
 
 namespace {
 
@@ -251,11 +260,9 @@ int PitchToY(double p, int bottom)
    background colors.
  */
 void DrawNoteBackground(TrackPanelDrawingContext &context,
-                                     const NoteTrack *track,
-                                     const wxRect &rect, const wxRect &sel,
-                                     const wxBrush &wb, const wxPen &wp,
-                                     const wxBrush &bb, const wxPen &bp,
-                                     const wxPen &mp)
+    const NoteTrack &track, const wxRect &rect, const wxRect &sel,
+    const wxBrush &wb, const wxPen &wp, const wxBrush &bb, const wxPen &bp,
+    const wxPen &mp)
 {
    auto &dc = context.dc;
    const auto artist = TrackArtist::Get( context );
@@ -263,14 +270,11 @@ void DrawNoteBackground(TrackPanelDrawingContext &context,
 
    dc.SetBrush(wb);
    dc.SetPen(wp);
-#ifndef EXPERIMENTAL_NOTETRACK_OVERLAY
-   dc.DrawRectangle(sel); // fill rectangle with white keys background
-#endif
 
-   int left = TIME_TO_X(track->GetOffset());
+   int left = TIME_TO_X(track.GetStartTime());
    if (left < sel.x) left = sel.x; // clip on left
 
-   int right = TIME_TO_X(track->GetOffset() + track->GetSeq().get_real_dur());
+   int right = TIME_TO_X(track.GetStartTime() + track.GetSeq().get_real_dur());
    if (right > sel.x + sel.width) right = sel.x + sel.width; // clip on right
 
    // need overlap between MIDI data and the background region
@@ -313,7 +317,7 @@ void DrawNoteBackground(TrackPanelDrawingContext &context,
    }
 
    // draw bar lines
-   Alg_seq_ptr seq = &track->GetSeq();
+   Alg_seq_ptr seq = &track.GetSeq();
    // We assume that sliding a NoteTrack around slides the barlines
    // along with the notes. This means that when we write out a track
    // as Allegro or MIDI without the offset, we'll need to insert an
@@ -338,7 +342,7 @@ void DrawNoteBackground(TrackPanelDrawingContext &context,
       // map beat to time
       double t = seq->get_time_map()->beat_to_time(next_bar_beat);
       // map time to position
-      int xx = TIME_TO_X(t + track->GetOffset());
+      int xx = TIME_TO_X(t + track.GetStartTime());
       if (xx > right) break;
       AColor::Line(dc, xx, sel.y, xx, sel.y + sel.height);
       next_bar_beat += beats_per_measure;
@@ -352,9 +356,7 @@ reserve a half-note-height margin at the top and bottom of the
 window and draw out-of-bounds notes here instead.
 */
 void DrawNoteTrack(TrackPanelDrawingContext &context,
-                                const NoteTrack *track,
-                                const wxRect & rect,
-                                bool muted)
+   const NoteTrack &track, const wxRect & rect, bool muted, bool selected)
 {
    auto &dc = context.dc;
    const auto artist = TrackArtist::Get( context );
@@ -368,9 +370,9 @@ void DrawNoteTrack(TrackPanelDrawingContext &context,
    const double h = X_TO_TIME(rect.x);
    const double h1 = X_TO_TIME(rect.x + rect.width);
 
-   Alg_seq_ptr seq = &track->GetSeq();
+   Alg_seq_ptr seq = &track.GetSeq();
 
-   if (!track->GetSelected())
+   if (!track.GetSelected())
       sel0 = sel1 = 0.0;
 
    NoteTrackDisplayData data{ track, rect };
@@ -379,11 +381,6 @@ void DrawNoteTrack(TrackPanelDrawingContext &context,
    // out-of-bounds notes
    int numPitches = (rect.height) / data.GetPitchHeight(1);
    if (numPitches < 0) numPitches = 0; // cannot be negative
-
-#ifdef EXPERIMENTAL_NOTETRACK_OVERLAY
-   TrackArt::DrawBackgroundWithSelection(context, rect, track,
-         AColor::labelSelectedBrush, AColor::labelUnselectedBrush);
-#endif
 
    // Background comes in 4 colors, that are now themed.
    //   214, 214,214 -- unselected white keys
@@ -473,8 +470,8 @@ void DrawNoteTrack(TrackPanelDrawingContext &context,
       if (evt->get_type() == 'n') { // 'n' means a note
          Alg_note_ptr note = (Alg_note_ptr) evt;
          // if the note's channel is visible
-         if (track->IsVisibleChan(evt->chan)) {
-            double xx = note->time + track->GetOffset();
+         if (track.IsVisibleChan(evt->chan)) {
+            double xx = note->time + track.GetStartTime();
             double x1 = xx + note->dur;
             if (xx < h1 && x1 > h) { // omit if outside box
                const char *shape = NULL;
@@ -702,8 +699,16 @@ void DrawNoteTrack(TrackPanelDrawingContext &context,
    AColor::Line(dc, rect.x, rect.y + rect.height - marg - 1, // subtract 1 to get
                 rect.x + rect.width, rect.y + rect.height - marg - 1); // top of line
 
-   if (h == 0.0 && track->GetOffset() < 0.0) {
+   if (h == 0.0 && track.GetStartTime() < 0.0) {
       TrackArt::DrawNegativeOffsetTrackArrows( context, rect );
+   }
+
+   //draw clip edges
+   {
+      int left = TIME_TO_X(track.GetStartTime());
+      int right = TIME_TO_X(track.GetStartTime() + track.GetSeq().get_real_dur());
+
+      TrackArt::DrawClipEdges(dc, wxRect(left, rect.GetTop(), right - left + 1, rect.GetHeight()), selected);
    }
 
    dc.DestroyClippingRegion();
@@ -716,18 +721,39 @@ void NoteTrackView::Draw(
    TrackPanelDrawingContext &context,
    const wxRect &rect, unsigned iPass )
 {
+   const auto artist = TrackArtist::Get(context);
+   const auto &pendingTracks = *artist->pPendingTracks;
+
    if ( iPass == TrackArtist::PassTracks ) {
-      const auto nt = std::static_pointer_cast<const NoteTrack>(
-         FindTrack()->SubstitutePendingChangedTrack());
+      const auto pChannel = FindChannel();
+      if (!pChannel)
+         return;
+      const auto &nt = static_cast<const NoteTrack&>(
+         pendingTracks.SubstitutePendingChangedChannel(*pChannel));
       bool muted = false;
-#ifdef EXPERIMENTAL_MIDI_OUT
       const auto artist = TrackArtist::Get( context );
       const auto hasSolo = artist->hasSolo;
-      muted = (hasSolo || nt->GetMute()) && !nt->GetSolo();
-#endif
-      DrawNoteTrack( context, nt.get(), rect, muted );
+      muted = (hasSolo || nt.GetMute()) && !nt.GetSolo();
+
+      TrackArt::DrawBackgroundWithSelection(context,
+         rect, nt, AColor::labelSelectedBrush, AColor::labelUnselectedBrush);
+      bool selected{ false };
+      if (auto affordance = std::dynamic_pointer_cast<NoteTrackAffordanceControls>(GetAffordanceControls()))
+      {
+         selected = affordance->IsSelected();
+      }
+
+      DrawNoteTrack(context, nt, rect, muted, selected);
    }
-   CommonTrackView::Draw( context, rect, iPass );
+   CommonChannelView::Draw(context, rect, iPass);
+}
+
+#include "SyncLock.h"
+
+using GetNoteTrackSyncLockPolicy =
+   GetSyncLockPolicy::Override< const NoteTrack >;
+DEFINE_ATTACHED_VIRTUAL_OVERRIDE(GetNoteTrackSyncLockPolicy) {
+   return [](auto &) { return SyncLockPolicy::Grouped; };
 }
 #endif
 

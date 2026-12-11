@@ -12,20 +12,21 @@ Paul Licameli split from TrackControls.cpp
 
 #include "TrackButtonHandles.h"
 #include "TrackSelectHandle.h"
-#include "../../AColor.h"
+#include "AColor.h"
 #include "../../RefreshCode.h"
-#include "../../Project.h"
-#include "../../ProjectHistory.h"
+#include "Project.h"
+#include "ProjectHistory.h"
+#include "../../ProjectWindows.h"
 #include "../../TrackArtist.h"
-#include "../../TrackInfo.h"
+#include "CommonTrackInfo.h"
 #include "../../TrackPanelDrawingContext.h"
 #include "../../TrackPanelMouseEvent.h"
 #include "../../TrackUtilities.h"
 #include <wx/textdlg.h>
 #include "../../commands/WavacityCommand.h"
-#include "../../commands/CommandManager.h"
-#include "../../ShuttleGui.h"
-#include "../../Track.h"
+#include "CommandManager.h"
+#include "ShuttleGui.h"
+#include "Track.h"
 #include "../../widgets/PopupMenuTable.h"
 
 #include <wx/dc.h>
@@ -54,10 +55,6 @@ std::vector<UIHandlePtr> CommonTrackControls::HitTest
 
    if (NULL != (result = MinimizeButtonHandle::HitTest(
       mMinimizeHandle, state, rect, this)))
-      results.push_back(result);
-
-   if (NULL != (result = SelectButtonHandle::HitTest(
-      mSelectButtonHandle, state, rect, this)))
       results.push_back(result);
 
    if (results.empty()) {
@@ -96,11 +93,6 @@ private:
 
    void InitUserData(void *pUserData) override;
 
-   void DestroyMenu() override
-   {
-      mpData = nullptr;
-   }
-
    CommonTrackControls::InitMenuData *mpData{};
 
    void UpdatePrefs() override
@@ -126,15 +118,14 @@ BEGIN_POPUP_MENU(TrackMenuTable)
       [up]( PopupMenuHandler &handler, wxMenu &menu, int id ){
          auto pData = static_cast<TrackMenuTable&>( handler ).mpData;
          const auto &tracks = TrackList::Get( pData->project );
-         Track *const pTrack = pData->pTrack;
-         menu.Enable( id,
-            up ? tracks.CanMoveUp(pTrack) : tracks.CanMoveDown(pTrack) );
+         auto &track = pData->track;
+         menu.Enable(id,
+            up ? tracks.CanMoveUp(track) : tracks.CanMoveDown(track));
       };
    };
+      //First section in the menu doesn't need BeginSection/EndSection
+      AppendItem( "Name", OnSetNameID, XXO("Re&name Track..."), POPUP_MENU_FN( OnSetName ) );
 
-   BeginSection( "Basic" );
-      AppendItem( "Name", OnSetNameID, XXO("&Name..."), POPUP_MENU_FN( OnSetName ) );
-   EndSection();
    BeginSection( "Move" );
       AppendItem( "Up",
          // It is not correct to use NormalizedKeyString::Display here --
@@ -185,7 +176,7 @@ END_POPUP_MENU()
 
 
 
-// An example of using an WavacityCommand simply to create a dialog.
+// An example of using a WavacityCommand simply to create a dialog.
 // We can add additional functions later, if we want to make it
 // available to scripting.
 // However there is no reason to, as SetTrackStatus is already provided.
@@ -195,15 +186,15 @@ public:
    static const ComponentInterfaceSymbol Symbol;
 
    // ComponentInterface overrides
-   ComponentInterfaceSymbol GetSymbol() override
+   ComponentInterfaceSymbol GetSymbol() const override
    { return Symbol; }
    //TranslatableString GetDescription() override {return XO("Sets the track name.");};
-   //bool DefineParams( ShuttleParams & S ) override;
+   //bool VisitSettings( SettingsVisitor & S ) override;
    void PopulateOrExchange(ShuttleGui & S) override;
    //bool Apply(const CommandContext & context) override;
 
    // Provide an override, if we want the help button.
-   // wxString ManualPage() override {return wxT("");};
+   // ManualPageID ManualPage() override {return {};}
 public:
    wxString mName;
 };
@@ -224,33 +215,28 @@ void SetTrackNameCommand::PopulateOrExchange(ShuttleGui & S)
 
 void TrackMenuTable::OnSetName(wxCommandEvent &)
 {
-   Track *const pTrack = mpData->pTrack;
-   if (pTrack)
-   {
-      WavacityProject *const proj = &mpData->project;
-      wxString* oldName = safenew wxString(pTrack->GetName());
+   auto &project = mpData->project;
+   const auto weakProject = project.weak_from_this();
+   const auto weakTrack = mpData->track.weak_from_this();
+   const auto oldName = mpData->track.GetName();
+   auto command = std::make_shared<SetTrackNameCommand>();
+   command->mName = oldName;
+   command->PromptUser(
+      project,
+      [weakProject, weakTrack, oldName, command](bool accepted) {
+         auto project = weakProject.lock();
 
-      SetTrackNameCommand *Command = safenew SetTrackNameCommand();
-      Command->mName = *oldName;
-      // Bug 1837 : We need an OK/Cancel result if we are to enter a blank string.
-      Command->PromptUser( &GetProjectFrame( *proj ), [this, pTrack, proj, oldName, Command](bool bResult) {;
-        if (mpData->pTrack == pTrack && &mpData->project == proj && bResult)
-        {
-           wxString newName = Command->mName;
-           for (auto channel : TrackList::Channels(pTrack))
-              channel->SetName(newName);
+         if (accepted && project) {
+            auto track = TrackList::Get(*project).Lock(weakTrack);
 
-           ProjectHistory::Get( *proj )
-              .PushState(
-                 XO("Renamed '%s' to '%s'").Format( oldName, newName ),
-                 XO("Name Change"));
-
-           mpData->result = RefreshCode::RefreshAll;
-        }
-        delete oldName;
-        delete Command;
+            if (track) {
+               track->SetName(command->mName);
+               ProjectHistory::Get(*project).PushState(
+                  XO("Renamed '%s' to '%s'").Format(oldName, command->mName),
+                  XO("Name Change"));
+            }
+         }
       });
-   }
 }
 
 void TrackMenuTable::OnMoveTrack(wxCommandEvent &event)
@@ -270,7 +256,7 @@ void TrackMenuTable::OnMoveTrack(wxCommandEvent &event)
       choice = TrackUtilities::OnMoveBottomID; break;
    }
 
-   TrackUtilities::DoMoveTrack(*project, mpData->pTrack, choice);
+   TrackUtilities::DoMoveTrack(*project, mpData->track, choice);
 
    // MoveTrack already refreshed TrackPanel, which means repaint will happen.
    // This is a harmless redundancy:
@@ -278,27 +264,28 @@ void TrackMenuTable::OnMoveTrack(wxCommandEvent &event)
 }
 
 unsigned CommonTrackControls::DoContextMenu(
-   const wxRect &rect, wxWindow *pParent, wxPoint *, WavacityProject *pProject)
+   const wxRect &rect, wxWindow *pParent, const wxPoint *,
+   WavacityProject *pProject)
 {
    using namespace RefreshCode;
    wxRect buttonRect;
-   TrackInfo::GetTitleBarRect(rect, buttonRect);
+   CommonTrackInfo::GetTrackMenuButtonRect(rect, buttonRect);
 
    auto track = FindTrack();
    if (!track)
       return RefreshNone;
 
-   InitMenuData *data = new InitMenuData { *pProject, track.get(), pParent, RefreshNone };
+   auto data = std::shared_ptr<InitMenuData>(new InitMenuData{ *pProject, *track, pParent, RefreshNone });
 
    const auto pTable = &TrackMenuTable::Instance();
-   auto pMenu = PopupMenuTable::BuildMenu(pParent, pTable, data);
+   auto pMenu = PopupMenuTable::BuildMenu(pTable, data.get());
 
    PopupMenuTable *const pExtension = GetMenuExtension(track.get());
    if (pExtension)
       PopupMenuTable::ExtendMenu( *pMenu, *pExtension );
 
-   pParent->PopupMenu
-      (pMenu.release(), buttonRect.x + 1, buttonRect.y + buttonRect.height + 1);
+   PopupMenu::Show(std::move(pMenu), data, *pParent,
+      { buttonRect.x + 1, buttonRect.y + buttonRect.height + 1 } );
 
    return data->result;
 }
@@ -373,12 +360,10 @@ void CommonTrackControls::Draw(
       // Given rectangle excludes left and right margins, and encompasses a
       // channel group of tracks, plus the resizer area below
       auto pTrack = FindTrack();
-      // First counteract DrawingArea() correction
-      wxRect rect{ rect_.x, rect_.y, rect_.width - 1, rect_.height };
-   
+
       // Vaughan, 2010-08-24: No longer doing this.
       // Draw sync-lock tiles in ruler area.
-      //if (t->IsSyncLockSelected()) {
+      //if (SyncLock::IsSyncLockSelected(t)) {
       //   wxRect tileFill = rect;
       //   tileFill.x = mViewInfo->GetVRulerOffset();
       //   tileFill.width = mViewInfo->GetVRulerWidth();
@@ -387,48 +372,17 @@ void CommonTrackControls::Draw(
 
       if (pTrack)
          // Draw things within the track control panel
-         TrackInfo::DrawItems( context, rect, *pTrack );
-
-      //mTrackInfo.DrawBordersWithin( dc, rect, *t );
+         CommonTrackInfo::DrawItems( context, rect_, *pTrack );
    }
-
-   // Some old cut-and-paste legacy from TrackPanel.cpp here:
-#undef USE_BEVELS
-#ifdef USE_BEVELS
-   // This branch is not now used
-   // PRL:  todo:  banish magic numbers.
-   // PRL: vrul was the x coordinate of left edge of the vertical ruler.
-   // PRL: bHasMuteSolo was true iff the track was WaveTrack.
-   if( bHasMuteSolo )
-   {
-      int ylast = rect.height-20;
-      int ybutton = wxMin(32,ylast-17);
-      int ybuttonEnd = 67;
-
-      fill=wxRect( rect.x+1, rect.y+17, vrul-6, ybutton);
-      AColor::BevelTrackInfo( *dc, true, fill );
-   
-      if( ybuttonEnd < ylast ){
-         fill=wxRect( rect.x+1, rect.y+ybuttonEnd, fill.width, ylast - ybuttonEnd);
-         AColor::BevelTrackInfo( *dc, true, fill );
-      }
-   }
-   else
-   {
-      fill=wxRect( rect.x+1, rect.y+17, vrul-6, rect.height-37);
-      AColor::BevelTrackInfo( *dc, true, fill );
-   }
-#endif
-
 }
 
-wxRect CommonTrackControls::DrawingArea(
-   TrackPanelDrawingContext &,
-   const wxRect &rect, const wxRect &, unsigned iPass )
+wxRect CommonTrackControls::DrawingArea(TrackPanelDrawingContext&, const wxRect& rect,
+   const wxRect&, unsigned iPass)
 {
-   if ( iPass == TrackArtist::PassControls )
-      // Some bevels spill out right
-      return { rect.x, rect.y, rect.width + 1, rect.height };
-   else
-      return rect;
+   return rect;
+}
+
+const TCPLines &CommonTrackControls::GetTCPLines() const
+{
+   return CommonTrackInfo::StaticTCPLines();
 }

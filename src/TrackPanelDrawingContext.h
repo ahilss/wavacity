@@ -11,7 +11,7 @@
 #ifndef __WAVACITY_TRACK_PANEL_DRAWING_CONTEXT__
 #define __WAVACITY_TRACK_PANEL_DRAWING_CONTEXT__
 
-#include "MemoryX.h"
+#include <memory>
 
 class UIHandle;
 using UIHandlePtr = std::shared_ptr<UIHandle>;

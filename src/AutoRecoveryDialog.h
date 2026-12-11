@@ -26,7 +26,7 @@ class WavacityProject;
 // The didRecoverAnything param is strictly for a return value.
 // Any value passed in is ignored.
 //
-bool ShowAutoRecoveryDialogIfNeeded(WavacityProject** pproj,
+bool ShowAutoRecoveryDialogIfNeeded(WavacityProject*& pproj,
                                     bool *didRecoverAnything);
 
 #endif

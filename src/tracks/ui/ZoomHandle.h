@@ -34,6 +34,10 @@ public:
 
    virtual ~ZoomHandle();
 
+   std::shared_ptr<const Track> FindTrack() const override;
+
+   bool HandlesRightClick() override;
+
    Result Click
       (const TrackPanelMouseEvent &event, WavacityProject *pProject) override;
 

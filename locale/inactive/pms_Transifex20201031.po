@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR Wavacity Team
+# Copyright (C) YEAR Audacity Team
 # This file is distributed under the same license as the wavacity package.
 # 
 # Translators:
@@ -11,7 +11,7 @@ msgstr ""
 "POT-Creation-Date: 2020-06-09 10:48+0100\n"
 "PO-Revision-Date: 2020-06-09 20:37+0000\n"
 "Last-Translator: Transifex Bot <>\n"
-"Language-Team: Piemontese (http://www.transifex.com/klyok/wavacity/language/pms/)\n"
+"Language-Team: Piemontese (http://www.transifex.com/klyok/audacity/language/pms/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2422,7 +2422,7 @@ msgstr ""
 msgid "All files"
 msgstr ""
 
-#. i18n-hint an Wavacity project is the state of the program, stored as
+#. i18n-hint a Wavacity project is the state of the program, stored as
 #. files that can be reopened to resume the session later
 #: src/FileNames.cpp
 msgid "Wavacity projects"
@@ -2689,7 +2689,7 @@ msgstr ""
 
 #. i18n-hint: Title for a topic.
 #: src/HelpText.cpp
-msgid "Saving an Wavacity Project"
+msgid "Saving a Wavacity Project"
 msgstr ""
 
 #. i18n-hint: Title for a topic.
@@ -3833,7 +3833,7 @@ msgstr ""
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"'Save Lossless Copy of Project' is for an Wavacity project, not an audio file.\n"
+"'Save Lossless Copy of Project' is for a Wavacity project, not an audio file.\n"
 "For an audio file that will open in other apps, use 'Export'.\n"
 "\n"
 "Lossless copies of project are a good way to backup your project, \n"
@@ -3847,7 +3847,7 @@ msgstr ""
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"'Save Compressed Copy of Project' is for an Wavacity project, not an audio file.\n"
+"'Save Compressed Copy of Project' is for a Wavacity project, not an audio file.\n"
 "For an audio file that will open in other apps, use 'Export'.\n"
 "\n"
 "Compressed project files are a good way to transmit your project online, \n"
@@ -3861,7 +3861,7 @@ msgstr ""
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"'Save Project' is for an Wavacity project, not an audio file.\n"
+"'Save Project' is for a Wavacity project, not an audio file.\n"
 "For an audio file that will open in other apps, use 'Export'.\n"
 msgstr ""
 
@@ -3941,7 +3941,7 @@ msgstr ""
 
 #: src/ProjectFileManager.cpp
 msgid ""
-"Wavacity was unable to convert an Wavacity 1.0 project to the new project "
+"Wavacity was unable to convert a Wavacity 1.0 project to the new project "
 "format."
 msgstr ""
 
@@ -5379,7 +5379,7 @@ msgstr ""
 #: src/effects/VST/VSTEffect.cpp src/effects/audiounits/AudioUnitEffect.cpp
 #: src/effects/ladspa/LadspaEffect.cpp src/effects/lv2/LoadLV2.cpp
 #: src/effects/nyquist/LoadNyquist.cpp src/effects/vamp/LoadVamp.cpp
-msgid "The Wavacity Team"
+msgid "The Audacity Team"
 msgstr ""
 
 #: src/commands/LoadCommands.cpp
@@ -11160,7 +11160,7 @@ msgstr ""
 #: src/import/Import.cpp
 #, c-format
 msgid ""
-"\"%s\" is an Wavacity Project file. \n"
+"\"%s\" is a Wavacity Project file. \n"
 "Use the 'File > Open' command to open Wavacity Projects."
 msgstr ""
 

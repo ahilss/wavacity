@@ -1,0 +1,48 @@
+diff --git a/arm/filter_neon.S b/arm/filter_neon.S
+--- a/arm/filter_neon.S
++++ b/arm/filter_neon.S
+@@ -17,7 +17,7 @@
+ #define PNG_VERSION_INFO_ONLY
+ #include "../pngpriv.h"
+ 
+-#if defined(__linux__) && defined(__ELF__)
++#if defined(__ELF__)
+ .section .note.GNU-stack,"",%progbits /* mark stack as non-executable */
+ #endif
+ 
+diff --git a/configure b/configure
+index 473d520..bf8a8e7 100755
+--- a/configure
++++ b/configure
+@@ -13016,9 +13016,10 @@ fi
+ for ac_func in memset
+ do :
+   ac_fn_c_check_func "$LINENO" "memset" "ac_cv_func_memset"
+-if test "x$ac_cv_func_memset" = xyes; then :
++#if test "x$ac_cv_func_memset" = xyes; then :
++if [ 1 ]; then :
+   cat >>confdefs.h <<_ACEOF
+ #define HAVE_MEMSET 1
+ _ACEOF
+ 
+ else
+@@ -13071,7 +13072,8 @@ LIBS=$ac_check_lib_save_LIBS
+ fi
+ { $as_echo "$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_m_pow" >&5
+ $as_echo "$ac_cv_lib_m_pow" >&6; }
+-if test "x$ac_cv_lib_m_pow" = xyes; then :
++#if test "x$ac_cv_lib_m_pow" = xyes; then :
++if [ 1 ]; then :
+   cat >>confdefs.h <<_ACEOF
+ #define HAVE_LIBM 1
+ _ACEOF
+@@ -13175,7 +13177,8 @@ fi
+ eval ac_res=\$$as_ac_Lib
+               { $as_echo "$as_me:${as_lineno-$LINENO}: result: $ac_res" >&5
+ $as_echo "$ac_res" >&6; }
+-if eval test \"x\$"$as_ac_Lib"\" = x"yes"; then :
++#if eval test \"x\$"$as_ac_Lib"\" = x"yes"; then :
++if [ 1 ]; then :
+   cat >>confdefs.h <<_ACEOF
+ #define HAVE_LIBZ 1
+ _ACEOF

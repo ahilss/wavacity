@@ -14,11 +14,7 @@
 It handles initialization and termination by subclassing wxApp.
 
 *//*******************************************************************/
-
-#include "Wavacity.h" // This should always be included first; for USE_* macros and __UNIX__
 #include "WavacityApp.h"
-
-#include "Experimental.h"
 
 #if 0
 // This may be used to debug memory leaks.
@@ -29,14 +25,12 @@ It handles initialization and termination by subclassing wxApp.
 #include <wx/setup.h> // for wxUSE_* macros
 #include <wx/wxcrtvararg.h>
 #include <wx/defs.h>
-#include <wx/app.h>
 #include <wx/bitmap.h>
 #include <wx/docview.h>
 #include <wx/event.h>
 #include <wx/evtloop.h>
 #include <wx/ipc.h>
 #include <wx/window.h>
-#include <wx/intl.h>
 #include <wx/menu.h>
 #include <wx/snglinst.h>
 #include <wx/splash.h>
@@ -45,7 +39,6 @@ It handles initialization and termination by subclassing wxApp.
 #include <wx/fontmap.h>
 
 #include <wx/fs_zip.h>
-#include <wx/image.h>
 
 #include <wx/dir.h>
 #include <wx/file.h>
@@ -72,19 +65,22 @@ It handles initialization and termination by subclassing wxApp.
 
 #include "WavacityLogger.h"
 #include "AboutDialog.h"
+#include "ActiveProject.h"
 #include "AColor.h"
 #include "WavacityFileConfig.h"
 #include "AudioIO.h"
 #include "Benchmark.h"
 #include "Clipboard.h"
-#include "CrashReport.h"
+#include "CommandLineArgs.h"
+#include "CrashReport.h" // for HAS_CRASH_REPORT
 #include "commands/CommandHandler.h"
 #include "commands/AppCommandEvent.h"
 #include "widgets/ASlider.h"
-#include "FFmpeg.h"
-//#include "LangChoice.h"
+#include "Journal.h"
 #include "Languages.h"
-#include "Menus.h"
+#include "MenuCreator.h"
+#include "PathList.h"
+#include "PendingTracks.h"
 #include "PluginManager.h"
 #include "Project.h"
 #include "ProjectAudioIO.h"
@@ -95,23 +91,47 @@ It handles initialization and termination by subclassing wxApp.
 #include "ProjectManager.h"
 #include "ProjectSettings.h"
 #include "ProjectWindow.h"
-#include "Screenshot.h"
+#include "ProjectWindows.h"
+#include "SampleBlock.h"
 #include "Sequence.h"
+#include "SelectFile.h"
 #include "TempDirectory.h"
+#include "LoadThemeResources.h"
 #include "Track.h"
 #include "prefs/PrefsDialog.h"
 #include "Theme.h"
+#include "Viewport.h"
 #include "PlatformCompatibility.h"
 #include "AutoRecoveryDialog.h"
-#include "SplashDialog.h"
 #include "FFT.h"
-#include "widgets/WavacityMessageBox.h"
+#include "WavacityMessageBox.h"
 #include "prefs/DirectoriesPrefs.h"
-#include "prefs/GUIPrefs.h"
+#include "prefs/GUISettings.h"
 #include "tracks/ui/Scrubbing.h"
-#include "widgets/ErrorDialog.h"
-#include "widgets/FileConfig.h"
+#include "ErrorDialog.h"
+#include <wx/config.h>
 #include "widgets/FileHistory.h"
+#include "wxWidgetsBasicUI.h"
+#include "LogWindow.h"
+#include "FrameStatisticsDialog.h"
+#ifndef __WXWASM__
+#include "PluginStartupRegistration.h"
+#endif
+#include "IncompatiblePluginsDialog.h"
+#include "wxWidgetsWindowPlacement.h"
+#include "effects/RegisterBuiltinEffects.h"
+
+#if defined(HAVE_UPDATES_CHECK)
+#  include "update/UpdateManager.h"
+#endif
+
+#ifdef HAS_WHATS_NEW
+#  include "WhatsNewDialog.h"
+#endif
+
+#ifdef HAS_NETWORKING
+#include "NetworkManager.h"
+#endif
 
 #ifdef EXPERIMENTAL_EASY_CHANGE_KEY_BINDINGS
 #include "prefs/KeyConfigPrefs.h"
@@ -121,13 +141,16 @@ It handles initialization and termination by subclassing wxApp.
 //#include "Profiler.h"
 
 #include "ModuleManager.h"
+#ifndef __WXWASM__
+#include "PluginHost.h"
+#endif
 
-#include "import/Import.h"
+#include "Import.h"
 
-#if defined(EXPERIMENTAL_CRASH_REPORT)
-#include <wx/debugrpt.h>
-#include <wx/evtloop.h>
-#include <wx/textdlg.h>
+#if defined(USE_BREAKPAD)
+#include "BreakpadConfigurer.h"
+#elif defined(USE_CRASHPAD)
+#include "CrashpadConfigurer.h"
 #endif
 
 #ifdef EXPERIMENTAL_SCOREALIGN
@@ -144,14 +167,22 @@ It handles initialization and termination by subclassing wxApp.
 #endif
 #endif
 
-// DA: Logo for Splash Screen
-#ifdef EXPERIMENTAL_DA
-#include "../images/DarkWavacityLogoWithName.xpm"
-#else
-#include "../images/WavacityLogoWithName.xpm"
-#endif
+
+#include "../images/Wavacity-splash.xpm"
 
 #include <thread>
+
+#include "ExportPluginRegistry.h"
+#include "SettingsWX.h"
+#include "prefs/EffectsPrefs.h"
+
+#ifdef HAS_CUSTOM_URL_HANDLING
+#include "URLSchemesRegistry.h"
+
+// This prefix is used to encode parameters
+// in RPC used by single instance checker
+static wxString urlPrefix = wxT("url:");
+#endif
 
 
 ////////////////////////////////////////////////////////////
@@ -186,7 +217,7 @@ void PopulatePreferences()
    bool writeLang = false;
 
    const wxFileName fn(
-      FileNames::ResourcesDir(), 
+      FileNames::ResourcesDir(),
       wxT("FirstTime.ini"));
    if (fn.FileExists())   // it will exist if the (win) installer put it there
    {
@@ -198,7 +229,7 @@ void PopulatePreferences()
       auto &ini = *pIni;
 
       wxString lang;
-      if (ini.Read(wxT("/FromInno/Language"), &lang))
+      if (ini.Read(wxT("/FromInno/Language"), &lang) && !lang.empty())
       {
          // Only change "langCode" if the language was actually specified in the ini file.
          langCode = lang;
@@ -220,23 +251,18 @@ void PopulatePreferences()
       }
    }
 
-   langCode = GUIPrefs::InitLang( langCode );
+   // Use the system default language if one wasn't specified or if the user selected System.
+   if (langCode.empty())
+      langCode =
+         Languages::GetSystemLanguageCode(FileNames::WavacityPathList());
+
+   langCode = GUISettings::SetLang( langCode );
 
    // User requested that the preferences be completely reset
    if (resetPrefs)
    {
-      // pop up a dialogue
-      auto prompt = XO(
-"Reset Preferences?\n\nThis is a one-time question, after an 'install' where you asked to have the Preferences reset.");
-      int action = WavacityMessageBox(
-         prompt,
-         XO("Reset Wavacity Preferences"),
-         wxYES_NO, NULL);
-      if (action == wxYES)   // reset
-      {
-         gPrefs->DeleteAll();
-         writeLang = true;
-      }
+      ResetPreferences();
+      writeLang = true;
    }
 
    // Save the specified language
@@ -252,7 +278,7 @@ void PopulatePreferences()
    bool newPrefsInitialized = false;
    gPrefs->Read(wxT("/NewPrefsInitialized"), &newPrefsInitialized, false);
    if (newPrefsInitialized) {
-      gPrefs->DeleteEntry(wxT("/NewPrefsInitialized"), true);  // take group as well if empty
+      gPrefs->DeleteEntry(wxT("/NewPrefsInitialized"));
    }
 
    // record the Prefs version for future checking (this has not been used for a very
@@ -264,16 +290,12 @@ void PopulatePreferences()
    // In the future we may want to integrate that better.
    // these are done on a case-by-case basis for now so they must be backwards compatible
    // (meaning the changes won't mess wavacity up if the user goes back to an earlier version)
-#ifndef __WXWASM__
    int vMajor = gPrefs->Read(wxT("/Version/Major"), (long) 0);
    int vMinor = gPrefs->Read(wxT("/Version/Minor"), (long) 0);
    int vMicro = gPrefs->Read(wxT("/Version/Micro"), (long) 0);
 
-   gPrefs->SetVersionKeysInit(vMajor, vMinor, vMicro);   // make a note of these initial values
-                                                            // for use by ToolManager::ReadConfig()
-#else
-   int vMajor = 3, vMinor = 0, vMicro = 2;
-#endif
+   SetPreferencesVersion(vMajor, vMinor, vMicro);   // make a note of these initial values
+                                                          // for use by ToolManager::ReadConfig()
 
    // These integer version keys were introduced april 4 2011 for 1.3.13
    // The device toolbar needs to be enabled due to removal of source selection features in
@@ -304,31 +326,25 @@ void PopulatePreferences()
 
       // Read in all of the existing values
       long dock, order, show, x, y, w, h;
-      gPrefs->Read(wxT("/GUI/ToolBars/Meter/Dock"), &dock, -1);
-      gPrefs->Read(wxT("/GUI/ToolBars/Meter/Order"), &order, -1);
-      gPrefs->Read(wxT("/GUI/ToolBars/Meter/Show"), &show, -1);
-      gPrefs->Read(wxT("/GUI/ToolBars/Meter/X"), &x, -1);
-      gPrefs->Read(wxT("/GUI/ToolBars/Meter/Y"), &y, -1);
-      gPrefs->Read(wxT("/GUI/ToolBars/Meter/W"), &w, -1);
-      gPrefs->Read(wxT("/GUI/ToolBars/Meter/H"), &h, -1);
+      gPrefs->Read(wxT("/GUI/ToolBars/Meter/Dock"), &dock, -1L);
+      gPrefs->Read(wxT("/GUI/ToolBars/Meter/Order"), &order, -1L);
+      gPrefs->Read(wxT("/GUI/ToolBars/Meter/Show"), &show, -1L);
+      gPrefs->Read(wxT("/GUI/ToolBars/Meter/X"), &x, -1L);
+      gPrefs->Read(wxT("/GUI/ToolBars/Meter/Y"), &y, -1L);
+      gPrefs->Read(wxT("/GUI/ToolBars/Meter/W"), &w, -1L);
+      gPrefs->Read(wxT("/GUI/ToolBars/Meter/H"), &h, -1L);
 
       // "Order" must be adjusted since we're inserting two NEW toolbars
       if (dock > 0) {
-         wxString oldPath = gPrefs->GetPath();
-         gPrefs->SetPath(wxT("/GUI/ToolBars"));
 
-         wxString bar;
-         long ndx = 0;
-         bool cont = gPrefs->GetFirstGroup(bar, ndx);
-         while (cont) {
-            long o;
-            if (gPrefs->Read(bar + wxT("/Order"), &o) && o >= order) {
-               gPrefs->Write(bar + wxT("/Order"), o + 2);
-            }
-            cont = gPrefs->GetNextGroup(bar, ndx);
+         const auto toolbarsGroup = gPrefs->BeginGroup("/GUI/ToolBars");
+         for(const auto& group : gPrefs->GetChildGroups())
+         {
+            long orderValue;
+            const auto orderKey = group + wxT("/Order");
+            if(gPrefs->Read(orderKey, &orderValue) && orderValue >= order)
+               gPrefs->Write(orderKey, orderValue + 2);
          }
-         gPrefs->SetPath(oldPath);
-
          // And override the height
          h = 27;
       }
@@ -376,6 +392,63 @@ void PopulatePreferences()
       gPrefs->Write(wxT("/GUI/Toolbars/Time/Show"),1);
    }
 
+   if (std::pair{ vMajor, vMinor } < std::pair{ 3, 1 } ) {
+      // Reset the control toolbar
+      gPrefs->Write(wxT("/GUI/Toolbars/Control/W"), -1);
+   }
+
+   if(std::pair{vMajor, vMinor} < std::pair{3, 2})
+   {
+      if(gPrefs->Exists(wxT("/GUI/ToolBars")))
+         gPrefs->DeleteGroup(wxT("/GUI/ToolBars"));
+      if(gPrefs->Exists(wxT("Window")))
+         gPrefs->DeleteGroup(wxT("Window"));
+      if(gPrefs->Exists("/GUI/Help"))
+         gPrefs->DeleteEntry("/GUI/Help");
+   }
+
+   if(std::tuple{ vMajor, vMinor, vMicro } < std::tuple{ 3, 2, 3 })
+   {
+      // Reset Share Audio width if it was populated before 3.2.3
+      if(gPrefs->Exists("/GUI/ToolBars/Share Audio/W"))
+         gPrefs->DeleteEntry("/GUI/ToolBars/Share Audio/W");
+   }
+
+   // We need to reset the toolbar layout and force the splash screen for 3.4
+   if (std::pair { vMajor, vMinor } < std::pair { 3, 4 })
+   {
+      if (gPrefs->Exists(wxT("/GUI/ToolBars")))
+         gPrefs->DeleteGroup(wxT("/GUI/ToolBars"));
+   }
+
+   if (std::pair { vMajor, vMinor } < std::pair { 3, 6 })
+   {
+      if (gPrefs->Exists(wxT("/GUI/ToolBars")))
+         gPrefs->DeleteGroup(wxT("/GUI/ToolBars"));
+   }
+
+   if (std::tuple { vMajor, vMinor, vMicro } < std::tuple{ 3, 7, 2 })
+   {
+      // Reset Share Audio width
+      if(gPrefs->Exists("/GUI/ToolBars/Share Audio/W"))
+         gPrefs->DeleteEntry("/GUI/ToolBars/Share Audio/W");
+      // Show update and privacy policy dialog
+      if (gPrefs->Exists("/Update/UpdateNoticeShown"))
+         gPrefs->DeleteEntry("/Update/UpdateNoticeShown");
+      if (gPrefs->Exists("/Update/DefaultUpdatesChecking"))
+         gPrefs->DeleteEntry("/Update/DefaultUpdatesChecking");
+      // To set the new default to Best Quality
+      if (gPrefs->Exists("/Quality/LibsoxrSampleRateConverterChoice"))
+         gPrefs->DeleteEntry("/Quality/LibsoxrSampleRateConverterChoice");
+   }
+
+   // Reset the splash screen for every new version
+   if (std::tuple { vMajor, vMinor, vMicro } < std::tuple{ WAVACITY_VERSION, WAVACITY_RELEASE, WAVACITY_REVISION })
+   {
+      if (gPrefs->Exists("/GUI/ShowSplashScreen"))
+         gPrefs->DeleteEntry("/GUI/ShowSplashScreen");
+   }
+
    // write out the version numbers to the prefs file for future checking
    gPrefs->Write(wxT("/Version/Major"), WAVACITY_VERSION);
    gPrefs->Write(wxT("/Version/Minor"), WAVACITY_RELEASE);
@@ -384,10 +457,102 @@ void PopulatePreferences()
    gPrefs->Flush();
 }
 
+void InitCrashreports()
+{
+#if defined(USE_BREAKPAD) || defined(USE_CRASHPAD)
+   wxFileName databasePath;
+   databasePath.SetPath(FileNames::StateDir());
+   databasePath.AppendDir("crashreports");
+   databasePath.Mkdir(wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL);
+
+   if(databasePath.DirExists())
+   {
+      const auto sentryRelease = wxString::Format(
+         "wavacity@%d.%d.%d", WAVACITY_VERSION, WAVACITY_RELEASE, WAVACITY_REVISION);
+#if defined(USE_BREAKPAD)
+      BreakpadConfigurer configurer;
+      configurer.SetDatabasePathUTF8(databasePath.GetPath().ToUTF8().data())
+         .SetSenderPathUTF8(wxFileName(PlatformCompatibility::GetExecutablePath()).GetPath().ToUTF8().data())
+    #if defined(CRASH_REPORT_URL)
+         .SetReportURL(CRASH_REPORT_URL)
+    #endif
+         .SetParameters({
+            { "version", wxString(WAVACITY_VERSION_STRING).ToUTF8().data() },
+            { "sentry[release]",  sentryRelease.ToUTF8().data() }
+         })
+         .Start();
+#elif defined(USE_CRASHPAD)
+      try
+      {
+         const auto executableDir = wxFileName(wxStandardPaths::Get().GetExecutablePath()).GetPath();
+         const wxFileName crashpadHandlerPath(executableDir, CRASHPAD_HANDLER_NAME);
+         const wxFileName crashreporterPath(executableDir, CRASHREPORTER_NAME);
+         const wxFileName metricsDir = databasePath;
+         std::vector<std::string> arguments = {
+            wxString::Format("--crashreporter-path=%s", crashreporterPath.GetFullPath()).ToUTF8().data(),
+#if defined(CRASH_REPORT_URL)
+            wxString::Format(
+               "--crashreporter-argument=-u=%s",
+               CRASH_REPORT_URL).ToUTF8().data(),
+            wxString::Format(
+               "--crashreporter-argument=-a=version=\"%s\",sentry[release]=\"%s\"",
+               WAVACITY_VERSION_STRING,
+               sentryRelease).ToUTF8().data()
+#endif
+         };
+         CrashpadConfigurer configurer;
+         configurer.SetHandlerPathUTF8(crashpadHandlerPath.GetFullPath().ToUTF8().data())
+            .SetDatabasePathUTF8(databasePath.GetFullPath().ToUTF8().data())
+            .SetMetricsDirUTF8(metricsDir.GetFullPath().ToUTF8().data())
+            .SetArguments(arguments)
+            .Start();
+      }
+      catch (std::exception& e)
+      {
+         wxLogError("Crashpad init error: %s", e.what());
+      }
+   }
+#endif
+#elif !defined(_DEBUG)// Do not capture crashes in debug builds
+#if defined(HAS_CRASH_REPORT)
+#if defined(wxUSE_ON_FATAL_EXCEPTION) && wxUSE_ON_FATAL_EXCEPTION
+   wxHandleFatalExceptions();
+#endif
+#endif
+#endif
+}
+
 }
 
 static bool gInited = false;
 static bool gIsQuitting = false;
+
+//Config instance that is set as current instance of `wxConfigBase`
+//and used to initialize `SettingsWX` objects created by
+//`audacity::ApplicationSettings` hook.
+//Created on demand by calling `audacity::ApplicationSettings::Call()`
+static std::shared_ptr<wxConfigBase> gConfig;
+
+static bool CloseAllProjects( bool force )
+{
+   ProjectManager::SetClosingAll(true);
+   auto cleanup = finally([]{ ProjectManager::SetClosingAll(false); });
+   while (AllProjects{}.size())
+   {
+      // Closing the project has global side-effect
+      // of deletion from gWavacityProjects
+      if ( force )
+      {
+         GetProjectFrame( **AllProjects{}.begin() ).Close(true);
+      }
+      else
+      {
+         if (! GetProjectFrame( **AllProjects{}.begin() ).Close())
+            return false;
+      }
+   }
+   return true;
+}
 
 static void QuitWavacity(bool bForce)
 {
@@ -419,7 +584,7 @@ static void QuitWavacity(bool bForce)
          // PRL:  Always did at least once before close might be vetoed
          // though I don't know why that is important
          ProjectManager::SaveWindowSize();
-      bool closedAll = AllProjects::Close( bForce );
+      bool closedAll = CloseAllProjects( bForce );
       if ( !closedAll )
       {
          gIsQuitting = false;
@@ -432,7 +597,14 @@ static void QuitWavacity(bool bForce)
 #ifdef EXPERIMENTAL_SCOREALIGN
    CloseScoreAlignDialog();
 #endif
-   CloseScreenshotTools();
+
+   // Logger window is always destroyed on macOS,
+   // on other platforms - it prevents the runloop
+   // termination when exiting is requested
+   #if !defined(__WXMAC__)
+   LogWindow::Destroy();
+   FrameStatisticsDialog::Destroy();
+   #endif
 
    //print out profile if we have one by deleting it
    //temporarily commented out till it is added to all projects
@@ -571,14 +743,22 @@ class GnomeShutdown
  public:
    GnomeShutdown()
    {
+#ifdef __OpenBSD__
+      const char *libgnomeui = "libgnomeui-2.so";
+      const char *libgnome = "libgnome-2.so";
+#else
+      const char *libgnomeui = "libgnomeui-2.so.0";
+      const char *libgnome = "libgnome-2.so.0";
+#endif
+
       mArgv[0].reset(strdup("Wavacity"));
 
-      mGnomeui = dlopen("libgnomeui-2.so.0", RTLD_NOW);
+      mGnomeui = dlopen(libgnomeui, RTLD_NOW);
       if (!mGnomeui) {
          return;
       }
 
-      mGnome = dlopen("libgnome-2.so.0", RTLD_NOW);
+      mGnome = dlopen(libgnome, RTLD_NOW);
       if (!mGnome) {
          return;
       }
@@ -702,35 +882,87 @@ public:
 IMPLEMENT_APP_NO_MAIN(WavacityApp)
 IMPLEMENT_WX_THEME_SUPPORT
 
+#include <ApplicationServices/ApplicationServices.h>
+
+namespace
+{
+bool sOSXIsGUIApplication { true };
+}
+
 int main(int argc, char *argv[])
 {
    wxDISABLE_DEBUG_SUPPORT();
+
+   CommandLineArgs::argc = argc;
+   CommandLineArgs::argv = argv;
+
+   if(PluginHost::IsHostProcess())
+   {
+      sOSXIsGUIApplication = false;
+      ProcessSerialNumber psn = { 0, kCurrentProcess };
+      TransformProcessType(&psn, kProcessTransformToUIElementApplication);
+   }
 
    return wxEntry(argc, argv);
 }
 
 #elif defined(__WXGTK__) && defined(NDEBUG)
 
+// Specially define main() for Linux debug
+
 IMPLEMENT_APP_NO_MAIN(WavacityApp)
 IMPLEMENT_WX_THEME_SUPPORT
 
 int main(int argc, char *argv[])
 {
+   CommandLineArgs::argc = argc;
+   CommandLineArgs::argv = argv;
+
    wxDISABLE_DEBUG_SUPPORT();
 
-   // Bug #1986 workaround - This doesn't actually reduce the number of 
+   // Bug #1986 workaround - This doesn't actually reduce the number of
    // messages, it simply hides them in Release builds. We'll probably
    // never be able to get rid of the messages entirely, but we should
    // look into what's causing them, so allow them to show in Debug
    // builds.
-   stdout = freopen("/dev/null", "w", stdout);
-   stderr = freopen("/dev/null", "w", stderr);
+   freopen("/dev/null", "w", stdout);
+   freopen("/dev/null", "w", stderr);
 
    return wxEntry(argc, argv);
 }
 
+#elif defined(__WXGTK__) || defined(__WXWASM__)
+
+wxIMPLEMENT_WX_THEME_SUPPORT
+int main(int argc, char *argv[])
+{
+   CommandLineArgs::argc = argc;
+   CommandLineArgs::argv = argv;
+
+   wxDISABLE_DEBUG_SUPPORT();
+
+   return wxEntry(argc, argv);
+}
+wxIMPLEMENT_APP_NO_MAIN(WavacityApp);
+
 #else
-IMPLEMENT_APP(WavacityApp)
+
+wxIMPLEMENT_WX_THEME_SUPPORT
+extern "C" int WINAPI WinMain(HINSTANCE hInstance,
+                            HINSTANCE hPrevInstance,
+                            wxCmdLineArgType lpCmdLine,
+                            int nCmdShow)
+{
+   static CommandLineArgs::MSWParser wxArgs;
+   CommandLineArgs::argc = wxArgs.argc;
+   CommandLineArgs::argv = wxArgs.argv.data();
+
+   wxDISABLE_DEBUG_SUPPORT();
+
+   return wxEntry(hInstance, hPrevInstance, lpCmdLine, nCmdShow);
+}
+wxIMPLEMENT_APP_NO_MAIN(WavacityApp);
+
 #endif
 
 #ifdef __WXMAC__
@@ -760,6 +992,14 @@ void WavacityApp::MacNewFile()
       (void) ProjectManager::New();
 }
 
+#ifdef HAS_CUSTOM_URL_HANDLING
+void WavacityApp::MacOpenURL (const wxString& url)
+{
+   if(!url.IsEmpty())
+      ofqueue.push_back(urlPrefix + url);
+}
+#endif
+
 #endif //__WXMAC__
 
 // IPC communication
@@ -770,6 +1010,8 @@ void WavacityApp::MacNewFile()
 #define kWavacityAppTimerID 0
 
 BEGIN_EVENT_TABLE(WavacityApp, wxApp)
+   EVT_IDLE( WavacityApp::OnIdle )
+
    EVT_QUERY_END_SESSION(WavacityApp::OnQueryEndSession)
    EVT_END_SESSION(WavacityApp::OnEndSession)
 
@@ -812,7 +1054,8 @@ bool WavacityApp::MRUOpen(const FilePath &fullPathStr) {
    // Most of the checks below are copied from ProjectManager::OpenFiles.
    // - some rationalisation might be possible.
 
-   WavacityProject *proj = GetActiveProject();
+   auto pProj = GetActiveProject().lock();
+   auto proj = pProj.get();
 
    if (!fullPathStr.empty())
    {
@@ -828,25 +1071,9 @@ bool WavacityApp::MRUOpen(const FilePath &fullPathStr) {
          if (ProjectFileManager::IsAlreadyOpen(fullPathStr))
             return false;
 
-         // DMM: If the project is dirty, that means it's been touched at
-         // all, and it's not safe to open a NEW project directly in its
-         // place.  Only if the project is brand-NEW clean and the user
-         // hasn't done any action at all is it safe for Open to take place
-         // inside the current project.
-         //
-         // If you try to Open a NEW project inside the current window when
-         // there are no tracks, but there's an Undo history, etc, then
-         // bad things can happen, including data files moving to the NEW
-         // project directory, etc.
-         if (proj && (
-            ProjectHistory::Get( *proj ).GetDirty() ||
-            !TrackList::Get( *proj ).empty()
-         ) )
-            proj = nullptr;
-         // This project is clean; it's never been touched.  Therefore
-         // all relevant member variables are in their initial state,
-         // and it's okay to open a NEW project inside this window.
-         ( void ) ProjectManager::OpenProject( proj, fullPathStr );
+         //! proj may be null
+         ( void ) ProjectManager::OpenProject( proj, fullPathStr,
+               true /* addtohistory */, false /* reuseNonemptyProject */ );
       }
       else {
          // File doesn't exist - remove file from history
@@ -892,9 +1119,9 @@ void WavacityApp::OnMRUFile(wxCommandEvent& event) {
 
 void WavacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
 {
-  WavacityProject *proj = GetActiveProject();
+  auto proj = GetActiveProject().lock();
   try {
-     proj = ProjectManager::OpenProject( proj, "/Drake_Stafford.ogg" );
+     ProjectManager::OpenProject( proj.get(), "/Drake_Stafford.ogg", true, false );
   } catch (MessageBoxException& e) {
      printf("Open failed\n");
   }
@@ -914,8 +1141,7 @@ void WavacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
             // Get the user's attention if no file name was specified
             if (name.empty()) {
                // Get the users attention
-               WavacityProject *project = GetActiveProject();
-               if (project) {
+               if (auto project = GetActiveProject().lock()) {
                   auto &window = GetProjectFrame( *project );
                   window.Maximize();
                   window.Raise();
@@ -924,6 +1150,21 @@ void WavacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
                continue;
             }
 
+         #ifdef HAS_CUSTOM_URL_HANDLING
+            if (name.StartsWith(urlPrefix))
+            {
+               const auto utf8Url = name.ToUTF8();
+               const size_t prefixSize = urlPrefix.Length();
+
+               if (utf8Url.length() <= prefixSize)
+                  continue;
+
+               URLSchemesRegistry::Get().HandleURL(
+                  { utf8Url.data() + prefixSize,
+                    utf8Url.length() - prefixSize });
+            }
+            else
+         #endif
             // TODO: Handle failures better.
             // Some failures are OK, e.g. file not found, just would-be-nices to do better,
             // so FAIL_MSG is more a case of an enhancement request than an actual  problem.
@@ -933,7 +1174,9 @@ void WavacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
             // PRL: Catch any exceptions, don't try this file again, continue to
             // other files.
             if (!SafeMRUOpen(name)) {
-               wxFAIL_MSG(wxT("MRUOpen failed"));
+               // Just log it.  Assertion failure is not appropriate on valid
+               // defensive path against bad file data.
+               wxLogMessage(wxT("MRUOpen failed"));
             }
          }
       }
@@ -946,19 +1189,17 @@ void WavacityApp::OnTimer(wxTimerEvent& WXUNUSED(event))
 #define WL(lang,sublang)
 #endif
 
-#if wxCHECK_VERSION(3, 0, 1)
+#if wxCHECK_VERSION(3, 0, 1) && !wxCHECK_VERSION(3, 1, 6)
 wxLanguageInfo userLangs[] =
 {
-   // Bosnian is defined in wxWidgets already
-//   { wxLANGUAGE_USER_DEFINED, wxT("bs"), WL(0, SUBLANG_DEFAULT) wxT("Bosnian"), wxLayout_LeftToRight },
-
+   // Included upstream in version 3.1.6
    { wxLANGUAGE_USER_DEFINED, wxT("eu"), WL(0, SUBLANG_DEFAULT) wxT("Basque"), wxLayout_LeftToRight },
 };
 #endif
 
 void WavacityApp::OnFatalException()
 {
-#if defined(EXPERIMENTAL_CRASH_REPORT)
+#if defined(HAS_CRASH_REPORT)
    CrashReport::Generate(wxDebugReport::Context_Exception);
 #endif
 
@@ -986,10 +1227,9 @@ bool WavacityApp::OnExceptionInMainLoop()
 
       // Use CallAfter to delay this to the next pass of the event loop,
       // rather than risk doing it inside stack unwinding.
-      auto pProject = ::GetActiveProject();
+      auto pProject = ::GetActiveProject().lock();
       auto pException = std::current_exception();
-      CallAfter( [=]      // Capture pException by value!
-      {
+      CallAfter( [pException, pProject] {
 
          // Restore the state of the project to what it was before the
          // failed operation
@@ -997,9 +1237,8 @@ bool WavacityApp::OnExceptionInMainLoop()
             ProjectHistory::Get( *pProject ).RollbackState();
 
             // Forget pending changes in the TrackList
-            TrackList::Get( *pProject ).ClearPendingTracks();
-
-            ProjectWindow::Get( *pProject ).RedrawProject();
+            PendingTracks::Get(*pProject).ClearPendingTracks();
+            Viewport::Get(*pProject).Redraw();
          }
 
          // Give the user an alert
@@ -1026,37 +1265,152 @@ bool WavacityApp::OnExceptionInMainLoop()
 
 WavacityApp::WavacityApp()
 {
-// Do not capture crashes in debug builds
-#if !defined(_DEBUG)
-#if defined(EXPERIMENTAL_CRASH_REPORT)
-#if defined(wxUSE_ON_FATAL_EXCEPTION) && wxUSE_ON_FATAL_EXCEPTION
-   wxHandleFatalExceptions();
-#endif
-#endif
-#endif
 }
+
+bool WavacityApp::Initialize(int& argc, wxChar** argv)
+{
+#ifndef __WXWASM__
+   if(!PluginHost::IsHostProcess())
+   {
+      InitCrashreports();
+   }
+#endif
+   return wxApp::Initialize(argc, argv);
+}
+
+void WavacityApp::CleanUp()
+{
+   //Reset the current wxConfigBase instance manually
+   //to avoid double deletion in wxWidgets 3.2
+   //See Bug #5511
+   wxConfigBase::Set(nullptr);
+   gConfig.reset();
+   wxApp::CleanUp();
+}
+
+#ifdef __WXMAC__
+bool WavacityApp::OSXIsGUIApplication()
+{
+   return sOSXIsGUIApplication;
+}
+#endif
 
 WavacityApp::~WavacityApp()
 {
 }
 
-// The `main program' equivalent, creating the windows and returning the
-// main frame
-bool WavacityApp::OnInit()
+void WavacityApp::ShowSplashScreen() {
+#ifndef __WXWASM__
+   // Bug 718: Position splash screen on same screen
+   // as where Wavacity project will appear.
+   wxRect wndRect;
+   bool bMaximized = false;
+   bool bIconized = false;
+   GetNextWindowPlacement(&wndRect, &bMaximized, &bIconized);
+
+   // BG: Create a temporary window to set as the top window
+   wxImage logoimage((const char**)Wavacity_splash_xpm);
+   logoimage.Scale(logoimage.GetWidth() * (2.0 / 3.0), logoimage.GetHeight() * (2.0 / 3.0), wxIMAGE_QUALITY_HIGH);
+#ifdef __WXMSW__
+   // We need to mirror the image for right-to-left languages on Windows only
+   if (GetLayoutDirection() == wxLayout_RightToLeft)
+      logoimage = logoimage.Mirror();
+#endif
+   wxBitmap logo(logoimage);
+
+   mSplashScreen = std::make_unique<wxSplashScreen>(
+      logo,
+      wxSPLASH_CENTRE_ON_SCREEN | wxSPLASH_NO_TIMEOUT,
+      0,
+      nullptr,
+      wxID_ANY,
+      wndRect.GetTopLeft(),
+      wxDefaultSize,
+      wxSTAY_ON_TOP);
+
+   // If the user interacts with another top level window while the splash screen is visible
+   // it gets destroyed automatically, need to hanlde that to prevent the fade out of deleted object
+   mSplashScreen->Bind(wxEVT_DESTROY, [this](wxWindowDestroyEvent& event) {
+         mSplashScreen.release();
+         event.Skip();
+      }
+   );
+
+   // Unfortunately with the Windows 10 Creators update, the splash screen
+   // now appears before setting its position.
+   // On a dual monitor screen it will appear on one screen and then
+   // possibly jump to the second.
+   // We could fix this by writing our own splash screen and using Hide()
+   // until the splash scren was correctly positioned, then Show()
+
+   // Possibly move it on to the second screen...
+   mSplashScreen->SetPosition(wndRect.GetTopLeft());
+   // Centered on whichever screen it is on.
+   mSplashScreen->Center();
+   mSplashScreen->SetTitle(_("Wavacity is starting up..."));
+   SetTopWindow(mSplashScreen.get());
+   mSplashScreen->Raise();
+#endif
+}
+
+void WavacityApp::HideSplashScreen(bool fadeOut)
+{
+#ifndef __WXWASM__
+   const int fadeDurationMs = 120;
+   const int fadeStepMs = 16;
+
+   const int maxTransparency = 255;
+   const int numSteps = fadeDurationMs / fadeStepMs;
+   const int transparencyDecrement = maxTransparency / numSteps;
+
+   int currentAlpha = maxTransparency;
+
+   // Splash was already destroyed
+   if (!mSplashScreen) {
+      return;
+   }
+
+   if (!fadeOut) {
+      mSplashScreen->Destroy();
+      mSplashScreen.release();
+      return;
+   }
+
+   mSplashTimer.Start(fadeStepMs);
+
+   mSplashTimer.Bind(wxEVT_TIMER, [this, currentAlpha, transparencyDecrement](wxTimerEvent& evt) mutable {
+      currentAlpha -= transparencyDecrement;
+      if (!mSplashScreen) {
+         mSplashTimer.Stop();
+      }
+      else if (currentAlpha <= 0) {
+         mSplashTimer.Stop();
+         mSplashScreen->Destroy();
+         mSplashScreen.release();
+      }
+      else if (mSplashScreen->CanSetTransparent()) {
+         mSplashScreen->SetTransparent(currentAlpha);
+      }
+   });
+#endif
+}
+
+// Some of the many initialization steps
+void WavacityApp::OnInit0()
 {
    RegisterAll();
-   // JKC: ANSWER-ME: Who actually added the event loop guarantor?
-   // Although 'blame' says Leland, I think it came from a donated patch.
+   // Inject basic GUI services behind the facades
+   {
+      static wxWidgetsBasicUI uiServices;
+      (void)BasicUI::Install(&uiServices);
 
-   // PRL:  It was added by LL at 54676a72285ba7ee3a69920e91fa390a71ef10c9 :
-   // "   Ensure OnInit() has an event loop
-   //     And allow events to flow so the splash window updates under GTK"
-   // then mistakenly lost in the merge at
-   // 37168ebbf67ae869ab71a3b5cbbf1d2a48e824aa
-   // then restored at 7687972aa4b2199f0717165235f3ef68ade71e08
-
-   // Ensure we have an event loop during initialization
-   wxEventLoopGuarantor eventLoop;
+      static WindowPlacementFactory::Scope scope {
+      [](WavacityProject &project)
+         -> std::unique_ptr<BasicUI::WindowPlacement> {
+         return std::make_unique<wxWidgetsWindowPlacement>(
+            &GetProjectFrame(project));
+      } };
+   }
 
    // Fire up SQLite
    if ( !ProjectFileIO::InitializeSQL() )
@@ -1111,164 +1465,56 @@ bool WavacityApp::OnInit()
                        "widget_class \"*GtkCombo*\" style \"wavacity\"");
 #endif
 
-   // Don't use WAVACITY_NAME here.
-   // We want Wavacity with a capital 'A'
-
-// DA: App name
-#ifndef EXPERIMENTAL_DA
-   wxString appName = wxT("Wavacity");
-#else
-   wxString appName = wxT("DarkWavacity");
-#endif
-
-   wxTheApp->SetAppName(appName);
+   wxTheApp->SetAppName(AppName);
    // Explicitly set since OSX will use it for the "Quit" menu item
-   wxTheApp->SetAppDisplayName(appName);
-   wxTheApp->SetVendorName(appName);
+   wxTheApp->SetAppDisplayName(AppName);
+   wxTheApp->SetVendorName(AppName);
 
    ::wxInitAllImageHandlers();
 
    // AddHandler takes ownership
    wxFileSystem::AddHandler(safenew wxZipFSHandler);
+}
 
-   //
-   // Paths: set search path and temp dir path
-   //
-   FilePaths wavacityPathList;
-
-#ifdef __WXGTK__
-   /* Search path (for plug-ins, translations etc) is (in this order):
-      * The WAVACITY_PATH environment variable
-      * The current directory
-      * The user's "~/.wavacity-data" or "Portable Settings" directory
-      * The user's "~/.wavacity-files" directory
-      * The "share" and "share/doc" directories in their install path */
-   wxString home = wxGetHomeDir();
-
-   wxString envTempDir = wxGetenv(wxT("TMPDIR"));
-   if (!envTempDir.empty()) {
-      /* On Unix systems, the environment variable TMPDIR may point to
-         an unusual path when /tmp and /var/tmp are not desirable. */
-      TempDirectory::SetDefaultTempDir( wxString::Format(
-         wxT("%s/wavacity-%s"), envTempDir, wxGetUserId() ) );
-   } else {
-      /* On Unix systems, the default temp dir is in /var/tmp. */
-      TempDirectory::SetDefaultTempDir( wxString::Format(
-         wxT("/var/tmp/wavacity-%s"), wxGetUserId() ) );
-   }
-
-// DA: Path env variable.
-#ifndef EXPERIMENTAL_DA
-   wxString pathVar = wxGetenv(wxT("WAVACITY_PATH"));
-#else
-   wxString pathVar = wxGetenv(wxT("DARKWAVACITY_PATH"));
-#endif
-   if (!pathVar.empty())
-      FileNames::AddMultiPathsToPathList(pathVar, wavacityPathList);
-   FileNames::AddUniquePathToPathList(::wxGetCwd(), wavacityPathList);
-
-   wxString progPath = wxPathOnly(argv[0]);
-   FileNames::AddUniquePathToPathList(progPath, wavacityPathList);
-
-   FileNames::AddUniquePathToPathList(FileNames::DataDir(), wavacityPathList);
-
-#ifdef WAVACITY_NAME
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/.%s-files"),
-      home, wxT(WAVACITY_NAME)),
-      wavacityPathList);
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/share/%s"),
-      wxT(INSTALL_PREFIX), wxT(WAVACITY_NAME)),
-      wavacityPathList);
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/share/doc/%s"),
-      wxT(INSTALL_PREFIX), wxT(WAVACITY_NAME)),
-      wavacityPathList);
-#else //WAVACITY_NAME
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/.wavacity-files"),
-      home),
-      wavacityPathList)
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/share/wavacity"),
-      wxT(INSTALL_PREFIX)),
-      wavacityPathList);
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/share/doc/wavacity"),
-      wxT(INSTALL_PREFIX)),
-      wavacityPathList);
-#endif //WAVACITY_NAME
-
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("%s/share/locale"),
-      wxT(INSTALL_PREFIX)),
-      wavacityPathList);
-
-   FileNames::AddUniquePathToPathList(wxString::Format(wxT("./locale")),
-      wavacityPathList);
-
-#endif //__WXGTK__
-
-// JKC Bug 1220: Use path based on home directory on WXMAC
-#ifdef __WXMAC__
-   wxFileName tmpFile;
-   tmpFile.AssignHomeDir();
-   wxString tmpDirLoc = tmpFile.GetPath(wxPATH_GET_VOLUME);
-#else
-   wxFileName tmpFile;
-   tmpFile.AssignTempFileName(wxT("nn"));
-   wxString tmpDirLoc = tmpFile.GetPath(wxPATH_GET_VOLUME);
-   ::wxRemoveFile(tmpFile.GetFullPath());
-#endif
-
-
-
-   // On Mac and Windows systems, use the directory which contains Wavacity.
-#ifdef __WXMSW__
-   // On Windows, the path to the Wavacity program is in argv[0]
-   wxString progPath = wxPathOnly(argv[0]);
-   FileNames::AddUniquePathToPathList(progPath, wavacityPathList);
-   FileNames::AddUniquePathToPathList(progPath + wxT("\\Languages"), wavacityPathList);
-
-   // See bug #1271 for explanation of location
-   tmpDirLoc = FileNames::MkDir(wxStandardPaths::Get().GetUserLocalDataDir());
-   TempDirectory::SetDefaultTempDir( wxString::Format(
-      wxT("%s\\SessionData"), tmpDirLoc ) );
-#endif //__WXWSW__
-
-#ifdef __WXMAC__
-   // On Mac OS X, the path to the Wavacity program is in argv[0]
-   wxString progPath = wxPathOnly(argv[0]);
-
-   FileNames::AddUniquePathToPathList(progPath, wavacityPathList);
-   // If Wavacity is a "bundle" package, then the root directory is
-   // the great-great-grandparent of the directory containing the executable.
-   //FileNames::AddUniquePathToPathList(progPath + wxT("/../../../"), wavacityPathList);
-
-   // These allow for searching the "bundle"
-   FileNames::AddUniquePathToPathList(
-      progPath + wxT("/../"), wavacityPathList);
-   FileNames::AddUniquePathToPathList(
-      progPath + wxT("/../Resources"), wavacityPathList);
-
-   // JKC Bug 1220: Using an actual temp directory for session data on Mac was
-   // wrong because it would get cleared out on a reboot.
-   TempDirectory::SetDefaultTempDir( wxString::Format(
-      wxT("%s/Library/Application Support/wavacity/SessionData"), tmpDirLoc) );
-
-   //TempDirectory::SetDefaultTempDir( wxString::Format(
-   //   wxT("%s/wavacity-%s"),
-   //   tmpDirLoc,
-   //   wxGetUserId() ) );
-#endif //__WXMAC__
-
+// The `main program' equivalent, creating the windows and returning the
+// main frame
+bool WavacityApp::OnInit()
+{
 #ifdef __WXWASM__
-   FileNames::AddUniquePathToPathList(wxT("locale"), wavacityPathList);
-   FileNames::AddUniquePathToPathList(wxT("share/wavacity"), wavacityPathList);
+   wxApp::Palette palette;
+   palette.window = wxColour(0xE9, 0xE9, 0xEB);
+   palette.control = palette.window;
+   palette.highlight = wxColour(0xBA, 0xB9, 0xF2);
+   palette.highlightText = *wxBLACK;
+   palette.titleBarBackground = wxColour(0xD6, 0xD6, 0xD6);
+   SetPalette(palette);
 #endif
 
-   FileNames::SetWavacityPathList( std::move( wavacityPathList ) );
+   RegisterBuiltinEffects();
+
+   // JKC: ANSWER-ME: Who actually added the event loop guarantor?
+   // Although 'blame' says Leland, I think it came from a donated patch.
+
+   // PRL:  It was added by LL at 54676a72285ba7ee3a69920e91fa390a71ef10c9 :
+   // "   Ensure OnInit() has an event loop
+   //     And allow events to flow so the splash window updates under GTK"
+   // then mistakenly lost in the merge at
+   // 37168ebbf67ae869ab71a3b5cbbf1d2a48e824aa
+   // then restored at 7687972aa4b2199f0717165235f3ef68ade71e08
+
+   // Ensure we have an event loop during initialization
+   wxEventLoopGuarantor eventLoop;
+
+   OnInit0();
+
+   FileNames::InitializePathList();
 
    // Define languages for which we have translations, but that are not yet
    // supported by wxWidgets.
    //
    // TODO:  The whole Language initialization really need to be reworked.
    //        It's all over the place.
-#if wxCHECK_VERSION(3, 0, 1)
+#if wxCHECK_VERSION(3, 0, 1) && !wxCHECK_VERSION(3, 1, 6)
    for (size_t i = 0, cnt = WXSIZEOF(userLangs); i < cnt; i++)
    {
       wxLocale::AddLanguage(userLangs[i]);
@@ -1277,21 +1523,16 @@ bool WavacityApp::OnInit()
 
    // Initialize preferences and language
    {
-      wxFileName configFileName(FileNames::DataDir(), wxT("wavacity.cfg"));
-      auto appName = wxTheApp->GetAppName();
-      auto config = safenew wxConfig(appName,
-                          wxEmptyString,
-                          configFileName.GetFullPath(),
-                          wxEmptyString);
-      InitPreferences(std::unique_ptr<wxConfig>(config));
+      InitPreferences(audacity::ApplicationSettings::Call());
       PopulatePreferences();
    }
 
-#if defined(__WXMSW__) && !defined(__WXUNIVERSAL__) && !defined(__CYGWIN__)
-   this->AssociateFileTypes();
-#endif
+   mThemeChangeSubscription = theTheme.Subscribe(OnThemeChange);
 
-   theTheme.EnsureInitialised();
+   {
+      wxBusyCursor busy;
+      theTheme.LoadPreferredTheme();
+   }
 
    // AColor depends on theTheme.
    AColor::Init();
@@ -1301,6 +1542,8 @@ bool WavacityApp::OnInit()
       FinishPreferences();
       return false;
    }
+
+   ThemeResources::Load();
 
 #ifdef __WXMAC__
    // Bug2437:  When files are opened from Finder and another instance of
@@ -1354,21 +1597,33 @@ bool WavacityApp::InitPart2()
    // Initialize the CommandHandler
    InitCommandHandler();
 
-   // Initialize the PluginManager
-   PluginManager::Get().Initialize();
-
    // Initialize the ModuleManager, including loading found modules
-   ModuleManager::Get().Initialize(*mCmdHandler);
+   ModuleManager::Get().Initialize();
+
+   // Initialize the PluginManager
+   PluginManager::Get().Initialize( [](const FilePath &localFileName){
+      return std::make_unique<SettingsWX>(
+         WavacityFileConfig::Create({}, {}, localFileName)
+      );
+   });
 
    // Parse command line and handle options that might require
    // immediate exit...no need to initialize all of the audio
    // stuff to display the version string.
-   std::shared_ptr< wxCmdLineParser > parser{ ParseCommandLine().release() };
+   std::shared_ptr< wxCmdLineParser > parser{ ParseCommandLine() };
    if (!parser)
    {
       // Either user requested help or a parsing error occurred
       exit(1);
    }
+
+   wxString journalFileName;
+   const bool playingJournal = parser->Found("j", &journalFileName);
+
+#if defined(__WXMSW__) && !defined(__WXUNIVERSAL__) && !defined(__CYGWIN__)
+   if (!playingJournal)
+      this->AssociateFileTypes();
+#endif
 
    if (parser->Found(wxT("v")))
    {
@@ -1388,52 +1643,18 @@ bool WavacityApp::InitPart2()
       Sequence::SetMaxDiskBlockSize(lval);
    }
 
-   // BG: Create a temporary window to set as the top window
-   wxImage logoimage((const char **)WavacityLogoWithName_xpm);
-   logoimage.Rescale(logoimage.GetWidth() / 2, logoimage.GetHeight() / 2);
-   if( GetLayoutDirection() == wxLayout_RightToLeft)
-      logoimage = logoimage.Mirror();
-   wxBitmap logo(logoimage);
+   if (playingJournal)
+      Journal::SetInputFileName( journalFileName );
 
    WavacityProject *project;
+
+   ShowSplashScreen();
+
    {
-      // Bug 718: Position splash screen on same screen 
-      // as where Wavacity project will appear.
-      wxRect wndRect;
-      bool bMaximized = false;
-      bool bIconized = false;
-      GetNextWindowPlacement(&wndRect, &bMaximized, &bIconized);
-
-#ifndef __WXWASM__
-      wxSplashScreen temporarywindow(
-         logo,
-         wxSPLASH_CENTRE_ON_SCREEN | wxSPLASH_NO_TIMEOUT,
-         0,
-         NULL,
-         wxID_ANY,
-         wndRect.GetTopLeft(),
-         wxDefaultSize,
-         wxSTAY_ON_TOP);
-
-      // Unfortunately with the Windows 10 Creators update, the splash screen 
-      // now appears before setting its position.
-      // On a dual monitor screen it will appear on one screen and then 
-      // possibly jump to the second.
-      // We could fix this by writing our own splash screen and using Hide() 
-      // until the splash scren was correctly positioned, then Show()
-
-      // Possibly move it on to the second screen...
-      temporarywindow.SetPosition( wndRect.GetTopLeft() );
-      // Centered on whichever screen it is on.
-      temporarywindow.Center();
-      temporarywindow.SetTitle(_("Wavacity is starting up..."));
-      SetTopWindow(&temporarywindow);
-      temporarywindow.Raise();
-#endif
-
       // ANSWER-ME: Why is YieldFor needed at all?
+      //Leo: allegedly it hangs on CJK input otherwise, #805
       //wxEventLoopBase::GetActive()->YieldFor(wxEVT_CATEGORY_UI|wxEVT_CATEGORY_USER_INPUT|wxEVT_CATEGORY_UNKNOWN);
-      wxEventLoopBase::GetActive()->YieldFor(wxEVT_CATEGORY_UI);
+      wxEventLoopBase::GetActive()->YieldFor(wxEVT_CATEGORY_UI | wxEVT_CATEGORY_USER_INPUT);
 
       //JKC: Would like to put module loading here.
 
@@ -1469,10 +1690,30 @@ bool WavacityApp::InitPart2()
       recentFiles.UseMenu(recentMenu);
 
 #endif //__WXMAC__
-#ifndef __WXWASM__
-      temporarywindow.Show(false);
-#endif
    }
+
+   //Search for the new plugins
+   std::vector<wxString> failedPlugins;
+   if(!playingJournal && !SkipEffectsScanAtStartup.Read())
+   {
+      HideSplashScreen(true);
+      auto newPlugins = PluginManager::Get().CheckPluginUpdates();
+      if(!newPlugins.empty())
+      {
+#ifdef __WXWASM__
+         failedPlugins = PluginManager::Get().RegisterBundledPlugins(newPlugins);
+#else
+         PluginStartupRegistration reg(newPlugins);
+         reg.Run();
+         failedPlugins = reg.GetFailedPluginsPaths();
+#endif
+      }
+   }
+
+   // Must do this before creating the first project, else the early exit path
+   // may crash
+   if ( !Journal::Begin( FileNames::DataDir() ) )
+      return false;
 
    // Workaround Bug 1377 - Crash after Wavacity starts and low disk space warning appears
    // The temporary splash window is closed AND cleaned up, before attempting to create
@@ -1484,57 +1725,58 @@ bool WavacityApp::InitPart2()
    // seemed to arrive with wx3.
    {
       project = ProjectManager::New();
-      wxWindow * pWnd = MakeHijackPanel();
-      if (pWnd)
-      {
-         auto &window = GetProjectFrame( *project );
-         window.Show(false);
-         pWnd->SetParent( &window );
-         SetTopWindow(pWnd);
-         pWnd->Show(true);
-      }
    }
 
+   // Update Manager may spawn a modal dialog, we need to hide the splash screen before that
+   bool splashFadeOut = !playingJournal;
+   HideSplashScreen(splashFadeOut);
+
+#if defined(HAVE_UPDATES_CHECK)
+   UpdateManager::Start(playingJournal);
+#endif
+
 #ifndef __WXWASM__
-   if( ProjectSettings::Get( *project ).GetShowSplashScreen() ){
+   if (!playingJournal && ProjectSettings::Get(*project).GetShowSplashScreen())
+   {
       // This may do a check-for-updates at every start up.
       // Mainly this is to tell users of ALPHAS who don't know that they have an ALPHA.
       // Disabled for now, after discussion.
       // project->MayCheckForUpdates();
-      SplashDialog::DoHelpWelcome(*project);
+#ifdef HAS_WHATS_NEW
+      WhatsNewDialog::Show(*project);
+#endif
    }
 #endif
 
-   #ifdef USE_FFMPEG
-   FFmpegStartup();
-   #endif
-
    Importer::Get().Initialize();
+   ExportPluginRegistry::Get().Initialize();
 
    // Bug1561: delay the recovery dialog, to avoid crashes.
    CallAfter( [=] () mutable {
       // Remove duplicate shortcuts when there's a change of version
-      int vMajorInit = WAVACITY_VERSION, vMinorInit = WAVACITY_RELEASE, vMicroInit = WAVACITY_REVISION;
-#ifndef __WXWASM__
-      gPrefs->GetVersionKeysInit(vMajorInit, vMinorInit, vMicroInit);
-#endif
+      int vMajorInit, vMinorInit, vMicroInit;
+      GetPreferencesVersion(vMajorInit, vMinorInit, vMicroInit);
       if (vMajorInit != WAVACITY_VERSION || vMinorInit != WAVACITY_RELEASE
          || vMicroInit != WAVACITY_REVISION) {
-         CommandManager::Get(*project).RemoveDuplicateShortcuts();
+         MenuCreator::Get(*project).RemoveDuplicateShortcuts();
       }
       //
       // Auto-recovery
       //
       bool didRecoverAnything = false;
-      if (!ShowAutoRecoveryDialogIfNeeded(&project, &didRecoverAnything))
+      // This call may reassign project (passed by reference)
+      if (!playingJournal)
       {
-         QuitWavacity(true);
+         if (!ShowAutoRecoveryDialogIfNeeded(project, &didRecoverAnything))
+         {
+            QuitWavacity(true);
+         }
       }
 
       //
       // Remainder of command line parsing, but only if we didn't recover
       //
-      if (!didRecoverAnything)
+      if (project && !didRecoverAnything)
       {
          if (parser->Found(wxT("t")))
          {
@@ -1548,6 +1790,13 @@ bool WavacityApp::InitPart2()
             // other files.
             SafeMRUOpen(parser->GetParam(i));
          }
+
+         if(!failedPlugins.empty())
+         {
+            auto dialog = safenew IncompatiblePluginsDialog(GetTopWindow(), wxID_ANY, ScanType::Startup, failedPlugins);
+            dialog->Bind(wxEVT_CLOSE_WINDOW, [dialog](wxCloseEvent&) { dialog->Destroy(); });
+            dialog->Show();
+         }
       }
    } );
 
@@ -1559,21 +1808,32 @@ bool WavacityApp::InitPart2()
    mTimer.Start(10, wxTIMER_ONE_SHOT);
 
 #ifdef EXPERIMENTAL_EASY_CHANGE_KEY_BINDINGS
-   CommandManager::SetMenuHook( [](const CommandID &id){
+   static CommandManager::GlobalMenuHook::Scope scope{
+   [](const CommandID &id){
       if (::wxGetMouseState().ShiftDown()) {
          // Only want one page of the preferences
-         PrefsPanel::Factories factories;
-         factories.push_back(KeyConfigPrefsFactory( id ));
-         const auto pProject = GetActiveProject();
-         auto pWindow = FindProjectFrame( pProject );
-         GlobalPrefsDialog dialog( pWindow, pProject, factories );
-         dialog.ShowModal(nullptr);
+         auto factories = std::make_shared<PrefsPanel::Factories>();
+         factories->push_back(KeyConfigPrefsFactory(id));
+         const auto pProject = GetActiveProject().lock();
+         auto pWindow = FindProjectFrame( pProject.get() );
+         // pProject may be null
+#ifdef __WXWASM__
+         auto dialog = safenew GlobalPrefsDialog(pWindow, pProject.get(),
+            *factories);
+         dialog->ShowModal([dialog, factories](int) {
+            dialog->Destroy();
+            MenuCreator::RebuildAllMenuBars();
+         });
+#else
+         GlobalPrefsDialog dialog(pWindow, pProject.get(), *factories);
+         dialog.ShowModal();
          MenuCreator::RebuildAllMenuBars();
+#endif
          return true;
       }
       else
          return false;
-   } );
+   } };
 #endif
 
 #if defined(__WXMAC__)
@@ -1587,7 +1847,7 @@ bool WavacityApp::InitPart2()
    bool permsReset = false;
    gPrefs->Read(wxT("/MicrophonePermissionsReset"), &permsReset, false);
    if (!permsReset) {
-      system("tccutil reset Microphone org.audacityteam.wavacity");
+      system("tccutil reset Microphone com.wavacity.wavacity");
       gPrefs->Write(wxT("/MicrophonePermissionsReset"), true);
    }
 #endif
@@ -1602,12 +1862,54 @@ bool WavacityApp::InitPart2()
 
    Bind(wxEVT_MENU_CLOSE, [=](wxMenuEvent &event)
    {
-      wxSetlocale(LC_NUMERIC, GUIPrefs::GetLocaleName());
+      wxSetlocale(LC_NUMERIC, Languages::GetLocaleName());
       event.Skip();
    });
 #endif
 
+#ifdef HAS_CUSTOM_URL_HANDLING
+   // Schemes are case insensitive as per RFC: https://www.rfc-editor.org/rfc/rfc3986#section-3.1
+   URLSchemesRegistry::Get().RegisterScheme(WAVACITY_NAME);
+
+   wxString url;
+   if (parser->Found("u", &url))
+   {
+      auto utf8Url = url.ToUTF8();
+      URLSchemesRegistry::Get().HandleURL({ utf8Url.data(), utf8Url.length() });
+   }
+#endif
+
+   HandleAppInitialized();
+
    return TRUE;
+}
+
+int WavacityApp::OnRun()
+{
+   // Returns 0 to the command line if the run completed normally
+   auto result = wxApp::OnRun();
+   if (result == 0)
+      // If not otherwise abnormal, report any journal sync failure
+      result = Journal::GetExitCode();
+   return result;
+}
+
+void WavacityApp::OnIdle( wxIdleEvent &evt )
+{
+   evt.Skip();
+   try {
+      HandleAppIdle();
+
+      if ( Journal::Dispatch() )
+         evt.RequestMore();
+   }
+   catch( ... ) {
+      // Hmm, wxWidgets doesn't guard calls to the idle handler as for other
+      // events.  So replicate some of the try-catch logic here.
+      OnExceptionInMainLoop();
+      // Fall through and return, allowing delayed handler action of
+      // WavacityException to clean up
+   }
 }
 
 void WavacityApp::InitCommandHandler()
@@ -1627,8 +1929,7 @@ void WavacityApp::OnKeyDown(wxKeyEvent &event)
 {
    if(event.GetKeyCode() == WXK_ESCAPE) {
       // Stop play, including scrub, but not record
-      auto project = ::GetActiveProject();
-      if ( project ) {
+      if ( auto project = ::GetActiveProject().lock() ) {
          auto token = ProjectAudioIO::Get( *project ).GetAudioIOToken();
          auto &scrubber = Scrubber::Get( *project );
          auto scrubbing = scrubber.HasMark();
@@ -1733,7 +2034,7 @@ bool WavacityApp::InitTempDir()
    // The permissions don't always seem to be set on
    // some platforms.  Hopefully this fixes it...
    #ifdef __UNIX__
-   chmod(OSFILENAME(temp), 0755);
+   chmod(OSFILENAME(temp), 0700);
    #endif
 
    TempDirectory::ResetTempDir();
@@ -1799,6 +2100,12 @@ bool WavacityApp::CreateSingleInstanceChecker(const wxString &dir)
          }
       }
 
+   #ifdef HAS_CUSTOM_URL_HANDLING
+      wxString url;
+      parser->Found("u", &url);
+   #endif
+
+
       // On Windows, we attempt to make a connection
       // to an already active Wavacity.  If successful, we send
       // the first command line argument (the audio file name)
@@ -1813,6 +2120,14 @@ bool WavacityApp::CreateSingleInstanceChecker(const wxString &dir)
          if (conn)
          {
             bool ok = false;
+         #ifdef HAS_CUSTOM_URL_HANDLING
+            if (!url.empty())
+            {
+               if (!conn->Execute(urlPrefix + url))
+                  return false;
+            }
+         #endif
+
             if (filenames.size() > 0)
             {
                for (size_t i = 0, cnt = filenames.size(); i < cnt; i++)
@@ -1830,7 +2145,8 @@ bool WavacityApp::CreateSingleInstanceChecker(const wxString &dir)
                return false;
          }
 
-         wxMilliSleep(10);
+         using namespace std::chrono;
+         std::this_thread::sleep_for(10ms);
       }
       // There is another copy of Wavacity running.  Force quit.
 
@@ -1896,6 +2212,17 @@ bool WavacityApp::CreateSingleInstanceChecker(const wxString &dir)
    // Create and map the shared memory segment where the port number
    // will be stored.
    int memid = shmget(memkey, sizeof(int), IPC_CREAT | S_IRUSR | S_IWUSR);
+   if (memid == -1)
+   {
+      WavacityMessageBox(
+         XO("Unable to create shared memory segment.\n\n"
+            "error code=%d : \"%s\".").Format(errno, strerror(errno)),
+         XO("Wavacity Startup Failure"),
+         wxOK | wxICON_ERROR);
+
+      return false;
+   }
+
    int *portnum = (int *) shmat(memid, nullptr, 0);
 
    // Create (or return) the SERVER semaphore ID
@@ -2095,6 +2422,21 @@ bool WavacityApp::CreateSingleInstanceChecker(const wxString &dir)
       return false;
    }
 
+#ifdef HAS_CUSTOM_URL_HANDLING
+   wxString url;
+
+   if (parser->Found(wxT("u"), &url))
+   {
+      if (!url.empty())
+      {
+         url = urlPrefix + url;
+         auto str = url.c_str().AsWChar();
+
+         sock->WriteMsg(str, (url.length() + 1) * sizeof(*str));
+      }
+   }
+#endif
+
 #if defined(__WXMAC__)
    // On macOS the client gets events from the wxWidgets framework that
    // go to WavacityApp::MacOpenFile. Forward the file names to the prior
@@ -2180,6 +2522,14 @@ std::unique_ptr<wxCmdLineParser> WavacityApp::ParseCommandLine()
    parser->AddOption(wxT("b"), wxT("blocksize"), _("set max disk block size in bytes"),
                      wxCMD_LINE_VAL_NUMBER);
 
+   const auto journalOptionDescription =
+   /*i18n-hint: brief help message for Wavacity's command-line options
+     A journal contains a sequence of user interface interactions to be repeated
+     "log," "trail," "trace" have somewhat similar meanings */
+      _("replay a journal file");
+
+   parser->AddOption(wxT("j"), wxT("journal"), journalOptionDescription);
+
    /*i18n-hint: This displays a list of available options */
    parser->AddSwitch(wxT("h"), wxT("help"), _("this help message"),
                      wxCMD_LINE_OPTION_HELP);
@@ -2195,6 +2545,11 @@ std::unique_ptr<wxCmdLineParser> WavacityApp::ParseCommandLine()
    parser->AddParam(_("audio or project file name"),
                     wxCMD_LINE_VAL_STRING,
                     wxCMD_LINE_PARAM_MULTIPLE | wxCMD_LINE_PARAM_OPTIONAL);
+
+#ifdef HAS_CUSTOM_URL_HANDLING
+   /* i18n-hint: This option is used to handle custom URLs in Wavacity */
+   parser->AddOption(wxT("u"), wxT("url"), _("Handle 'audacity://' url"));
+#endif
 
    // Run the parser
    if (parser->Parse() == 0)
@@ -2228,7 +2583,7 @@ void WavacityApp::OnEndSession(wxCloseEvent & event)
       // PRL:  Always did at least once before close might be vetoed
       // though I don't know why that is important
       ProjectManager::SaveWindowSize();
-   bool closedAll = AllProjects::Close( force );
+   bool closedAll = CloseAllProjects( force );
    if ( !closedAll )
    {
       gIsQuitting = false;
@@ -2243,6 +2598,8 @@ int WavacityApp::OnExit()
    {
       Dispatch();
    }
+
+   HandleAppClosing();
 
    Importer::Get().Terminate();
 
@@ -2262,15 +2619,13 @@ int WavacityApp::OnExit()
 
    FinishPreferences();
 
-#ifdef USE_FFMPEG
-   DropFFmpegLibs();
-#endif
-
    DeinitFFT();
 
-   AudioIO::Deinit();
+#ifdef HAS_NETWORKING
+   audacity::network_manager::NetworkManager::GetInstance().Terminate();
+#endif
 
-   MenuTable::DestroyRegistry();
+   AudioIO::Deinit();
 
    // Terminate the PluginManager (must be done before deleting the locale)
    PluginManager::Get().Terminate();
@@ -2372,6 +2727,13 @@ void WavacityApp::OnMenuExit(wxCommandEvent & event)
    event.Skip(AllProjects{}.empty());
 
 }
+
+#ifndef __WXMAC__
+void WavacityApp::OnThemeChange(ThemeChangeMessage)
+{
+   // Currently this is implemented only on macOS
+}
+#endif
 
 //BG: On Windows, associate the aup file type with Wavacity
 /* We do this in the Windows installer now,
@@ -2536,6 +2898,25 @@ void WavacityApp::AssociateFileTypes()
 }
 #endif
 
+static audacity::ApplicationSettings::Scope applicationSettingsScope {
+   []{
+      static std::once_flag configSetupFlag;
+      std::call_once(configSetupFlag, [&]{
+         const auto configFileName = wxFileName { FileNames::Configuration() };
+#ifdef __WXWASM__
+         gConfig = std::make_shared<wxConfig>(
+#else
+         gConfig = WavacityFileConfig::Create(
+#endif
+            wxTheApp->GetAppName(), wxEmptyString,
+            configFileName.GetFullPath(),
+            wxEmptyString, wxCONFIG_USE_LOCAL_FILE);
+         wxConfigBase::Set(gConfig.get());
+      });
+      return std::make_unique<SettingsWX>(gConfig);
+   }
+};
+
 void RegisterAll() {
   RegisterSampleBlock();
   RegisterSelectionState();
@@ -2549,7 +2930,7 @@ void RegisterAll() {
 }
 
 void RegisterPrefs() {
-  RegisterMousePrefs();
+  RegisterKeyboardPrefs();
   RegisterDevicePrefs();
   RegisterRecorderPrefs();
   //RegisterWarningPrefs();
@@ -2568,21 +2949,30 @@ void RegisterMenus() {
   RegisterSelectMenu();
   RegisterToolbarMenu();
   RegisterTrackMenu();
+  RegisterTimeTrackMenu();
+  RegisterTimelineMenu();
+  RegisterWaveTrackMenu();
+#ifdef USE_MIDI
+  RegisterNoteTrackMenu();
+#endif
   RegisterTransportMenu();
   RegisterViewMenu();
   RegisterHistoryMenuItem();
-  RegisterLyricsMenuItem();
+  RegisterMetadataMenuItem();
+  RegisterTimerRecordMenuItem();
   RegisterMixerBoardMenuItem();
 }
 
 void RegisterToolBars() {
+  RegisterAudioSetupToolBar();
   RegisterDeviceToolBar();
+  RegisterCutCopyPasteToolBar();
   RegisterEditToolBar();
   RegisterMeterToolBar();
-  RegisterMixerToolBar();
-  RegisterScrubbingToolBar();
   RegisterSelectionToolBar();
   RegisterSpectralSelectionToolBar();
+  RegisterSnappingToolBar();
+  RegisterTimeSignatureToolBar();
   RegisterTimeToolBar();
   RegisterToolsToolBar();
   RegisterTransportToolBar();
@@ -2596,6 +2986,12 @@ void RegisterImportPlugins() {
   RegisterLOFImportPlugin();
   RegisterMP3ImportPlugin();
   RegisterOGGImportPlugin();
+#ifdef USE_WAVPACK
+  RegisterWavPackImportPlugin();
+#endif
+#if defined(USE_LIBOPUS) && defined(USE_OPUSFILE)
+  RegisterOpusImportPlugin();
+#endif
   RegisterPCMImportPlugin();
 }
 
@@ -2604,6 +3000,12 @@ void RegisterExportPlugins() {
   RegisterFLACExportPlugin();
   RegisterMP3ExportPlugin();
   RegisterOGGExportPlugin();
+#ifdef USE_WAVPACK
+  RegisterWavPackExportPlugin();
+#endif
+#if defined(USE_LIBOPUS) && defined(USE_OPUSFILE)
+  RegisterOpusExportPlugin();
+#endif
   RegisterPCMExportPlugin();
 }
 
@@ -2675,11 +3077,9 @@ void RegisterViews() {
 extern "C" {
 
 void EMSCRIPTEN_KEEPALIVE ShowJavascriptError(const char* message) {
-   ShowErrorDialog(&GetProjectFrame(*::GetActiveProject()),
+   BasicUI::ShowErrorDialog(*ProjectFramePlacement(::GetActiveProject().lock().get()),
                    XO("Error"),
-                   TranslatableString(wxString::FromUTF8(message), {}),
-                   wxEmptyString,
-                   wxEmptyString);
+                   TranslatableString(wxString::FromUTF8(message), {}), {});
 }
 
 }

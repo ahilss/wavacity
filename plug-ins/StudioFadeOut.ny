@@ -2,19 +2,15 @@ $nyquist plug-in
 $version 4
 $type process
 $name (_ "Studio Fade Out")
-$manpage "Fades#studio_fadeout"
-$action (_ "Applying Fade...")
 $author (_ "Steve Daulton")
-$release 2.3.0
-$copyright (_ "Released under terms of the GNU General Public License version 2")
+$release 3.7.4
+$copyright (_ "GNU General Public License v2.0 or later")
 
-;; StudioFadeOut.ny by Steve Daulton December 2012.
-;;
 ;; Produce a smooth and musical sounding fade out.
 ;; Applies a sinusoidal fade out with a progressive low-pass
 ;; filter from full spectrum at start to 100 Hz at end.
 
-;; Released under terms of the GNU General Public License version 2:
+;; License: GPL v2+
 ;; http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 ;;
 ;; For information about writing and modifying Nyquist plug-ins:
@@ -22,7 +18,7 @@ $copyright (_ "Released under terms of the GNU General Public License version 2"
 
 
 ;;; sweeping low pass filter 
- (defun filter (sig dur)
+(defun filter (sig dur)
   (abs-env
     ;; cross-fade the filter
     (let* ((nyq-hz (/ *sound-srate* 2))
@@ -30,7 +26,7 @@ $copyright (_ "Released under terms of the GNU General Public License version 2"
            (f-in (diff (snd-const 1 0 *sound-srate* dur) f-out)))
       (sim
         (mult f-out sig)
-        (mult f-in (lp sig (pwlv nyq-hz dur 100)))))))
+        (mult f-in (lp sig (pwlv nyq-hz dur 100 (+ dur 0.05) 100)))))))
 
 ;;; raised cosine
 (defun r-cos (dur)

@@ -6,82 +6,45 @@
 
   Craig DeForest
 
-  (Structure largely stolen from NoiseRemoval.h by Dominic Mazzoni)
-
-  This file is intended to become part of Wavacity.  You may modify and/or
-  distribute it under the same terms as Wavacity itself.
-
 **********************************************************************/
 
 #ifndef __WAVACITY_EFFECT_CLICK_REMOVAL__
 #define __WAVACITY_EFFECT_CLICK_REMOVAL__
 
-#include "Effect.h"
+#include "ClickRemovalBase.h"
+#include "StatefulEffectUIServices.h"
+#include <wx/weakref.h>
 
 class wxSlider;
 class wxTextCtrl;
-class Envelope;
 class ShuttleGui;
 
-class EffectClickRemoval final : public Effect
+class EffectClickRemoval final :
+    public ClickRemovalBase,
+    public StatefulEffectUIServices
 {
 public:
-   static const ComponentInterfaceSymbol Symbol;
+   std::unique_ptr<EffectEditor> PopulateOrExchange(
+      ShuttleGui& S, EffectInstance& instance, EffectSettingsAccess& access,
+      const EffectOutputs* pOutputs) override;
+   bool TransferDataToWindow(const EffectSettings& settings) override;
+   bool TransferDataFromWindow(EffectSettings& settings) override;
 
-   EffectClickRemoval();
-   virtual ~EffectClickRemoval();
-
-   // ComponentInterface implementation
-
-   ComponentInterfaceSymbol GetSymbol() override;
-   TranslatableString GetDescription() override;
-   wxString ManualPage() override;
-
-   // EffectDefinitionInterface implementation
-
-   EffectType GetType() override;
-
-   // EffectClientInterface implementation
-
-   bool DefineParams( ShuttleParams & S ) override;
-   bool GetAutomationParameters(CommandParameters & parms) override;
-   bool SetAutomationParameters(CommandParameters & parms) override;
-
-   // Effect implementation
-
-   bool CheckWhetherSkipEffect() override;
-   bool Startup() override;
-   bool Process() override;
-   void PopulateOrExchange(ShuttleGui & S) override;
-   bool TransferDataToWindow() override;
-   bool TransferDataFromWindow() override;
+   DECLARE_EVENT_TABLE()
 
 private:
-   bool ProcessOne(int count, WaveTrack * track,
-                   sampleCount start, sampleCount len);
-
-   bool RemoveClicks(size_t len, float *buffer);
-
    void OnWidthText(wxCommandEvent & evt);
    void OnThreshText(wxCommandEvent & evt);
    void OnWidthSlider(wxCommandEvent & evt);
    void OnThreshSlider(wxCommandEvent & evt);
 
 private:
-   Envelope *mEnvelope;
+   wxWeakRef<wxWindow> mUIParent{};
 
-   bool mbDidSomething; // This effect usually does nothing on real-world data.
-   size_t windowSize;
-   int mThresholdLevel;
-   int mClickWidth;
-   int sep;
-
-   wxSlider *mWidthS;
-   wxSlider *mThreshS;
-   wxTextCtrl *mWidthT;
-   wxTextCtrl *mThreshT;
-
-   DECLARE_EVENT_TABLE()
+   wxSlider* mWidthS;
+   wxSlider* mThreshS;
+   wxTextCtrl* mWidthT;
+   wxTextCtrl* mThreshT;
 };
 
 #endif
