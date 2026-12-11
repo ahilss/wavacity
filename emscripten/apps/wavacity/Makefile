@@ -102,7 +102,7 @@ UPSTREAM_NYQUIST_FILES=$(addprefix $(WAVACITY_ROOT)/plug-ins/,$(UPSTREAM_NYQUIST
 LDFLAGS += --preload-file $(EFFECT_MENU_GROUPS)@res/EffectsMenuDefaults.xml
 LDFLAGS += $(foreach plugin,$(UPSTREAM_NYQUIST_FILES),--preload-file $(plugin)@share/wavacity/plug-ins/$(notdir $(plugin)))
 
-JS_SOURCES=wx.js js/audio.js js/crash.js js/version.js
+JS_SOURCES=wx.js js/audio.js
 
 ASSETS= \
 privacy.html \
@@ -116,6 +116,7 @@ fonts/OpenSans-SemiBold.ttf \
 fonts/OpenSans-Bold.ttf \
 images/screenshot.png \
 js/gtag.js \
+js/crash.js \
 js/amplitude-8.1.0-min.js
 
 FILES= \

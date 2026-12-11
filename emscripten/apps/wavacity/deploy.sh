@@ -33,6 +33,11 @@ JS_DST_FILENAME="${BASE_NAME}_${VERSION}_${ARCH}.js"
 JS_SRC_PATH="${BUILD_DIR}/${JS_SRC_FILENAME}"
 JS_DST_PATH="${WEB_DIST_DIR}/${JS_DST_FILENAME}"
 
+CRASH_JS_SRC_FILENAME=crash.js
+CRASH_JS_DST_FILENAME="crash_${VERSION}.js"
+CRASH_JS_SRC_PATH="${BUILD_DIR}/js/${CRASH_JS_SRC_FILENAME}"
+CRASH_JS_DST_PATH="${WEB_DIST_DIR}/js/${CRASH_JS_DST_FILENAME}"
+
 AUDIO_JS_SRC_FILENAME=audioprocessor.js
 AUDIO_JS_DST_FILENAME="audioprocessor_${VERSION}.js"
 AUDIO_JS_SRC_PATH="${BUILD_DIR}/${AUDIO_JS_SRC_FILENAME}"
@@ -87,17 +92,26 @@ CreateHtml() {
 
   sed "s/${JS_SRC_FILENAME}/${JS_DST_FILENAME}/g" ${HTML_SRC_PATH} > "${HTML_DST_PATH}"
   sed -i '' "s/${CSS_SRC_FILENAME}/${CSS_DST_FILENAME}/g" "${HTML_DST_PATH}"
+  sed -i '' "s/${CRASH_JS_SRC_FILENAME}/${CRASH_JS_DST_FILENAME}/g" \
+    "${HTML_DST_PATH}"
 }
 
 CreateJs() {
   echo "Creating ${JS_DST_FILENAME}"
   echo "wasm: ${WASM_DST_FILENAME}"
 
-  sed "s/APP_VERSION_STRING/${VERSION}/g" ${JS_SRC_PATH} > "${JS_DST_PATH}"
+  cp "${JS_SRC_PATH}" "${JS_DST_PATH}"
   sed -i '' "s/${WASM_SRC_FILENAME}/${WASM_DST_FILENAME}/g" "${JS_DST_PATH}"
   sed -i '' "s/${AUDIO_JS_SRC_FILENAME}/${AUDIO_JS_DST_FILENAME}/g" "${JS_DST_PATH}"
   sed -i '' "s/${BASE_NAME}[.]data/${DATA_DST_FILENAME}/g" "${JS_DST_PATH}"
   sed -i '' "s/fetch(binaryFile,/fetchWithProgress(binaryFile,/g" "${JS_DST_PATH}"
+}
+
+CreateCrashJs() {
+  echo "Creating ${CRASH_JS_DST_FILENAME}"
+  mkdir -p "${WEB_DIST_DIR}/js"
+  sed "s/APP_VERSION_STRING/${VERSION}/g" "${CRASH_JS_SRC_PATH}" \
+    > "${CRASH_JS_DST_PATH}"
 }
 
 CreateAudioJs() {
@@ -165,6 +179,7 @@ DeployAndZipFile() {
 
 Deploy() {
   DeployAndZipFile "${JS_DST_PATH}"
+  DeployAndZipFile "${CRASH_JS_DST_PATH}"
   DeployAndZipFile "${AUDIO_JS_DST_PATH}"
   DeployAndZipFile "${CSS_DST_PATH}"
   DeployAndZipFile "${DATA_DST_PATH}"
@@ -186,6 +201,7 @@ Deploy() {
 CreateDistDir
 CreateHtml
 CreateJs
+CreateCrashJs
 CreateAudioJs
 CreateCss
 CreateData

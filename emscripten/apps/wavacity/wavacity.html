@@ -17,6 +17,7 @@
 
   <link rel="stylesheet" type="text/css" href="css/wavacity.css">
   <link rel="shortcut icon" href="/favicon.ico">
+  <script src="js/crash.js"></script>
 
   <!-- Global site tag (gtag.js) - Google Analytics
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X8B5RE90CJ"></script>
@@ -283,15 +284,6 @@
       showSplash(true);
       Module.setStatus('Loading...');
     }
-    window.onerror = function(message, file, line, column, error) {
-      console.log('Exception thrown: ' + message);
-      if (message == 'Script error.' && (!error || !error.stack)) {
-        return;
-      }
-      amplitude.getInstance().logEvent('error');
-      var trace = error && error.stack ? message + '\n' + error.stack : message;
-      sendCrashReport(null, trace, APP_NAME, APP_VERSION);
-    };
   </script>
   <script async type="text/javascript" src="wavacity.js"></script>
 </body>

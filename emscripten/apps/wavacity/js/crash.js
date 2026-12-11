@@ -1,3 +1,6 @@
+(function () {
+  var APP_NAME = 'Wavacity';
+  var APP_VERSION = 'APP_VERSION_STRING';
   var MAX_CRASH_REPORTS = 2;
 
   var crashReportCount = 0;
@@ -91,11 +94,11 @@
     return dateString + '_' + timeString;
   };
 
-  var sendCrashReport = function (log, stack, appName, appVersion) {
+  var sendCrashReport = function (stack) {
     var browser = getBrowser();
-    var browserVersion = parseInt(browser.version.split('.')[0]);
-    if (crashReportCount > MAX_CRASH_REPORTS ||
-        (browser.browser == 'Chrome' && browserVersion < 80)) {
+    var browserVersion = parseInt(browser.version, 10);
+    if (crashReportCount >= MAX_CRASH_REPORTS ||
+        (browser.browser === 'Chrome' && browserVersion < 80)) {
       return;
     }
     crashReportCount++;
@@ -105,20 +108,49 @@
 
     var formData = new FormData();
 
-    formData.append('prod', appName);
-    formData.append('ver', appVersion);
+    formData.append('prod', APP_NAME);
+    formData.append('ver', APP_VERSION);
     formData.append('plat', getBrowserPlatformString());
     formData.append('guid', '');
     formData.append('minidump_id', minidumpId);
 
-    if (log) {
-      formData.append('log', log);
-    }
-    if (stack) {
-      formData.append('stack', stack);
-    }
+    formData.append('stack', stack);
 
     var request = new XMLHttpRequest();
     request.open('POST', CRASH_REPORT_URL);
     request.send(formData);
   };
+
+  var reportError = function (message, error) {
+    console.log('Exception thrown: ' + message);
+
+    if (message === 'Script error.' && (!error || !error.stack)) {
+      return;
+    }
+
+    var trace = error && error.stack ? message + '\n' + error.stack : message;
+    sendCrashReport(trace);
+
+    if (window.amplitude) {
+      window.amplitude.getInstance().logEvent('error');
+    }
+  };
+
+  window.addEventListener('error', function (event) {
+    if (typeof event.message === 'string') {
+      reportError(event.message, event.error);
+    }
+  });
+
+  window.addEventListener('unhandledrejection', function (event) {
+    var reason = event.reason;
+    var message = reason && reason.message;
+
+    if (typeof message !== 'string') {
+      message = typeof reason === 'string' ?
+        reason : 'Unhandled promise rejection';
+    }
+
+    reportError(message, reason);
+  });
+})();
