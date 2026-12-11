@@ -74,26 +74,6 @@
         platform.name + ' ' + platform.version + ')';
   };
 
-  var formatTimeUTC = function (date) {
-    var formatTimeField = function (number) {
-      return (number < 10 ? '0' : '') + number;
-    };
-
-    var yearString = formatTimeField(date.getUTCFullYear());
-    var monthString = formatTimeField(date.getUTCMonth() + 1);
-    var dayString = formatTimeField(date.getUTCDate());
-
-    var dateString = yearString + monthString + dayString;
-
-    var hourString = formatTimeField(date.getUTCHours());
-    var minuteString = formatTimeField(date.getUTCMinutes());
-    var secondString = formatTimeField(date.getUTCSeconds());
-
-    var timeString = hourString + minuteString + secondString;
-
-    return dateString + '_' + timeString;
-  };
-
   var sendCrashReport = function (stack) {
     var browser = getBrowser();
     var browserVersion = parseInt(browser.version, 10);
@@ -104,7 +84,10 @@
     crashReportCount++;
 
     var CRASH_REPORT_URL = 'https://crash.transitions.dj/';
-    var minidumpId = 'crash_' + formatTimeUTC(new Date());
+    var randomBytes = crypto.getRandomValues(new Uint8Array(16));
+    var minidumpId = Array.from(randomBytes, function (byte) {
+      return byte.toString(16).padStart(2, '0');
+    }).join('');
 
     var formData = new FormData();
 
