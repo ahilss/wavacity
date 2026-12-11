@@ -115,6 +115,7 @@ fonts/OpenSans-Regular.ttf \
 fonts/OpenSans-SemiBold.ttf \
 fonts/OpenSans-Bold.ttf \
 images/screenshot.png \
+images/loading-screenshot.jpg \
 js/gtag.js \
 js/crash.js \
 js/amplitude-8.1.0-min.js
