@@ -1,6 +1,7 @@
 NAME=wxwidgets-wasm
-VERSION=3.1.5-10
+VERSION=3.1.5-12
 ARCHIVE_ROOT=wxWidgets-3.1.5
 URL=https://github.com/ahilss/wxWidgets-wasm.git@41fe332c96eae0c914d4448d98ca9352256e798f
+PATCH_NAME=splitter-repaint.patch
 DEPENDS=(libpng zlib)
 LICENSE=CUSTOM:docs/licence.txt

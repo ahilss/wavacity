@@ -1,0 +1,13 @@
+diff --git a/src/generic/splitter.cpp b/src/generic/splitter.cpp
+--- a/src/generic/splitter.cpp
++++ b/src/generic/splitter.cpp
+@@ -744,8 +744,7 @@
+         GetWindow1()->SetSize(border, border, w1, h1);
+     }
+
+-    wxClientDC dc(this);
+-    DrawSash(dc);
++    Refresh(false);
+ }
+
+ // Set pane for unsplit window
