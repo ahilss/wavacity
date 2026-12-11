@@ -991,9 +991,13 @@ if (typeof navigator !== 'undefined') {
     var array = new Uint8Array(sharedArray);
     var blob = new Blob([array], {type: 'application/octet-stream'});
 
-    link.href = URL.createObjectURL(blob);
+    var url = URL.createObjectURL(blob);
+    link.href = url;
     link.download = filename;
     link.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 30000);
   };
 
   var endModal = null;
