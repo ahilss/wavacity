@@ -130,7 +130,27 @@
       updateProgress();
     };
 
+    var loadFailed = false;
+
+    var showLoadError = function () {
+      const splash = document.getElementById('splash-screen');
+
+      if (!loadFailed && splash.style.display !== 'none') {
+        loadFailed = true;
+        statusElement.textContent = 'Wavacity could not load.';
+        document.getElementById('progress-bar').hidden = true;
+        const retry = document.createElement('button');
+        retry.textContent = 'Try again';
+        retry.onclick = () => window.location.reload();
+        statusElement.after(retry);
+      }
+    };
+
     var setStatus = function (text) {
+      if (loadFailed) {
+        return;
+      }
+
       var m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
       if (m) {
         updateDataProgress(parseInt(m[2], 10));
@@ -139,31 +159,29 @@
       }
     };
 
-    var fetchWithProgress = async function (path, options) {
+    var fetchWithProgress = async function (path, options, dataPackage = false) {
       const response = await fetch(path, options);
 
-      if (typeof TransformStream !== 'undefined') {
-        var total;
+      if (!response.ok) {
+        throw new Error('Download failed (' + response.status + '): ' + path);
+      }
 
-        const pathParts = path.split('.');
-        if (pathParts.length > 1) {
-          const length = parseInt(pathParts[pathParts.length - 2], 10);
-          if (!isNaN(length)) {
-            total = length;
-          }
-        }
-        if (!total) {
-          const length = response.headers.get("Content-Length");
-          total = parseInt(length, 10);
-        }
-
-        let bytesLoaded = 0;
+      if (response.body && typeof TransformStream !== 'undefined') {
+        const parts = path.split('.');
+        const total = Number(parts[parts.length - 2]) ||
+          Number(response.headers.get('Content-Length'));
+        let loaded = 0;
         const ts = new TransformStream({
-          transform (chunk, ctrl) {
-            bytesLoaded += chunk.byteLength;
-            setStatus('Loading...');
-            updateModuleProgress(bytesLoaded, total);
-            ctrl.enqueue(chunk)
+          transform(chunk, ctrl) {
+            loaded += chunk.byteLength;
+
+            if (dataPackage) {
+              updateDataProgress(loaded);
+            } else {
+              updateModuleProgress(loaded, total);
+            }
+
+            ctrl.enqueue(chunk);
           }
         });
 
@@ -171,6 +189,40 @@
       } else {
         return response;
       }
+    };
+
+    var fetchDataPackage = async function (path, size, callback, errback) {
+      let data;
+
+      for (const cache of ['default', 'reload']) {
+        try {
+          const response = await fetchWithProgress(path, {cache}, true);
+          data = await response.arrayBuffer();
+
+          if (data.byteLength !== size) {
+            throw new Error('Incomplete download: ' + path);
+          }
+
+          break;
+        } catch (error) {
+          if (cache === 'reload') {
+            showLoadError();
+            errback(error);
+            return;
+          }
+
+          updateDataProgress(0);
+        }
+      }
+
+      updateDataProgress(size);
+      callback(data);
+    };
+
+    // Emscripten falls back to this request after streaming compilation fails.
+    var fetchWasmFallback = async function (path) {
+      const response = await fetchWithProgress(path, {cache: 'reload'});
+      return response.arrayBuffer();
     };
 
     var decodeQueryString = function (queryString) {
@@ -275,16 +327,21 @@
       },
       setStatus: setStatus,
       totalDependencies: 0,
+      onAbort: showLoadError,
       onRuntimeInitialized: onRuntimeInitialized
     };
 
-    if (typeof WebAssembly !== 'object' || typeof SharedArrayBuffer !== 'function') {
+    if (typeof WebAssembly !== 'object' ||
+        typeof SharedArrayBuffer !== 'function' || typeof Worker !== 'function') {
       Module.setStatus('Unsupported browser: use desktop Chrome or Firefox');
     } else {
       showSplash(true);
       Module.setStatus('Loading...');
+      const script = document.createElement('script');
+      script.src = 'wavacity.js';
+      script.onerror = showLoadError;
+      document.body.appendChild(script);
     }
   </script>
-  <script async type="text/javascript" src="wavacity.js"></script>
 </body>
 </html>

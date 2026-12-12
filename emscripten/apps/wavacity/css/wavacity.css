@@ -165,6 +165,20 @@ body {
   font: 18px "Open Sans";
 }
 
+#progress-container button {
+  margin-top: 12px;
+  padding: 7px 18px;
+  border-radius: 4px;
+  background-color: #53539d;
+  color: white;
+  cursor: pointer;
+}
+
+#progress-container button:focus-visible {
+  outline: 2px solid #30305c;
+  outline-offset: 2px;
+}
+
 #progress-bar {
   width: 200px;
   height: 10px;
