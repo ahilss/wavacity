@@ -11,8 +11,6 @@
 // FileDialog
 //-----------------------------------------------------------------------------
 
-static FileDialog* g_file_dialog = NULL;
-
 IMPLEMENT_DYNAMIC_CLASS(FileDialog,FileDialogBase)
 
 BEGIN_EVENT_TABLE(FileDialog,FileDialogBase)
@@ -67,15 +65,15 @@ int FileDialog::ShowModal()
 
 void FileDialog::ShowModal(std::function<void (int)> callback)
 {
-   g_file_dialog = this;
+   m_paths.clear();
    m_callback = callback;
 
    bool multiple = HasFdFlag(wxFD_MULTIPLE);
    // TODO(ahilss): pass accept file types
 
    EM_ASM({
-      showFileDialog($0);
-   }, multiple);
+      showFileDialog($0, $1);
+   }, multiple, this);
 }
 
 // Change the currently displayed extension
@@ -105,8 +103,7 @@ void FileDialog::GetFilenames(wxArrayString& files) const
 
 void FileDialog::GetPaths(wxArrayString& paths) const
 {
-    paths.clear();
-    paths.push_back(m_path);
+    paths = m_paths;
 }
 
 void FileDialog::SetMessage(const wxString& message)
@@ -152,11 +149,19 @@ int FileDialog::GetFilterIndex() const
 
 void FileDialog::OnOpenFile(const wxString& fileName)
 {
-   if (m_callback)
-   {
+   if (m_paths.empty())
       m_path = fileName;
-      m_callback(wxID_OK);
-   }
+
+   m_paths.push_back(fileName);
+}
+
+void FileDialog::OnSelectionComplete()
+{
+   // The callback can delete this dialog.
+   auto callback = std::move(m_callback);
+
+   if (callback)
+      callback(m_paths.empty() ? wxID_CANCEL : wxID_OK);
 }
 
 void FileDialog::OnOpenFileFailed(const wxString& fileName)
@@ -168,17 +173,17 @@ void FileDialog::OnOpenFileFailed(const wxString& fileName)
 
 extern "C" {
 
-void EMSCRIPTEN_KEEPALIVE OpenFileCallback(const char *fileName, int retCode) {
-   if (g_file_dialog)
-   {
-      if (retCode == 0) {
-         g_file_dialog->OnOpenFile(fileName);
-      } else {
-         g_file_dialog->OnOpenFileFailed(fileName);
-      }
-
-      g_file_dialog = NULL;
-   }
+void EMSCRIPTEN_KEEPALIVE OpenFileCallback(
+   FileDialog *dialog,
+   const char *fileName,
+   int retCode)
+{
+   if (!fileName)
+      dialog->OnSelectionComplete();
+   else if (retCode == 0)
+      dialog->OnOpenFile(wxString::FromUTF8(fileName));
+   else
+      dialog->OnOpenFileFailed(wxString::FromUTF8(fileName));
 }
 
 }

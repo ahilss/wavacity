@@ -960,33 +960,36 @@ if (typeof navigator !== 'undefined') {
     }
   };
 
-  var showFileDialog = function (multiple) {
-    var input = document.createElement('input');
-    if (multiple) {
-      input.setAttribute('multiple', '');
-    }
+  var showFileDialog = function (multiple, dialog) {
+    const input = document.createElement('input');
     input.type = 'file';
-    input.onchange = function () {
-      for (var i = 0; i < input.files.length; i++) {
-        var file = input.files[i];
-        console.log('file selected: ' + file.name);
-        file.arrayBuffer().then(function (arrayBuffer) {
-          var array = new Uint8Array(arrayBuffer);
-          var path = '/tmp/' + file.name;
+    input.multiple = !!multiple;
 
-          var stream = FS.open(path, 'w+');
-          var retCode = 0;
+    const report = function (path, failed) {
+      ccall('OpenFileCallback', 'void', ['number', 'string', 'number'],
+            [dialog, path, failed]);
+    };
 
-          if (stream) {
-            FS.write(stream, array, 0, file.size);
-            FS.close(stream);
-          } else {
-            retCode = 1;
+    input.oncancel = () => report(null, 0);
+    input.onchange = async function () {
+      for (const file of input.files) {
+        const path = '/tmp/' + file.name;
+        let failed = false;
+
+        try {
+          const data = await file.arrayBuffer();
+          FS.writeFile(path, new Uint8Array(data));
+        } catch (error) {
+          if (!(error instanceof DOMException || error instanceof FS.ErrnoError)) {
+            throw error;
           }
+          failed = true;
+        }
 
-          ccall('OpenFileCallback', 'void', ['string', 'number'], [path, retCode]);
-        });
+        report(failed ? file.name : path, failed ? 1 : 0);
       }
+
+      report(null, 0);
     };
     input.click();
   };

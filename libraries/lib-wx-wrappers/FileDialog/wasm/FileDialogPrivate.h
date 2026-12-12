@@ -55,6 +55,7 @@ public:
 
     void OnOpenFile(const wxString& filename);
     void OnOpenFileFailed(const wxString& filename);
+    void OnSelectionComplete();
 
 protected:
     // override this from wxTLW since the native
@@ -67,6 +68,7 @@ protected:
 private:
     void OnSize(wxSizeEvent&);
 
+    wxArrayString m_paths;
     wxArrayString m_filterNames;
     int m_filterIndex;
     std::function<void (int)> m_callback;
