@@ -524,11 +524,16 @@ void ExportFilePanel::OnChannelsConfigure(wxCommandEvent &event)
    
 #ifdef __WXWASM__
    auto mapping = std::shared_ptr<MixerOptions::Downmix>(std::move(mixerSpec));
-   auto dialog = safenew ExportMixerDialog(waveTracks, mapping.get(), nullptr,
-      1, XO("Advanced Mixing Options"));
-   dialog->ShowModal([this, dialog, mapping](int result) {
-      if (result == wxID_OK)
-         mMixerSpec = std::make_unique<MixerOptions::Downmix>(*mapping);
+   auto dialog = safenew ExportMixerDialog(
+      waveTracks,
+      mapping.get(),
+      wxGetTopLevelParent(this),
+      1,
+      XO("Advanced Mixing Options"));
+   dialog->ShowModal([panel = wxWeakRef{this}, dialog, mapping](int result) {
+      if (result == wxID_OK && panel && !panel->IsBeingDeleted())
+         panel->mMixerSpec = std::make_unique<MixerOptions::Downmix>(*mapping);
+
       dialog->Destroy();
    });
 #else
