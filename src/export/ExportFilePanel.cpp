@@ -1,12 +1,14 @@
 #include "ExportFilePanel.h"
 
 #include <numeric>
+#include <wx/app.h>
 #include <wx/stattext.h>
 #include <wx/button.h>
 #include <wx/choice.h>
 #include <wx/textctrl.h>
 #include <wx/radiobut.h>
 #include <wx/regex.h>
+#include <wx/weakref.h>
 #include <wx/wupdlock.h>
 
 #include "Export.h"
@@ -436,13 +438,32 @@ void ExportFilePanel::OnSampleRateChange(wxCommandEvent &event)
    if(clientData == nullptr)
    {
 #ifdef __WXWASM__
-      auto dialog = safenew CustomSampleRateDialog(this, mSampleRate);
-      dialog->ShowModal([this, dialog](int result) {
-         if (result == wxID_OK && dialog->GetSampleRate() > 0)
-            mSampleRate = dialog->GetSampleRate();
-         UpdateSampleRateList();
-         dialog->Destroy();
-      });
+      // Use the parent wxDialog::ShowModal will keep on Wasm.
+      auto dialog = safenew CustomSampleRateDialog(
+         wxGetTopLevelParent(this), mSampleRate);
+      dialog->Fit();
+      dialog->CentreOnParent();
+      dialog->ShowModal(
+         [panel = wxWeakRef{this}, rateDialog = wxWeakRef{dialog}](int result) {
+            // wxDialog can invoke the modal callback during destruction.
+            wxTheApp->CallAfter([panel, rateDialog, result] {
+
+               if (rateDialog && !rateDialog->IsBeingDeleted())
+               {
+                  const auto rate = result == wxID_OK
+                     ? rateDialog->GetSampleRate() : 0;
+                  rateDialog->Destroy();
+
+                  if (panel && !panel->IsBeingDeleted())
+                  {
+                     if (rate > 0)
+                        panel->mSampleRate = rate;
+
+                     panel->UpdateSampleRateList();
+                  }
+               }
+            });
+         });
 #else
       CustomSampleRateDialog dialog(this, mSampleRate);
       if(dialog.ShowModal() == wxID_OK &&
