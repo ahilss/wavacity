@@ -47,51 +47,37 @@ void EffectEditor::OnClose()
    }
 }
 
-bool EffectEditor::EnableApply(wxWindow *parent, bool enable)
+namespace {
+void EnableEffectButton(wxWindow &dialog, wxWindowID id, bool enable)
 {
-   // May be called during initialization, so try to find the dialog
-   if (auto dlg = wxGetTopLevelParent(parent)) {
-      wxWindow *apply = dlg->FindWindow(wxID_APPLY);
-
-      // Don't allow focus to get trapped
-      if (!enable)
-      {
-         wxWindow *focus = dlg->FindFocus();
-         if (focus == apply)
-         {
-            dlg->FindWindow(wxID_CLOSE)->SetFocus();
-         }
+   // The host may still be creating the buttons during initialization.
+   if (auto button = dialog.FindWindow(id)) {
+      if (!enable && button == wxWindow::FindFocus()) {
+         if (auto cancel = dialog.FindWindow(wxID_CANCEL))
+            cancel->SetFocus();
+         else if (auto close = dialog.FindWindow(wxID_CLOSE))
+            close->SetFocus();
       }
 
-      if (apply)
-         apply->Enable(enable);
+      button->Enable(enable);
    }
+}
+}
 
-   EnablePreview(parent, enable);
+bool EffectEditor::EnableApply(wxWindow *parent, bool enable)
+{
+   if (auto dlg = wxGetTopLevelParent(parent)) {
+      EnableEffectButton(*dlg, wxID_APPLY, enable);
+      EnableEffectButton(*dlg, kPlayID, enable);
+   }
 
    return enable;
 }
 
 bool EffectEditor::EnablePreview(wxWindow *parent, bool enable)
 {
-   // May be called during initialization, so try to find the dialog
-   if (auto dlg = wxGetTopLevelParent(parent)) {
-      wxWindow *play = dlg->FindWindow(kPlayID);
-      if (play)
-      {
-         // Don't allow focus to get trapped
-         if (!enable)
-         {
-            wxWindow *focus = dlg->FindFocus();
-            if (focus == play)
-            {
-               dlg->FindWindow(wxID_CLOSE)->SetFocus();
-            }
-         }
-
-         play->Enable(enable);
-      }
-   }
+   if (auto dlg = wxGetTopLevelParent(parent))
+      EnableEffectButton(*dlg, kPlayID, enable);
 
    return enable;
 }
