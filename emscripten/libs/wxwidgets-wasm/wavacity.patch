@@ -1,0 +1,167 @@
+diff --git a/src/generic/splitter.cpp b/src/generic/splitter.cpp
+--- a/src/generic/splitter.cpp
++++ b/src/generic/splitter.cpp
+@@ -744,8 +744,7 @@
+         GetWindow1()->SetSize(border, border, w1, h1);
+     }
+
+-    wxClientDC dc(this);
+-    DrawSash(dc);
++    Refresh(false);
+ }
+
+ // Set pane for unsplit window
+diff --git a/src/univ/dialog.cpp b/src/univ/dialog.cpp
+--- a/src/univ/dialog.cpp
++++ b/src/univ/dialog.cpp
+@@ -51,7 +51,8 @@
+
+ wxDialog::~wxDialog()
+ {
+-    // if the dialog is modal, this will end its event loop
++    // A modal callback can call Destroy() on this same dialog.
++    m_modalCallback = nullptr;
+     Show(false);
+
+     delete m_eventLoop;
+diff --git a/include/wx/univ/scrolbar.h b/include/wx/univ/scrolbar.h
+--- a/include/wx/univ/scrolbar.h
++++ b/include/wx/univ/scrolbar.h
+@@ -15,6 +15,7 @@
+
+ #include "wx/univ/scrarrow.h"
+ #include "wx/renderer.h"
++#include "wx/weakref.h"
+
+ // ----------------------------------------------------------------------------
+ // the actions supported by this control
+@@ -258,7 +259,7 @@
+
+     // the window (scrollbar) which has capture or NULL and the flag telling if
+     // the mouse is inside the element which captured it or not
+-    wxWindow *m_winCapture;
++    wxWeakRef<wxWindow> m_winCapture;
+     bool      m_winHasMouse;
+     int       m_btnCapture;  // the mouse button which has captured mouse
+
+diff --git a/src/univ/scrolbar.cpp b/src/univ/scrolbar.cpp
+--- a/src/univ/scrolbar.cpp
++++ b/src/univ/scrolbar.cpp
+@@ -879,7 +879,7 @@
+                           : wxStdInputHandler(handler)
+ {
+     m_renderer = renderer;
+-    m_winCapture = NULL;
++    m_btnCapture = -1;
+     m_htLast = wxHT_NOWHERE;
+     m_timerScroll = NULL;
+ }
+@@ -912,9 +912,15 @@
+ bool wxStdScrollBarInputHandler::OnScrollTimer(wxScrollBar *scrollbar,
+                                                const wxControlAction& action)
+ {
++    if ( !m_winCapture || m_winCapture != wxWindow::GetCapture() )
++    {
++        m_timerScroll->Stop();
++        return false;
++    }
++
+     int oldThumbPos = scrollbar->GetThumbPosition();
+     scrollbar->PerformAction(action);
+-    if ( scrollbar->GetThumbPosition() != oldThumbPos )
++    if ( m_winCapture && scrollbar->GetThumbPosition() != oldThumbPos )
+         return true;
+
+     // we scrolled till the end
+@@ -929,7 +935,7 @@
+     if ( m_winCapture )
+     {
+         m_winCapture->ReleaseMouse();
+-        m_winCapture = NULL;
++        m_winCapture.Release();
+     }
+
+     m_btnCapture = -1;
+@@ -1002,8 +1008,10 @@
+         // and hold capture until the same mouse button is released
+         if ( event.ButtonDown() || event.ButtonDClick() )
+         {
+-            if ( !m_winCapture )
++            // Hiding a dialog releases capture without a button-up event.
++            if ( !m_winCapture || m_winCapture != wxWindow::GetCapture() )
+             {
++                wxDELETE(m_timerScroll);
+                 m_btnCapture = btn;
+                 m_winCapture = consumer->GetInputWindow();
+
+@@ -1067,29 +1075,16 @@
+             //else: mouse already captured, nothing to do
+         }
+         // release mouse if the *same* button went up
+-        else if ( btn == m_btnCapture )
+-        {
+-            if ( m_winCapture )
+-            {
+-                if ( m_winCapture->HasCapture() )
+-                    StopScrolling(scrollbar);
+-
+-                // if we were dragging the thumb, send the last event
+-                if ( m_htLast == wxHT_SCROLLBAR_THUMB )
+-                {
+-                    scrollbar->PerformAction(wxACTION_SCROLL_THUMB_RELEASE);
+-                }
+-
+-                m_htLast = ht;
+-                Highlight(scrollbar, true);
+-            }
+-            else
+-            {
+-                // this is not supposed to happen as the button can't go up
+-                // without going down previously and then we'd have
+-                // m_winCapture by now
+-                wxFAIL_MSG( wxT("logic error in mouse capturing code") );
+-            }
++        else if ( btn == m_btnCapture && m_winCapture == scrollbar &&
++                  scrollbar->HasCapture() )
++        {
++            StopScrolling(scrollbar);
++
++            if ( m_htLast == wxHT_SCROLLBAR_THUMB )
++                scrollbar->PerformAction(wxACTION_SCROLL_THUMB_RELEASE);
++
++            m_htLast = ht;
++            Highlight(scrollbar, true);
+         }
+     }
+
+@@ -1101,7 +1096,7 @@
+ {
+     wxScrollBar *scrollbar = wxStaticCast(consumer->GetInputWindow(), wxScrollBar);
+
+-    if ( m_winCapture )
++    if ( m_winCapture == scrollbar && scrollbar->HasCapture() )
+     {
+         if ( (m_htLast == wxHT_SCROLLBAR_THUMB) && event.Dragging() )
+         {
+diff --git a/src/univ/anybutton.cpp b/src/univ/anybutton.cpp
+--- a/src/univ/anybutton.cpp
++++ b/src/univ/anybutton.cpp
+@@ -214,13 +214,11 @@
+
+             return true;
+         }
+-        else if ( event.LeftUp() )
+-        {
+-            if ( m_winCapture )
+-            {
+-                m_winCapture->ReleaseMouse();
+-                m_winCapture = NULL;
+-            }
++        else if ( event.LeftUp() && m_winCapture == consumer->GetInputWindow()
++                  && m_winCapture == wxWindow::GetCapture() )
++        {
++            m_winCapture->ReleaseMouse();
++            m_winCapture = NULL;
+
+             if ( m_winHasMouse )
+             {
