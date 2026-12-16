@@ -165,18 +165,3 @@ diff --git a/src/univ/anybutton.cpp b/src/univ/anybutton.cpp
 
              if ( m_winHasMouse )
              {
-diff --git a/src/univ/menu.cpp b/src/univ/menu.cpp
---- a/src/univ/menu.cpp
-+++ b/src/univ/menu.cpp
-@@ -2449,7 +2449,10 @@ void wxMenuBar::OnLeftDown(wxMouseEvent& event)
-         else // on item
-         {
-             wxLogTrace(wxT("mousecapture"), wxT("Capturing mouse from wxMenuBar::OnLeftDown"));
--            CaptureMouse();
-+
-+            // Escape can dismiss the popup while the bar keeps capture.
-+            if ( !HasCapture() )
-+                CaptureMouse();
-
-             // show it as selected
-             RefreshItem((size_t)m_current);
