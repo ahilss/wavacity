@@ -21,6 +21,9 @@ Paul Licameli
 #include <wx/progdlg.h>
 #include <wx/windowptr.h>
 #include <wx/utils.h>
+#ifdef __WXWASM__
+#include <wx/weakref.h>
+#endif
 
 using namespace BasicUI;
 
@@ -80,6 +83,13 @@ void wxWidgetsBasicUI::DoShowErrorDialog(
       default:
          break;
    }
+
+#ifdef __WXWASM__
+   // The focused dialog can be destroyed before the warning is dismissed.
+   if (modal)
+      parent = wxApp::GetMainTopWindow();
+#endif
+
    auto pDlog = Destroy_ptr<ErrorDialog>( safenew ErrorDialog{ parent,
       dlogTitle, message, helpPage, options.log,
       options.modalHelp, modal } );
@@ -87,7 +97,22 @@ void wxWidgetsBasicUI::DoShowErrorDialog(
    if (modal) {
 #ifdef __WXWASM__
       auto *dialog = pDlog.release();
-      dialog->ShowModal([dialog](int) { dialog->Destroy(); });
+      wxWeakRef<wxWindow> focus = wxWindow::FindFocus();
+      dialog->ShowModal(
+         [dialog, focus, blocker = std::make_shared<wxWindowDisabler>(dialog)](
+            int) mutable {
+            blocker.reset();
+            dialog->Destroy();
+
+            if (focus && focus->IsShownOnScreen() && focus->IsEnabled())
+               focus->SetFocus();
+         });
+
+      // A menu command can return focus to the editor as its popup closes.
+      dialog->CallAfter([dialog] {
+         if (dialog->IsShown() && dialog->IsEnabled())
+            dialog->FindWindow(wxID_OK)->SetFocus();
+      });
 #else
       pDlog->ShowModal();
 #endif
