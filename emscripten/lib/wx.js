@@ -972,13 +972,20 @@ if (typeof navigator !== 'undefined') {
 
     input.oncancel = () => report(null, 0);
     input.onchange = async function () {
+
       for (const file of input.files) {
-        const path = '/tmp/' + file.name;
+        let path = '/tmp/' + file.name;
         let failed = false;
 
         try {
           const data = await file.arrayBuffer();
-          FS.writeFile(path, new Uint8Array(data));
+          let index = 2;
+
+          while (FS.analyzePath(path, true).exists) {
+            path = '/tmp/' + index++ + '-' + file.name;
+          }
+
+          FS.writeFile(path, new Uint8Array(data), {canOwn: true});
         } catch (error) {
           if (!(error instanceof DOMException || error instanceof FS.ErrnoError)) {
             throw error;
