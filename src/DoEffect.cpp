@@ -18,6 +18,9 @@
 #include "effects/EffectUI.h"
 #include "effects/EffectUIServices.h"
 #include <wx/frame.h>
+#ifdef __WXWASM__
+#include <wx/utils.h>
+#endif
 
 namespace
 {
@@ -45,9 +48,20 @@ bool EffectUI::DoEffect(
       Effect& effect,
       SimpleEffectSettingsAccess& access,
       EffectPlugin::InstanceCallback done) {
-      if (auto services = dynamic_cast<EffectUIServices*>(&effect))
+      if (auto services = dynamic_cast<EffectUIServices*>(&effect)) {
+         // wxWASM's asynchronous ShowModal leaves the project interactive.
          services->ShowInterfaceAsync(
-            effect, *window, EffectUI::DialogFactory, access, std::move(done));
+            effect,
+            *window,
+            EffectUI::DialogFactory,
+            access,
+            [blocker = std::make_shared<wxWindowDisabler>(),
+             done = std::move(done)](
+               EffectPlugin::InstancePointer instance) mutable {
+               blocker.reset();
+               done(std::move(instance));
+            });
+      }
       else
          done(nullptr);
    };

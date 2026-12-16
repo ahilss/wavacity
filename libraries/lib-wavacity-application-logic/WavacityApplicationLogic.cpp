@@ -23,6 +23,20 @@
 #include "Viewport.h"
 #include "WaveTrack.h"
 
+namespace {
+struct EffectCompletion
+{
+   PluginID ID;
+   EffectType type;
+   unsigned flags;
+   size_t nTracksOriginally;
+   bool anyTracks;
+   bool clean;
+
+   void Commit(WavacityProject& project) const;
+};
+}
+
 /// DoEffect() takes a PluginID and executes the associated effect.
 ///
 /// At the moment flags are used only to indicate whether to prompt for
@@ -39,8 +53,6 @@ bool WavacityApplicationLogic::DoEffect(
    auto& trackFactory = WaveTrackFactory::Get(project);
    auto rate = ProjectRate::Get(project).GetRate();
    auto& selectedRegion = ViewInfo::Get(project).selectedRegion;
-   auto& commandManager = CommandManager::Get(project);
-   auto& viewport = Viewport::Get(project);
 
    const PluginDescriptor* plug = PluginManager::Get().GetPlugin(ID);
 
@@ -66,14 +78,6 @@ bool WavacityApplicationLogic::DoEffect(
          selectAllIfNoneCb();
    }
 
-   auto nTracksOriginally = tracks.Size();
-   // wxWindow* focus = wxWindow::FindFocus();
-   // wxWindow* parent = nullptr;
-   // if (focus != nullptr)
-   // {
-   //    parent = focus->GetParent();
-   // }
-
    bool success = false;
    auto cleanup = finally([&] {
       if (!success)
@@ -93,8 +97,11 @@ bool WavacityApplicationLogic::DoEffect(
 
    EffectManager& em = EffectManager::Get();
 
+   const EffectCompletion completion{
+      ID, type, flags, tracks.Size(), anyTracks, clean };
+   bool deferred = false;
    em.SetSkipStateFlag(false);
-   success = false;
+
    if (auto effect = dynamic_cast<Effect*>(em.GetEffect(ID)))
    {
       if (const auto pSettings = em.GetDefaultSettings(ID))
@@ -127,9 +134,20 @@ bool WavacityApplicationLogic::DoEffect(
          EffectPlugin::AsyncInstanceFinder asyncFinder;
 
          if (showAsync && !(flags & EffectManager::kConfigured)) {
-            asyncFinder = [showAsync = std::move(showAsync), effect, pAccess](
-               EffectPlugin::InstanceCallback done) {
-               showAsync(*effect, *pAccess, std::move(done));
+            asyncFinder = [showAsync = std::move(showAsync), effect, pAccess,
+               weakProject = project.weak_from_this(), completion, &deferred](
+               EffectPlugin::ApplyInstance apply) {
+               deferred = true;
+               showAsync(*effect, *pAccess,
+                  [weakProject, completion, apply = std::move(apply)](
+                     EffectPlugin::InstancePointer instance) {
+                     if (auto project = weakProject.lock()) {
+                        if (apply(std::move(instance)))
+                           completion.Commit(*project);
+                        else
+                           CommandManager::Get(*project).UpdateMenus(false);
+                     }
+                  });
             };
          }
 
@@ -142,13 +160,21 @@ bool WavacityApplicationLogic::DoEffect(
       }
    }
 
-   if (!success)
-      return false;
+   if (success && !deferred)
+      completion.Commit(project);
 
-   if (em.GetSkipStateFlag())
-      flags = flags | EffectManager::kSkipState;
+   return success;
+}
 
-   if (!(flags & EffectManager::kSkipState))
+void EffectCompletion::Commit(WavacityProject& project) const
+{
+   auto& tracks = TrackList::Get(project);
+   auto& commandManager = CommandManager::Get(project);
+   auto& viewport = Viewport::Get(project);
+   auto& selectedRegion = ViewInfo::Get(project).selectedRegion;
+
+   if (!(flags & EffectManager::kSkipState) &&
+       !EffectManager::Get().GetSkipStateFlag())
    {
       auto shortDesc = PluginManager::Get().GetName(ID);
       const auto longDesc = XO("Applied effect: %s").Format(shortDesc);
@@ -210,11 +236,6 @@ bool WavacityApplicationLogic::DoEffect(
    // PRL:  Redraw explicitly because sometimes history push is skipped
    viewport.Redraw();
 
-   // if (focus != nullptr && focus->GetParent() == parent)
-   // {
-   //    focus->SetFocus();
-   // }
-
    // A fix for Bug 63
    // New tracks added?  Scroll them into view so that user sees them.
    // Don't care what track type.  An analyser might just have added a
@@ -234,6 +255,4 @@ bool WavacityApplicationLogic::DoEffect(
          Viewport::Get(project).ShowTrack(*pTrack);
       }
    }
-
-   return true;
 }
