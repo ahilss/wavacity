@@ -74,6 +74,7 @@
     <div id="screenshot-container">
       <img id="screenshot" src="/images/loading-screenshot.jpg" width="800" alt="Wavacity screenshot">
       <div id="progress-container">
+        <button id="open-editor" type="button" hidden>Open Wavacity</button>
         <div id="progress-text">Loading...</div>
         <div id="progress-bar">
           <div id="progress-bar-position">
@@ -331,16 +332,53 @@
       onRuntimeInitialized: onRuntimeInitialized
     };
 
-    if (typeof WebAssembly !== 'object' ||
-        typeof SharedArrayBuffer !== 'function' || typeof Worker !== 'function') {
-      Module.setStatus('Unsupported browser: use desktop Chrome or Firefox');
-    } else {
-      showSplash(true);
-      Module.setStatus('Loading...');
+    function startEditor() {
       const script = document.createElement('script');
       script.src = 'wavacity.js';
       script.onerror = showLoadError;
       document.body.appendChild(script);
+    }
+
+    async function checkStartupMode() {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 3000);
+      let autoStart = false;
+
+      try {
+        const response = await fetch('/startup-mode', {
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        autoStart = response.ok && (await response.text()).trim() === 'auto';
+      } catch {
+        // A failed lookup must still let the visitor start the editor.
+      } finally {
+        clearTimeout(timeout);
+      }
+
+      if (autoStart) {
+        startEditor();
+      } else {
+        const button = document.getElementById('open-editor');
+        const bar = document.getElementById('progress-bar');
+        statusElement.hidden = bar.hidden = true;
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          button.hidden = true;
+          statusElement.hidden = bar.hidden = false;
+          startEditor();
+        }, {once: true});
+      }
+    }
+
+    if (typeof WebAssembly !== 'object' ||
+        typeof SharedArrayBuffer !== 'function' || typeof Worker !== 'function') {
+      Module.setStatus('Unsupported browser: use desktop Chrome or Firefox');
+    } else if (location.hostname === 'wavacity.com' ||
+               location.hostname === 'www.wavacity.com') {
+      checkStartupMode();
+    } else {
+      startEditor();
     }
   </script>
 </body>
