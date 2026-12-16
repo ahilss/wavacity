@@ -165,3 +165,247 @@ diff --git a/src/univ/anybutton.cpp b/src/univ/anybutton.cpp
 
              if ( m_winHasMouse )
              {
+diff --git a/include/wx/wasm/private/keyboard.h b/include/wx/wasm/private/keyboard.h
+--- a/include/wx/wasm/private/keyboard.h
++++ b/include/wx/wasm/private/keyboard.h
+@@ -18,4 +18,7 @@ bool EmscriptenKeyboardEventToWXEvent(int emscriptenEventType,
+ bool KeyCodeNeedsKeyDownEvent(int keyCode);
+ bool KeyCodeNeedsCharEvent(int keyCode);
+
++void wxWasmShowKeyboard(bool numeric, const wxPoint& pos);
++void wxWasmHideKeyboard();
++
+ #endif // _WX_WASM_PRIVATE_KEYBOARD_H_
+diff --git a/include/wx/wasm/window.h b/include/wx/wasm/window.h
+--- a/include/wx/wasm/window.h
++++ b/include/wx/wasm/window.h
+@@ -46,6 +46,9 @@ public:
+     bool EnableTouchEvents(int eventsMask) wxOVERRIDE;
+     bool IsVerticalPanEnabled() const { return m_verticalPanEnabled; }
+
++    enum class TouchKeyboard { None, Text, Numeric };
++    virtual TouchKeyboard GetTouchKeyboard() const;
++
+     virtual void WarpPointer(int x, int y) wxOVERRIDE;
+
+     virtual void Refresh(bool eraseBackground = true,
+diff --git a/src/wasm/keyboard.cpp b/src/wasm/keyboard.cpp
+--- a/src/wasm/keyboard.cpp
++++ b/src/wasm/keyboard.cpp
+@@ -12,8 +12,124 @@
+ #include "wx/log.h"
+ #include "wx/utils.h"
+
++#include <emscripten.h>
+ #include <emscripten/html5.h>
+
++#include "wx/wasm/private/keyboard.h"
++
++void wxWasmHideKeyboard()
++{
++    EM_ASM({
++        const input = Module['wxTouchInput'];
++
++        if (input) {
++            Module['wxTouchInput'] = null;
++            input.blur();
++            input.remove();
++        }
++    });
++}
++
++void wxWasmShowKeyboard(bool numeric, const wxPoint& pos)
++{
++    wxWasmHideKeyboard();
++    EM_ASM({
++        const input = document.createElement('textarea');
++        input.inputMode = $0 ? 'numeric' : 'text';
++        input.tabIndex = -1;
++        input.autocomplete = 'off';
++        input.autocapitalize = 'off';
++        input.setAttribute('autocorrect', 'off');
++        input.spellcheck = false;
++        Object.assign(input.style, {
++            position: 'fixed', left: $1 + 'px', top: $2 + 'px',
++            width: '1px', height: '1px', padding: '0', border: '0',
++            opacity: '0', pointerEvents: 'none', fontSize: '16px'
++        });
++
++        // Keep a character on either side so both delete keys produce input
++        // even though the actual text and selection live in wx.
++        const marker = String.fromCharCode(8203);
++        function reset() {
++            input.value = marker + marker;
++            input.setSelectionRange(1, 1);
++        }
++
++        function active() {
++            return Module['wxTouchInput'] === input &&
++                   document.activeElement === input;
++        }
++
++        function send(type, key, code) {
++            return active() && window.dispatchEvent(new KeyboardEvent(type, {
++                key: key, code: code, cancelable: true
++            }));
++        }
++
++        function commit(type) {
++            const value = input.value;
++            reset();
++
++            if (type === 'deleteContentBackward' ||
++                type === 'deleteContentForward') {
++                const key = type === 'deleteContentBackward'
++                    ? 'Backspace' : 'Delete';
++                send('keydown', key, key);
++                send('keyup', key, key);
++            } else {
++                const start = value.startsWith(marker) ? 1 : 0;
++                const end = value.length - (value.endsWith(marker) ? 1 : 0);
++                const text = value.slice(start, end);
++
++                for (const ch of text) {
++                    const enter = ch === String.fromCharCode(10);
++                    const digit = ch >= '0' && ch <= '9';
++                    const code = enter ? 'Enter' : digit ? 'Digit' + ch : "";
++                    const key = enter ? code : ch;
++
++                    if (!code || send('keydown', key, code))
++                        send('keypress', enter ? String.fromCharCode(13) : ch,
++                             code);
++
++                    if (code)
++                        send('keyup', key, code);
++                }
++            }
++        }
++
++        // Let hardware shortcuts and navigation reach the normal wx handlers.
++        // IMEs often send only an unidentified key followed by an input event.
++        function onKey(event) {
++            if (event.isComposing || event.keyCode === 229 || !event.code ||
++                event.key === 'Unidentified')
++                event.stopPropagation();
++        }
++
++        input.addEventListener('keydown', onKey);
++        input.addEventListener('keypress', onKey);
++        input.addEventListener('keyup', onKey);
++        let composing = false;
++        input.addEventListener('compositionstart', () => { composing = true; });
++        input.addEventListener('compositionend', () => {
++            composing = false;
++            // Some engines send a final input after compositionend.
++            setTimeout(() => {
++                if (active() && !composing && input.value !== marker + marker)
++                    commit();
++            }, 0);
++        });
++        input.addEventListener('input', event => {
++            if (active() && !composing && !event.isComposing)
++                commit(event.inputType);
++        });
++
++        Module['wxTouchInput'] = input;
++        document.body.appendChild(input);
++        reset();
++        input.focus({ preventScroll: true });
++    }, numeric, pos.x, pos.y);
++}
++
+ namespace
+ {
+
+diff --git a/src/wasm/mouse.cpp b/src/wasm/mouse.cpp
+--- a/src/wasm/mouse.cpp
++++ b/src/wasm/mouse.cpp
+@@ -13,6 +13,7 @@
+ #include "wx/popupwin.h"
+ #include "wx/weakref.h"
+ #include "wx/window.h"
++#include "wx/wasm/private/keyboard.h"
+ #include "wx/wasm/private/mouse.h"
+ #include "wx/log.h"
+ #include <emscripten/html5.h>
+@@ -326,6 +327,24 @@ void UpdateTouch(wxApp& app, int type, const EmscriptenTouchEvent& input,
+     }
+
+     SendTouchMouseEvent(app, input, ended ? wxEVT_LEFT_UP : wxEVT_MOTION, pos);
++
++    if (type == EMSCRIPTEN_EVENT_TOUCHEND)
++    {
++        // Focus must be requested during the gesture that tapped the editor.
++        using Keyboard = wxWindow::TouchKeyboard;
++        Keyboard mode = Keyboard::None;
++        wxWindow* target = touch.target.get();
++
++        if (target && target == wxWindow::DoFindFocus() &&
++            target->IsEnabled() && target->IsShownOnScreen() &&
++            target->GetScreenRect().Contains(pos))
++            mode = target->GetTouchKeyboard();
++
++        if (mode == Keyboard::None)
++            wxWasmHideKeyboard();
++        else
++            wxWasmShowKeyboard(mode == Keyboard::Numeric, pos);
++    }
+ }
+
+ } // anonymous namespace
+@@ -348,11 +367,11 @@ bool wxWasmHandleTouch(wxApp& app, int type, const EmscriptenTouchEvent& input)
+         touch.previous = wxPoint(point.targetX, point.targetY);
+         touch.startTime = input.timestamp;
+         wxWindow* window = app.GetMouseWindow(touch.previous);
++        touch.target = window;
+         // A captured popup also receives touches outside it for dismissal.
+         if (window && window->IsVerticalPanEnabled() && window->IsEnabled() &&
+             window->GetScreenRect().Contains(touch.previous))
+         {
+-            touch.target = window;
+             touch.mode = TouchMode::PendingPan;
+         }
+         else
+diff --git a/src/wasm/window.cpp b/src/wasm/window.cpp
+--- a/src/wasm/window.cpp
++++ b/src/wasm/window.cpp
+@@ -17,7 +17,9 @@
+ #include "wx/log.h"
+ #include "wx/menu.h"
+ #include "wx/nonownedwnd.h"
++#include "wx/textentry.h"
+ #include "wx/wasm/private/display.h"
++#include "wx/wasm/private/keyboard.h"
+
+ #include <emscripten.h>
+
+@@ -67,6 +69,7 @@ wxWindowWasm::~wxWindowWasm()
+     }
+     if (gs_focusWindow == this)
+     {
++        wxWasmHideKeyboard();
+         gs_focusWindow = NULL;
+     }
+     if (gs_nextFocusWindow == this)
+@@ -94,6 +97,13 @@ void wxWindowWasm::Init()
+     m_verticalPanEnabled = false;
+ }
+
++wxWindowWasm::TouchKeyboard wxWindowWasm::GetTouchKeyboard() const
++{
++    const wxTextEntry* entry = WXGetTextEntry();
++    return entry && entry->IsEditable() ? TouchKeyboard::Text
++                                        : TouchKeyboard::None;
++}
++
+ bool wxWindowWasm::EnableTouchEvents(int eventsMask)
+ {
+     if (eventsMask != wxTOUCH_NONE && eventsMask != wxTOUCH_VERTICAL_PAN_GESTURE)
+@@ -235,6 +245,7 @@ void wxWindowWasm::KillFocus()
+     wxCHECK_RET(gs_focusWindow == this,
+                 "killing focus on window that doesn't have it" );
+
++    wxWasmHideKeyboard();
+     gs_focusWindow = NULL;
+
+     if ( m_isBeingDeleted )

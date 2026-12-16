@@ -1,5 +1,5 @@
 NAME=wxwidgets-wasm
-VERSION=3.1.5-15
+VERSION=3.1.5-16
 ARCHIVE_ROOT=wxWidgets-3.1.5
 URL=https://github.com/ahilss/wxWidgets-wasm.git@1dc1384190ae333781b69ee957532d533f43296a
 PATCH_NAME=wavacity.patch
