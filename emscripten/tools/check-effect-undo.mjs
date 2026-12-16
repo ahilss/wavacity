@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { runBrowserCheck } from './run-browser-check.mjs';
 
 await runBrowserCheck(async ({
-  click, clickLabel, evaluate, pressKey, waitFor
+  click, clickLabel, evaluate, pressKey, send, waitFor
 }) => {
   const edit = await evaluate("positions.get('Edit')");
   const generate = await evaluate("positions.get('Generate')");
@@ -57,6 +57,23 @@ await runBrowserCheck(async ({
       return [rect.right - 16, rect.top + 16];
     })()`);
     await click(x, y);
+  }
+
+  async function selectAudio(from, to) {
+    const mouse = (type, x, buttons) => send('Input.dispatchMouseEvent', {
+      type, x, y: 220, button: 'left', buttons, clickCount: 1
+    });
+    await mouse('mouseMoved', from, 0);
+    await mouse('mousePressed', from, 1);
+    await mouse('mouseMoved', to, 1);
+    await mouse('mouseReleased', to, 0);
+  }
+
+  async function dismissSpaceWarning() {
+    await waitFor(() => evaluate(`[...positions.keys()].some(
+      text => text.includes('not enough room'))`), 'insufficient space warning');
+    await clickLabel('OK');
+    await history('Undo Split Delete', 'Redo');
   }
 
   await history('Undo Import', 'Redo');
@@ -122,4 +139,24 @@ await runBrowserCheck(async ({
   await clickLabel('Undo Amplify');
   await history('Undo Amplify', 'Redo Amplify');
   console.log('EFFECT_UNDO_PASSED');
+  await escape();
+
+  await selectAudio(225, 435);
+  await history('Undo Amplify', 'Redo Amplify');
+  await clickLabel('Copy');
+  await selectAudio(510, 565);
+  await click(edit[0] + 4, edit[1] - 4);
+  await clickLabel('Remove Special');
+  await clickLabel('Delete and leave gap');
+  await click(525, 220);
+  await history('Undo Split Delete', 'Redo');
+  await clickLabel('Paste');
+  await dismissSpaceWarning();
+  await click(edit[0] + 4, edit[1] - 4);
+
+  await click(525, 220);
+  await tone();
+  await clickLabel('Generate');
+  await dismissSpaceWarning();
+  console.log('PASTE_AND_GENERATOR_RECOVERY_PASSED');
 });

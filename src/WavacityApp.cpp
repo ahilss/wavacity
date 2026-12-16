@@ -1213,42 +1213,30 @@ void WavacityApp::OnFatalException()
 #pragma warning( disable : 4702) // unreachable code warning.
 #endif //_MSC_VER
 
+void WavacityApp::QueueProjectRecovery(std::weak_ptr<WavacityProject> project)
+{
+   // Wait for transaction cleanup and modal dialog teardown before rollback.
+   WavacityException::EnqueueAction(std::current_exception(),
+      [project](WavacityException *exception) {
+         if (auto owner = project.lock()) {
+            ProjectHistory::Get(*owner).RollbackState();
+            PendingTracks::Get(*owner).ClearPendingTracks();
+            Viewport::Get(*owner).Redraw();
+         }
+
+         exception->DelayedHandlerAction();
+      });
+}
+
 bool WavacityApp::OnExceptionInMainLoop()
 {
-   return true;
    // This function is invoked from catch blocks in the wxWidgets framework,
    // and throw; without argument re-throws the exception being handled,
    // letting us dispatch according to its type.
 
    try { throw; }
-   catch ( WavacityException &e ) {
-      (void)e;// Compiler food
-      // Here is the catch-all for our own exceptions
-
-      // Use CallAfter to delay this to the next pass of the event loop,
-      // rather than risk doing it inside stack unwinding.
-      auto pProject = ::GetActiveProject().lock();
-      auto pException = std::current_exception();
-      CallAfter( [pException, pProject] {
-
-         // Restore the state of the project to what it was before the
-         // failed operation
-         if (pProject) {
-            ProjectHistory::Get( *pProject ).RollbackState();
-
-            // Forget pending changes in the TrackList
-            PendingTracks::Get(*pProject).ClearPendingTracks();
-            Viewport::Get(*pProject).Redraw();
-         }
-
-         // Give the user an alert
-         try { std::rethrow_exception( pException ); }
-         catch( WavacityException &e )
-            { e.DelayedHandlerAction(); }
-
-      } );
-
-      // Don't quit the program
+   catch ( WavacityException & ) {
+      QueueProjectRecovery(::GetActiveProject());
       return true;
    }
    catch ( ... ) {

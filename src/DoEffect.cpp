@@ -19,6 +19,9 @@
 #include "effects/EffectUIServices.h"
 #include <wx/frame.h>
 #ifdef __WXWASM__
+#include "Project.h"
+#include "WavacityApp.h"
+#include "WavacityException.h"
 #include <wx/utils.h>
 #endif
 
@@ -32,6 +35,9 @@ WavacityApplicationLogic::StopPlaybackCb StopPlaybackCb(WavacityProject& project
 
 bool EffectUI::DoEffect(
    const PluginID& ID, WavacityProject& project, unsigned flags)
+#ifdef __WXWASM__
+try
+#endif
 {
    auto getShowEffectHostInterfaceCb =
       [window = &GetProjectFrame(project)](
@@ -44,7 +50,8 @@ bool EffectUI::DoEffect(
       };
    WavacityApplicationLogic::ShowEffectHostInterfaceAsyncCb showAsync;
 #ifdef __WXWASM__
-   showAsync = [window = &GetProjectFrame(project)](
+   showAsync = [window = &GetProjectFrame(project),
+                owner = project.weak_from_this()](
       Effect& effect,
       SimpleEffectSettingsAccess& access,
       EffectPlugin::InstanceCallback done) {
@@ -55,11 +62,17 @@ bool EffectUI::DoEffect(
             *window,
             EffectUI::DialogFactory,
             access,
-            [blocker = std::make_shared<wxWindowDisabler>(),
+            [owner, blocker = std::make_shared<wxWindowDisabler>(),
              done = std::move(done)](
                EffectPlugin::InstancePointer instance) mutable {
                blocker.reset();
-               done(std::move(instance));
+
+               try {
+                  done(std::move(instance));
+               }
+               catch (WavacityException &) {
+                  WavacityApp::QueueProjectRecovery(owner);
+               }
             });
       }
       else
@@ -73,3 +86,9 @@ bool EffectUI::DoEffect(
       ID, project, flags, std::move(getShowEffectHostInterfaceCb),
       StopPlaybackCb(project), std::move(selectAllIfNoneCb), std::move(showAsync));
 }
+#ifdef __WXWASM__
+catch (WavacityException &) {
+   WavacityApp::QueueProjectRecovery(project.weak_from_this());
+   return false;
+}
+#endif

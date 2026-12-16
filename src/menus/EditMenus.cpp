@@ -35,6 +35,9 @@
 #include "Sequence.h"
 #include "UserException.h"
 #include "Viewport.h"
+#ifdef __WXWASM__
+#include "../WavacityApp.h"
+#endif
 
 #include <wx/clipbrd.h>
 #include <wx/frame.h>
@@ -547,6 +550,9 @@ Correspondence FindCorrespondence(
 }
 
 void OnPaste(const CommandContext &context)
+#ifdef __WXWASM__
+try
+#endif
 {
    if (wxTheClipboard->IsSupported(wxDF_FILENAME) && wxTheClipboard->Open())
    {
@@ -741,6 +747,11 @@ void OnPaste(const CommandContext &context)
       }
    }
 }
+#ifdef __WXWASM__
+catch (WavacityException &) {
+   WavacityApp::QueueProjectRecovery(context.project.weak_from_this());
+}
+#endif
 
 void OnDuplicate(const CommandContext &context)
 {
