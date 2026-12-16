@@ -994,21 +994,29 @@ if (typeof navigator !== 'undefined') {
     input.click();
   };
 
-  var downloadFile = function (filename, size, data) {
-    var link = document.createElement('a');
+  var downloadFile = function (path) {
+    let downloaded = false;
 
-    var sharedArray = new Uint8Array(Module.HEAPU8.buffer, data, size);
-    // Blob fails when passed SharedArrayBuffer
-    var array = new Uint8Array(sharedArray);
-    var blob = new Blob([array], {type: 'application/octet-stream'});
+    try {
+      const node = FS.lookupPath(path).node;
 
-    var url = URL.createObjectURL(blob);
-    link.href = url;
-    link.download = filename;
-    link.click();
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 30000);
+      if (node.mount.type === MEMFS && FS.isFile(node.mode)) {
+        // Use a view of the written bytes, excluding unused MEMFS capacity.
+        const bytes = MEMFS.getFileDataAsTypedArray(node);
+        const blob = new Blob([bytes], {type: 'application/octet-stream'});
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        link.href = url;
+        link.download = node.name;
+        link.click();
+        downloaded = true;
+      }
+    } catch (error) {
+      console.error('Could not download export:', error);
+    }
+
+    return downloaded;
   };
 
   var endModal = null;

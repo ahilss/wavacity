@@ -29,8 +29,6 @@ used throughout Wavacity into this one place.
 #ifdef __WXWASM__
 #include <emscripten.h>
 #include <wx/file.h>
-#include <vector>
-
 #endif
 
 #include <wx/defs.h>
@@ -55,22 +53,11 @@ used throughout Wavacity into this one place.
 #ifdef __WXWASM__
 bool FileNames::DownloadExport(const FilePath &path)
 {
-   wxFile file(path);
-   bool success = false;
+   const bool downloaded = EM_ASM_INT({
+      return downloadFile(UTF8ToString($0));
+   }, path.utf8_str().data());
 
-   if (file.IsOpened() && file.Length() >= 0) {
-      std::vector<char> bytes(file.Length());
-
-      if (file.Read(bytes.data(), bytes.size()) == file.Length()) {
-         const auto name = wxFileName(path).GetFullName();
-         EM_ASM({
-            downloadFile(UTF8ToString($0), $1, $2);
-         }, name.utf8_str().data(), bytes.size(), bytes.data());
-         file.Close();
-         success = wxRemoveFile(path);
-      }
-   }
-   return success;
+   return downloaded && wxRemoveFile(path);
 }
 #endif
 
