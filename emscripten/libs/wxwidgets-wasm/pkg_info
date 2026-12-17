@@ -1,7 +1,6 @@
 NAME=wxwidgets-wasm
-VERSION=3.1.5-17
+VERSION=3.1.5-18
 ARCHIVE_ROOT=wxWidgets-3.1.5
-URL=https://github.com/ahilss/wxWidgets-wasm.git@1dc1384190ae333781b69ee957532d533f43296a
-PATCH_NAME=wavacity.patch
+URL=https://github.com/ahilss/wxWidgets-wasm.git@7fb046d1948007f2e5894d4faddce0cde49934d4
 DEPENDS=(libpng zlib)
 LICENSE=CUSTOM:docs/licence.txt
