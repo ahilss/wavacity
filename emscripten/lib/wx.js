@@ -268,11 +268,9 @@ if (typeof navigator !== 'undefined') {
   var nextBitmapId = 0;
   var bitmapMap = new Map();
 
-  var createBitmap = function (x, y, width, height, data, scaleFactor) {
-    //console.log('setWindowImageData: ' + id + ': ' + '(' + x + ', ' + y + ') ' + width + 'x' + height);
-
+  var createBitmap = function (width, height, data, scaleFactor) {
     var id = nextBitmapId++;
-    setBitmapData(id, x, y, width, height, data, scaleFactor);
+    setBitmapData(id, width, height, data, scaleFactor);
 
     return id;
   };
@@ -605,6 +603,16 @@ if (typeof navigator !== 'undefined') {
     ctx.strokeStyle = strokeStyle;
   };
 
+  var pushState = function (id) {
+    var ctx = getContext(id);
+    ctx.save();
+  };
+
+  var popState = function (id) {
+    var ctx = getContext(id);
+    ctx.restore();
+  };
+
   var clipRect = function (id, x, y, width, height) {
     //console.log('clipRect: ' + x + ' ' + y + ' ' + width + ' ' + height);
     var ctx = getContext(id);
@@ -624,6 +632,34 @@ if (typeof navigator !== 'undefined') {
     ctx.beginPath();
     ctx.rect(0, 0, ctx.width, ctx.height);
     ctx.clip();
+  };
+
+  var translate = function (id, x, y) {
+    var ctx = getContext(id);
+    ctx.translate(x, y);
+  };
+
+  var scale = function (id, x, y) {
+    var ctx = getContext(id);
+    ctx.scale(x, y);
+  };
+
+  var rotate = function (id, angle) {
+    var ctx = getContext(id);
+    ctx.rotate(angle);
+  };
+
+  var transform = function (id, a, b, c, d, e, f) {
+    var ctx = getContext(id);
+    ctx.transform(a, b, c, d, e, f);
+  };
+
+  var setTransform = function (id, a, b, c, d, e, f) {
+    var ctx = getContext(id);
+    // The wx matrix is relative to the DC origin and its display scale.
+    var sf = ctx.scaleFactor;
+    ctx.setTransform(sf, 0, 0, sf, sf * ctx.x, sf * ctx.y);
+    ctx.transform(a, b, c, d, e, f);
   };
 
   var clearRect = function (id, width, height, color) {
@@ -798,13 +834,111 @@ if (typeof navigator !== 'undefined') {
     }
   };
 
-  var drawImage = function (ctx, bitmap, x, y) {
+  // Keep the order in sync with PathCommand in src/wasm/graphics.cpp.
+  var pathCommands = [
+    function (path, i) {
+      path.moveTo(Module.HEAPF64[i], Module.HEAPF64[i + 1]);
+      return 2;
+    },
+    function (path, i) {
+      path.lineTo(Module.HEAPF64[i], Module.HEAPF64[i + 1]);
+      return 2;
+    },
+    function (path, i) {
+      path.quadraticCurveTo(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                            Module.HEAPF64[i + 2], Module.HEAPF64[i + 3]);
+      return 4;
+    },
+    function (path, i) {
+      path.bezierCurveTo(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                         Module.HEAPF64[i + 2], Module.HEAPF64[i + 3],
+                         Module.HEAPF64[i + 4], Module.HEAPF64[i + 5]);
+      return 6;
+    },
+    function (path, i) {
+      path.arc(Module.HEAPF64[i], Module.HEAPF64[i + 1], Module.HEAPF64[i + 2],
+               Module.HEAPF64[i + 3], Module.HEAPF64[i + 4],
+               Module.HEAPF64[i + 5] != 0.0);
+      return 6;
+    },
+    function (path, i) {
+      path.rect(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                Module.HEAPF64[i + 2], Module.HEAPF64[i + 3]);
+      return 4;
+    },
+    function (path, i) {
+      if (typeof path.roundRect === 'function') {
+        path.roundRect(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                       Module.HEAPF64[i + 2], Module.HEAPF64[i + 3],
+                       Module.HEAPF64[i + 4]);
+      } else {
+        var x = Module.HEAPF64[i];
+        var y = Module.HEAPF64[i + 1];
+        var w = Module.HEAPF64[i + 2];
+        var h = Module.HEAPF64[i + 3];
+        var r = Module.HEAPF64[i + 4];
+
+        path.moveTo(x + r, y);
+        path.lineTo(x + w - r, y);
+        path.quadraticCurveTo(x + w, y, x + w, y + r);
+        path.lineTo(x + w, y + h - r);
+        path.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        path.lineTo(x + r, y + h);
+        path.quadraticCurveTo(x, y + h, x, y + h - r);
+        path.lineTo(x, y + r);
+        path.quadraticCurveTo(x, y, x + r, y);
+        path.closePath();
+      }
+      return 5;
+    },
+    function (path, i) {
+      path.ellipse(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                   Module.HEAPF64[i + 2], Module.HEAPF64[i + 3],
+                   0, 0, 2 * Math.PI);
+      return 4;
+    },
+    function (path, i) {
+      path.closePath();
+      return 0;
+    }
+  ];
+
+  var drawPath = function (id, n, ptr, fillEvenOdd, fill, stroke) {
+    if (n > 0) {
+      var ctx = getContext(id);
+      var base = ptr >> 3;
+      var offset = 0;
+
+      var path = new Path2D();
+
+      while (offset < n) {
+        var op = Module.HEAPF64[base + offset] | 0;
+        offset += 1;
+        offset += pathCommands[op](path, base + offset);
+      }
+
+      if (fill) {
+        ctx.fill(path, fillEvenOdd ? 'evenodd' : 'nonzero');
+      }
+
+      if (stroke) {
+        ctx.stroke(path);
+      }
+    }
+  };
+
+  var drawImage = function (ctx, bitmap, x, y, dw, dh) {
     var w = bitmap.width;
     var h = bitmap.height;
-    var sf = bitmap.scaleFactor;
-    var source;
 
-    // console.log('drawImage: ' + bitmap.id + ' ' + x + ' ' + y + ' ' + w + ' ' + h + ' ' + sf);
+    if (dw === undefined) {
+      dw = w / bitmap.scaleFactor;
+    }
+    if (dh === undefined) {
+      dh = h / bitmap.scaleFactor;
+    }
+
+    var source;
 
     if (bitmap.imageBitmap) {
       source = bitmap.imageBitmap;
@@ -817,21 +951,14 @@ if (typeof navigator !== 'undefined') {
       source = offscreenContext.canvas;
     }
 
-    if (bitmap.scaleFactor == 1.0) {
-      ctx.drawImage(source, x, y);
-    } else {
-      var sf = 1.0 / bitmap.scaleFactor;
-      ctx.drawImage(source, 0, 0, w, h, x, y, w * sf, h * sf);
-    }
+    ctx.drawImage(source, 0, 0, w, h, x, y, dw, dh);
   };
 
-  var drawBitmap = function (contextId, bitmapId, x, y) {
+  var drawBitmap = function (contextId, bitmapId, x, y, w, h) {
     var ctx = getContext(contextId);
     var bitmap = bitmapMap.get(bitmapId);
 
-    //console.log('drawBitmap: ' + contextId + ' ' + bitmapId + ' (' + x + ', ' + y + ')' + ' (' + bitmap.width + ', ' + bitmap.height + ')');
-
-    drawImage(ctx, bitmap, x, y);
+    drawImage(ctx, bitmap, x, y, w, h);
   };
 
   var blit = function (srcId, dstId, sx, sy, width, height, dx, dy) {
