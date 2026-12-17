@@ -17,12 +17,12 @@
 #include "AudioIOSequences.h"
 #include "PlaybackSchedule.h" // member variable
 
+#include <atomic>
 #include <functional>
 #include <memory>
 #include <mutex>
 #include <thread>
 #include <utility>
-#include <wx/atomic.h> // member variable
 #include <wx/thread.h>
 
 #include "PluginProvider.h" // for PluginID
@@ -367,13 +367,12 @@ public:
       { return mRecordingException; }
 
 protected:
-   // A flag tested and set in one thread, cleared in another.  Perhaps
-   // this guarantee of atomicity is more cautious than necessary.
-   wxAtomicInt mRecordingException {};
+   // Both the audio thread and the autosave callback can fail on one take.
+   std::atomic<bool> mRecordingException{ false };
    void SetRecordingException()
-      { wxAtomicInc( mRecordingException ); }
+      { mRecordingException = true; }
    void ClearRecordingException()
-      { if (mRecordingException) wxAtomicDec( mRecordingException ); }
+      { mRecordingException = false; }
 
    std::vector< std::pair<double, double> > mLostCaptureIntervals;
    /*! Read by a worker thread but unchanging during playback */
@@ -617,6 +616,7 @@ private:
 
    //! Second part of SequenceBufferExchange
    void DrainRecordBuffers();
+   void QueueRecordingAutosave();
 
    /** \brief Get the number of audio samples free in all of the playback
    * buffers.

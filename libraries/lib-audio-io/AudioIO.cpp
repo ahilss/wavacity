@@ -1604,8 +1604,12 @@ void AudioIO::StopStream()
             // This scope may combine many insertions of silence
             // into one transaction, lessening the number of checkpoints
             std::optional<TransactionScope> pScope;
+
             if (auto pOwningProject = mOwningProject.lock())
-               pScope.emplace(*pOwningProject, "Dropouts");
+               GuardedCall([&] {
+                  pScope.emplace(*pOwningProject, "Dropouts");
+               });
+
             for (auto &interval : mLostCaptureIntervals) {
                auto &start = interval.first;
                auto duration = interval.second;
@@ -2228,7 +2232,7 @@ void AudioIO::DrainRecordBuffers()
    if (mRecordingException || mCaptureSequences.empty())
       return;
 
-   auto delayedHandler = [this] ( WavacityException * pException ) {
+   auto delayedHandler = [this, token = mStreamToken](WavacityException *e) {
       // In the main thread, stop recording
       // This is one place where the application handles disk
       // exhaustion exceptions from RecordableSequence operations, without
@@ -2243,10 +2247,15 @@ void AudioIO::DrainRecordBuffers()
       // but StopStream() contains that exception, and the logic in
       // WavacityException::DelayedHandlerAction prevents redundant message
       // boxes.
-      StopStream();
-      DefaultDelayedHandlerAction( pException );
-      for (auto &pSequence: mCaptureSequences)
-         pSequence->RepairChannels();
+      if (IsAudioTokenActive(token))
+         StopStream();
+
+      DefaultDelayedHandlerAction(e);
+
+      if (!IsBusy()) {
+         for (auto &pSequence: mCaptureSequences)
+            pSequence->RepairChannels();
+      }
    };
 
    GuardedCall( [&] {
@@ -2407,10 +2416,8 @@ void AudioIO::DrainRecordBuffers()
          mRecordingSchedule.mPosition += avail / mRate;
          mRecordingSchedule.mLatencyCorrected = latencyCorrected;
 
-         auto pListener = GetListener();
-         if (pListener && newBlocks)
-            pListener->OnAudioIONewBlocks();
-
+         if (newBlocks)
+            QueueRecordingAutosave();
       }
       // end of record buffering
    },
@@ -2427,6 +2434,28 @@ void AudioIO::DrainRecordBuffers()
          throw;
    },
    delayedHandler );
+}
+
+void AudioIO::QueueRecordingAutosave()
+{
+   // A final buffer drain can queue work past StopStream or a restart.
+   BasicUI::CallAfter([token = mStreamToken, weak = mListener] {
+      auto audio = AudioIO::Get();
+      auto listener = weak.lock();
+
+      if (listener && audio && audio->IsStreamActive(token) &&
+          !audio->HasRecordingException()) {
+         GuardedCall([&] {
+            listener->OnAudioIONewBlocks();
+         }, [audio](WavacityException *error) {
+            if (!error)
+               throw;
+
+            audio->SetRecordingException();
+            audio->StopStream();
+         });
+      }
+   });
 }
 
 void AudioIoCallback::SetListener(
