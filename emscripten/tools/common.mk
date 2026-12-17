@@ -85,7 +85,7 @@ EMSCRIPTEN_LDFLAGS ?= -s ERROR_ON_UNDEFINED_SYMBOLS=0 -L$(EMSCRIPTEN)/system/loc
 ifeq ($(CONFIG),Release)
 EMSCRIPTEN_CFLAGS += -O3
 EMSCRIPTEN_CXXFLAGS += -O3
-EMSCRIPTEN_LDFLAGS += -O2 -g0 --emit-symbol-map
+EMSCRIPTEN_LDFLAGS += -O2 --profiling-funcs --emit-symbol-map
 else
 EMSCRIPTEN_CFLAGS += -O1 -g --profiling-funcs $(SANITIZE_FLAGS)
 EMSCRIPTEN_CXXFLAGS += -O1 -g --profiling-funcs $(SANITIZE_FLAGS)

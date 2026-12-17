@@ -76,18 +76,18 @@ AVCodecContextWrapper::DecodeAudioPacket(const AVPacketWrapper* packet)
 
    if (mFFmpeg.avcodec_send_packet == nullptr)
    {
-      std::unique_ptr<AVPacketWrapper> packetCopy =
-         packet ? packet->Clone() : mFFmpeg.CreateAVPacketWrapper();
-
       /*
        "Flushing is done by calling this function [avcodec_decode_audio4]
        with packets with avpkt->data set to NULL and avpkt->size set to 0
        until it stops returning samples."
        (That implies, not necessarily just one loop pass to flush)
        */
-      bool flushing = packet
-         ? (packetCopy->GetSize() == 0 && packetCopy->GetData() == nullptr)
-         : true;
+      // av_packet_ref can allocate a buffer even for an empty packet.
+      const bool flushing = !packet ||
+         (packet->GetSize() == 0 && packet->GetData() == nullptr);
+      auto packetCopy = flushing ? mFFmpeg.CreateAVPacketWrapper()
+                                 : packet->Clone();
+
       if (!flushing && packetCopy->GetData() == nullptr)
          return {};
 

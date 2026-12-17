@@ -100,6 +100,13 @@ class WAVACITY_DLL_API NumericTextCtrl final
    wxSize GetDigitSize() { return wxSize(mDigitBoxW, mDigitBoxH); }
    void SetDigitSize(int width, int height);
    void SetReadOnly(bool readOnly = true);
+
+#ifdef __WXWASM__
+   TouchKeyboard GetTouchKeyboard() const override
+   {
+      return mReadOnly ? TouchKeyboard::None : TouchKeyboard::Numeric;
+   }
+#endif
    void EnableMenu(bool enable = true);
 
    // The text control permits typing DELETE to make the value invalid only if this

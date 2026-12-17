@@ -30,6 +30,8 @@ public:
       }
 
       mFFmpeg.av_init_packet(mAVPacket);
+      // av_init_packet leaves data and size untouched on legacy FFmpeg.
+      ResetData();
    }
 
    WavacityAVBufferRef* GetBuf() const noexcept override

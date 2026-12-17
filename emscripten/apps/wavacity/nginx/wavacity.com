@@ -1,3 +1,15 @@
+geo $wavacity_startup {
+  # Google appends the client and frontend addresses to X-Forwarded-For.
+  proxy 35.191.0.0/16;
+  proxy 130.211.0.0/22;
+  proxy 2600:2d00:1:1::/64;
+  proxy 34.111.9.130;
+  proxy_recursive;
+
+  default auto;
+  206.167.190.0/24 manual;
+}
+
 server {
     if ($host = www.wavacity.com) {
         return 301 https://$host$request_uri;
@@ -33,6 +45,12 @@ server {
 
   location = /manual.html {
     rewrite ^ /support.html permanent;
+  }
+
+  location = /startup-mode {
+    default_type text/plain;
+    add_header Cache-Control "private, no-store" always;
+    return 200 $wavacity_startup;
   }
 
   location / {

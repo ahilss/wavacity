@@ -69,6 +69,7 @@ Paul Licameli split from WavacityProject.cpp
 
 #include "ProjectFileIOExtension.h"
 
+#include <algorithm>
 #include <optional>
 #include <wx/frame.h>
 #include <wx/log.h>
@@ -856,6 +857,18 @@ void ProjectFileManager::CloseProject()
    }
 }
 
+static bool IsOpenProjectFile(const wxFileName &fileName)
+{
+   const AllProjects projects;
+   return std::any_of(
+      projects.begin(),
+      projects.end(),
+      [&](const AllProjects::value_type &project) {
+         return fileName.SameAs(wxFileNameWrapper{
+            ProjectFileIO::Get(*project).GetFileName() });
+      });
+}
+
 // static method, can be called outside of a project
 void ProjectFileManager::ShowOpenDialog(FileNames::Operation op,
    const FileNames::FileType &extraType,
@@ -895,6 +908,18 @@ void ProjectFileManager::ShowOpenDialog(FileNames::Operation op,
         FileNames::UpdateDefaultPath(op, ::wxPathOnly(dlog->GetPath()));
      }
 
+#ifdef __WXWASM__
+     // Decoders finish in the callback, but open SQLite projects stay in use.
+     auto cleanup = finally([&] {
+
+        for (const auto &file : selected) {
+
+           if (!IsOpenProjectFile(wxFileName{file}))
+              wxRemoveFile(file);
+        }
+     });
+#endif
+
      if (callback) {
         callback(selected);
      }
@@ -906,12 +931,8 @@ void ProjectFileManager::ShowOpenDialog(FileNames::Operation op,
 bool ProjectFileManager::IsAlreadyOpen(const FilePath &projPathName)
 {
    const wxFileName newProjPathName(projPathName);
-   auto start = AllProjects{}.begin(), finish = AllProjects{}.end(),
-   iter = std::find_if( start, finish,
-      [&]( const AllProjects::value_type &ptr ){
-         return newProjPathName.SameAs(wxFileNameWrapper{ ProjectFileIO::Get(*ptr).GetFileName() });
-      } );
-   if (iter != finish) {
+
+   if (IsOpenProjectFile(newProjPathName)) {
       auto errMsg =
       XO("%s is already open in another window.")
          .Format( newProjPathName.GetName() );

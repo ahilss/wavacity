@@ -56,6 +56,7 @@ class WavacityApp final
    int OnExit(void) override;
    void OnFatalException() override;
    bool OnExceptionInMainLoop() override;
+   static void QueueProjectRecovery(std::weak_ptr<WavacityProject> project);
 
    void OnIdle( wxIdleEvent & );
 

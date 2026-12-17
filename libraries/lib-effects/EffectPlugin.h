@@ -65,7 +65,8 @@ public:
 
    using InstancePointer = std::shared_ptr<EffectInstanceEx>;
    using InstanceCallback = std::function<void(InstancePointer)>;
-   using AsyncInstanceFinder = std::function<void(InstanceCallback)>;
+   using ApplyInstance = std::function<bool(InstancePointer)>;
+   using AsyncInstanceFinder = std::function<void(ApplyInstance)>;
    //! nullopt for failure is distinct from successful null return
    //! If a non-null pointer is returned, assume Init() also succeeded on it
    //! If a null pointer, then DoEffect will use MakeInstance()

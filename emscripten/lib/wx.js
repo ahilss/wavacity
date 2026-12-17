@@ -102,6 +102,15 @@ if (typeof navigator !== 'undefined') {
   var nextWindowId = 0;
   var windowMap = new Map();
 
+  var resetWindowContext = function (ctx) {
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.imageSmoothingEnabled = false;
+    ctx.textBaseline = 'alphabetic';
+    ctx.depth = 0;
+    ctx.stack = [];
+  };
+
   var createWindow = function (id, needsCanvas, isVisible, classList) {
     //console.log('createWindow: ' + id + ' ' + needsCanvas + ' ' + isVisible);
 
@@ -130,13 +139,19 @@ if (typeof navigator !== 'undefined') {
       document.getElementById('window-container').appendChild(window);
     }
 
+    var context = null;
+
+    if (canvas) {
+      context = canvas.getContext('2d');
+      resetWindowContext(context);
+    }
+
     windowMap.set(id, {
       window: window,
       canvas: canvas,
       width: 0,
       height: 0,
-      imageData: null,
-      context: null
+      context: context
     });
 
     return id;
@@ -186,21 +201,7 @@ if (typeof navigator !== 'undefined') {
       windowData.width = canvas.width;
       windowData.height = canvas.height;
 
-      if (windowData.width > 0 && windowData.height > 0) {
-        windowData.imageData = new ImageData(windowData.width, windowData.height);
-      } else {
-        windowData.imageData = null;
-      }
-
-      var ctx = canvas.getContext('2d');
-      ctx.lineJoin = "round";
-      ctx.lineCap = "round";
-      ctx.imageSmoothingEnabled = false;
-      ctx.textBaseline = 'alphabetic';
-      ctx.depth = 0;
-      ctx.stack = [];
-
-      windowData.context = ctx;
+      resetWindowContext(windowData.context);
     }
   };
 
@@ -267,11 +268,9 @@ if (typeof navigator !== 'undefined') {
   var nextBitmapId = 0;
   var bitmapMap = new Map();
 
-  var createBitmap = function (x, y, width, height, data, scaleFactor) {
-    //console.log('setWindowImageData: ' + id + ': ' + '(' + x + ', ' + y + ') ' + width + 'x' + height);
-
+  var createBitmap = function (width, height, data, scaleFactor) {
     var id = nextBitmapId++;
-    setBitmapData(id, x, y, width, height, data, scaleFactor);
+    setBitmapData(id, width, height, data, scaleFactor);
 
     return id;
   };
@@ -604,6 +603,16 @@ if (typeof navigator !== 'undefined') {
     ctx.strokeStyle = strokeStyle;
   };
 
+  var pushState = function (id) {
+    var ctx = getContext(id);
+    ctx.save();
+  };
+
+  var popState = function (id) {
+    var ctx = getContext(id);
+    ctx.restore();
+  };
+
   var clipRect = function (id, x, y, width, height) {
     //console.log('clipRect: ' + x + ' ' + y + ' ' + width + ' ' + height);
     var ctx = getContext(id);
@@ -623,6 +632,34 @@ if (typeof navigator !== 'undefined') {
     ctx.beginPath();
     ctx.rect(0, 0, ctx.width, ctx.height);
     ctx.clip();
+  };
+
+  var translate = function (id, x, y) {
+    var ctx = getContext(id);
+    ctx.translate(x, y);
+  };
+
+  var scale = function (id, x, y) {
+    var ctx = getContext(id);
+    ctx.scale(x, y);
+  };
+
+  var rotate = function (id, angle) {
+    var ctx = getContext(id);
+    ctx.rotate(angle);
+  };
+
+  var transform = function (id, a, b, c, d, e, f) {
+    var ctx = getContext(id);
+    ctx.transform(a, b, c, d, e, f);
+  };
+
+  var setTransform = function (id, a, b, c, d, e, f) {
+    var ctx = getContext(id);
+    // The wx matrix is relative to the DC origin and its display scale.
+    var sf = ctx.scaleFactor;
+    ctx.setTransform(sf, 0, 0, sf, sf * ctx.x, sf * ctx.y);
+    ctx.transform(a, b, c, d, e, f);
   };
 
   var clearRect = function (id, width, height, color) {
@@ -797,13 +834,111 @@ if (typeof navigator !== 'undefined') {
     }
   };
 
-  var drawImage = function (ctx, bitmap, x, y) {
+  // Keep the order in sync with PathCommand in src/wasm/graphics.cpp.
+  var pathCommands = [
+    function (path, i) {
+      path.moveTo(Module.HEAPF64[i], Module.HEAPF64[i + 1]);
+      return 2;
+    },
+    function (path, i) {
+      path.lineTo(Module.HEAPF64[i], Module.HEAPF64[i + 1]);
+      return 2;
+    },
+    function (path, i) {
+      path.quadraticCurveTo(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                            Module.HEAPF64[i + 2], Module.HEAPF64[i + 3]);
+      return 4;
+    },
+    function (path, i) {
+      path.bezierCurveTo(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                         Module.HEAPF64[i + 2], Module.HEAPF64[i + 3],
+                         Module.HEAPF64[i + 4], Module.HEAPF64[i + 5]);
+      return 6;
+    },
+    function (path, i) {
+      path.arc(Module.HEAPF64[i], Module.HEAPF64[i + 1], Module.HEAPF64[i + 2],
+               Module.HEAPF64[i + 3], Module.HEAPF64[i + 4],
+               Module.HEAPF64[i + 5] != 0.0);
+      return 6;
+    },
+    function (path, i) {
+      path.rect(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                Module.HEAPF64[i + 2], Module.HEAPF64[i + 3]);
+      return 4;
+    },
+    function (path, i) {
+      if (typeof path.roundRect === 'function') {
+        path.roundRect(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                       Module.HEAPF64[i + 2], Module.HEAPF64[i + 3],
+                       Module.HEAPF64[i + 4]);
+      } else {
+        var x = Module.HEAPF64[i];
+        var y = Module.HEAPF64[i + 1];
+        var w = Module.HEAPF64[i + 2];
+        var h = Module.HEAPF64[i + 3];
+        var r = Module.HEAPF64[i + 4];
+
+        path.moveTo(x + r, y);
+        path.lineTo(x + w - r, y);
+        path.quadraticCurveTo(x + w, y, x + w, y + r);
+        path.lineTo(x + w, y + h - r);
+        path.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        path.lineTo(x + r, y + h);
+        path.quadraticCurveTo(x, y + h, x, y + h - r);
+        path.lineTo(x, y + r);
+        path.quadraticCurveTo(x, y, x + r, y);
+        path.closePath();
+      }
+      return 5;
+    },
+    function (path, i) {
+      path.ellipse(Module.HEAPF64[i], Module.HEAPF64[i + 1],
+                   Module.HEAPF64[i + 2], Module.HEAPF64[i + 3],
+                   0, 0, 2 * Math.PI);
+      return 4;
+    },
+    function (path, i) {
+      path.closePath();
+      return 0;
+    }
+  ];
+
+  var drawPath = function (id, n, ptr, fillEvenOdd, fill, stroke) {
+    if (n > 0) {
+      var ctx = getContext(id);
+      var base = ptr >> 3;
+      var offset = 0;
+
+      var path = new Path2D();
+
+      while (offset < n) {
+        var op = Module.HEAPF64[base + offset] | 0;
+        offset += 1;
+        offset += pathCommands[op](path, base + offset);
+      }
+
+      if (fill) {
+        ctx.fill(path, fillEvenOdd ? 'evenodd' : 'nonzero');
+      }
+
+      if (stroke) {
+        ctx.stroke(path);
+      }
+    }
+  };
+
+  var drawImage = function (ctx, bitmap, x, y, dw, dh) {
     var w = bitmap.width;
     var h = bitmap.height;
-    var sf = bitmap.scaleFactor;
-    var source;
 
-    // console.log('drawImage: ' + bitmap.id + ' ' + x + ' ' + y + ' ' + w + ' ' + h + ' ' + sf);
+    if (dw === undefined) {
+      dw = w / bitmap.scaleFactor;
+    }
+    if (dh === undefined) {
+      dh = h / bitmap.scaleFactor;
+    }
+
+    var source;
 
     if (bitmap.imageBitmap) {
       source = bitmap.imageBitmap;
@@ -816,21 +951,14 @@ if (typeof navigator !== 'undefined') {
       source = offscreenContext.canvas;
     }
 
-    if (bitmap.scaleFactor == 1.0) {
-      ctx.drawImage(source, x, y);
-    } else {
-      var sf = 1.0 / bitmap.scaleFactor;
-      ctx.drawImage(source, 0, 0, w, h, x, y, w * sf, h * sf);
-    }
+    ctx.drawImage(source, 0, 0, w, h, x, y, dw, dh);
   };
 
-  var drawBitmap = function (contextId, bitmapId, x, y) {
+  var drawBitmap = function (contextId, bitmapId, x, y, w, h) {
     var ctx = getContext(contextId);
     var bitmap = bitmapMap.get(bitmapId);
 
-    //console.log('drawBitmap: ' + contextId + ' ' + bitmapId + ' (' + x + ', ' + y + ')' + ' (' + bitmap.width + ', ' + bitmap.height + ')');
-
-    drawImage(ctx, bitmap, x, y);
+    drawImage(ctx, bitmap, x, y, w, h);
   };
 
   var blit = function (srcId, dstId, sx, sy, width, height, dx, dy) {
@@ -952,52 +1080,70 @@ if (typeof navigator !== 'undefined') {
     }
   };
 
-  var showFileDialog = function (multiple) {
-    var input = document.createElement('input');
-    if (multiple) {
-      input.setAttribute('multiple', '');
-    }
+  var showFileDialog = function (multiple, dialog) {
+    const input = document.createElement('input');
     input.type = 'file';
-    input.onchange = function () {
-      for (var i = 0; i < input.files.length; i++) {
-        var file = input.files[i];
-        console.log('file selected: ' + file.name);
-        file.arrayBuffer().then(function (arrayBuffer) {
-          var array = new Uint8Array(arrayBuffer);
-          var path = '/tmp/' + file.name;
+    input.multiple = !!multiple;
 
-          var stream = FS.open(path, 'w+');
-          var retCode = 0;
+    const report = function (path, failed) {
+      ccall('OpenFileCallback', 'void', ['number', 'string', 'number'],
+            [dialog, path, failed]);
+    };
 
-          if (stream) {
-            FS.write(stream, array, 0, file.size);
-            FS.close(stream);
-          } else {
-            retCode = 1;
+    input.oncancel = () => report(null, 0);
+    input.onchange = async function () {
+
+      for (const file of input.files) {
+        let path = '/tmp/' + file.name;
+        let failed = false;
+
+        try {
+          const data = await file.arrayBuffer();
+          let index = 2;
+
+          while (FS.analyzePath(path, true).exists) {
+            path = '/tmp/' + index++ + '-' + file.name;
           }
 
-          ccall('OpenFileCallback', 'void', ['string', 'number'], [path, retCode]);
-        });
+          FS.writeFile(path, new Uint8Array(data), {canOwn: true});
+        } catch (error) {
+          if (!(error instanceof DOMException || error instanceof FS.ErrnoError)) {
+            throw error;
+          }
+          failed = true;
+        }
+
+        report(failed ? file.name : path, failed ? 1 : 0);
       }
+
+      report(null, 0);
     };
     input.click();
   };
 
-  var downloadFile = function (filename, size, data) {
-    var link = document.createElement('a');
+  var downloadFile = function (path) {
+    let downloaded = false;
 
-    var sharedArray = new Uint8Array(Module.HEAPU8.buffer, data, size);
-    // Blob fails when passed SharedArrayBuffer
-    var array = new Uint8Array(sharedArray);
-    var blob = new Blob([array], {type: 'application/octet-stream'});
+    try {
+      const node = FS.lookupPath(path).node;
 
-    var url = URL.createObjectURL(blob);
-    link.href = url;
-    link.download = filename;
-    link.click();
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 30000);
+      if (node.mount.type === MEMFS && FS.isFile(node.mode)) {
+        // Use a view of the written bytes, excluding unused MEMFS capacity.
+        const bytes = MEMFS.getFileDataAsTypedArray(node);
+        const blob = new Blob([bytes], {type: 'application/octet-stream'});
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        link.href = url;
+        link.download = node.name;
+        link.click();
+        downloaded = true;
+      }
+    } catch (error) {
+      console.error('Could not download export:', error);
+    }
+
+    return downloaded;
   };
 
   var endModal = null;

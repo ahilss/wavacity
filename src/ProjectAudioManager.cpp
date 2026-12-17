@@ -40,6 +40,7 @@ Paul Licameli split from ProjectManager.cpp
 #include "UndoManager.h"
 #include "ViewInfo.h"
 #include "Viewport.h"
+#include "WavacityException.h"
 #include "WaveClip.h"
 #include "WaveTrack.h"
 #include "tracks/ui/Scrubbing.h"
@@ -1093,7 +1094,6 @@ void ProjectAudioManager::OnAudioIOStopRecording()
 {
    auto &project = mProject;
    auto &projectAudioIO = ProjectAudioIO::Get( project );
-   auto &projectFileIO = ProjectFileIO::Get( project );
 
    // Only push state if we were capturing and not monitoring
    if (projectAudioIO.GetAudioIOToken() > 0)
@@ -1107,31 +1107,34 @@ void ProjectAudioManager::OnAudioIOStopRecording()
          ResetTimerRecordCancelled();
       }
       else {
-         // Add to history
-         // We want this to have No-fail-guarantee if we get here from exception
-         // handling of recording, and that means we rely on the last autosave
-         // successfully committed to the database, not risking a failure
-         auto flags = AudioIO::Get()->HasRecordingException()
-            ? UndoPush::NOAUTOSAVE
-            : UndoPush::NONE;
-         history.PushState(XO("Recorded Audio"), XO("Record"), flags);
+         // Keep the take in undo history even if the final autosave fails.
+         if (!AudioIO::Get()->HasRecordingException())
+            GuardedCall([&] { ProjectHistory::AutoSave::Call(project); });
 
-         // Now, we may add a label track to give information about
-         // dropouts.  We allow failure of this.
+         history.PushState(
+            XO("Recorded Audio"),
+            XO("Record"),
+            UndoPush::NOAUTOSAVE);
+
+         // Dropout labels also trigger an autosave.
          auto gAudioIO = AudioIO::Get();
          auto &intervals = gAudioIO->LostCaptureIntervals();
-         if (intervals.size())
-            Publish( RecordingDropoutEvent{ intervals } );
+
+         if (!intervals.empty() && !gAudioIO->HasRecordingException())
+            GuardedCall([&] { Publish(RecordingDropoutEvent{ intervals }); });
       }
    }
 }
 
 void ProjectAudioManager::OnAudioIONewBlocks()
 {
-   auto &project = mProject;
-   auto &projectFileIO = ProjectFileIO::Get( project );
-
-   wxTheApp->CallAfter( [&]{ projectFileIO.AutoSave(true); });
+   if (!ProjectFileIO::Get(mProject).AutoSave(true))
+      throw SimpleMessageBoxException{
+         ExceptionType::Internal,
+         XO("Automatic database backup failed."),
+         XO("Warning"),
+         "Error:_Disk_full_or_not_writable"
+      };
 }
 
 void ProjectAudioManager::OnCommitRecording()

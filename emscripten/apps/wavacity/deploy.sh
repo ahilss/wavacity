@@ -106,6 +106,16 @@ CreateJs() {
   sed -i '' "s/${AUDIO_JS_SRC_FILENAME}/${AUDIO_JS_DST_FILENAME}/g" "${JS_DST_PATH}"
   sed -i '' "s/${BASE_NAME}[.]data/${DATA_DST_FILENAME}/g" "${JS_DST_PATH}"
   sed -i '' "s/fetch(binaryFile,/fetchWithProgress(binaryFile,/g" "${JS_DST_PATH}"
+  sed -i '' 's/readAsync(binaryFile)/fetchWasmFallback(binaryFile)/g' "${JS_DST_PATH}"
+  sed -i '' 's/fetchRemotePackage(REMOTE_PACKAGE_NAME,/fetchDataPackage(REMOTE_PACKAGE_NAME,/g' "${JS_DST_PATH}"
+
+  for hook in 'fetchWithProgress(binaryFile,' 'fetchWasmFallback(binaryFile)' \
+              'fetchDataPackage(REMOTE_PACKAGE_NAME,'; do
+    if ! grep -Fq "$hook" "${JS_DST_PATH}"; then
+      echo "Missing Emscripten download hook $hook" >&2
+      exit 1
+    fi
+  done
 }
 
 CreateCrashJs() {

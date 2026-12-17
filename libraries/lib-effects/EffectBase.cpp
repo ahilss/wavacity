@@ -83,17 +83,17 @@ bool EffectBase::DoEffect(EffectSettings &settings,
          CurrentSettingsGroup(),
          EffectSettingsExtra::DurationKey(), duration, GetDefaultDuration());
 
-   WaveTrack *newTrack{};
+   std::shared_ptr<WaveTrack> newTrack;
    bool success = false;
    auto oldDuration = duration;
 
-   auto finish = [this, oldDuration](
+   auto finish = [this, oldDuration, list](
       bool applied, WaveTrack *created, EffectSettings &current) {
       auto clearTracks = finally([this] { SetTracks(nullptr); });
 
       if (!applied) {
-         if (created) {
-            mTracks->Remove(*created);
+         if (created && created->GetOwner().get() == list) {
+            list->Remove(*created);
          }
          current.extra.SetDuration(oldDuration);
       }
@@ -103,15 +103,16 @@ bool EffectBase::DoEffect(EffectSettings &settings,
    bool deferred = false;
    auto cleanup = finally([&] {
       if (!deferred)
-         finish(success, newTrack, settings);
+         finish(success, newTrack.get(), settings);
    });
 
    // We don't yet know the effect type for code in the Nyquist Prompt, so
    // assume it requires a track and handle errors when the effect runs.
    if ((GetType() == EffectTypeGenerate || GetPath() == NYQUIST_PROMPT_ID) && (mNumTracks == 0)) {
-      auto track = mFactory->Create();
-      track->SetName(mTracks->MakeUniqueTrackName(WaveTrack::GetDefaultAudioTrackNamePreference()));
-      newTrack = mTracks->Add(track);
+      newTrack = mFactory->Create();
+      newTrack->SetName(mTracks->MakeUniqueTrackName(
+         WaveTrack::GetDefaultAudioTrackNamePreference()));
+      mTracks->Add(newTrack);
       newTrack->SetSelected(true);
    }
 
@@ -181,16 +182,20 @@ bool EffectBase::DoEffect(EffectSettings &settings,
 
    if (IsInteractive() && asyncFinder) {
       deferred = true;
-      asyncFinder([pAccess, apply, finish, newTrack](InstancePointer instance) {
+      asyncFinder([pAccess, apply, finish, newTrack, list](
+         InstancePointer instance) {
+         bool applied = false;
          pAccess->ModifySettings([&](EffectSettings &current) {
-            bool applied = false;
-            auto cleanup = finally([&] { finish(applied, newTrack, current); });
+            auto cleanup = finally([&] {
+               finish(applied, newTrack.get(), current);
+            });
 
-            if (instance)
+            if (instance && (!newTrack || newTrack->GetOwner().get() == list))
                applied = apply(*instance, current);
 
             return nullptr;
          });
+         return applied;
       });
       return true;
    }
