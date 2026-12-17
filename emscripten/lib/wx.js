@@ -151,7 +151,6 @@ if (typeof navigator !== 'undefined') {
       canvas: canvas,
       width: 0,
       height: 0,
-      imageData: null,
       context: context
     });
 
@@ -201,12 +200,6 @@ if (typeof navigator !== 'undefined') {
 
       windowData.width = canvas.width;
       windowData.height = canvas.height;
-
-      if (windowData.width > 0 && windowData.height > 0) {
-        windowData.imageData = new ImageData(windowData.width, windowData.height);
-      } else {
-        windowData.imageData = null;
-      }
 
       resetWindowContext(windowData.context);
     }
